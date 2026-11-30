@@ -1,7 +1,17 @@
 {
- "generated_at": "2026-11-23T14:40:26+00:00",
- "count": 340,
+ "generated_at": "2026-11-30T15:29:11+00:00",
+ "count": 341,
  "specs": {
+  "adax-client-api": {
+   "format": "openapi 3.0.1",
+   "title": "Adax API",
+   "version": "1",
+   "servers": [],
+   "operations": 2,
+   "tags": [],
+   "source_url": "https://api-1.adax.no/client-api/openapi",
+   "fetched_at": "2026-11-30T15:27:57+00:00"
+  },
   "altinn-correspondence": {
    "format": "openapi 3.0.4",
    "title": "Altinn Correspondence",
@@ -15,7 +25,7 @@
     "Correspondence"
    ],
    "source_url": "https://platform.altinn.no/correspondence/api/v1/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:18+00:00"
+   "fetched_at": "2026-11-30T15:27:56+00:00"
   },
   "ambita-realty": {
    "format": "swagger 2.0",
@@ -68,15 +78,16 @@
     "PDF Orders"
    ],
    "source_url": "https://api.ambita.com/realty/api-docs",
-   "fetched_at": "2026-11-23T14:39:18+00:00"
+   "fetched_at": "2026-11-30T15:27:56+00:00"
   },
   "artsdatabanken-nortaxa": {
    "format": "swagger 2.0",
    "title": "Nortaxa",
    "version": "1.0",
    "servers": [],
-   "operations": 33,
+   "operations": 41,
    "tags": [
+    "ArbitraryGroup",
     "DataTransfer",
     "Lists",
     "Statistics",
@@ -84,7 +95,7 @@
     "TaxonomicOperations"
    ],
    "source_url": "https://nortaxa.artsdatabanken.no/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:18+00:00"
+   "fetched_at": "2026-11-30T15:27:57+00:00"
   },
   "brreg-reelle-rettighetshavere": {
    "format": "openapi 3.1.0",
@@ -99,12 +110,12 @@
     "virksomheter"
    ],
    "source_url": "https://rrh.brreg.no/api/oppslag/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:18+00:00"
+   "fetched_at": "2026-11-30T15:27:56+00:00"
   },
   "brreg-stottetiltak-registerinfo": {
    "format": "openapi 3.1.0",
    "title": "Registerinfo API for støtteregisteret",
-   "version": "stottetiltak-registerinfo-api-2.3.16",
+   "version": "stottetiltak-registerinfo-api-2.3.22",
    "servers": [
     "https://stottetiltak-registerinfo-api.app.brreg.no"
    ],
@@ -122,7 +133,7 @@
     "problem-api"
    ],
    "source_url": "https://stottetiltak-registerinfo-api.app.brreg.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:18+00:00"
+   "fetched_at": "2026-11-30T15:27:56+00:00"
   },
   "conta-api": {
    "format": "openapi 3.0.3",
@@ -131,12 +142,12 @@
    "servers": [
     "https://api.gateway.conta.no"
    ],
-   "operations": 76,
+   "operations": 78,
    "tags": [
     "ext"
    ],
    "source_url": "https://docs.gateway.conta.no/docs/conta-external-api.json",
-   "fetched_at": "2026-11-23T14:39:19+00:00"
+   "fetched_at": "2026-11-30T15:27:56+00:00"
   },
   "digdir-elma-rest-api": {
    "format": "openapi 3.1.0",
@@ -154,7 +165,7 @@
     "process-controller"
    ],
    "source_url": "https://elma-smp.no/rest/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "digdir-selvbetjening-api": {
    "format": "openapi 3.1.0",
@@ -163,7 +174,7 @@
    "servers": [
     "https://api.samarbeid.digdir.no"
    ],
-   "operations": 92,
+   "operations": 93,
    "tags": [
     "API-er",
     "Auth",
@@ -188,7 +199,7 @@
     "enriched-scope-controller"
    ],
    "source_url": "https://api.samarbeid.digdir.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:28:07+00:00"
   },
   "digdir-einnsyn": {
    "format": "openapi 3.0.0",
@@ -231,12 +242,12 @@
     "Votering"
    ],
    "source_url": "https://raw.githubusercontent.com/felleslosninger/einnsyn-api-spec/main/openapi/einnsyn.openapi.yml",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "hkdir-utdanning-no": {
    "format": "openapi 3.1.0",
    "title": "Utdanning.no API (production)",
-   "version": "v3020.2.1",
+   "version": "v3020.3.2",
    "servers": [],
    "operations": 120,
    "tags": [
@@ -266,7 +277,7 @@
     "YrkeArbeidsliv"
    ],
    "source_url": "https://api.utdanning.no/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "elixir-norge-usegalaxy-api": {
    "format": "openapi 3.1.0",
@@ -317,7 +328,7 @@
     "visualizations"
    ],
    "source_url": "https://usegalaxy.no/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "entur-clearing": {
    "format": "openapi 3.1.0",
@@ -333,12 +344,12 @@
     "Incoming Settlements"
    ],
    "source_url": "https://developer.entur.no/apis/clearing/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "entur-clearing-reports": {
    "format": "openapi 3.1.0",
    "title": "Clearing Reports",
-   "version": "2026.10.0",
+   "version": "2026.11.0",
    "servers": [
     "https://api.entur.io/cleos-reporting",
     "https://api.staging.entur.io/cleos-reporting",
@@ -349,7 +360,7 @@
     "Outgoing Data Products"
    ],
    "source_url": "https://developer.entur.no/apis/clearing-reports/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "entur-consents": {
    "format": "openapi 3.1.1",
@@ -365,12 +376,12 @@
     "Consents client"
    ],
    "source_url": "https://developer.entur.no/apis/consents/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "entur-customers": {
    "format": "openapi 3.1.1",
    "title": "Customers API",
-   "version": "2026.11.0",
+   "version": "2026.11.1",
    "servers": [
     "https://api.entur.io/customers/v2"
    ],
@@ -386,7 +397,7 @@
     "Traveller information"
    ],
    "source_url": "https://developer.entur.no/apis/customers/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:58+00:00"
   },
   "entur-shared-mobility-tomp": {
    "format": "openapi 3.1.0",
@@ -404,7 +415,7 @@
     "Support"
    ],
    "source_url": "https://developer.entur.no/apis/shared-mobility/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-geocoder-v3": {
    "format": "openapi 3.1.1",
@@ -420,7 +431,7 @@
     "Reverse"
    ],
    "source_url": "https://developer.entur.no/apis/geocoder/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-inventory": {
    "format": "openapi 3.1.0",
@@ -436,12 +447,12 @@
     "readiness-controller"
    ],
    "source_url": "https://developer.entur.no/apis/inventory/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-offers": {
    "format": "openapi 3.1.0",
    "title": "Offers V3 beta",
-   "version": "2026.11.10",
+   "version": "2026.11.16",
    "servers": [
     "https://api.entur.io",
     "https://api.staging.entur.io",
@@ -452,7 +463,7 @@
     "Search offers"
    ],
    "source_url": "https://developer.entur.no/apis/offers-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-order-notes": {
    "format": "openapi 3.1.1",
@@ -468,7 +479,7 @@
     "Order Notes"
    ],
    "source_url": "https://developer.entur.no/apis/order-note-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-orders": {
    "format": "openapi 3.1.1",
@@ -489,12 +500,12 @@
     "Travellers"
    ],
    "source_url": "https://developer.entur.no/apis/order-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-payments": {
    "format": "openapi 3.1.1",
    "title": "Payments",
-   "version": "2026.11.5",
+   "version": "2026.11.6",
    "servers": [
     "https://api.entur.io/sales",
     "https://api.staging.entur.io/sales",
@@ -510,7 +521,7 @@
     "Recurring Payments"
    ],
    "source_url": "https://developer.entur.no/apis/payment-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-personnel-tickets": {
    "format": "openapi 3.1.1",
@@ -533,7 +544,7 @@
     "Ticket rights"
    ],
    "source_url": "https://developer.entur.no/apis/personnel-tickets/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-personalisation-client": {
    "format": "openapi 3.1.1",
@@ -550,7 +561,7 @@
     "Programs"
    ],
    "source_url": "https://developer.entur.no/apis/personalisation-client/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-personalisation-privacy": {
    "format": "openapi 3.1.1",
@@ -565,7 +576,7 @@
     "Privacy"
    ],
    "source_url": "https://developer.entur.no/apis/personalisation-privacy/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-products": {
    "format": "openapi 3.1.1",
@@ -620,7 +631,7 @@
     "meta-data"
    ],
    "source_url": "https://developer.entur.no/apis/products/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-raw-timetable-data": {
    "format": "openapi 3.1.0",
@@ -636,7 +647,7 @@
     "Raw Timetable Data"
    ],
    "source_url": "https://developer.entur.no/apis/raw-timetable-data/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-receipts": {
    "format": "openapi 3.1.1",
@@ -652,7 +663,7 @@
     "Partner Receipts"
    ],
    "source_url": "https://developer.entur.no/apis/receipt-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-refunds": {
    "format": "openapi 3.1.2",
@@ -669,12 +680,12 @@
     "Refund"
    ],
    "source_url": "https://developer.entur.no/apis/refund-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-reserve-offers": {
    "format": "openapi 3.1.1",
    "title": "Reserve Offers",
-   "version": "2026.07.0",
+   "version": "2026.11.0",
    "servers": [
     "https://api.staging.entur.io/sales",
     "https://api.dev.entur.io/sales",
@@ -687,7 +698,7 @@
     "Reserve Third Party Products"
    ],
    "source_url": "https://developer.entur.no/apis/reserve-offers-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:20+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-sales-v2": {
    "format": "openapi 3.1.1",
@@ -706,7 +717,7 @@
     "processes"
    ],
    "source_url": "https://developer.entur.no/apis/sales/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-seating-manager": {
    "format": "openapi 3.1.1",
@@ -731,7 +742,7 @@
     "travel-intention-controller"
    ],
    "source_url": "https://developer.entur.no/apis/seating-manager/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-seating-services": {
    "format": "openapi 3.1.0",
@@ -754,12 +765,12 @@
     "swagger-controller"
    ],
    "source_url": "https://developer.entur.no/apis/seatingservices/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-shared-mobility-router": {
    "format": "openapi 3.1.0",
    "title": "Entur shared mobility router API",
-   "version": "2026.11.0",
+   "version": "2026.11.1",
    "servers": [
     "https://api.entur.io/shared-mobility-router/v1"
    ],
@@ -769,7 +780,7 @@
     "TOMP endpoints 1.6.x"
    ],
    "source_url": "https://developer.entur.no/apis/shared-mobility-router/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-skoleskyss": {
    "format": "openapi 3.1.0",
@@ -784,7 +795,7 @@
     "Skoleskyss"
    ],
    "source_url": "https://developer.entur.no/apis/skoleskyss/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-third-party-products": {
    "format": "openapi 3.1.1",
@@ -800,7 +811,7 @@
     "Third Party Products by Order"
    ],
    "source_url": "https://developer.entur.no/apis/third-party-product-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-ticket-distributions": {
    "format": "openapi 3.1.1",
@@ -818,7 +829,7 @@
     "Ticket Distributions"
    ],
    "source_url": "https://developer.entur.no/apis/ticket-distribution-partner/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-timetable-delivery-status": {
    "format": "openapi 3.1.1",
@@ -834,7 +845,7 @@
     "timetable-delivery-status"
    ],
    "source_url": "https://developer.entur.no/apis/timetable-delivery-status/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-timetable-import-info": {
    "format": "openapi 3.1.1",
@@ -850,7 +861,7 @@
     "timetable-import-info"
    ],
    "source_url": "https://developer.entur.no/apis/timetable-import-info/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-timetable-management": {
    "format": "openapi 3.1.1",
@@ -867,7 +878,7 @@
     "Flexible Transport"
    ],
    "source_url": "https://developer.entur.no/apis/timetable-management/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "entur-emissions-calculator": {
    "format": "openapi 3.1.0",
@@ -883,7 +894,7 @@
     "Emissions"
    ],
    "source_url": "https://developer.entur.no/apis/emissions-calculator/latest/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:27:59+00:00"
   },
   "fiken-api": {
    "format": "openapi 3.0.2",
@@ -892,7 +903,7 @@
    "servers": [
     "https://api.fiken.no/api/v2"
    ],
-   "operations": 190,
+   "operations": 191,
    "tags": [
     "account balances",
     "accounts",
@@ -920,7 +931,40 @@
     "user"
    ],
    "source_url": "https://api.fiken.no/api/v2/docs/swagger.yaml",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:02+00:00"
+  },
+  "fiskeridir-akvakulturregisteret": {
+   "format": "openapi 3.1.0",
+   "title": "Offentlig Akvakulturregister",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.fiskeridir.no/pub-aqua"
+   ],
+   "operations": 26,
+   "tags": [
+    "area-resource",
+    "csv-dump-resource",
+    "entity-resource",
+    "fish-codes-resource",
+    "license-resource",
+    "license-type-resource",
+    "site-resource",
+    "xlsx-dump-resource"
+   ],
+   "source_url": "https://api.fiskeridir.no/pub-aqua/api/api-docs",
+   "fetched_at": "2026-11-30T15:28:12+00:00"
+  },
+  "folio-api": {
+   "format": "openapi 3.0.3",
+   "title": "Folio API",
+   "version": "1.0",
+   "servers": [
+    "https://api.folio.no/v2"
+   ],
+   "operations": 25,
+   "tags": [],
+   "source_url": "https://api.folio.no/v2/api.yml",
+   "fetched_at": "2026-11-30T15:28:00+00:00"
   },
   "fotoware-api": {
    "format": "openapi 3.0.1",
@@ -944,7 +988,7 @@
     "User Management (Beta)"
    ],
    "source_url": "https://api.fotoware.com/spec.yaml",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:02+00:00"
   },
   "hyre-broker-api": {
    "format": "openapi 3.1.0",
@@ -958,7 +1002,7 @@
     "brokers"
    ],
    "source_url": "https://api.hyre.no/brokers/docs/openapi.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:28:02+00:00"
   },
   "ks-statistikk-web-api": {
    "format": "openapi 3.0.4",
@@ -971,7 +1015,7 @@
     "Navigation"
    ],
    "source_url": "https://statistikk.ks.no/swagger/v2/swagger.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-bekymringsmelding": {
    "format": "openapi 3.0.1",
@@ -985,7 +1029,7 @@
     "bekymringsmeldingKommune"
    ],
    "source_url": "https://developers.fiks.ks.no/api/bekymringsmelding-kommune-api-v2.json",
-   "fetched_at": "2026-11-23T14:39:21+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-besoksbidrag": {
    "format": "openapi 3.0.3",
@@ -1000,7 +1044,7 @@
     "register"
    ],
    "source_url": "https://developers.fiks.ks.no/api/besoksbidrag-register-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-digisos": {
    "format": "openapi 3.0.1",
@@ -1014,7 +1058,7 @@
     "DigisosSaksoppdatering"
    ],
    "source_url": "https://developers.fiks.ks.no/api/digisos-sak-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-eiendomsavtaler": {
    "format": "openapi 3.0.3",
@@ -1029,7 +1073,7 @@
     "Eiendomsavtale offentlig"
    ],
    "source_url": "https://developers.fiks.ks.no/api/eiendomsavtaler-offentlig-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-folkeregister": {
    "format": "openapi 3.0.1",
@@ -1044,7 +1088,7 @@
     "oppvekst"
    ],
    "source_url": "https://developers.fiks.ks.no/api/folkeregister-oppvekst-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-io": {
    "format": "openapi 3.0.1",
@@ -1058,7 +1102,7 @@
     "FiksIoKatalog"
    ],
    "source_url": "https://developers.fiks.ks.no/api/fiksio-katalog-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-innsyn": {
    "format": "openapi 3.0.1",
@@ -1073,7 +1117,7 @@
     "Index"
    ],
    "source_url": "https://developers.fiks.ks.no/api/innsyn-index-api-v2.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-kjoretoyregister": {
    "format": "openapi 3.0.1",
@@ -1088,7 +1132,7 @@
     "Kjoretoyregister"
    ],
    "source_url": "https://developers.fiks.ks.no/api/kjoretoyregister-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-kontaktregisteret": {
    "format": "openapi 3.0.1",
@@ -1103,7 +1147,7 @@
     "krr"
    ],
    "source_url": "https://developers.fiks.ks.no/api/register-krr-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-matrikkel-eier": {
    "format": "openapi 3.0.1",
@@ -1117,7 +1161,7 @@
     "MatrikkelEierOppslag"
    ],
    "source_url": "https://developers.fiks.ks.no/api/matrikkel-eier-oppslag-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:22+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-nav-hjelpemiddel": {
    "format": "openapi 3.0.3",
@@ -1134,7 +1178,7 @@
     "Logistikk"
    ],
    "source_url": "https://developers.fiks.ks.no/api/nav-hjelpemiddel-v3.yaml",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-protokoll-konfigurasjon": {
    "format": "openapi 3.0.1",
@@ -1154,7 +1198,7 @@
     "Protokoll-tilganger"
    ],
    "source_url": "https://developers.fiks.ks.no/api/fiks-protokoll-konfigurasjon-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-samtykke": {
    "format": "openapi 3.0.1",
@@ -1169,7 +1213,7 @@
     "samtykke-ekstern"
    ],
    "source_url": "https://developers.fiks.ks.no/api/samtykke-ekstern-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-sms": {
    "format": "openapi 3.0.1",
@@ -1183,7 +1227,7 @@
     "SmsV2"
    ],
    "source_url": "https://developers.fiks.ks.no/api/varsling-sms-api-v2.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-skatteoginntektsopplysninger": {
    "format": "openapi 3.0.1",
@@ -1198,7 +1242,7 @@
     "Beregning"
    ],
    "source_url": "https://developers.fiks.ks.no/api/register-skatteoginntektsopplysninger-beregning-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-tilgangsstyring": {
    "format": "openapi 3.0.0",
@@ -1214,7 +1258,7 @@
     "tilgang"
    ],
    "source_url": "https://developers.fiks.ks.no/api/fiks-tilgang-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-min-kommune-oppgave": {
    "format": "openapi 3.0.1",
@@ -1228,7 +1272,7 @@
     "OppgaveEkstern"
    ],
    "source_url": "https://developers.fiks.ks.no/api/min-kommune-oppgave-ekstern-api-v1.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-svarinn": {
    "format": "openapi 3.0.1",
@@ -1243,7 +1287,7 @@
     "Mottakersystem"
    ],
    "source_url": "https://developers.fiks.ks.no/api/mottakersystem-api-v2.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "ks-fiks-svarut": {
    "format": "openapi 3.0.1",
@@ -1258,7 +1302,7 @@
     "SendForsendelse"
    ],
    "source_url": "https://developers.fiks.ks.no/api/forsendelse-send-api-v3.json",
-   "fetched_at": "2026-11-23T14:39:23+00:00"
+   "fetched_at": "2026-11-30T15:28:03+00:00"
   },
   "kartverket-havnedata-ogcapi": {
    "format": "openapi 3.0.3",
@@ -1275,7 +1319,7 @@
     "Discover data collections"
    ],
    "source_url": "https://ogcapitest.kartverket.no/rest/services/havnedata3_0/api?f=json",
-   "fetched_at": "2026-11-23T14:39:24+00:00"
+   "fetched_at": "2026-11-30T15:28:04+00:00"
   },
   "geonorge-kartkatalog": {
    "format": "openapi 3.0.4",
@@ -1287,7 +1331,7 @@
     "ApiSearch"
    ],
    "source_url": "https://kartkatalog.geonorge.no/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:24+00:00"
+   "fetched_at": "2026-11-30T15:28:05+00:00"
   },
   "geonorge-register": {
    "format": "swagger 2.0",
@@ -1296,7 +1340,7 @@
    "servers": [
     "http://register.geonorge.no"
    ],
-   "operations": 32,
+   "operations": 24,
    "tags": [
     "AlertApi",
     "ApiRoot",
@@ -1304,7 +1348,21 @@
     "OrganizationsApi"
    ],
    "source_url": "https://register.geonorge.no/swagger/docs/v1",
-   "fetched_at": "2026-11-23T14:39:24+00:00"
+   "fetched_at": "2026-11-30T15:28:04+00:00"
+  },
+  "keysms-api": {
+   "format": "openapi 3.1.0",
+   "title": "KeySMS API",
+   "version": "1.0",
+   "servers": [
+    "https://api.keysms.no/v1"
+   ],
+   "operations": 3,
+   "tags": [
+    "Messages"
+   ],
+   "source_url": "https://api.keysms.no/KeySMS.yml",
+   "fetched_at": "2026-11-30T15:28:04+00:00"
   },
   "kystverket-kystdatahuset": {
    "format": "openapi 3.0.1",
@@ -1342,7 +1400,7 @@
     "Voyage"
    ],
    "source_url": "https://kystdatahuset.kystverket.no/ws/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:25+00:00"
+   "fetched_at": "2026-11-30T15:28:06+00:00"
   },
   "kystverket-navigasjonsvarsler": {
    "format": "openapi 3.1.0",
@@ -1354,7 +1412,7 @@
     "navigationwarnings"
    ],
    "source_url": "https://api.kystverket.no/openapi.json",
-   "fetched_at": "2026-11-23T14:39:24+00:00"
+   "fetched_at": "2026-11-30T15:28:05+00:00"
   },
   "kystverket-referanseruter": {
    "format": "openapi 3.0.4",
@@ -1375,7 +1433,7 @@
     "Status"
    ],
    "source_url": "https://kystverket.avadaptive.no/api/kyv/routeinfo/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:25+00:00"
+   "fetched_at": "2026-11-30T15:28:06+00:00"
   },
   "link-mobility-mylink-email-api": {
    "format": "openapi 3.1.0",
@@ -1390,7 +1448,7 @@
     "Send Messages"
    ],
    "source_url": "https://docs.linkmobility.com/api/specs/file/MyLINK-Email-API-1.json",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:06+00:00"
   },
   "link-mobility-mylink-sms-api": {
    "format": "openapi 3.0.1",
@@ -1405,7 +1463,7 @@
     "SmsScheduling"
    ],
    "source_url": "https://docs.linkmobility.com/api/specs/file/MyLINK-SMS-API-1.json",
-   "fetched_at": "2026-11-23T14:39:24+00:00"
+   "fetched_at": "2026-11-30T15:28:06+00:00"
   },
   "hjorteviltregisteret-fallvilt": {
    "format": "openapi 3.0.1",
@@ -1417,7 +1475,7 @@
     "Fallvilt Innsyn"
    ],
    "source_url": "https://www.hjorteviltregisteret.no/swagger/FallviltAPI/swagger.json",
-   "fetched_at": "2026-11-23T14:39:26+00:00"
+   "fetched_at": "2026-11-30T15:28:07+00:00"
   },
   "hjorteviltregisteret-jaktdata": {
    "format": "openapi 3.0.1",
@@ -1436,7 +1494,7 @@
     "Opplysninger jeger"
    ],
    "source_url": "https://www.hjorteviltregisteret.no/swagger/JaktdataAPIv1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:26+00:00"
+   "fetched_at": "2026-11-30T15:28:07+00:00"
   },
   "lovdata-public-data": {
    "format": "openapi 3.1.0",
@@ -1456,12 +1514,12 @@
     "Vocabularies"
    ],
    "source_url": "https://api.lovdata.no/swagger/api.json",
-   "fetched_at": "2026-11-23T14:39:26+00:00"
+   "fetched_at": "2026-11-30T15:28:07+00:00"
   },
   "mattilsynet-akvakultur-offentlig-api": {
    "format": "openapi 3.1.0",
    "title": "akvakultur-offentlig-api: API Dokumentasjon",
-   "version": "24f77ca",
+   "version": "989bc31",
    "servers": [],
    "operations": 26,
    "tags": [
@@ -1472,7 +1530,7 @@
     "Sykdomstilfeller"
    ],
    "source_url": "https://akvakultur-offentlig-api.fisk.mattilsynet.io/q/openapi",
-   "fetched_at": "2026-11-23T14:39:28+00:00"
+   "fetched_at": "2026-11-30T15:28:08+00:00"
   },
   "mattilsynet-kjottkontroll-kodeverk": {
    "format": "openapi 3.1.0",
@@ -1488,7 +1546,7 @@
     "index-controller"
    ],
    "source_url": "https://kodeverk.kjottkontroll.mattilsynet.io/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "mattilsynet-plantevernmidler": {
    "format": "openapi 3.0.0",
@@ -1498,7 +1556,7 @@
    "operations": 16,
    "tags": [],
    "source_url": "https://api.plantevernmidler.mattilsynet.io/json",
-   "fetched_at": "2026-11-23T14:39:26+00:00"
+   "fetched_at": "2026-11-30T15:28:08+00:00"
   },
   "met-nbs-stac-test": {
    "format": "openapi 3.0.2",
@@ -1515,7 +1573,7 @@
     "metadata"
    ],
    "source_url": "https://test-nbs.csw.met.no/openapi?f=json",
-   "fetched_at": "2026-11-23T14:39:27+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "ndla-taxonomy": {
    "format": "openapi 3.1.0",
@@ -1551,7 +1609,7 @@
     "versions"
    ],
    "source_url": "https://api.ndla.no/taxonomy/api-docs",
-   "fetched_at": "2026-11-23T14:39:27+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "ndla-frontpage-api": {
    "format": "openapi 3.1.0",
@@ -1565,21 +1623,21 @@
     "subjectpage"
    ],
    "source_url": "https://api.ndla.no/frontpage-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:27+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "ndla-draft-api": {
    "format": "openapi 3.1.0",
    "title": "draft-api",
    "version": "1.0",
    "servers": [],
-   "operations": 30,
+   "operations": 29,
    "tags": [
     "drafts",
     "files",
     "user-data"
    ],
    "source_url": "https://api.ndla.no/draft-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:27+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "ndla-learningpath-api": {
    "format": "openapi 3.1.0",
@@ -1592,7 +1650,7 @@
     "stats"
    ],
    "source_url": "https://api.ndla.no/learningpath-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:27+00:00"
+   "fetched_at": "2026-11-30T15:28:09+00:00"
   },
   "nb-dhlab": {
    "format": "swagger 2.0",
@@ -1604,7 +1662,7 @@
    "operations": 21,
    "tags": [],
    "source_url": "https://api.nb.no/dhlab/apispec_1.json",
-   "fetched_at": "2026-11-23T14:39:28+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nb-dps-submission": {
    "format": "openapi 3.1.0",
@@ -1621,7 +1679,7 @@
     "Submissions"
    ],
    "source_url": "https://api.nb.no/dps-submission/v1/api-docs",
-   "fetched_at": "2026-11-23T14:39:28+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nb-iiif-content-search": {
    "format": "openapi 3.1.0",
@@ -1635,7 +1693,7 @@
     "contentsearch"
    ],
    "source_url": "https://api.nb.no/catalog/v1/contentsearch/api-docs",
-   "fetched_at": "2026-11-23T14:39:28+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nb-iiif-presentation": {
    "format": "openapi 3.1.0",
@@ -1649,7 +1707,7 @@
     "presentation"
    ],
    "source_url": "https://api.nb.no/catalog/v1/iiif/api-docs",
-   "fetched_at": "2026-11-23T14:39:28+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nb-metadata": {
    "format": "openapi 3.1.0",
@@ -1663,7 +1721,7 @@
     "metadata"
    ],
    "source_url": "https://api.nb.no/catalog/v1/metadata/api-docs",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nb-nbvok": {
    "format": "swagger 2.0",
@@ -1677,12 +1735,12 @@
     "Vocabulary-specific methods"
    ],
    "source_url": "https://api.nb.no/nbvok/rest/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nasjonalmuseet-api": {
    "format": "openapi 3.1.0",
    "title": "National Museum Public API",
-   "version": "3.20.0",
+   "version": "3.23.0",
    "servers": [],
    "operations": 20,
    "tags": [
@@ -1694,7 +1752,7 @@
     "System"
    ],
    "source_url": "https://api.nasjonalmuseet.no/api/openapi.json",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-afp-beholdningsgrunnlag": {
    "format": "openapi 3.0.1",
@@ -1707,7 +1765,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/afpgrunnlagbeholdning/afp-grunnlag-beholdning-api.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nav-dagpenger-datadeling": {
    "format": "openapi 3.0.0",
@@ -1718,17 +1776,18 @@
     "https://dp-datadeling.ekstern.dev.nav.no",
     "https://www.nav.no"
    ],
-   "operations": 6,
+   "operations": 8,
    "tags": [
     "Beregninger",
     "Dagpengestatus",
     "Eksternt",
     "Internt",
     "Meldekort",
-    "Rettighetsperioder"
+    "Rettighetsperioder",
+    "Sak"
    ],
    "source_url": "https://navikt.github.io/dp-datadeling/datadeling-api.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nav-oppfolgingsplan-lps": {
    "format": "openapi 3.0.3",
@@ -1743,7 +1802,7 @@
     "Followup-plan API"
    ],
    "source_url": "https://lps-oppfolgingsplan-mottak.nav.no/swagger/documentation.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nav-kontantstotte-barnehagelister": {
    "format": "openapi 3.1.0",
@@ -1758,7 +1817,7 @@
     "task-controller-spring-security"
    ],
    "source_url": "https://familie-ks-barnehagelister.nav.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:14+00:00"
   },
   "nav-pensjon-afp-etterfulgt-av-alderspensjon": {
    "format": "openapi 3.0.1",
@@ -1773,7 +1832,7 @@
     "afp-etterfulgt-av-alderspensjon-controller"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/alderspensjon/simuler-afp-etterfulgt-av-alder/apidocAfpOgAlder.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nav-pensjon-afp-privat": {
    "format": "openapi 3.0.1",
@@ -1786,7 +1845,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/afpprivat/apidocAfpPrivat.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:10+00:00"
   },
   "nav-pensjon-alderspensjon-status": {
    "format": "openapi 3.0.1",
@@ -1799,7 +1858,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/alderspensjon/status/apidocAlderspensjonStatus.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-folketrygdbeholdning": {
    "format": "openapi 3.0.1",
@@ -1814,7 +1873,7 @@
     "Folketrygdbeholdning"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/alderspensjon/folketrygdbeholdning/apidocFolketrygdbeholdning.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-folketrygdberegnet-afp": {
    "format": "openapi 3.0.1",
@@ -1827,7 +1886,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/afpoffentlig/apidocForetaFolketrygdberegnetAfp.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-yrkesskade": {
    "format": "openapi 3.0.1",
@@ -1840,7 +1899,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/yrkesskade/yrkesskade.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-gjenlevendepensjon": {
    "format": "openapi 3.0.1",
@@ -1853,7 +1912,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/gjenlevendepensjon/gjenlevendepensjon.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-har-afp-offentlig": {
    "format": "openapi 3.0.1",
@@ -1868,7 +1927,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/afpprivat/harAFPoffentlig.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-krigspensjon": {
    "format": "openapi 3.0.1",
@@ -1881,7 +1940,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/krigspensjon/krigspensjon.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-refusjonskrav": {
    "format": "openapi 3.0.1",
@@ -1894,7 +1953,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/refusjonskrav/refusjonskrav.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-samordning-hendelser": {
    "format": "openapi 3.0.1",
@@ -1907,7 +1966,7 @@
    "operations": 5,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/samordning/hendelser-api.yaml",
-   "fetched_at": "2026-11-23T14:39:29+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-uforeopplysninger": {
    "format": "openapi 3.0.1",
@@ -1922,7 +1981,7 @@
     "Uforeopplysninger"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforeopplysninger/apidocUforeopplysninger.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-vedtaksinformasjon": {
    "format": "openapi 3.0.1",
@@ -1937,7 +1996,7 @@
     "Vedtaksinformasjon"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/alderspensjon/vedtaksinformasjon/apidocHentVedtaksinformasjon.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-ytelsehistorikk": {
    "format": "openapi 3.0.1",
@@ -1952,7 +2011,7 @@
     "Ytelsehistorikk"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/ytelsehistorikk/apidocYtelsehistorikk.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-pensjonssimulator": {
    "format": "openapi 3.1.0",
@@ -1973,7 +2032,7 @@
     "Uttak"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/alderspensjon/simulering2025/apidocSimulering2025.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-sykepenger-api": {
    "format": "openapi 3.1.1",
@@ -1989,7 +2048,7 @@
     "Sykmelding"
    ],
    "source_url": "https://sykepenger-api.nav.no/swagger/documentation.yaml",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:12+00:00"
   },
   "nav-pensjon-tp-registeret": {
    "format": "openapi 3.0.1",
@@ -2007,7 +2066,7 @@
     "Ytelse"
    ],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/tjenestepensjon/tpregisteret-api.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-uforetrygd-vedtaksinformasjon": {
    "format": "openapi 3.0.1",
@@ -2020,7 +2079,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforetrygd-vedtaksinformasjon/uforetrygd-vedtaksinformasjon.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-uforetrygd-lanekassen": {
    "format": "openapi 3.1.0",
@@ -2033,7 +2092,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforetrygd-lanekassen/uforetrygd-lanekassen-api.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-uforetrygd-tp-ordninger": {
    "format": "openapi 3.0.1",
@@ -2046,7 +2105,7 @@
    "operations": 4,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforetrygd/uforetrygd-api.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-er-ung-ufor": {
    "format": "openapi 3.0.3",
@@ -2059,7 +2118,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/ufore/erungufor/erungufor-api.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nav-pensjon-uforetrygd-saralderspaslag": {
    "format": "openapi 3.0.1",
@@ -2072,7 +2131,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforetrygd-saralderspaslag/uforetrygd-saralderspaslag-api.yaml",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:11+00:00"
   },
   "nordic-semiconductor-nrf-cloud-rest-api": {
    "format": "openapi 3.0.0",
@@ -2103,7 +2162,7 @@
     "Wi-Fi Location"
    ],
    "source_url": "https://api-docs.nrfcloud.com/openapi.json",
-   "fetched_at": "2026-11-23T14:39:30+00:00"
+   "fetched_at": "2026-11-30T15:28:12+00:00"
   },
   "nve-regobs": {
    "format": "swagger 2.0",
@@ -2124,7 +2183,7 @@
     "Trip"
    ],
    "source_url": "https://api.regobs.no/v5/swagger/docs/v5",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "nhn-dodsmelding-api": {
    "format": "openapi 3.0.4",
@@ -2140,7 +2199,7 @@
     "Tilleggsmeldinger"
    ],
    "source_url": "https://api.dodsmelding.test.nhn.no/swagger/v2/swagger.json",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "politiet-politiloggen": {
    "format": "openapi 3.0.4",
@@ -2155,7 +2214,7 @@
     "MessageThread"
    ],
    "source_url": "https://api.politiloggen.politiet.no/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:12+00:00"
   },
   "bring-address": {
    "format": "openapi 3.1.0",
@@ -2173,7 +2232,7 @@
     "Validate address"
    ],
    "source_url": "https://api.bring.com/address/api-docs/address",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:12+00:00"
   },
   "bring-booking": {
    "format": "openapi 3.1.0",
@@ -2188,7 +2247,7 @@
     "error-messages-resource"
    ],
    "source_url": "https://api.bring.com/booking/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-customs": {
    "format": "openapi 3.0.1",
@@ -2200,7 +2259,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://api.bring.com/customs/v1/openapi",
-   "fetched_at": "2026-11-23T14:39:31+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-event-cast": {
    "format": "openapi 3.1.0",
@@ -2217,7 +2276,7 @@
     "webhook-verification-controller"
    ],
    "source_url": "https://api.bring.com/event-cast/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-invoice": {
    "format": "openapi 3.1.0",
@@ -2233,7 +2292,7 @@
     "internal-fetch-invoice-controller"
    ],
    "source_url": "https://www.mybring.com/invoicearchive/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-order-management": {
    "format": "openapi 3.1.0",
@@ -2248,7 +2307,7 @@
     "packaging-list-resource"
    ],
    "source_url": "https://www.mybring.com/po/v2/api-docs",
-   "fetched_at": "2026-11-23T14:39:34+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-pickup": {
    "format": "openapi 3.1.0",
@@ -2264,7 +2323,7 @@
     "pickup-order-api-resource"
    ],
    "source_url": "https://api.bring.com/pickup/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-pickup-point": {
    "format": "openapi 3.1.0",
@@ -2278,7 +2337,7 @@
     "Pickup point"
    ],
    "source_url": "https://api.bring.com/pickuppoint/openapi",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:14+00:00"
   },
   "bring-postal-code": {
    "format": "openapi 3.1.0",
@@ -2292,7 +2351,7 @@
     "Postal code"
    ],
    "source_url": "https://api.bring.com/address/api-docs/postalcode",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-reports": {
    "format": "openapi 3.1.0",
@@ -2306,7 +2365,7 @@
     "API"
    ],
    "source_url": "https://www.mybring.com/reports/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:15+00:00"
   },
   "bring-shipping-guide": {
    "format": "openapi 3.1.0",
@@ -2320,7 +2379,7 @@
     "ShippingGuide"
    ],
    "source_url": "https://api.bring.com/shippingguide/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:13+00:00"
   },
   "bring-tracking": {
    "format": "openapi 3.1.0",
@@ -2334,7 +2393,7 @@
     "Open/Mybring tracking API"
    ],
    "source_url": "https://api.bring.com/tracking/api-docs",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:14+00:00"
   },
   "webapi-no": {
    "format": "openapi 3.2.0",
@@ -2370,7 +2429,7 @@
     "ZipCode"
    ],
    "source_url": "https://webapi.no/openapi/v1.json",
-   "fetched_at": "2026-11-23T14:39:32+00:00"
+   "fetched_at": "2026-11-30T15:28:15+00:00"
   },
   "sikt-nva-publiseringskanaler": {
    "format": "openapi 3.0.0",
@@ -2388,7 +2447,7 @@
     "NVA verified funding sources API"
    ],
    "source_url": "https://swagger-ui.nva.unit.no/docs/openapi.yaml",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "sikt-nva-cristin-register": {
    "format": "openapi 3.0.0",
@@ -2406,7 +2465,7 @@
     "NVA verified funding sources API"
    ],
    "source_url": "https://swagger-ui.nva.unit.no/docs/openapi.yaml",
-   "fetched_at": "2026-11-23T14:39:34+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "sikt-nva": {
    "format": "openapi 3.0.0",
@@ -2424,7 +2483,7 @@
     "NVA verified funding sources API"
    ],
    "source_url": "https://swagger-ui.nva.unit.no/docs/openapi.yaml",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-avstemmingsrapport-amelding": {
    "format": "openapi 3.0.3",
@@ -2439,7 +2498,7 @@
     "avstemmingsrapport"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/avstemmingsrapport-amelding-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "skatteetaten-utleggsbegjaering-elan": {
    "format": "openapi 3.1.0",
@@ -2453,7 +2512,7 @@
     "Mottak"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/utleggsbegjaering-api/2.1.0",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "skatteetaten-innkrevingsoppdrag": {
    "format": "openapi 3.1.0",
@@ -2472,7 +2531,7 @@
     "Valideringsfeil"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/oppdragsinnkreving-api/1.0.6",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "skatteetaten-innrapportering-amelding": {
    "format": "openapi 3.0.3",
@@ -2487,7 +2546,7 @@
     "amelding"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-amelding-api/0.1.2",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-amelding-filopplasting": {
    "format": "openapi 3.0.3",
@@ -2502,7 +2561,7 @@
     "filopplasting"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-amelding-filopplasting-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:17+00:00"
   },
   "skatteetaten-innrapportering-bsu": {
    "format": "openapi 3.0.3",
@@ -2517,7 +2576,7 @@
     "bsu"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-bsu-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-tpo-filmottak": {
    "format": "openapi 3.0.3",
@@ -2532,7 +2591,7 @@
     "filmottak"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-tpo-filmottak-api/1.1.0",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-verdipapirfond": {
    "format": "openapi 3.0.3",
@@ -2547,7 +2606,7 @@
     "verdipapirfond"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-verdipapirfond-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:35+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-aksjesparekonto": {
    "format": "openapi 3.0.3",
@@ -2562,7 +2621,7 @@
     "aksjesparekonto"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-aksjesparekonto-api/1.1.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-aksjonaerregisteroppgave": {
    "format": "openapi 3.0.3",
@@ -2577,7 +2636,7 @@
     "aksjonaerregister"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-aksjonaerregister-api/1.3.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-godtgjoerelse-aandsverk": {
    "format": "openapi 3.0.3",
@@ -2592,7 +2651,7 @@
     "Aandsverk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-aandsverk-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-betalinger-naeringsdrivende": {
    "format": "openapi 3.0.3",
@@ -2607,7 +2666,7 @@
     "betalingerNaeringsdrivende"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-betalinger-naeringsdrivende-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-boligsameie": {
    "format": "openapi 3.0.3",
@@ -2622,7 +2681,7 @@
     "boligsameie"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/boligsameie-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-boligselskap": {
    "format": "openapi 3.0.3",
@@ -2637,7 +2696,7 @@
     "boligselskap"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/boligselskap-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-drosjetjenester": {
    "format": "openapi 3.0.3",
@@ -2652,7 +2711,7 @@
     "drosjetjenester"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-drosjetjenester-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-egg": {
    "format": "openapi 3.0.3",
@@ -2667,7 +2726,7 @@
     "egg"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-egg-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-fagforeningskontingent": {
    "format": "openapi 3.0.3",
@@ -2682,7 +2741,7 @@
     "fagforeningskontingent"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-fagforeningskontingent-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-finansprodukter": {
    "format": "openapi 3.0.3",
@@ -2697,7 +2756,7 @@
     "finansprodukter"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-finansprodukter-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-fisk": {
    "format": "openapi 3.0.3",
@@ -2712,7 +2771,7 @@
     "fisk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-fisk-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-fondskonto": {
    "format": "openapi 3.0.3",
@@ -2727,7 +2786,7 @@
     "fondskonto"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-fondskonto-api/1.0.2",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-jordbruk": {
    "format": "openapi 3.0.3",
@@ -2742,7 +2801,7 @@
     "jordbruk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-jordbruk-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-gaver-frivillige-organisasjoner": {
    "format": "openapi 3.0.3",
@@ -2757,7 +2816,7 @@
     "gaverTilFrivillige"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-gavertilfrivillige-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-individuelle-pensjonsordninger": {
    "format": "openapi 3.0.3",
@@ -2772,7 +2831,7 @@
     "individuellepensjonsordninger"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-individuelle-pensjonsordninger-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-innskudd-utlaan-renter": {
    "format": "openapi 3.0.3",
@@ -2787,7 +2846,7 @@
     "innskuddUtlaanRenter"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-innskuddutlaanrenter-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-internasjonal-rapportering": {
    "format": "openapi 3.0.3",
@@ -2802,7 +2861,7 @@
     "internasjonalRapportering"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-internasjonalrapportering-api/2.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-korn": {
    "format": "openapi 3.0.3",
@@ -2817,7 +2876,7 @@
     "korn"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-korn-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-livsforsikring": {
    "format": "openapi 3.0.3",
@@ -2832,7 +2891,7 @@
     "livsforsikring"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-livsforsikring-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-melk": {
    "format": "openapi 3.0.3",
@@ -2847,7 +2906,7 @@
     "melk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-melk-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-oppdrag-utenlandske-oppdragstakere": {
    "format": "openapi 3.0.3",
@@ -2862,7 +2921,7 @@
     "Oppdragsregister"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-oppdrag-til-utenlandske-oppdragstakere-api/0.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-overskuddsstroem": {
    "format": "openapi 3.0.3",
@@ -2877,7 +2936,7 @@
     "overskuddsstroem"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-overskuddsstroem-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-pass-og-stell": {
    "format": "openapi 3.0.3",
@@ -2892,7 +2951,7 @@
     "passOgStell"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-passogstell-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-skadeforsikring": {
    "format": "openapi 3.0.3",
@@ -2907,7 +2966,7 @@
     "skadeforsikring"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-skadeforsikring-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-skattefrie-utbetalinger": {
    "format": "openapi 3.0.3",
@@ -2922,7 +2981,7 @@
     "skattefrieutbetalinger"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-skattefrie-utbetalinger-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-skattepliktig-kundeutbytte": {
    "format": "openapi 3.0.3",
@@ -2937,7 +2996,7 @@
     "skattepliktigkundeutbytte"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-skattepliktig-kundeutbytte-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-slakt": {
    "format": "openapi 3.0.3",
@@ -2952,7 +3011,7 @@
     "slakt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-slakt-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-tilskudd-forskning-yrkesopplaering": {
    "format": "openapi 3.0.3",
@@ -2967,7 +3026,7 @@
     "tilskudd"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-tilskudd-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-tilskudd": {
    "format": "openapi 3.0.3",
@@ -2982,7 +3041,7 @@
     "tilskuddprim"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-tilskudd-erstatning-mv-primaer-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-primaernaering-toemmer": {
    "format": "openapi 3.0.3",
@@ -2997,7 +3056,7 @@
     "toemmer"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-toemmer-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-innrapportering-verdipapirfondshistorikk": {
    "format": "openapi 3.0.3",
@@ -3012,7 +3071,7 @@
     "verdipapirfondshistorikk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/innrapportering-verdipapirfondshistorikk-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-siste-tilgjengelige-skatteoppgjoer": {
    "format": "openapi 3.0.3",
@@ -3027,7 +3086,7 @@
     "SisteTilgjengeligeSkatteoppgjoer"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/siste-tilgjengelige-skatteoppgjoer/1.1.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-skattekort-til-arbeidsgiver": {
    "format": "openapi 3.1.0",
@@ -3043,7 +3102,7 @@
     "Skattekort til arbeidsgiver"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skattekort-til-arbeidsgiver/3.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-trekkpaalegg": {
    "format": "openapi 3.0.1",
@@ -3058,7 +3117,7 @@
     "Trekkpålegg"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/trekkpaalegg-app/1.5.2",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-utlegg-dataprodukter": {
    "format": "openapi 3.1.0",
@@ -3072,7 +3131,7 @@
     "dataprodukt-ekstern-api"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/dataprodukt-saksgang-siro-api/1.0.11",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "skatteetaten-utleggstrekk-fra-kommune": {
    "format": "openapi 3.1.0",
@@ -3086,7 +3145,7 @@
     "Kommune"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/utleggsbegjaering-kommune-api/2.0.1",
-   "fetched_at": "2026-11-23T14:39:36+00:00"
+   "fetched_at": "2026-11-30T15:28:18+00:00"
   },
   "smartdok-api": {
    "format": "openapi 3.0.4",
@@ -3137,7 +3196,7 @@
     "Wages"
    ],
    "source_url": "https://api.smartdok.no/docs/v1",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:20+00:00"
   },
   "vegvesen-ferjer": {
    "format": "openapi 3.0.1",
@@ -3153,7 +3212,7 @@
     "Ferry quays API (v1)"
    ],
    "source_url": "https://ferry.atlas.vegvesen.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "vegvesen-parkeringsregisteret": {
    "format": "openapi 3.0.3",
@@ -3168,7 +3227,7 @@
     "parkeringstilbyder"
    ],
    "source_url": "https://parkreg-open.atlas.vegvesen.no/ws/docs/openapi",
-   "fetched_at": "2026-11-23T14:39:37+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "vegvesen-rasteplasser-og-hoydebegrensninger": {
    "format": "openapi 3.0.1",
@@ -3184,7 +3243,7 @@
     "NVDB rest areas API (v1)"
    ],
    "source_url": "https://ft-nvdb-objects.atlas.vegvesen.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "vegvesen-sok": {
    "format": "openapi 3.0.1",
@@ -3198,7 +3257,7 @@
     "Search service endpoint (v1)"
    ],
    "source_url": "https://search.atlas.vegvesen.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "vegvesen-trafikkmeldinger": {
    "format": "openapi 3.0.1",
@@ -3213,7 +3272,7 @@
     "Traffic Messages endpoint (v2)"
    ],
    "source_url": "https://traffic-info.atlas.vegvesen.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "vegvesen-vegvaer-og-kamera": {
    "format": "openapi 3.0.1",
@@ -3229,12 +3288,12 @@
     "Weather information (v1)"
    ],
    "source_url": "https://road-weather-and-view.atlas.vegvesen.no/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:20+00:00"
   },
   "tidal-api": {
    "format": "openapi 3.0.1",
    "title": "TIDAL API",
-   "version": "1.10.259",
+   "version": "1.10.281",
    "servers": [
     "https://openapi.tidal.com/v2"
    ],
@@ -3282,16 +3341,16 @@
     "providerProductInfos"
    ],
    "source_url": "https://tidal-music.github.io/tidal-api-reference/tidal-api-oas.json",
-   "fetched_at": "2026-11-23T14:39:38+00:00"
+   "fetched_at": "2026-11-30T15:28:19+00:00"
   },
   "tripletex-api": {
    "format": "openapi 3.0.1",
    "title": "Tripletex API",
-   "version": "2.75.23",
+   "version": "2.75.24",
    "servers": [
     "https://tripletex.no/v2"
    ],
-   "operations": 819,
+   "operations": 825,
    "tags": [
     ".well-known",
     "accountantDashboard/news",
@@ -3335,7 +3394,7 @@
     "employee/employment/leaveOfAbsenceType"
    ],
    "source_url": "https://tripletex.no/v2/openapi.json",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:22+00:00"
   },
   "two-b2b-payments-api": {
    "format": "openapi 3.1.0",
@@ -3354,7 +3413,7 @@
     "Settlement report"
    ],
    "source_url": "https://docs.two.inc/openapi/checkout-api.yaml",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "uib-samla-goobi-viewer-api": {
    "format": "openapi 3.0.1",
@@ -3370,7 +3429,7 @@
     "records"
    ],
    "source_url": "https://samla.no/viewer/api/v2/openapi.json",
-   "fetched_at": "2026-11-23T14:39:39+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "uib-ub-chc-api": {
    "format": "openapi 3.1.0",
@@ -3387,7 +3446,7 @@
     "Set"
    ],
    "source_url": "https://api.ub.uib.no/openapi",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "uio-ub-skosmos": {
    "format": "swagger 2.0",
@@ -3401,7 +3460,7 @@
     "Vocabulary-specific methods"
    ],
    "source_url": "https://data.ub.uio.no/skosmos/rest/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "udir-barnehagefakta": {
    "format": "swagger 2.0",
@@ -3418,7 +3477,7 @@
     "Location"
    ],
    "source_url": "https://www.barnehagefakta.no/swagger/docs/v1",
-   "fetched_at": "2026-11-23T14:39:39+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "vipps-mobilepay-access-token": {
    "format": "openapi 3.0.0",
@@ -3434,7 +3493,7 @@
     "Token endpoint"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/access-token-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:21+00:00"
   },
   "vipps-mobilepay-checkout": {
    "format": "openapi 3.0.1",
@@ -3449,7 +3508,7 @@
     "Session"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/checkout-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:23+00:00"
   },
   "vipps-mobilepay-login": {
    "format": "openapi 3.0.0",
@@ -3462,7 +3521,7 @@
    "operations": 8,
    "tags": [],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/login-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:40+00:00"
+   "fetched_at": "2026-11-30T15:28:22+00:00"
   },
   "vipps-mobilepay-management": {
    "format": "openapi 3.0.0",
@@ -3479,7 +3538,7 @@
     "Sales units"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/management-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:22+00:00"
   },
   "vipps-mobilepay-qr": {
    "format": "openapi 3.0.0",
@@ -3499,7 +3558,7 @@
     "QR Exchange"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/qr-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:22+00:00"
   },
   "vipps-mobilepay-recurring": {
    "format": "openapi 3.0.0",
@@ -3516,7 +3575,7 @@
     "Charge v4 endpoints"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/recurring-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:42+00:00"
+   "fetched_at": "2026-11-30T15:28:23+00:00"
   },
   "vipps-mobilepay-report": {
    "format": "openapi 3.0.2",
@@ -3531,7 +3590,7 @@
     "/settlement/v1"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/report-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:23+00:00"
   },
   "vipps-mobilepay-userinfo": {
    "format": "openapi 3.0.0",
@@ -3544,7 +3603,7 @@
    "operations": 1,
    "tags": [],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/userinfo-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:23+00:00"
   },
   "vipps-mobilepay-webhooks": {
    "format": "openapi 3.0.1",
@@ -3559,7 +3618,7 @@
     "v1"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/webhooks-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:41+00:00"
+   "fetched_at": "2026-11-30T15:28:23+00:00"
   },
   "vipps-mobilepay-epayment": {
    "format": "openapi 3.0.0",
@@ -3578,7 +3637,7 @@
     "QueryPayments"
    ],
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/epayment-swagger-id.yaml",
-   "fetched_at": "2026-11-23T14:39:42+00:00"
+   "fetched_at": "2026-11-30T15:28:24+00:00"
   },
   "visma-net-journal-transactions-api": {
    "format": "openapi 3.0.4",
@@ -3591,7 +3650,7 @@
     "Vouchers"
    ],
    "source_url": "https://journaltx.visma.net/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:45+00:00"
+   "fetched_at": "2026-11-30T15:28:25+00:00"
   },
   "visma-severa-rest-api": {
    "format": "openapi 3.0.0",
@@ -3640,7 +3699,7 @@
     "UsersWrite"
    ],
    "source_url": "https://api.severa.visma.com/rest-api/openapidocs/v1.0/doc.json",
-   "fetched_at": "2026-11-23T14:39:42+00:00"
+   "fetched_at": "2026-11-30T15:28:24+00:00"
   },
   "brreg-enhetsregisteret": {
    "format": "openapi 3.0.0",
@@ -3652,7 +3711,7 @@
    "operations": 11,
    "tags": [],
    "source_url": "https://raw.githubusercontent.com/brreg/openAPI/master/specs/enhetsregisteret.json",
-   "fetched_at": "2026-11-23T14:39:43+00:00"
+   "fetched_at": "2026-11-30T15:28:24+00:00"
   },
   "brreg-regnskapsregisteret": {
    "format": "openapi 3.1.0",
@@ -3669,7 +3728,36 @@
     "statistikk"
    ],
    "source_url": "https://data.brreg.no/regnskapsregisteret/regnskap/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:43+00:00"
+   "fetched_at": "2026-11-30T15:28:25+00:00"
+  },
+  "digitaliseringsdirektoratet-api-for-ki-sok-pa-data-norge-no": {
+   "format": "openapi 3.0.1",
+   "title": "FDK LLM Search Service API",
+   "version": "1.0.0",
+   "servers": [
+    "http://aisearch.api.fellesdatakatalog.digdir.no"
+   ],
+   "operations": 1,
+   "tags": [
+    "LLM Search"
+   ],
+   "source_url": "https://aisearch.api.fellesdatakatalog.digdir.no/v3/api-docs",
+   "fetched_at": "2026-11-30T15:28:27+00:00"
+  },
+  "digitaliseringsdirektoratet-api-for-sok-pa-data-norge-no": {
+   "format": "openapi 3.0.1",
+   "title": "FDK Search Service API",
+   "version": "1.0.0",
+   "servers": [
+    "http://search.api.fellesdatakatalog.digdir.no"
+   ],
+   "operations": 4,
+   "tags": [
+    "Search",
+    "Suggestions"
+   ],
+   "source_url": "https://search.api.fellesdatakatalog.digdir.no/v3/api-docs",
+   "fetched_at": "2026-11-30T15:28:25+00:00"
   },
   "digitaliseringsdirektoratet-data-altinn-no": {
    "format": "openapi 3.0.1",
@@ -3681,7 +3769,7 @@
    "operations": 14,
    "tags": [],
    "source_url": "https://api.data.altinn.no/v1/public/metadata/oas/json",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
+   "fetched_at": "2026-11-30T15:28:26+00:00"
   },
   "digitaliseringsdirektoratet-dialogporten": {
    "format": "openapi 3.0.0",
@@ -3697,86 +3785,31 @@
     "Serviceowner"
    ],
    "source_url": "https://platform.altinn.no/dialogporten/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
+   "fetched_at": "2026-11-30T15:28:25+00:00"
   },
-  "digitaliseringsdirektoratet-felles-datakatalogs-begrepshoster": {
-   "format": "openapi 3.0.2",
-   "title": "FDK Concept Harvester",
-   "version": "1.0",
+  "digitaliseringsdirektoratet-ressurstjenesten-for-data-norge-no": {
+   "format": "openapi 3.0.1",
+   "title": "Resource Service API",
+   "version": "1.0.0",
    "servers": [
-    "https://concepts.fellesdatakatalog.digdir.no",
-    "https://concepts.staging.fellesdatakatalog.digdir.no",
-    "https://concepts.demo.fellesdatakatalog.digdir.no"
+    "http://resource.api.fellesdatakatalog.digdir.no"
    ],
-   "operations": 4,
+   "operations": 50,
    "tags": [
-    "skos-ap-no-collections",
-    "skos-ap-no-concepts",
-    "update"
+    "Concepts",
+    "Data Services",
+    "Datasets",
+    "Events",
+    "Health",
+    "Information Models",
+    "Legacy Redirects",
+    "OAI-PMH",
+    "Resources",
+    "Services",
+    "Union Graphs"
    ],
-   "source_url": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-concept-harvester/main/src/main/resources/specification/specification.yaml",
-   "fetched_at": "2026-11-23T14:39:43+00:00"
-  },
-  "digitaliseringsdirektoratet-felles-datakatalogs-informasjonsmodellhoster": {
-   "format": "openapi 3.0.2",
-   "title": "FDK information model harvester",
-   "version": "1.0",
-   "servers": [
-    "https://informationmodels.fellesdatakatalog.digdir.no"
-   ],
-   "operations": 4,
-   "tags": [
-    "dcat-ap-no-catalogs",
-    "dcat-ap-no-informationmodels"
-   ],
-   "source_url": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-informationmodel-harvester/master/src/main/resources/specification/specification.yaml",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
-  },
-  "digitaliseringsdirektoratet-felles-datakatalogs-organisasjonskatalog": {
-   "format": "openapi 3.0.2",
-   "title": "National Data Directory Organization Catalog",
-   "version": "1.0",
-   "servers": [
-    "https://organization-catalog.fellesdatakatalog.digdir.no"
-   ],
-   "operations": 5,
-   "tags": [
-    "organization-catalog"
-   ],
-   "source_url": "https://raw.githubusercontent.com/Informasjonsforvaltning/organization-catalog/main/src/main/resources/specification/organization-catalog.yaml",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
-  },
-  "digitaliseringsdirektoratet-felles-datasettkatalogs-datasetthoster": {
-   "format": "openapi 3.0.2",
-   "title": "FDK dataset harvester",
-   "version": "1.0",
-   "servers": [
-    "https://datasets.fellesdatakatalog.digdir.no"
-   ],
-   "operations": 4,
-   "tags": [
-    "dcat-ap-no-catalogs",
-    "dcat-ap-no-datasets",
-    "update"
-   ],
-   "source_url": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-dataset-harvester/main/src/main/resources/specification/fdk-dataset-harvester.yaml",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
-  },
-  "digitaliseringsdirektoratet-felles-datasettkatalogs-datatjenestehoster": {
-   "format": "openapi 3.0.2",
-   "title": "FDK dataservice harvester",
-   "version": "1.0",
-   "servers": [
-    "https://dataservices.fellesdatakatalog.digdir.no/"
-   ],
-   "operations": 4,
-   "tags": [
-    "dcat-ap-no-catalogs",
-    "dcat-ap-no-dataservices",
-    "update"
-   ],
-   "source_url": "https://raw.githubusercontent.com/Informasjonsforvaltning/fdk-dataservice-harvester/master/src/main/resources/specification/fdk-dataservice-harvester.yaml",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
+   "source_url": "https://resource.api.fellesdatakatalog.digdir.no/api-docs",
+   "fetched_at": "2026-11-30T15:28:26+00:00"
   },
   "direktoratet-for-byggkvalitet-sgregister-register-over-foretak-med-sentral-godkj": {
    "format": "openapi 3.1.0",
@@ -3791,14 +3824,14 @@
     "v2"
    ],
    "source_url": "https://sgregister.dibk.no/apidocs/openapi.yaml",
-   "fetched_at": "2026-11-23T14:39:44+00:00"
+   "fetched_at": "2026-11-30T15:28:26+00:00"
   },
   "direktoratet-for-samfunnssikke-natur-og-vannskader-fra-forsikringsselskap": {
    "format": "openapi 3.1.0",
    "title": "DSB data API",
    "version": "0.1.0",
    "servers": [],
-   "operations": 13,
+   "operations": 16,
    "tags": [
     "Electrical safety (beta)",
     "Explosive facilities",
@@ -3810,7 +3843,7 @@
     "Sivilforsvaret"
    ],
    "source_url": "https://data-api.dsb.no/openapi.json",
-   "fetched_at": "2026-11-23T14:39:45+00:00"
+   "fetched_at": "2026-11-30T15:28:27+00:00"
   },
   "finanstilsynet-finanstilsynet-sitt-opne-api-for-shortsalregistere": {
    "format": "openapi 3.0.0",
@@ -3824,7 +3857,7 @@
     "Instruments"
    ],
    "source_url": "https://ssr.finanstilsynet.no/api/v2/openapi.json",
-   "fetched_at": "2026-11-23T14:39:46+00:00"
+   "fetched_at": "2026-11-30T15:28:27+00:00"
   },
   "finanstilsynet-registry": {
    "format": "openapi 3.0.0",
@@ -3839,28 +3872,7 @@
     "Reports"
    ],
    "source_url": "https://api.finanstilsynet.no/registry/swagger/v2/swagger.json",
-   "fetched_at": "2026-11-23T14:39:46+00:00"
-  },
-  "fiskeridir-akvakulturregisteret": {
-   "format": "openapi 3.1.0",
-   "title": "Offentlig Akvakulturregister",
-   "version": "1.0.0",
-   "servers": [
-    "https://api.fiskeridir.no/pub-aqua"
-   ],
-   "operations": 26,
-   "tags": [
-    "area-resource",
-    "csv-dump-resource",
-    "entity-resource",
-    "fish-codes-resource",
-    "license-resource",
-    "license-type-resource",
-    "site-resource",
-    "xlsx-dump-resource"
-   ],
-   "source_url": "https://api.fiskeridir.no/pub-aqua/api/api-docs",
-   "fetched_at": "2026-11-23T14:39:46+00:00"
+   "fetched_at": "2026-11-30T15:28:27+00:00"
   },
   "fiskeridir-fartoyregisteret": {
    "format": "openapi 3.1.0",
@@ -3874,7 +3886,7 @@
     "Vessels"
    ],
    "source_url": "https://api.fiskeridir.no/vessel-api/api/openapi",
-   "fetched_at": "2026-11-23T14:39:46+00:00"
+   "fetched_at": "2026-11-30T15:28:27+00:00"
   },
   "geonorge-hoydedata": {
    "format": "openapi 3.0.3",
@@ -3886,7 +3898,7 @@
    "operations": 5,
    "tags": [],
    "source_url": "https://ws.geonorge.no/hoydedata/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:39:48+00:00"
+   "fetched_at": "2026-11-30T15:28:30+00:00"
   },
   "geonorge-kommuneinfo": {
    "format": "openapi 3.0.3",
@@ -3898,7 +3910,7 @@
    "operations": 11,
    "tags": [],
    "source_url": "https://ws.geonorge.no/kommuneinfo/v1/static/openapi_doc.json",
-   "fetched_at": "2026-11-23T14:39:48+00:00"
+   "fetched_at": "2026-11-30T15:28:30+00:00"
   },
   "geonorge-stedsnavn": {
    "format": "openapi 3.0.3",
@@ -3910,7 +3922,7 @@
    "operations": 5,
    "tags": [],
    "source_url": "https://ws.geonorge.no/stedsnavn/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:39:48+00:00"
+   "fetched_at": "2026-11-30T15:28:30+00:00"
   },
   "geonorge-transformasjon": {
    "format": "openapi 3.1.0",
@@ -3925,7 +3937,7 @@
     "transformering"
    ],
    "source_url": "https://ws.geonorge.no/transformering/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:39:48+00:00"
+   "fetched_at": "2026-11-30T15:28:29+00:00"
   },
   "mattilsynet-kjottkontroll-historikk-api-pm": {
    "format": "openapi 3.1.0",
@@ -3945,7 +3957,7 @@
     "index-controller"
    ],
    "source_url": "https://api.ekstern.kjottkontroll.mattilsynet.io/v1/kjoettkontrollhistorikk/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:33+00:00"
   },
   "meteorologisk-institutt-airqualityforecast": {
    "format": "swagger 2.0",
@@ -3958,7 +3970,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/airqualityforecast/0.1/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-aviationforecast": {
    "format": "swagger 2.0",
@@ -3971,7 +3983,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/aviationforecast/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-frost": {
    "format": "swagger 2.0",
@@ -3992,7 +4004,7 @@
     "sources"
    ],
    "source_url": "https://frost.met.no/swagger.json",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-geosatellite": {
    "format": "swagger 2.0",
@@ -4005,7 +4017,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/geosatellite/1.4/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-gribfiles": {
    "format": "swagger 2.0",
@@ -4018,7 +4030,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/gribfiles/1.1/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-icemap": {
    "format": "swagger 2.0",
@@ -4031,7 +4043,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/icemap/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-isobaricgrib": {
    "format": "swagger 2.0",
@@ -4044,7 +4056,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/isobaricgrib/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-locationforecast": {
    "format": "swagger 2.0",
@@ -4057,7 +4069,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/locationforecast/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-metalerts": {
    "format": "swagger 2.0",
@@ -4070,7 +4082,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/metalerts/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:49+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-metgc": {
    "format": "swagger 2.0",
@@ -4083,7 +4095,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/metgc/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-metgm": {
    "format": "swagger 2.0",
@@ -4096,7 +4108,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/metgm/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:31+00:00"
   },
   "meteorologisk-institutt-ncagalewarnings": {
    "format": "swagger 2.0",
@@ -4109,7 +4121,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/ncagalewarnings/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-nlaroutes": {
    "format": "swagger 2.0",
@@ -4122,7 +4134,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/nlaroutes/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-nowcast": {
    "format": "swagger 2.0",
@@ -4135,7 +4147,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/nowcast/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-oceanforecast": {
    "format": "swagger 2.0",
@@ -4148,7 +4160,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/oceanforecast/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-offshoremaps": {
    "format": "swagger 2.0",
@@ -4161,7 +4173,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/offshoremaps/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-polarsatellite": {
    "format": "swagger 2.0",
@@ -4174,7 +4186,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/polarsatellite/1.1/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-radar": {
    "format": "swagger 2.0",
@@ -4187,7 +4199,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/radar/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-routeforecast": {
    "format": "swagger 2.0",
@@ -4200,7 +4212,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/routeforecast/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-sigcharts": {
    "format": "swagger 2.0",
@@ -4213,7 +4225,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/sigcharts/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-sigmets": {
    "format": "swagger 2.0",
@@ -4226,7 +4238,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/sigmets/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-soundprofile": {
    "format": "swagger 2.0",
@@ -4239,7 +4251,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/soundprofile/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-spotwind": {
    "format": "swagger 2.0",
@@ -4252,7 +4264,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/spotwind/1.1/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-subjectiveforecast": {
    "format": "swagger 2.0",
@@ -4265,7 +4277,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/subjectiveforecast/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-subseasonal": {
    "format": "swagger 2.0",
@@ -4278,7 +4290,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/subseasonal/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-sunrise": {
    "format": "swagger 2.0",
@@ -4291,7 +4303,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/sunrise/3.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-tafmetar": {
    "format": "swagger 2.0",
@@ -4304,7 +4316,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/tafmetar/1.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-textforecast": {
    "format": "swagger 2.0",
@@ -4317,7 +4329,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/textforecast/3.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:32+00:00"
   },
   "meteorologisk-institutt-tidalwater": {
    "format": "swagger 2.0",
@@ -4330,7 +4342,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/tidalwater/1.1/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:33+00:00"
   },
   "meteorologisk-institutt-turbulence": {
    "format": "swagger 2.0",
@@ -4343,7 +4355,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/turbulence/2.0/swagger",
-   "fetched_at": "2026-11-23T14:39:50+00:00"
+   "fetched_at": "2026-11-30T15:28:33+00:00"
   },
   "meteorologisk-institutt-volcanicashforecast": {
    "format": "swagger 2.0",
@@ -4356,7 +4368,7 @@
     "metadata"
    ],
    "source_url": "https://api.met.no/weatherapi/volcanicashforecast/0.1/swagger",
-   "fetched_at": "2026-11-23T14:39:51+00:00"
+   "fetched_at": "2026-11-30T15:28:33+00:00"
   },
   "miljodir-luftkvalitet": {
    "format": "openapi 3.0.4",
@@ -4371,14 +4383,14 @@
     "Observations"
    ],
    "source_url": "https://api-luftmalinger.miljodirektoratet.no/swagger/v1-public/swagger.json",
-   "fetched_at": "2026-11-23T14:39:51+00:00"
+   "fetched_at": "2026-11-30T15:28:34+00:00"
   },
   "ndla-image-api": {
    "format": "openapi 3.1.0",
    "title": "image-api",
    "version": "1.0",
    "servers": [],
-   "operations": 26,
+   "operations": 29,
    "tags": [
     "bulk",
     "images V2",
@@ -4386,7 +4398,7 @@
     "raw"
    ],
    "source_url": "https://api.ndla.no/image-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "ndla-article-api": {
    "format": "openapi 3.1.0",
@@ -4398,7 +4410,7 @@
     "articles"
    ],
    "source_url": "https://api.ndla.no/article-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "ndla-concept-api": {
    "format": "openapi 3.1.0",
@@ -4411,7 +4423,7 @@
     "drafts"
    ],
    "source_url": "https://api.ndla.no/concept-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "ndla-audio-api": {
    "format": "openapi 3.1.0",
@@ -4425,7 +4437,7 @@
     "transcription"
    ],
    "source_url": "https://api.ndla.no/audio-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "ndla-oembed-proxy": {
    "format": "openapi 3.1.0",
@@ -4437,7 +4449,7 @@
     "oembed"
    ],
    "source_url": "https://api.ndla.no/oembed-proxy/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "ndla-search-api": {
    "format": "openapi 3.1.0",
@@ -4449,7 +4461,7 @@
     "search"
    ],
    "source_url": "https://api.ndla.no/search-api/api-docs",
-   "fetched_at": "2026-11-23T14:39:52+00:00"
+   "fetched_at": "2026-11-30T15:28:35+00:00"
   },
   "nve-magasinstatistikk": {
    "format": "openapi 3.0.1",
@@ -4463,7 +4475,7 @@
     "Magasinstatistikk"
    ],
    "source_url": "https://biapi.nve.no/magasinstatistikk/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:55+00:00"
+   "fetched_at": "2026-11-30T15:28:38+00:00"
   },
   "norges-vassdrags-og-energidire-hydapi": {
    "format": "openapi 3.0.1",
@@ -4480,7 +4492,7 @@
     "Stations"
    ],
    "source_url": "https://hydapi.nve.no/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:56+00:00"
+   "fetched_at": "2026-11-30T15:28:39+00:00"
   },
   "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper": {
    "format": "openapi 3.0.1",
@@ -4494,7 +4506,7 @@
     "Inntektsrammer"
    ],
    "source_url": "https://biapi.nve.no/inntektsrammer/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:39:56+00:00"
+   "fetched_at": "2026-11-30T15:28:40+00:00"
   },
   "norges-vassdrags-og-energidire-nettleietariffer": {
    "format": "openapi 3.1.0",
@@ -4509,7 +4521,7 @@
     "nettleietariffer"
    ],
    "source_url": "https://nettleietariffer.dataplattform.nve.no/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:39:56+00:00"
+   "fetched_at": "2026-11-30T15:28:39+00:00"
   },
   "norsk-pensjon-as-oed-api": {
    "format": "openapi 3.1.0",
@@ -4523,7 +4535,7 @@
     "OED API"
    ],
    "source_url": "https://webservice.preprod.norskpensjon.no/oed/v3/api-docs",
-   "fetched_at": "2026-11-23T14:39:58+00:00"
+   "fetched_at": "2026-11-30T15:28:42+00:00"
   },
   "registerenheten-i-bronnoysund-tilda-deling-av-tilsynsdata-api": {
    "format": "openapi 3.0.1",
@@ -4536,7 +4548,7 @@
    "operations": 12,
    "tags": [],
    "source_url": "https://api.swaggerhub.com/apis/Altinn/data.altinn.no/1.0/",
-   "fetched_at": "2026-11-23T14:39:58+00:00"
+   "fetched_at": "2026-11-30T15:28:42+00:00"
   },
   "skatteetaten-aksjebeholdning-api": {
    "format": "openapi 3.0.3",
@@ -4551,7 +4563,7 @@
     "aksjebeholdning"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/aksjebeholdning-api/1.1.2",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-aksjonaer-i-virksomhet-api": {
    "format": "openapi 3.0.3",
@@ -4566,7 +4578,7 @@
     "aksjonaerIVirksomhet"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/aksjonaer-i-virksomhet-api/1.1.2",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-aktiv-konto-api": {
    "format": "openapi 3.0.3",
@@ -4581,7 +4593,7 @@
     "AktivKonto V3"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/aktiv-konto-api/3.2.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-arbeidsforhold-api": {
    "format": "openapi 3.0.3",
@@ -4596,7 +4608,7 @@
     "arbeidsforhold"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/arbeidsforhold-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-arbeidsforhold-i-oppdrag-api": {
    "format": "openapi 3.0.3",
@@ -4611,7 +4623,7 @@
     "ArbeidsforholdIOppdrag"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/arbeidsforhold-i-oppdrag-api/1.3.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-arbeidsgiveravgift-api": {
    "format": "openapi 3.0.3",
@@ -4626,7 +4638,7 @@
     "Arbeidsgiveravgift"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/arbeidsgiveravgift-api/1.2.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-avregning-api": {
    "format": "openapi 3.0.3",
@@ -4641,7 +4653,7 @@
     "Avregning"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/avregning-api/2.3.2",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-beregnet-skatt-api": {
    "format": "openapi 3.1.0",
@@ -4656,7 +4668,7 @@
     "BeregnetSkatt V2"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/beregnet-skatt-api/2.5.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-beregnet-skatt-upersonlig-api": {
    "format": "openapi 3.0.3",
@@ -4671,7 +4683,7 @@
     "BeregnetSkatt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/beregnet-skatt-upersonlig-api/1.3.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-beregningsgrunnlag-vannkraftanlegg-api": {
    "format": "openapi 3.1.0",
@@ -4686,7 +4698,7 @@
     "BeregningsgrunnlagVannkraftanlegg"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/beregningsgrunnlag-vannkraftanlegg-api/1.3.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-boligsparing-for-ungdom-api": {
    "format": "openapi 3.0.3",
@@ -4701,7 +4713,7 @@
     "Boligsparing for ungdom"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/boligsparing-for-ungdom-api/1.2.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-eiendomsskattegrunnlag-vannkraftanlegg-api": {
    "format": "openapi 3.1.0",
@@ -4716,7 +4728,7 @@
     "EiendomskattegrunnlagVannkraftanlegg"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/eiendomsskattegrunnlag-vannkraftanlegg-api/1.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-formuesgrunnlag-for-eiendomsskatt-api": {
    "format": "openapi 3.0.3",
@@ -4731,7 +4743,7 @@
     "Formuesgrunnlag eiendomsskatt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/formuesgrunnlag-for-eiendomsskatt-api/1.2.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-formuesobjekt-fast-eiendom-api": {
    "format": "openapi 3.0.3",
@@ -4746,7 +4758,7 @@
     "Formuesobjekt fast eiendom"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/formuesobjekt-fast-eiendom-api/1.1.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-formuesverdi-fast-eiendom-api": {
    "format": "openapi 3.0.3",
@@ -4761,7 +4773,7 @@
     "Formuesverdi fast eiendom"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/formuesverdi-fast-eiendom-api/1.2.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-frister-api": {
    "format": "openapi 3.1.0",
@@ -4776,7 +4788,7 @@
     "Frister"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/frister-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:43+00:00"
   },
   "skatteetaten-inntekt-api": {
    "format": "openapi 3.0.3",
@@ -4791,7 +4803,7 @@
     "Inntekt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/inntekt-api/1.7.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-inntektsmottakere-api": {
    "format": "openapi 3.0.3",
@@ -4806,7 +4818,7 @@
     "Inntektsmottakere"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/inntektsmottakere-api/1.1.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-krav-og-betalinger-api": {
    "format": "openapi 3.0.3",
@@ -4821,7 +4833,7 @@
     "Krav og betalinger"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/krav-og-betalinger-api/1.5.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-mva-fastsetting-api": {
    "format": "openapi 3.1.0",
@@ -4836,7 +4848,7 @@
     "Mva fastsetting"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/mva-fastsetting-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-mva-meldingsopplysning-api": {
    "format": "openapi 3.0.3",
@@ -4851,7 +4863,7 @@
     "Mva meldingsopplysninger"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/mva-meldingsopplysning-api/1.2.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-mva-melding-api": {
    "format": "openapi 3.0.3",
@@ -4866,7 +4878,7 @@
     "MVA melding"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/mva-melding-api/1.1.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-mva-register-avgiftssubjekter-med-skattemeldingspl": {
    "format": "openapi 3.0.3",
@@ -4881,7 +4893,7 @@
     "avgiftssubjekter"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/mva-register-avgiftssubjekter-med-skattemeldingsplikt-api/1.1.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-naeringsspesifikasjon-api": {
    "format": "openapi 3.1.0",
@@ -4896,7 +4908,7 @@
     "Naeringsspesifikasjon"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/naeringsspesifikasjon-api/5.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-omregistreringsavgift-api": {
    "format": "openapi 3.0.3",
@@ -4911,7 +4923,7 @@
     "Omregistreringsavgift"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/omregistreringsavgift-api/1.1.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-oppdrag-utenlandske-virksomheter-api": {
    "format": "openapi 3.0.3",
@@ -4926,7 +4938,7 @@
     "Hent oppdrag for enhet"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/oppdrag-utenlandske-virksomheter-api/1.2.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-opplysningspliktig-api": {
    "format": "openapi 3.0.3",
@@ -4941,7 +4953,7 @@
     "opplysningspliktig"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/opplysningspliktig-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-opptjeningsgrunnlag-arbeidsforhold-api": {
    "format": "openapi 3.0.3",
@@ -4956,7 +4968,7 @@
     "opptjeningsgrunnlag arbeidsforhold"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/opptjeningsgrunnlag-arbeidsforhold-api/1.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-pensjonsgivende-inntekt-api": {
    "format": "openapi 3.0.3",
@@ -4971,7 +4983,7 @@
     "Pensjonsgivende inntekt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/pensjonsgivendeinntekt-api/1.2.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-pensjonsgivendeinntekt-for-folketrygden-api": {
    "format": "openapi 3.1.1",
@@ -4986,7 +4998,7 @@
     "Pensjonsgivende inntekt for folketrygden"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/pensjonsgivendeinntekt-for-folketrygden-api/1.1.3",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-restanser-api": {
    "format": "openapi 3.0.3",
@@ -5001,7 +5013,7 @@
     "Restanser"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/restanser-api/2.3.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-rettsinformasjon-api": {
    "format": "openapi 3.1.0",
@@ -5016,7 +5028,7 @@
     "Rettsinformasjon"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/rettsinformasjon-api/1.0.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-selskapsmelding-api": {
    "format": "openapi 3.1.0",
@@ -5031,7 +5043,7 @@
     "selskapsmelding"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/selskapsmelding-api/2.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skatteberegningsgrunnlag-upersonlig-api": {
    "format": "openapi 3.0.3",
@@ -5046,7 +5058,7 @@
     "skatteberegningsgrunnlag"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skatteberegningsgrunnlag-upersonlig-api/1.3.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skatteetaten-registrert-selskap-api": {
    "format": "openapi 3.0.3",
@@ -5061,7 +5073,7 @@
     "skatteetaten registrert selskap"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skatteetaten-registrert-selskap-api/1.0.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skattemelding-api": {
    "format": "openapi 3.1.0",
@@ -5076,7 +5088,7 @@
     "skattemelding"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skattemelding-api/5.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skattemelding-upersonlig-api": {
    "format": "openapi 3.1.0",
@@ -5091,7 +5103,7 @@
     "skattemelding"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skattemelding-upersonlig-api/4.1.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skatteplikt-api": {
    "format": "openapi 3.1.0",
@@ -5106,7 +5118,7 @@
     "Skatteplikt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skatteplikt-api/2.4.0",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-skatteplikt-upersonlig-api": {
    "format": "openapi 3.0.3",
@@ -5121,7 +5133,7 @@
     "Skatteplikt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/skatteplikt-upersonlig-api/1.3.1",
-   "fetched_at": "2026-11-23T14:39:59+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-summert-skattegrunnlag-api": {
    "format": "openapi 3.1.0",
@@ -5136,7 +5148,7 @@
     "Summertskattegrunnlag"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/summert-skattegrunnlag-api/2.3.1",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-summert-skattegrunnlag-upersonlig-api": {
    "format": "openapi 3.0.3",
@@ -5151,7 +5163,7 @@
     "SummertSkattegrunnlag"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/summert-skattegrunnlag-upersonlig-api/1.2.1",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-tilleggsskatt-api": {
    "format": "openapi 3.0.3",
@@ -5166,7 +5178,7 @@
     "Tilleggsskatt"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/tilleggsskatt-api/1.2.2",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-tjenestepensjonsavtale-api": {
    "format": "openapi 3.0.3",
@@ -5181,7 +5193,7 @@
     "Tjenestepensjonsavtale"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/tjenestepensjonsavtale-api/1.1.1",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-underenhet-fra-a-ordningen-api": {
    "format": "openapi 3.0.3",
@@ -5196,7 +5208,7 @@
     "UnderenhetAordningen"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/underenhet-fra-a-ordningen-api/1.1.2",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "skatteetaten-utleggstrekk-api": {
    "format": "openapi 3.0.3",
@@ -5211,7 +5223,7 @@
     "utleggstrekk"
    ],
    "source_url": "https://api.swaggerhub.com/apis/skatteetaten/utleggstrekk-api/1.0.0",
-   "fetched_at": "2026-11-23T14:40:00+00:00"
+   "fetched_at": "2026-11-30T15:28:44+00:00"
   },
   "statens-kartverk-administrative-inndelinger-rest-api": {
    "format": "openapi 3.0.3",
@@ -5223,7 +5235,7 @@
    "operations": 11,
    "tags": [],
    "source_url": "https://ws.geonorge.no/kommuneinfo/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:40:02+00:00"
+   "fetched_at": "2026-11-30T15:28:46+00:00"
   },
   "statens-kartverk-adresse-rest-api": {
    "format": "swagger 2.0",
@@ -5233,7 +5245,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://api.kartverket.no/adresser/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:40:01+00:00"
+   "fetched_at": "2026-11-30T15:28:46+00:00"
   },
   "statens-kartverk-matrikkelen-eiendomskart-teig-eiendom-rest-api-for": {
    "format": "openapi 3.0.3",
@@ -5245,7 +5257,7 @@
    "operations": 3,
    "tags": [],
    "source_url": "https://api.kartverket.no/eiendom/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:40:04+00:00"
+   "fetched_at": "2026-11-30T15:28:48+00:00"
   },
   "statens-kartverk-soketjeneste-for-stedsnavn": {
    "format": "openapi 3.0.3",
@@ -5257,7 +5269,7 @@
    "operations": 5,
    "tags": [],
    "source_url": "https://ws.geonorge.no/stedsnavn/v1/openapi.json",
-   "fetched_at": "2026-11-23T14:40:04+00:00"
+   "fetched_at": "2026-11-30T15:28:49+00:00"
   },
   "statens-kartverk-valgdata-rest-api": {
    "format": "openapi 3.1.0",
@@ -5271,7 +5283,7 @@
     "Valgdata API"
    ],
    "source_url": "https://api.kartverket.no/valgdata/v1/v3/api-docs",
-   "fetched_at": "2026-11-23T14:40:05+00:00"
+   "fetched_at": "2026-11-30T15:28:50+00:00"
   },
   "statens-kartverk-apent-adresse-api-fra-kartverket": {
    "format": "swagger 2.0",
@@ -5281,7 +5293,7 @@
    "operations": 2,
    "tags": [],
    "source_url": "https://ws.geonorge.no/adresser/v1/docs.json",
-   "fetched_at": "2026-11-23T14:40:05+00:00"
+   "fetched_at": "2026-11-30T15:28:50+00:00"
   },
   "statens-lanekasse-for-utdannin-kontoinformasjonapi": {
    "format": "swagger 2.0",
@@ -5295,7 +5307,7 @@
     "Test"
    ],
    "source_url": "https://data.lanekassen.no/open/dataset/kontoinformasjon-sbanken-poc-v1.json",
-   "fetched_at": "2026-11-23T14:40:05+00:00"
+   "fetched_at": "2026-11-30T15:28:50+00:00"
   },
   "vegvesen-ferjedatabanken": {
    "format": "swagger 2.0",
@@ -5312,7 +5324,7 @@
     "Trafikkdata"
    ],
    "source_url": "https://api.ferjedatabanken.no/swagger/docs/v1",
-   "fetched_at": "2026-11-23T14:40:06+00:00"
+   "fetched_at": "2026-11-30T15:28:51+00:00"
   },
   "vegvesen-ferjepriser": {
    "format": "swagger 2.0",
@@ -5328,7 +5340,7 @@
     "Samband"
    ],
    "source_url": "https://prisapi.autopassferje.no/swagger/docs/v1",
-   "fetched_at": "2026-11-23T14:40:06+00:00"
+   "fetched_at": "2026-11-30T15:28:51+00:00"
   },
   "vegvesen-kjoreseddel": {
    "format": "openapi 3.1.0",
@@ -5342,7 +5354,7 @@
     "midlertidig-brukstillatelse-resource"
    ],
    "source_url": "https://akfell-oppslag.atlas.vegvesen.no/v3/api-docs/J. Midlertidig brukstillatelse",
-   "fetched_at": "2026-11-23T14:40:08+00:00"
+   "fetched_at": "2026-11-30T15:28:54+00:00"
   },
   "statens-vegvesen-kjoretoyopplysninger-tekniske-data-enkeltoppslag": {
    "format": "openapi 3.1.0",
@@ -5358,7 +5370,7 @@
     "kjoretoy-oppslag-resource"
    ],
    "source_url": "https://akfell-datautlevering.atlas.vegvesen.no/v3/api-docs/Default",
-   "fetched_at": "2026-11-23T14:40:07+00:00"
+   "fetched_at": "2026-11-30T15:28:51+00:00"
   },
   "vegvesen-nvdb": {
    "format": "openapi 3.1.0",
@@ -5372,7 +5384,7 @@
     "auth-config-controller"
    ],
    "source_url": "https://nvdbapiles.atlas.vegvesen.no/api-docs",
-   "fetched_at": "2026-11-23T14:40:08+00:00"
+   "fetched_at": "2026-11-30T15:28:53+00:00"
   },
   "vegvesen-datafangst": {
    "format": "openapi 3.1.0",
@@ -5386,7 +5398,7 @@
     "status-controller"
    ],
    "source_url": "https://datafangst.api.vegvesen.no/public/apidoc/api-docs",
-   "fetched_at": "2026-11-23T14:40:09+00:00"
+   "fetched_at": "2026-11-30T15:28:53+00:00"
   },
   "vegvesen-tnits": {
    "format": "openapi 3.1.0",
@@ -5401,7 +5413,7 @@
     "TN-ITS"
    ],
    "source_url": "https://nvdb-tnits.atlas.vegvesen.no/api-docs/public",
-   "fetched_at": "2026-11-23T14:40:08+00:00"
+   "fetched_at": "2026-11-30T15:28:55+00:00"
   },
   "vegvesen-ruteplan": {
    "format": "swagger 2.0",
@@ -5417,7 +5429,7 @@
     "Route"
    ],
    "source_url": "https://www.vegvesen.no/ws/no/vegvesen/ruteplan/routingservice_v3_0/open/routingService/swagger/v1/swagger.json",
-   "fetched_at": "2026-11-23T14:40:09+00:00"
+   "fetched_at": "2026-11-30T15:28:54+00:00"
   },
   "statens-vegvesen-ecoc": {
    "format": "openapi 3.1.0",
@@ -5437,7 +5449,7 @@
     "vognkortproduksjon"
    ],
    "source_url": "https://akfell-innmelding.atlas.vegvesen.no/v3/api-docs/Default",
-   "fetched_at": "2026-11-23T14:40:10+00:00"
+   "fetched_at": "2026-11-30T15:28:55+00:00"
   },
   "statistisk-sentralbyra-ssbs-klassifikasjoner-og-kodelister-api": {
    "format": "openapi 3.1.0",
@@ -5460,7 +5472,7 @@
     "Versions"
    ],
    "source_url": "https://data.ssb.no/api/klass/v3/api-docs",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:57+00:00"
   },
   "utdanningsdirektoratet-grep-api-v201906": {
    "format": "swagger 2.0",
@@ -5472,7 +5484,7 @@
     "201906"
    ],
    "source_url": "https://data.udir.no/swagger/docs/201906",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:57+00:00"
   },
   "utdanningsdirektoratet-nxr-fellestjeneste-api": {
    "format": "openapi 3.0.1",
@@ -5490,7 +5502,7 @@
     "SupportData"
    ],
    "source_url": "https://data-nxr-fellestjeneste.udir.no/swagger/v2/swagger.json",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:57+00:00"
   },
   "udir-nbr": {
    "format": "openapi 3.0.1",
@@ -5504,7 +5516,7 @@
     "Typer"
    ],
    "source_url": "https://data-nbr.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:57+00:00"
   },
   "utdanningsdirektoratet-nasjonalt-register-for-pp-tjenester-npr-api": {
    "format": "openapi 3.0.1",
@@ -5518,7 +5530,7 @@
     "Typer"
    ],
    "source_url": "https://data-npr.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:58+00:00"
   },
   "utdanningsdirektoratet-nasjonalt-register-for-laerebedrifter-nlr-api": {
    "format": "openapi 3.0.1",
@@ -5531,7 +5543,7 @@
     "Typer"
    ],
    "source_url": "https://data-nlr.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:12+00:00"
+   "fetched_at": "2026-11-30T15:28:58+00:00"
   },
   "utdanningsdirektoratet-nasjonalt-register-for-opplaeringskontorer-nor-api": {
    "format": "openapi 3.0.1",
@@ -5544,7 +5556,7 @@
     "Typer"
    ],
    "source_url": "https://data-nor.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:13+00:00"
+   "fetched_at": "2026-11-30T15:28:58+00:00"
   },
   "utdanningsdirektoratet-nasjonalt-register-for-skolefritidsordningen-nfr-a": {
    "format": "openapi 3.0.1",
@@ -5558,7 +5570,7 @@
     "Typer"
    ],
    "source_url": "https://data-nfr.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:13+00:00"
+   "fetched_at": "2026-11-30T15:28:58+00:00"
   },
   "udir-nsr": {
    "format": "openapi 3.0.1",
@@ -5572,7 +5584,7 @@
     "Typer"
    ],
    "source_url": "https://data-nsr.udir.no/swagger/v4/swagger.json",
-   "fetched_at": "2026-11-23T14:40:13+00:00"
+   "fetched_at": "2026-11-30T15:28:58+00:00"
   }
  }
 }
