@@ -48,7 +48,7 @@ fetches the OpenAPI documents where they exist, and serves the result four ways.
 
 | | What you get | How |
 |---|---|---|
-| **Web** | One page per API with access, auth, formats, docs, a first call that works, and the endpoints from its OpenAPI document. Instant search and a ⌘K palette. | [r33hab.github.io/norapi](https://r33hab.github.io/norapi/) |
+| **Web** | One page per API with access, auth, formats, docs, a first call that works, and the endpoints from its OpenAPI document. Guide pages (open APIs with no key, Maskinporten, API key, OpenAPI) and an English landing page. Instant search and a ⌘K palette. | [r33hab.github.io/norapi](https://r33hab.github.io/norapi/) |
 | **CLI** | The same search locally, plus operation search across every indexed specification. | `uv run norapi search "kjøretøy"` |
 | **MCP** | Five tools for an AI assistant: `search_apis`, `search_operations`, `get_api`, `list_providers`, `list_categories`. | `claude mcp add norapi -- uv run --directory norapi norapi-mcp` |
 | **llms.txt** | One line per API, ready to paste into a prompt or a system message. | [llms.txt](https://r33hab.github.io/norapi/llms.txt) |

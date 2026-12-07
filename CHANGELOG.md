@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com), newest first, grouped by date.
 
+## 2026-12-07
+### Added
+- Guide pages for the questions people search with: `guide/apier-uten-nokkel/` (open APIs with no key, grouped by category), `guide/maskinporten/` (with how a business gets access), `guide/api-nokkel/` and `guide/openapi/`, each with an ItemList, linked from the footer of every page and from the API page's auth fact.
+- `en/`: an English landing page for "Norwegian APIs" searches, with where to start, good first calls, categories in English and a glossary of the Norwegian words on the site.
+### Changed
+- Front page title and description lead with "Norske API-er" and name the spelling "apier", plus an "Om registeret" section linking the guides; the Dataset JSON-LD carries keywords.
+- An API page whose name does not say API is titled "<name>: API fra <provider>", so "<name> api" searches match; its meta description ends with access, auth and formats.
+
 ## 2026-11-24
 ### Added
 - 35 more curated entries with Norwegian data, each probed live or read from the owner's reference. Public sector: the government's new open data portal (data catalogue, content, consultation responses, calendar, Council of State, organisations, travel information and its MCP server), NSM vulnerability alerts, and the Helsetilsynet and Konkurransetilsynet feeds. Culture and outdoors: Arkivportalen search, Deichman catalogue search, UT.no GraphQL, Fnugg ski resorts. Sport and retail: NIFS football, Fantasy Eliteserien, Rikstoto race days, NorgesGruppen store register, Oda product search. Media: NTB Kommunikasjon press releases and the Teknisk Ukeblad, Kode24, Forskning.no, Khrono, E24 and Altinget feeds. Finance and transport: NBX market list, Kolumbus stops and vehicles. Account-based: Adax, Folio, Timely, TicketCo, KeySMS and Cargonizer. Undocumented ones carry the `undocumented` tag and caveats.

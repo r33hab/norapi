@@ -58,9 +58,10 @@ def test_generate_site_writes_every_page_and_the_machine_files(tmp_path, fixture
     robots = (out / "robots.txt").read_text()
     assert "Sitemap: https://example.invalid/norapi/sitemap.xml" in robots
     sitemap = (out / "sitemap.xml").read_text()
-    assert sitemap.count("<url>") == 1 + 5 + 3 + 1 + 1 + 2, (
-        "index + apis + providers + list + category + 2 pages"
+    assert sitemap.count("<url>") == 1 + 5 + 3 + 1 + 1 + 2 + 4 + 1, (
+        "index + apis + providers + list + category + 2 pages + 4 guides + English"
     )
+    assert "<loc>https://example.invalid/norapi/guide/maskinporten/</loc>" in sitemap
     assert "<loc>https://example.invalid/norapi/api/test-standalone/</loc>" in sitemap
 
 
@@ -136,3 +137,54 @@ def test_api_page_says_where_the_access_value_came_from(tmp_path, fixtures, snap
     page = (out / "api" / harvested["id"] / "index.html").read_text()
 
     assert "sjekket for hånd 2026-10-21: Svarer 401 uten nøkkel." in page
+
+
+def test_guide_pages_list_the_matching_apis_and_link_from_every_page(tmp_path, fixtures, snapshot):
+    registry_dir = _registry_dir(tmp_path, fixtures, snapshot)
+    out = tmp_path / "_site"
+    generate_site(registry_dir, out, base_url="https://example.invalid/norapi/")
+    apis = json.loads((registry_dir / "registry.json").read_text())["apis"]
+
+    for slug in ("apier-uten-nokkel", "maskinporten", "api-nokkel", "openapi"):
+        page = (out / "guide" / slug / "index.html").read_text()
+        assert page.count("<h1") == 1
+        assert f'<link rel="canonical" href="https://example.invalid/norapi/guide/{slug}/">' in page
+        assert '"@type": "ItemList"' in page and '"@type": "BreadcrumbList"' in page
+
+    free = (out / "guide" / "apier-uten-nokkel" / "index.html").read_text()
+    for api in apis:
+        listed = f'href="https://example.invalid/norapi/api/{api["id"]}/"' in free
+        assert listed == (api["access"] == "open" and api["auth"] == "none"), api["id"]
+    openapi = (out / "guide" / "openapi" / "index.html").read_text()
+    assert 'href="https://example.invalid/norapi/api/geonorge-kommuneinfo/"' in openapi
+
+    index = (out / "index.html").read_text()
+    assert "<title>Norske API-er: offentlige og åpne API-er i Norge · norapi</title>" in index
+    assert "apier" in index, "the spelling people search with is on the page"
+    assert 'href="https://example.invalid/norapi/guide/maskinporten/"' in index
+    other = (out / "personvern" / "index.html").read_text()
+    assert 'href="https://example.invalid/norapi/guide/apier-uten-nokkel/"' in other, "footer"
+
+    english = (out / "en" / "index.html").read_text()
+    assert '<html lang="en"' in english and 'content="en_GB"' in english
+    assert "Norwegian APIs" in english
+
+
+def test_api_page_title_says_api_and_description_carries_the_facts(tmp_path, fixtures, snapshot):
+    registry_dir = _registry_dir(tmp_path, fixtures, snapshot)
+    out = tmp_path / "_site"
+    generate_site(registry_dir, out, base_url="https://example.invalid/norapi/")
+    apis = {a["id"]: a for a in json.loads((registry_dir / "registry.json").read_text())["apis"]}
+
+    named = (out / "api" / "geonorge-kommuneinfo" / "index.html").read_text()
+    assert "<title>Kommuneinfo-API (Geonorge) (Kartverket) · norapi</title>" in named, "unchanged"
+    unnamed = next(a for a in apis.values() if "api" not in a["title"].lower())
+    page = (out / "api" / unnamed["id"] / "index.html").read_text()
+    expected = f"{unnamed['title']}: API fra {unnamed['provider']['name']} · norapi"
+    assert f"<title>{expected}</title>" in page
+
+    open_none = next(a for a in apis.values() if a["access"] == "open" and a["auth"] == "none")
+    page = (out / "api" / open_none["id"] / "index.html").read_text()
+    assert "Åpen tilgang, ingen autentisering" in page.split('name="description"')[1].split(">")[0]
+    guide = "https://example.invalid/norapi/guide/apier-uten-nokkel/"
+    assert f'href="{guide}">Ingen autentisering</a>' in page

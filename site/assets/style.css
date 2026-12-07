@@ -496,3 +496,17 @@ details.ops-more summary { cursor: pointer; color: var(--fg-2); font-size: var(-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* guide pages: a jump list, then one titled list per group */
+.guide-intro { padding-bottom: var(--space-xl); }
+.guide-toc ul { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-sm); }
+.guide-toc a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+.guide-toc a:hover { text-decoration-color: var(--accent); }
+.guide-group { scroll-margin-top: 5rem; }
+.guide-group + .guide-group { margin-top: var(--space-2xl); }
+.guide-group h2 { margin-bottom: var(--space-sm); }
+.om-guides, .en-list { max-width: 40rem; }
+.om-guides { margin-top: var(--space-sm); }
+.om-guides li, .guide-group .related li { align-items: baseline; }
+.en-list { margin-bottom: var(--space-lg); }
+.text.en-part { padding-bottom: var(--space-sm); }

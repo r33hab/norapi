@@ -46,6 +46,44 @@ SECTOR_LABEL = {
     "statlig-selskap": "Statlig selskap",
     "privat": "Privat",
 }
+# For the meta description of an API page: the facts a searcher filters on, in one clause.
+ACCESS_DESC = {
+    "open": "Åpen tilgang",
+    "restricted": "Begrenset tilgang",
+    "non-public": "Ikke offentlig",
+}
+AUTH_DESC = {
+    "none": "ingen autentisering",
+    "api-key": "API-nøkkel",
+    "maskinporten": "Maskinporten",
+    "id-porten": "ID-porten",
+    "oauth2": "OAuth2",
+}
+CATEGORY_EN = {
+    "bedrift-og-organisasjon": "Companies, organisations and registers",
+    "statistikk": "Statistics",
+    "transport-og-samferdsel": "Transport, roads and public transit",
+    "vaer-og-klima": "Weather, climate and ocean",
+    "kart-og-geodata": "Maps, addresses and geodata",
+    "arbeid-og-velferd": "Work, welfare and health",
+    "skatt-og-avgift": "Tax, duties and the economy",
+    "offentlig-forvaltning": "Public administration and transparency",
+    "natur-og-miljo": "Nature, environment and energy",
+    "kultur-og-kunnskap": "Culture, libraries and knowledge",
+    "finans": "Finance and currency",
+    "politikk-og-valg": "Politics and elections",
+    "identitet-og-tilgang": "Identity, login and access",
+    "annet": "Other",
+}
+# Landing pages for the questions people search with; linked from the footer of every page.
+GUIDES: tuple[dict[str, str], ...] = (
+    {"slug": "apier-uten-nokkel", "short": "API-er uten nøkkel"},
+    {"slug": "maskinporten", "short": "Maskinporten"},
+    {"slug": "api-nokkel", "short": "API-nøkkel"},
+    {"slug": "openapi", "short": "OpenAPI"},
+)
+GUIDE_FOR_AUTH = {"maskinporten": "maskinporten", "api-key": "api-nokkel"}
+_API_WORD = re.compile(r"\bAPI", re.IGNORECASE)
 FONT_FILES = ("assets/fonts/geist.woff2", "assets/fonts/geist-mono.woff2")
 # Runs before first paint: marks JS, applies a saved theme, so neither flashes.
 HEAD_SCRIPT = (
@@ -112,6 +150,8 @@ class Site:
             bucket["sector"] = bucket["sector"] or api["provider"].get("sector")
         self.curated = [a for a in self.apis if a["source"]["kind"] != "fdk"]
         self.op_count = len(operations)
+        self.spec_api_count = sum(1 for api_id in self.ops_by_api if api_id in self.by_id)
+        self._guides: dict[str, dict[str, Any]] = {}
         # only calls that still match an entry, and only answers that came back 2xx
         self.samples = [
             s
@@ -138,10 +178,13 @@ class Site:
         jsonld: list[dict[str, Any]] | None = None,
         current: str | None = None,
         og_type: str = "website",
+        lang: str = "nb",
     ) -> str:
         canonical = self.url(path)
         full_title = (
-            f"{title} · norapi" if title != "norapi" else "norapi: norske offentlige API-er"
+            f"{title} · norapi"
+            if title != "norapi"
+            else "Norske API-er: offentlige og åpne API-er i Norge · norapi"
         )
         ld = "".join(
             f'<script type="application/ld+json">{_jsonld(d)}</script>' for d in jsonld or []
@@ -153,7 +196,7 @@ class Site:
             return f'<a href="{self.url(href)}"{current_attr}{secondary_attr}>{label}</a>'
 
         return f"""<!doctype html>
-<html lang="nb" data-root="{e(self.base)}">
+<html lang="{lang}" data-root="{e(self.base)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -168,7 +211,7 @@ class Site:
 <meta property="og:image" content="{self.url("assets/og.png")}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="norapi: søkbart register over norske offentlige API-er">
-<meta property="og:locale" content="nb_NO">
+<meta property="og:locale" content="{"en_GB" if lang == "en" else "nb_NO"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)">
@@ -225,6 +268,12 @@ class Site:
     <a href="{self.url("personvern/")}">personvern</a>
     <span>metadata fra <a href="https://data.norge.no/data-services">data.norge.no</a>, hvert API har egne vilkår</span>
   </p>
+  <p class="foot-line"><span>Guider:</span>{
+            "".join(
+                f'<a href="{self.url("guide/" + g["slug"] + "/")}">{e(g["short"])}</a>'
+                for g in GUIDES
+            )
+        }<a href="{self.url("en/")}" hreflang="en" lang="en">In English</a></p>
 </div></footer>
 <script src="{self.url("assets/app.js")}" defer></script>
 </body>
@@ -553,6 +602,34 @@ class Site:
             "".join(self.row_html(a, note=f"endret {a['modified'][:10]}") for a in latest)
         }</ol>
 </section>
+
+<section class="wrap rail" aria-labelledby="om-h">
+  {self.sec_head("07", "Om registeret", heading_id="om-h")}
+  <div class="prose">
+    <p>norapi samler norske API-er, eller apier som mange skriver, fra stat, kommune, fylke og statlige selskaper,
+      pluss private tjenester som norske utviklere bruker mye. Grunnlaget er
+      <a href="https://data.norge.no/data-services">Felles datakatalog</a>. På toppen kommer {
+            len(self.curated)
+        } håndplukkede oppføringer
+      med tilgang, autentisering og et kall som virker, og endepunktene fra {
+            self.spec_api_count
+        } API-er med OpenAPI-spesifikasjon.
+      {
+            nb_int(open_count)
+        } av dem er åpne, mange av dem åpne data du kan hente uten nøkkel eller avtale.</p>
+    <p>Leter du etter noe bestemt, start her:</p>
+  </div>
+  <ul class="related om-guides">{
+            "".join(
+                f'<li><a href="{self.url("guide/" + g["slug"] + "/")}">{e(self.guide(g["slug"])["h1"])}</a>'
+                f'<span class="n">{nb_int(len(self.guide(g["slug"])["apis"]))}</span></li>'
+                for g in GUIDES
+            )
+        }</ul>
+  <p class="prose" lang="en" style="margin-top:var(--space-md)">In English: <a class="link" href="{
+            self.url("en/")
+        }" hreflang="en">Norwegian APIs, a searchable directory →</a></p>
+</section>
 </div>
 </main>
 """
@@ -581,6 +658,14 @@ class Site:
                 "url": self.base,
                 "license": "https://opensource.org/licenses/MIT",
                 "isAccessibleForFree": True,
+                "keywords": [
+                    "norske API-er",
+                    "offentlige API-er",
+                    "åpne data",
+                    "Maskinporten",
+                    "OpenAPI",
+                    "Norwegian APIs",
+                ],
                 "distribution": [
                     {
                         "@type": "DataDownload",
@@ -597,12 +682,38 @@ class Site:
         ]
         return self.layout(
             title="norapi",
-            description=f"Søkbart register over {nb_int(len(self.apis))} norske offentlige API-er med tilgang, autentisering, dokumentasjon og eksempler. For utviklere og KI-agenter.",
+            description=f"Søkbart register over {nb_int(len(self.apis))} norske API-er (apier) fra stat, kommune og privat sektor: åpne API-er uten nøkkel, Maskinporten-API-er, dokumentasjon og kall som virker. For utviklere og KI-agenter.",
             path="",
             body=body,
             jsonld=jsonld,
             current="index",
         )
+
+    def api_page_title(self, api: dict[str, Any]) -> str:
+        """People search for "<name> api": say API in the title when the name itself does not."""
+        provider = api["provider"]["name"]
+        if _API_WORD.search(api["title"]):
+            return f"{api['title']} ({provider})"
+        return f"{api['title']}: API fra {provider}"
+
+    def api_page_description(self, api: dict[str, Any], limit: int = 300) -> str:
+        """The summary, then the facts a searcher filters on: access, auth and formats."""
+        summary = (api.get("summary") or f"{api['title']} fra {api['provider']['name']}").strip()
+        facts = [ACCESS_DESC[api["access"]]] if api["access"] in ACCESS_DESC else []
+        if api["auth"] in AUTH_DESC:
+            facts.append(AUTH_DESC[api["auth"]])
+        facts += (api.get("formats") or [])[:3]
+        tail = f" {', '.join(facts)}." if facts else ""
+        if len(summary) + len(tail) > limit:
+            summary = summary[: limit - len(tail) - 1].rstrip() + "…"
+        return summary + tail
+
+    def auth_fact(self, api: dict[str, Any]) -> str:
+        label = e(AUTH_LABEL[api["auth"]])
+        slug = GUIDE_FOR_AUTH.get(api["auth"])
+        if api["auth"] == "none" and api["access"] == "open":
+            slug = "apier-uten-nokkel"
+        return f'<a href="{self.url(f"guide/{slug}/")}">{label}</a>' if slug else label
 
     def page_api(self, api: dict[str, Any]) -> str:
         provider = api["provider"]
@@ -630,7 +741,7 @@ class Site:
             ),
             (
                 "Autentisering",
-                e(AUTH_LABEL[api["auth"]])
+                self.auth_fact(api)
                 + (f'<br><span class="meta">{e(auth_from)}</span>' if auth_from else ""),
             ),
         ]
@@ -827,10 +938,9 @@ class Site:
             webapi["documentation"] = api["docs_url"]
         if api.get("license") and api["license"].startswith("http"):
             webapi["license"] = api["license"]
-        description = api.get("summary") or f"{api['title']} fra {provider['name']}"
         return self.layout(
-            title=f"{api['title']} ({provider['name']})",
-            description=description[:300],
+            title=self.api_page_title(api),
+            description=self.api_page_description(api),
             path=f"api/{api['id']}/",
             body=body,
             jsonld=[webapi, crumbs_ld],
@@ -943,6 +1053,298 @@ class Site:
             path=f"kategori/{key}/",
             body=body,
             jsonld=[crumbs_ld],
+        )
+
+    # ----- guides: landing pages for the questions people search with -----
+    def guide(self, slug: str) -> dict[str, Any]:
+        """Title, copy and the entries behind one guide page; computed once, reused by the front page."""
+        if slug in self._guides:
+            return self._guides[slug]
+        by_title = lambda a: a["title"].lower()  # noqa: E731
+        if slug == "apier-uten-nokkel":
+            apis = [a for a in self.apis if a["access"] == "open" and a["auth"] == "none"]
+            guide = {
+                "title": "Gratis norske API-er uten nøkkel og innlogging",
+                "h1": "Gratis norske API-er uten nøkkel",
+                "eyebrow": "Åpne API-er",
+                "description": f"{nb_int(len(apis))} norske API-er som svarer uten API-nøkkel, avtale eller innlogging: kart, vær, transport, statistikk og registre, mange med et kall du kan kjøre med curl.",
+                "intro": (
+                    "<p>Disse API-ene svarer på et vanlig kall uten nøkkel, avtale eller innlogging, så du kan prøve dem "
+                    "rett fra terminalen. De håndplukkede har et kall som virker under «Kom i gang» på API-siden.</p>"
+                    "<p>Gratis å kalle betyr ikke fritt fram: hvert API har egne vilkår og bruksgrenser, og noen ber om "
+                    "en User-Agent som sier hvem du er. Tilgangen kommer fra leverandøren i Felles datakatalog, fra en "
+                    "sjekk for hånd eller fra et anonymt kall, og API-siden sier hvilket.</p>"
+                ),
+            }
+            curated = [a for a in apis if a["source"]["kind"] != "fdk"]
+            groups = self._by_category(curated)
+            rest = sorted((a for a in apis if a["source"]["kind"] == "fdk"), key=by_title)
+            if rest:
+                half = (len(rest) + 1) // 2
+                groups.append(
+                    (
+                        "fdk",
+                        "Flere åpne API-er fra Felles datakatalog",
+                        len(rest),
+                        '<div class="columns">'
+                        + self._link_list(rest[:half])
+                        + self._link_list(rest[half:])
+                        + "</div>",
+                    )
+                )
+        elif slug == "maskinporten":
+            apis = [a for a in self.apis if a["auth"] == "maskinporten"]
+            top = [name.split(" (")[0] for name, _ in self._provider_counts(apis)[:3]]
+            guide = {
+                "title": "Maskinporten-API-er: liste og slik får du tilgang",
+                "h1": "API-er som bruker Maskinporten",
+                "eyebrow": "Autentisering",
+                "description": f"{nb_int(len(apis))} norske API-er som krever Maskinporten, fra {', '.join(top)} og flere, og hvordan virksomheten din får tilgang.",
+                "intro": (
+                    "<p>Maskinporten er Digitaliseringsdirektoratets tjeneste for maskin-til-maskin-tilgang mellom "
+                    "virksomheter. I stedet for en API-nøkkel henter systemet ditt et kortlivet tilgangstoken med de "
+                    "scopene API-eieren har gitt virksomheten din tilgang til.</p>"
+                    "<h2>Slik får du tilgang</h2><ol>"
+                    "<li>Virksomheten trenger et norsk organisasjonsnummer. Maskinporten er for virksomheter, ikke privatpersoner.</li>"
+                    "<li>Be API-eieren om tilgang til scopet. Mange API-er krever en avtale eller et formål først; "
+                    "API-siden og eierens dokumentasjon sier hva som gjelder.</li>"
+                    "<li>Opprett en Maskinporten-klient i Samarbeidsportalen, Digdirs selvbetjening, først i testmiljøet, "
+                    "og knytt den til virksomhetssertifikatet eller en egen nøkkel.</li>"
+                    "<li>Signer en JWT-grant med nøkkelen og veksle den mot et tilgangstoken hos Maskinporten. Send tokenet "
+                    "som <code>Authorization: Bearer</code> til API-et. Noen API-er, som Altinn, veksler det videre i et eget token.</li>"
+                    '</ol><p>Les mer i <a href="https://docs.digdir.no/docs/Maskinporten/">Digdirs dokumentasjon for Maskinporten</a>.</p>'
+                ),
+            }
+            groups = self._by_provider(apis)
+        elif slug == "api-nokkel":
+            apis = [a for a in self.apis if a["auth"] == "api-key"]
+            guide = {
+                "title": "Norske API-er med API-nøkkel",
+                "h1": "Norske API-er med API-nøkkel",
+                "eyebrow": "Autentisering",
+                "description": f"{nb_int(len(apis))} norske API-er som krever en API-nøkkel, med lenke til dokumentasjonen som forklarer hvor du registrerer deg.",
+                "intro": (
+                    "<p>Disse API-ene krever en nøkkel i en header eller i adressen. Du registrerer deg hos leverandøren, "
+                    "ofte i en egen utviklerportal; lenken under «Dokumentasjon» på API-siden går dit. Nøkkelen er knyttet "
+                    "til deg eller virksomheten din, så hold den utenfor kode du deler.</p>"
+                ),
+            }
+            groups = self._by_provider(apis)
+        elif slug == "openapi":
+            apis = sorted(
+                (a for a in self.apis if self.ops_by_api.get(a["id"])),
+                key=lambda a: (-len(self.ops_by_api[a["id"]]), by_title(a)),
+            )
+            guide = {
+                "title": "Norske API-er med OpenAPI- og Swagger-spesifikasjon",
+                "h1": "Norske API-er med OpenAPI-spesifikasjon",
+                "eyebrow": "Spesifikasjoner",
+                "description": f"{nb_int(len(apis))} norske API-er med en OpenAPI- eller Swagger-spesifikasjon, med {nb_int(self.op_count)} endepunkter indeksert og søkbare.",
+                "intro": (
+                    f"<p>For disse API-ene har norapi hentet OpenAPI- eller Swagger-dokumentet og indeksert endepunktene, "
+                    f"{nb_int(self.op_count)} i alt. Hver API-side lister endepunktene med metode, sti og beskrivelse, og "
+                    "spesifikasjonen kan brukes til å generere en klient.</p>"
+                    '<p>Søk på tvers av alle endepunktene med <code>uv run norapi ops "…"</code>, eller med verktøyet '
+                    "<code>search_operations</code> i MCP-serveren.</p>"
+                ),
+            }
+            groups = [("alle", "Sortert etter antall endepunkter", len(apis), self._rows(apis))]
+        else:
+            raise KeyError(slug)
+        guide.update(slug=slug, apis=apis, groups=groups)
+        self._guides[slug] = guide
+        return guide
+
+    def _rows(self, apis: list[dict[str, Any]]) -> str:
+        return f'<ol class="list">{"".join(self.row_html(a) for a in apis)}</ol>'
+
+    def _link_list(self, apis: list[dict[str, Any]]) -> str:
+        return (
+            '<ul class="keyval">'
+            + "".join(
+                f'<li><a href="{self.url("api/" + a["id"] + "/")}">{e(a["title"])}</a>'
+                f'<span class="n">{e(a["provider"]["name"][:28])}</span></li>'
+                for a in apis
+            )
+            + "</ul>"
+        )
+
+    @staticmethod
+    def _provider_counts(apis: list[dict[str, Any]]) -> list[tuple[str, int]]:
+        counts: dict[str, int] = defaultdict(int)
+        for a in apis:
+            counts[a["provider"]["name"]] += 1
+        return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+
+    def _by_provider(self, apis: list[dict[str, Any]]) -> list[tuple[str, str, int, str]]:
+        groups = []
+        for name, n in self._provider_counts(apis):
+            members = sorted(
+                (a for a in apis if a["provider"]["name"] == name), key=lambda a: a["title"].lower()
+            )
+            groups.append((slugify(name, 50), name, n, self._rows(members)))
+        return groups
+
+    def _by_category(self, apis: list[dict[str, Any]]) -> list[tuple[str, str, int, str]]:
+        groups = []
+        for key, label in CATEGORIES.items():
+            members = [a for a in apis if (a.get("category") or "annet") == key]
+            if members:
+                members.sort(key=lambda a: (not a.get("quick_start"), a["title"].lower()))
+                groups.append((key, label, len(members), self._rows(members)))
+        return groups
+
+    def page_guide(self, slug: str) -> str:
+        g = self.guide(slug)
+        crumbs, crumbs_ld = self.breadcrumbs([("norapi", ""), (g["h1"], None)])
+        toc = (
+            '<nav class="guide-toc" aria-label="Innhold"><ul>'
+            + "".join(
+                f'<li><a href="#{e(key)}">{e(label)}</a> <span class="count">{n}</span></li>'
+                for key, label, n, _ in g["groups"]
+            )
+            + "</ul></nav>"
+            if len(g["groups"]) > 1
+            else ""
+        )
+        groups = "".join(
+            f'<section class="guide-group" id="{e(key)}" aria-labelledby="{e(key)}-h">'
+            f'<h2 id="{e(key)}-h">{e(label)} <span class="count">({n})</span></h2>{html_}</section>'
+            for key, label, n, html_ in g["groups"]
+        )
+        others = "".join(
+            f'<li><a href="{self.url("guide/" + o["slug"] + "/")}">{e(self.guide(o["slug"])["h1"])}</a>'
+            f'<span class="n">{nb_int(len(self.guide(o["slug"])["apis"]))}</span></li>'
+            for o in GUIDES
+            if o["slug"] != slug
+        )
+        body = f"""
+<main class="wrap page">
+{crumbs}
+<header class="head-hang"><p class="eyebrow"><span class="eyebrow__n">Guide</span><span>{e(g["eyebrow"])}</span></p><h1>{e(g["h1"])}</h1><p class="meta">{nb_int(len(g["apis"]))} API-er · oppdatert {e(self.generated)}</p></header>
+<div class="text guide-intro">{g["intro"]}</div>
+{toc}
+{groups}
+<section class="guide-group" aria-labelledby="more-h"><h2 id="more-h">Andre guider</h2><ul class="related">{others}</ul></section>
+</main>
+"""
+        item_list = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": g["h1"],
+            "numberOfItems": len(g["apis"]),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i,
+                    "url": self.url(f"api/{a['id']}/"),
+                    "name": a["title"],
+                }
+                for i, a in enumerate(g["apis"][:100], start=1)
+            ],
+        }
+        return self.layout(
+            title=g["title"],
+            description=g["description"],
+            path=f"guide/{slug}/",
+            body=body,
+            jsonld=[item_list, crumbs_ld],
+        )
+
+    def page_en(self) -> str:
+        crumbs, crumbs_ld = self.breadcrumbs([("norapi", ""), ("In English", None)])
+        open_none = len(self.guide("apier-uten-nokkel")["apis"])
+        maskinporten = len(self.guide("maskinporten")["apis"])
+        category_counts: dict[str, int] = defaultdict(int)
+        for api in self.apis:
+            if api.get("category"):
+                category_counts[api["category"]] += 1
+        categories = "".join(
+            f'<li><a href="{self.url("kategori/" + key + "/")}">{e(CATEGORY_EN[key])}</a>'
+            f'<span class="n">{category_counts[key]}</span></li>'
+            for key in CATEGORIES
+            if category_counts.get(key)
+        )
+        # the calls the front page console has seen answer, then one open API each from the biggest providers
+        starters = [self.by_id[x["id"]] for x in self.samples]
+        seen = {a["provider"]["name"] for a in starters}
+        size = {p["name"]: len(p["apis"]) for p in self.providers.values()}
+        for a in sorted(
+            (
+                a
+                for a in self.curated
+                if a.get("quick_start") and a["access"] == "open" and a["auth"] == "none"
+            ),
+            key=lambda a: (-size[a["provider"]["name"]], a["title"].lower()),
+        ):
+            if len(starters) >= 12:
+                break
+            if a["provider"]["name"] not in seen:
+                starters.append(a)
+                seen.add(a["provider"]["name"])
+
+        def name_en(a: dict[str, Any]) -> str:
+            en = (a.get("title_en") or "").strip()
+            return en if en and not en.endswith(".") else a["title"]
+
+        starter_rows = "".join(
+            f'<li><a href="{self.url("api/" + a["id"] + "/")}">{e(name_en(a))}</a>'
+            f'<span class="n">{e(a["provider"]["name"][:28])}</span></li>'
+            for a in starters
+        )
+        glossary = [
+            ("Åpen", "open, answers without an agreement"),
+            ("Begrenset", "restricted, needs a key, an agreement or a login"),
+            ("Ingen autentisering", "no authentication"),
+            ("API-nøkkel", "API key"),
+            ("Leverandør", "provider, the organisation behind the API"),
+            ("Kom i gang", "getting started, a call you can run"),
+            ("Forbehold", "caveats worth knowing before you build on it"),
+            ("Kommune / fylke / stat", "municipality / county / central government"),
+        ]
+        body = f"""
+<main class="wrap page">
+{crumbs}
+<header class="head-hang"><p class="eyebrow"><span class="eyebrow__n">English</span><span>Norwegian public APIs</span></p>
+<h1>Norwegian APIs, in one searchable place.</h1>
+<p class="lede">norapi lists {nb_int(len(self.apis))} APIs from Norwegian government agencies, municipalities and the companies
+Norwegian developers use most: what each one gives you, whether it needs a key, Maskinporten or nothing at all,
+and for {len(self.curated)} of them a call you can run. The site is in Norwegian, but API names, endpoints and examples read the same in any language.</p></header>
+<div class="text en-part">
+<h2>Where to start</h2>
+<ul>
+<li><a href="{self.url("guide/apier-uten-nokkel/")}">Open APIs with no key</a> ({nb_int(open_none)}): they answer a plain request, no sign-up.</li>
+<li><a href="{self.url("guide/maskinporten/")}">APIs that use Maskinporten</a> ({nb_int(maskinporten)}): Maskinporten is the Norwegian government's
+machine-to-machine OAuth2 service. Your organisation needs a Norwegian organisation number and access to the API owner's scope.</li>
+<li><a href="{self.url("guide/openapi/")}">APIs with an OpenAPI specification</a> ({nb_int(self.spec_api_count)}), with {nb_int(self.op_count)} endpoints indexed.</li>
+<li><a href="{self.url("leverandorer/")}">All {nb_int(len(self.providers))} providers</a>, or <a href="{self.url()}">search the registry</a> (English words work too).</li>
+</ul>
+<h2>Good first calls</h2>
+</div>
+<ul class="keyval en-list">{starter_rows}</ul>
+<div class="text en-part">
+<h2>By category</h2>
+</div>
+<ul class="keyval en-list">{categories}</ul>
+<div class="text">
+<h2>For developers and AI agents</h2>
+<p>The same registry works from the terminal with a CLI, from an AI assistant through an MCP server with
+<code>search_apis</code> and <code>search_operations</code>, and as <a href="{self.url("llms.txt")}">llms.txt</a>
+and <a href="{self.url("registry.json")}">registry.json</a>. Setup is in the <a href="{REPO}">README on GitHub</a>.</p>
+<h2>Norwegian words you will meet</h2>
+<dl class="facts">{"".join(f"<dt>{e(nb)}</dt><dd>{e(en)}</dd>" for nb, en in glossary)}</dl>
+<p>The metadata comes from <a href="https://data.norge.no/data-services">Felles datakatalog</a>, Norway's national data catalogue,
+plus hand-written entries. Every API has its own terms.</p>
+</div>
+</main>
+"""
+        return self.layout(
+            title="Norwegian APIs: a searchable directory of public APIs in Norway",
+            description=f"A searchable directory of {nb_int(len(self.apis))} Norwegian APIs from government agencies, municipalities and companies: access, authentication, documentation and calls that work. Also as an MCP server and llms.txt.",
+            path="en/",
+            body=body,
+            jsonld=[crumbs_ld],
+            lang="en",
         )
 
     def page_bidra(self) -> str:
@@ -1226,6 +1628,11 @@ def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
     for key, apis in by_category.items():
         put(f"kategori/{key}/index.html", site.page_category(key, CATEGORIES[key], apis))
         paths.append((f"kategori/{key}/", site.generated))
+    for guide in GUIDES:
+        put(f"guide/{guide['slug']}/index.html", site.page_guide(guide["slug"]))
+        paths.append((f"guide/{guide['slug']}/", site.generated))
+    put("en/index.html", site.page_en())
+    paths.append(("en/", site.generated))
     put("bidra/index.html", site.page_bidra())
     paths.append(("bidra/", site.generated))
     put("personvern/index.html", site.page_personvern())
