@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Altaposten
+  sector: privat
+apis:
+  - id: altaposten-rss
+    title: Altapostens RSS-strøm (nyheter fra Alta)
+    title_en: Altaposten RSS feed
+    description: >-
+      Lokalnyheter fra Alta og Vest-Finnmark. RSS 2.0 uten innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever
+      avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.altaposten.no/rss
+    docs_url: https://www.altaposten.no/rss
+    probe_url: https://www.altaposten.no/rss
+    keywords: [altaposten, alta, finnmark, lokalavis, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.altaposten.no/rss"

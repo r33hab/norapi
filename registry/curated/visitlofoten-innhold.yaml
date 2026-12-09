@@ -1,0 +1,32 @@
+updated: 2026-12-09
+provider:
+  name: Visit Lofoten
+  sector: privat
+apis:
+  - id: visitlofoten-innhold
+    title: 'Visit Lofoten: innhold om arrangementer, aktiviteter og overnatting (WordPress REST)'
+    title_en: 'Visit Lofoten: events, activities and accommodation (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Visit Lofoten, reisemålsorganisasjonen for Lofoten. Egne innholdstyper gir lister
+      over arrangementer, aktiviteter, overnatting og spisesteder fra reiselivsdatabasen CBIS. Svarer anonymt uten
+      nøkkel, som WordPress REST-API (JSON, bruk per_page og _fields for å avgrense) og som RSS. Strømmene er
+      nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://visitlofoten.com/feed/
+      - https://visitlofoten.com/wp-json/wp/v2/cbis_event
+      - https://visitlofoten.com/wp-json/wp/v2/cbis_activity
+      - https://visitlofoten.com/wp-json/wp/v2/cbis_accommodation
+      - https://visitlofoten.com/wp-json/wp/v2/cbis_food_and_drink
+    docs_url: https://visitlofoten.com
+    probe_url: https://visitlofoten.com/wp-json/wp/v2/cbis_event?per_page=1&_fields=id,date,link,title
+    keywords: [lofoten, reiseliv, arrangementer, overnatting, aktiviteter, destinasjon, events, tourism]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://visitlofoten.com/wp-json/wp/v2/cbis_event?per_page=1&_fields=id,date,link,title"

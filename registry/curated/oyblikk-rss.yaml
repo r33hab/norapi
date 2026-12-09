@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: ØyBlikk
+  sector: privat
+apis:
+  - id: oyblikk-rss
+    title: ØyBlikk RSS-strøm (lokalavis for Giske)
+    title_en: ØyBlikk RSS feed
+    description: >-
+      Lokalavis for Giske kommune. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.oyblikk.no/rss
+    docs_url: https://www.oyblikk.no/rss
+    probe_url: https://www.oyblikk.no/rss
+    keywords: [rss, feed, nyheter, øyblikk, giske, møre, og, romsdal, lokalavis]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.oyblikk.no/rss"

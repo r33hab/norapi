@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Norges idrettsforbund
+  sector: privat
+apis:
+  - id: idrettsforbundet-nyheter
+    title: 'Norges idrettsforbund: nyheter (RSS)'
+    title_en: 'Norwegian Olympic and Paralympic Committee and Confederation of Sports: news (RSS)'
+    description: >-
+      Åpne innholdsstrømmer fra Norges idrettsforbund, paraplyorganisasjonen for norsk idrett. Nyheter fra
+      idrettsforbundet som RSS. Svarer anonymt uten nøkkel som RSS. Strømmene er nettstedets egne innholdsfeeder
+      uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://idrettsforbundet.no/feed/
+    docs_url: https://idrettsforbundet.no
+    probe_url: https://idrettsforbundet.no/feed/
+    keywords: [idrettsforbundet, nif, idrett, nyheter, sport, rss]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://idrettsforbundet.no/feed/"

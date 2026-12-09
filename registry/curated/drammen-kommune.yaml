@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Drammen kommune
   sector: kommune
@@ -29,3 +29,27 @@ apis:
       curl "https://services-eu1.arcgis.com/RGHl1dz64BWpbUG0/arcgis/rest/services?f=json"
       # fem objekter fra ett lag, som GeoJSON
       curl "https://services-eu1.arcgis.com/RGHl1dz64BWpbUG0/arcgis/rest/services/Idrettsanlegg/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&f=geojson"
+
+  - id: drammen-kommune-kartportal-hub
+    title: 'Drammen kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Drammen kommune: map portal data catalogue (DCAT feed)'
+    description: >-
+      Kartportalen til Drammen kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (54
+      oppføringer da den ble sjekket). Katalogen omfatter blant annet ÅDT, barneskoler og ungdomsskoler. Feeden er
+      anonym og gir tittel, beskrivelse og lenker til kartlag og apper. Innholdet i katalogen er portalens egne
+      sider og kartlag, og endres uten varsel.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://kartkatalog-drammen-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://kartkatalog-drammen-kommune.hub.arcgis.com/
+    probe_url: https://kartkatalog-drammen-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Drammen, ÅDT, skole]
+    tags: [no-auth, arcgis, dcat]
+    caveats:
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
+    quick_start: |
+      curl "https://kartkatalog-drammen-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json"

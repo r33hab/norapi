@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Visit Trondheim
+  sector: privat
+apis:
+  - id: visittrondheim-innlegg
+    title: 'Visit Trondheim: innlegg og RSS-strøm (WordPress REST)'
+    title_en: 'Visit Trondheim: posts and RSS feed (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Visit Trondheim, reisemålsorganisasjonen for Trondheim. Innlegg om opplevelser,
+      mat og byliv er tilgjengelig både som RSS og som JSON. Svarer anonymt uten nøkkel, som WordPress REST-API
+      (JSON, bruk per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder
+      uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://visittrondheim.no/feed/
+      - https://visittrondheim.no/wp-json/wp/v2/posts
+    docs_url: https://visittrondheim.no
+    probe_url: https://visittrondheim.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title
+    keywords: [trondheim, reiseliv, destinasjon, byliv, tourism, rss]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://visittrondheim.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title"

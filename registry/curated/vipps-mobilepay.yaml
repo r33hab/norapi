@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Vipps MobilePay
   orgnr: "918713867"
@@ -242,3 +242,28 @@ apis:
       TOKEN=$(curl -s -X POST "https://apitest.vipps.no/accesstoken/get" -H "client_id: $VIPPS_CLIENT_ID" -H "client_secret: $VIPPS_CLIENT_SECRET" -H "Ocp-Apim-Subscription-Key: $VIPPS_SUBSCRIPTION_KEY" -d "" | jq -r .access_token)
       curl "https://apitest.vipps.no/vipps-userinfo-api/userinfo/<sub>" \
         -H "Authorization: Bearer $TOKEN" -H "Ocp-Apim-Subscription-Key: $VIPPS_SUBSCRIPTION_KEY" -H "Merchant-Serial-Number: $VIPPS_MSN"
+
+  - id: vipps-mobilepay-driftsstatus
+    title: 'Vipps MobilePay: driftsstatus'
+    title_en: 'Vipps MobilePay: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Vipps MobilePay i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 53 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: finans
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.vippsmobilepay.com/api/v2/status.json
+      - https://status.vippsmobilepay.com/api/v2/summary.json
+      - https://status.vippsmobilepay.com/api/v2/components.json
+      - https://status.vippsmobilepay.com/history.rss
+    docs_url: https://status.vippsmobilepay.com/
+    probe_url: https://status.vippsmobilepay.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, vipps mobilepay, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.vippsmobilepay.com/api/v2/status.json"

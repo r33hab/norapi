@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Norsk Maritimt Museum
+  sector: privat
+apis:
+  - id: sjofart-bibliotek-oai
+    title: Norsk Maritimt Museum, biblioteket (OAI-PMH)
+    title_en: Norsk Maritimt Museum, biblioteket (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot bibliotekkatalogen hos Norsk Maritimt Museum, biblioteket, levert av Tidemann
+      (bibliotekservice.no). Du høster poster uten nøkkel. Merk at metadataPrefix oai_dc og marcxchange gir samme
+      MARC21-XML i svaret, og at ListRecords bør ha from-parameter.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://asp.bibliotekservice.no/sjofart/oai.aspx
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://asp.bibliotekservice.no/sjofart/oai.aspx?verb=Identify
+    keywords: [bibliotek, katalog, oai-pmh, høsting, tidemann, marc21, library catalogue, 'Norsk Maritimt Museum, biblioteket']
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARC21 i marcxchange-XML også for oai_dc.
+      - ListRecords uten from-parameter kan gå i tidsavbrudd.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://asp.bibliotekservice.no/sjofart/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2020-01-01"

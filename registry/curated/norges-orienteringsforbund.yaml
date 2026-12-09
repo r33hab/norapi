@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Norges Orienteringsforbund (Eventor)
+  sector: privat
+apis:
+  - id: eventor-orientering-api
+    title: Eventor API (orienteringsløp, klubber og resultater)
+    title_en: Eventor API (orienteering events, clubs and results)
+    description: >-
+      Eventor er orienteringsforbundets system for løp, påmelding og resultater, og API-et gir terminlister, løp,
+      klubber og resultater som XML. Dokumentasjonen er åpen, men kallene krever en API-nøkkel i headeren ApiKey
+      som klubber og organisasjoner får utstedt. Uten nøkkel svarer API-et 403.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [XML]
+    endpoints:
+      - https://eventor.orientering.no/api
+    docs_url: https://eventor.orientering.no/api/documentation
+    probe_url: https://eventor.orientering.no/api/events?fromDate=2026-12-01
+    keywords: [orientering, eventor, løp, resultater, klubber, idrett, orienteering]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Nøkkel utstedes til organisasjonen; ikke til private som standard.
+    quick_start: |
+      curl -i "https://eventor.orientering.no/api/events?fromDate=2026-12-01"  # 403 uten ApiKey

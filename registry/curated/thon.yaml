@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Thon
+  sector: privat
+apis:
+  - id: thon-driftsstatus
+    title: 'Thon: driftsstatus'
+    title_en: 'Thon: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Thon i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden heter bare
+      Thon, så sjekk at den dekker tjenestene du venter. Siden har 9 komponenter. Nyttig for å varsle brukere
+      eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://thon.statuspage.io/api/v2/status.json
+      - https://thon.statuspage.io/api/v2/summary.json
+      - https://thon.statuspage.io/api/v2/components.json
+      - https://thon.statuspage.io/history.rss
+    docs_url: https://thon.statuspage.io/
+    probe_url: https://thon.statuspage.io/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, thon, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://thon.statuspage.io/api/v2/status.json"

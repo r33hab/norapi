@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Bil24
+  sector: privat
+apis:
+  - id: bil24-rss
+    title: Bil24 RSS-strøm (nyheter om bil)
+    title_en: Bil24 RSS feed
+    description: >-
+      Bilnyheter og prøvekjøringer. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.bil24.no/rss
+    docs_url: https://www.bil24.no/rss
+    probe_url: https://www.bil24.no/rss
+    keywords: [rss, feed, nyheter, bil24, bil, bilnyheter, motor]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.bil24.no/rss"

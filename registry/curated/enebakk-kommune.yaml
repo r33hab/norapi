@@ -1,30 +1,29 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Enebakk kommune
   orgnr: "964949581"
   sector: kommune
 apis:
-  - id: enebakk-kommune-agol
-    title: Enebakk kommunes kartdata på ArcGIS Online (REST)
-    title_en: Enebakk municipality map data on ArcGIS Online (REST)
+  - id: enebakk-bibliotek-quria-oai
+    title: Enebakk bibliotek (Quria OAI-PMH)
+    title_en: Enebakk bibliotek (Quria OAI-PMH)
     description: >-
-      Enebakk kommunes åpne tjenestekatalog på ArcGIS Online med 50 publiserte tjenester, blant annet skolekrets, ungdomsskolekrets, valgkrets og severdigheter. Hvert lag kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er et arbeidsområde, så lag kommer og går og innholdet varierer i kvalitet.
-    category: kart-og-geodata
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Enebakk bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [XML]
     endpoints:
-      - https://services-eu1.arcgis.com/sTWqtYwVllvOYYIJ/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/sTWqtYwVllvOYYIJ/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/sTWqtYwVllvOYYIJ/arcgis/rest/services?f=json
-    keywords: [enebakk, kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://enebakk.quria.axiell.com/integrations/oai-repository/c931a7ff-28f7-4b4f-b578-ca78395ad797/NO-2022900
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://enebakk.quria.axiell.com/integrations/oai-repository/c931a7ff-28f7-4b4f-b578-ca78395ad797/NO-2022900?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Enebakk, library catalogue]
+    tags: [no-auth, undocumented]
     caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
       - Ingen lisens oppgitt.
-      - Katalogen er et arbeidsområde der lag kommer og går, og noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere, så sjekk laget før du bruker det.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/sTWqtYwVllvOYYIJ/arcgis/rest/services?f=json"
-      # antall objekter i ett lag
-      curl "https://services-eu1.arcgis.com/sTWqtYwVllvOYYIJ/arcgis/rest/services/3028_Skolekrets/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      curl "https://enebakk.quria.axiell.com/integrations/oai-repository/c931a7ff-28f7-4b4f-b578-ca78395ad797/NO-2022900?verb=ListRecords&metadataPrefix=marc21_marcxchange"

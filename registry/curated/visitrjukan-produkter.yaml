@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Visit Rjukan
+  sector: privat
+apis:
+  - id: visitrjukan-produkter
+    title: 'Visit Rjukan: produkter og aktiviteter (WordPress REST)'
+    title_en: 'Visit Rjukan: products and activities (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Visit Rjukan, reisemålet Rjukan. Egen innholdstype for produkter gir aktiviteter
+      og tilbud, og innlegg finnes også som RSS. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk
+      per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://visitrjukan.com/feed/
+      - https://visitrjukan.com/wp-json/wp/v2/products
+    docs_url: https://visitrjukan.com
+    probe_url: https://visitrjukan.com/wp-json/wp/v2/products?per_page=1&_fields=id,date,link,title
+    keywords: [rjukan, reiseliv, aktiviteter, produkter, destinasjon, tourism]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://visitrjukan.com/wp-json/wp/v2/products?per_page=1&_fields=id,date,link,title"

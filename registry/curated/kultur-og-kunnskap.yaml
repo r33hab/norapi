@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Nasjonalbiblioteket
   orgnr: "976029100"
@@ -188,3 +188,4 @@ apis:
       # deretter kall med Bearer-token, kontrakts-id fra avtalen
       curl -H "Authorization: Bearer $TOKEN" \
         "https://api.nb.no/dps-submission/v1/contracts/{contractId}/submissions"
+

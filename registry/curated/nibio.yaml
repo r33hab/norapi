@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: NIBIO - Norsk institutt for bioøkonomi
   orgnr: "988983837"
@@ -28,3 +28,23 @@ apis:
     quick_start: |
       # døgnverdier for temperatur og nedbør, stasjon 10
       curl -g "https://lmt.nibio.no/services/rest/vips/getdata/?weatherStationId=10&elementMeasurementTypes[]=TM&elementMeasurementTypes[]=RR&logInterval=1d&startDate=2026-10-01&startTime=00&endDate=2026-10-05&endTime=23&timeZone=Europe/Oslo"
+
+  - id: nibio-rss
+    title: NIBIO nyheter (RSS)
+    title_en: NIBIO news (RSS)
+    description: >-
+      RSS-strøm med nyheter fra NIBIO om landbruk, jord, skog og matproduksjon. Åpen uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.nibio.no/utils/nibio-rss
+    docs_url: https://www.nibio.no/
+    probe_url: https://www.nibio.no/utils/nibio-rss
+    keywords: [nibio, landbruk, skog, jordbruk, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://www.nibio.no/utils/nibio-rss"

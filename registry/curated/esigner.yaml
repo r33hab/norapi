@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: eSigner
+  sector: privat
+apis:
+  - id: esigner-api
+    title: eSigner API (BankID-signering)
+    title_en: eSigner API (BankID signing)
+    description: >-
+      REST-API og webhooks for signering med BankID: opprett signaturforespørsler, hent signerte dokumenter, saldo
+      og identitetsverifisering. Dokumentasjonen er åpen. Du bruker Bearer-nøkkel (sk_live eller sk_test) med
+      scopes, og uten nøkkel svarer API-et 401.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://esigner.no/api/v1
+    docs_url: https://esigner.no/dokumentasjon
+    probe_url: https://esigner.no/api/v1/balance
+    keywords: [esigner, bankid, signering, signatur, dokumenter, identitet]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Signering og identitetsverifisering behandler personopplysninger; krever databehandleravtale.
+    quick_start: |
+      curl -i "https://esigner.no/api/v1/balance"  # 401 uten Bearer-nøkkel

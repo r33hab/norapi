@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Gamereactor Norge
+  sector: privat
+apis:
+  - id: gamereactor-norge-rss
+    title: Gamereactor Norge RSS-strøm (spillnyheter)
+    title_en: Gamereactor Norge RSS feed
+    description: >-
+      Norsk utgave av Gamereactor med spillnyheter og anmeldelser. Åpen RSS-strøm uten nøkkel eller innlogging,
+      med tittel, ingress, lenke og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den
+      kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.gamereactor.no/feed
+    docs_url: https://www.gamereactor.no/feed
+    probe_url: https://www.gamereactor.no/feed
+    keywords: [rss, feed, nyheter, gamereactor, spill, gaming, anmeldelser]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.gamereactor.no/feed"

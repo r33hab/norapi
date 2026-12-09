@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Dintero
   sector: privat
@@ -25,3 +25,28 @@ apis:
       - Krever avtale og konto hos Dintero; endepunktet svarer 401 uten token.
     quick_start: |
       curl -H "Authorization: Bearer $DINTERO_TOKEN" "https://checkout.dintero.com/v1/sessions/<session-id>"
+
+  - id: dintero-driftsstatus
+    title: 'Dintero: driftsstatus'
+    title_en: 'Dintero: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Dintero i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 16 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: finans
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.dintero.com/api/v2/status.json
+      - https://status.dintero.com/api/v2/summary.json
+      - https://status.dintero.com/api/v2/components.json
+      - https://status.dintero.com/history.rss
+    docs_url: https://status.dintero.com/
+    probe_url: https://status.dintero.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, dintero, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.dintero.com/api/v2/status.json"

@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Lillesand kommune
+  sector: kommune
+apis:
+  - id: lillesand-folkebibliotek-oai
+    title: Lillesand folkebibliotek (OAI-PMH)
+    title_en: Lillesand folkebibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Lillesand folkebibliotek, levert av Cicero Suite. Du høster
+      MARCXML-poster uten nøkkel. Biblioteket er identifisert med bibliotekkoden NO-2092600 i URL-en.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2092600
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2092600?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, cicero, katalog, marcxml, Lillesand, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML, ikke Dublin Core.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2092600?verb=ListRecords&metadataPrefix=marcxml"

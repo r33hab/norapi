@@ -1,55 +1,29 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Fredrikstad kommune
   orgnr: "940039541"
   sector: kommune
 apis:
-  - id: fredrikstad-kommune-kartserver
-    title: Fredrikstad kommunes kartserver (ArcGIS REST)
-    title_en: Fredrikstad municipality map server (ArcGIS REST)
+  - id: fredrikstad-kommune-kartportal-hub
+    title: 'Fredrikstad kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Fredrikstad kommune: map portal data catalogue (DCAT feed)'
     description: >-
-      Hele kartserveren bak Fredrikstads mange enkeltlag i katalogen: plan og regulering, kulturetaten (skulpturer,
-      turforslag, anlegg), Borg havn, renovasjon, bakgrunnskart og lag for nabokommunene Hvaler og Sarpsborg. Hvert lag
-      spørres med /query og svarer i JSON eller GeoJSON. De fleste mappene er åpne uten nøkkel.
+      Kartportalen til Fredrikstad kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (150
+      oppføringer da den ble sjekket). Katalogen omfatter blant annet reguleringsplaner (også Hvaler), midlertidig
+      forbud mot tiltak og planområder. Feeden er anonym og gir tittel, beskrivelse og lenker til kartlag og
+      apper. Innholdet i katalogen er portalens egne sider og kartlag, og endres uten varsel.
     category: kart-og-geodata
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [JSON]
     endpoints:
-      - https://arcgis.fredrikstad.kommune.no/server/rest/services
-    docs_url: https://arcgis.fredrikstad.kommune.no/server/rest/services
-    probe_url: https://arcgis.fredrikstad.kommune.no/server/rest/services?f=json
-    keywords: [fredrikstad, hvaler, sarpsborg, kart, arcgis, reguleringsplan, kommuneplan, skulptur, gis]
-    tags: [no-auth]
+      - https://hub-frstadkomm.opendata.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://hub-frstadkomm.opendata.arcgis.com/
+    probe_url: https://hub-frstadkomm.opendata.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Fredrikstad, Hvaler, reguleringsplan]
+    tags: [no-auth, arcgis, dcat]
     caveats:
-      - Ingen lisens oppgitt.
-      - Enkelte mapper (blant annet helse og velferd, eiendomsskatt) krever innlogging.
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
     quick_start: |
-      curl "https://arcgis.fredrikstad.kommune.no/server/rest/services?f=json"
-      # skulpturer i Fredrikstad som GeoJSON
-      curl "https://arcgis.fredrikstad.kommune.no/server/rest/services/Kulturetaten/Skulptur/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson"
-
-  - id: fredrikstad-kommune-agol
-    title: Fredrikstad kommunes kartdata på ArcGIS Online (REST)
-    title_en: Fredrikstad municipality map data on ArcGIS Online (REST)
-    description: >-
-      Fredrikstad kommunes åpne tjenestekatalog på ArcGIS Online med 59 publiserte tjenester, blant annet kommuneplan, planregister, planer på høring og landbasert industri. Hvert lag kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er et arbeidsområde, så lag kommer og går og innholdet varierer i kvalitet.
-    category: kart-og-geodata
-    access: open
-    auth: none
-    formats: [JSON, GeoJSON]
-    endpoints:
-      - https://services5.arcgis.com/51HVp17hEG9cR3Vo/arcgis/rest/services
-    docs_url: https://services5.arcgis.com/51HVp17hEG9cR3Vo/arcgis/rest/services
-    probe_url: https://services5.arcgis.com/51HVp17hEG9cR3Vo/arcgis/rest/services?f=json
-    keywords: [fredrikstad, kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
-    caveats:
-      - Ingen lisens oppgitt.
-      - Katalogen er et arbeidsområde der lag kommer og går, og noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere, så sjekk laget før du bruker det.
-    quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services5.arcgis.com/51HVp17hEG9cR3Vo/arcgis/rest/services?f=json"
-      # antall objekter i ett lag
-      curl "https://services5.arcgis.com/51HVp17hEG9cR3Vo/arcgis/rest/services/Kommuneplan/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      curl "https://hub-frstadkomm.opendata.arcgis.com/api/feed/dcat-us/1.1.json"

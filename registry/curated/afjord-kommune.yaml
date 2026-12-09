@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Åfjord kommune
   orgnr: "921875533"
@@ -28,3 +28,27 @@ apis:
       curl "https://services-eu1.arcgis.com/4aUM2PARczMenkHi/arcgis/rest/services?f=json"
       # antall objekter i ett lag
       curl "https://services-eu1.arcgis.com/4aUM2PARczMenkHi/arcgis/rest/services/Skolekretser_Fosen/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: afjord-bibliotek-oai
+    title: Åfjord folkebibliotek (OAI-PMH)
+    title_en: Åfjord folkebibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Åfjord folkebibliotek, levert av Cicero Suite. Du høster
+      MARCXML-poster uten nøkkel. Biblioteket er identifisert med bibliotekkoden i URL-en.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2163000
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2163000?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, cicero, katalog, marcxml, Åfjord, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML, ikke Dublin Core.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2163000?verb=ListRecords&metadataPrefix=marcxml"

@@ -1,31 +1,53 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Heim kommune
   sector: kommune
 apis:
-  - id: heim-kommune-agol
-    title: Heim kommunes kartdata på ArcGIS Online (REST)
-    title_en: Heim municipality map data on ArcGIS Online (REST)
+  - id: heim-bibliotek-quria-oai
+    title: Heim bibliotek (Quria OAI-PMH)
+    title_en: Heim bibliotek (Quria OAI-PMH)
     description: >-
-      Heim kommunes åpne tjenestekatalog på ArcGIS Online, med omtrent 225 publiserte kartlag, blant annet kommunegrense, administrative grenser, demografi per grunnkrets, parkeringsområder og arealbruk. Hvert lag
-      kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er kommunens arbeidsområde, så lag
-      kommer og går og innholdet varierer i kvalitet.
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Heim bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://heim.quria.axiell.com/integrations/oai-repository/8ea8a28f-3b70-4986-9813-25f932eaaad6/NO-2157100
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://heim.quria.axiell.com/integrations/oai-repository/8ea8a28f-3b70-4986-9813-25f932eaaad6/NO-2157100?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Heim, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://heim.quria.axiell.com/integrations/oai-repository/8ea8a28f-3b70-4986-9813-25f932eaaad6/NO-2157100?verb=ListRecords&metadataPrefix=marc21_marcxchange"
+
+  - id: heim-kommune-folkehelseoversikten-hub
+    title: 'Heim kommune: folkehelseoversikt med datakatalog (DCAT-feed)'
+    title_en: 'Heim kommune: public health overview data catalogue (DCAT feed)'
+    description: >-
+      Folkehelseoversikten til Heim kommune på ArcGIS Hub, med en katalog i DCAT-US 1.1 JSON (59 oppføringer da
+      den ble sjekket). Katalogen lister sider og kartapper om blant annet barn og unge, drikkevann, støy,
+      inneklima, boligforhold og friluftsliv. Feeden er anonym og gir tittel, beskrivelse og lenker, uten selve
+      statistikkdataene.
     category: kart-og-geodata
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [JSON]
     endpoints:
-      - https://services7.arcgis.com/2oVxaDdYeGUZPwlW/arcgis/rest/services
-    docs_url: https://services7.arcgis.com/2oVxaDdYeGUZPwlW/arcgis/rest/services
-    probe_url: https://services7.arcgis.com/2oVxaDdYeGUZPwlW/arcgis/rest/services?f=json
-    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://folkehelseoversikten-heim.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://folkehelseoversikten-heim.hub.arcgis.com/
+    probe_url: https://folkehelseoversikten-heim.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [folkehelse, folkehelseoversikt, arcgis hub, datakatalog, dcat, kommune, Heim, statistikk]
+    tags: [no-auth, arcgis, dcat]
     caveats:
-      - Ingen lisens oppgitt.
-      - Laglisten er kommunens arbeidskart og endres uten varsel; noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere eller andre persondata, så sjekk laget før du bruker det.
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Innholdet er portalens egne sider og kartapper, og endres uten varsel.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services7.arcgis.com/2oVxaDdYeGUZPwlW/arcgis/rest/services?f=json"
-      # fem objekter fra ett lag, som GeoJSON
-      curl "https://services7.arcgis.com/2oVxaDdYeGUZPwlW/arcgis/rest/services/Kommunegrense_Heim/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&f=geojson"
+      # katalogen i DCAT-US 1.1 JSON
+      curl "https://folkehelseoversikten-heim.hub.arcgis.com/api/feed/dcat-us/1.1.json"

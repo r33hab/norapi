@@ -3,6 +3,26 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com), newest first, grouped by date.
 
+## 2026-12-09
+### Added
+- 478 more curated entries, each verified with a live anonymous call (open ones answered with their own data; restricted ones with a docs page and a path that refuses without credentials), taking the registry past 2 000.
+- Municipal and county: ArcGIS Online catalogues for Ås, Skien, Osen, Tønsberg and Finnmark fylkeskommune, ArcGIS Hub feeds for Bodø, Nordre Follo, Fredrikstad, Kongsberg, Drammen, Arendal, Asker, Sandnes and Elverum, and Trondheim's school districts. Every layer's field list was checked, and catalogues with layers holding personal data were left out.
+- Library catalogues, one entry per library: Bibliofil SRU for 83 municipal libraries, Quria and Cicero OAI-PMH for about 130 more, Tidemann OAI-PMH for special libraries (NVE, PRIO, NUPI, Helsetilsynet and others), Alma SRU for 13 universities and colleges, and Depotbiblioteket, Det flerspråklige bibliotek, Trondheim folkebibliotek and Tibi.
+- Regional organisations: event and programme feeds from Kilden, Ibsenhuset, Olavsfestdagene, Vossajazz, Kongsberg Jazzfestival and other venues and festivals, quays and service notices from Narvik and Drammen havn, Norled service notices and timetables, Visit Lofoten, Visit Alta, Nordnorsk Reiseliv and Visit Rjukan content, and news feeds from ports and sports federations. Also ArcGIS Hub feeds for Vestland, Trøndelag and Innlandet fylkeskommune and Heim kommune.
+- State agencies: Norges Bank, Stortinget, Skatteetaten and DSB feed families (one entry each) and news feeds from 14 more agencies and institutes.
+- Status pages: machine-readable status for 31 services, among them Digdir, Brreg, Skatteetaten, Norsk helsenett, KS Fiks, Kartverket, MET, Entur, Bring, Vipps MobilePay, Tibber, Signicat, Tripletex, Digipost, Kahoot, Visma and Sanity.
+- Research and knowledge: the Norwegian, Nynorsk and Northern Sami Wikimedia wikis (MediaWiki and REST APIs), Heimskringla, NVA and Cristin endpoints, Bibsys OAI-PMH, UiO course data, the UH:IntArk API catalogues and Munchmuseet's image archive.
+- Weather and environment: MET's Oslofjord product, NVE flood and landslide warnings, Norsk Polarinstitutt datasets and plankton data, the Sodir FactPages CSV export.
+- Transport: Voi, Bolt and Ryde GBFS (one entry per operator, cities as endpoints), Hertz Bildeling, Otto, Hyre and Kolumbus bysykkel GBFS, Entur's GBFS index, Oslo and Bergen bysykkel trip history, Ruter journey suggestions, Statens vegvesen OGC services and DCAT catalogues, Kystverket ArcGIS Enterprise, Avinor flight reference data.
+- Private: PostNord, Nets Easy, Visma eAccounting, Bokbasen, Eventor, sokfirma, ReAI, eSigner, Gigahost, HeimCRM, REN, Infotorg, itslearning, Purehelp and Schibsted account; Mastodon and Pixelfed instances, UiB and NORCE GitLab, and the Abakus and NTNUI student APIs.
+- Media: feeds from 57 more outlets, among them DN, Sunnmørsposten, Agderposten, Vårt Land, Morgenbladet, Dag og Tid, Sagat and Ruijan Kaiku, and local papers across the country. Also feeds from NIFU, IFE, Forskerforum and Veterinærinstituttet.
+### Removed
+- 41 map catalogue entries added in earlier rounds. A field-level check of every layer (metadata only) found person-level data in them, such as names with contact details or birth dates, or layers open to anonymous editing. Which catalogues, and why, is deliberately not listed; the owners are being told.
+### Changed
+- CONTRIBUTING: map catalogues are now checked field by field before they go in, with the rules for what keeps a catalogue out.
+- Registry total 1 767 to 2 204.
+- MET's polar satellite and SIGcharts products are now curated and merged with their catalogue entries.
+
 ## 2026-12-07
 ### Added
 - Guide pages for the questions people search with: `guide/apier-uten-nokkel/` (open APIs with no key, grouped by category), `guide/maskinporten/` (with how a business gets access), `guide/api-nokkel/` and `guide/openapi/`, each with an ItemList, linked from the footer of every page and from the API page's auth fact.

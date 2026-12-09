@@ -1,29 +1,28 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Elverum kommune
   sector: kommune
 apis:
-  - id: elverum-kommune-agol
-    title: Elverum kommunes kartdata på ArcGIS Online (REST)
-    title_en: Elverum municipality map data on ArcGIS Online (REST)
+  - id: elverum-kommune-kartportal-hub
+    title: 'Elverum kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Elverum kommune: map portal data catalogue (DCAT feed)'
     description: >-
-      Elverum kommunes åpne tjenestekatalog på ArcGIS Online, med omtrent 120 publiserte kartlag, blant annet barnehager, barneskoler, grunnkretser, befolkning per grunnkrets, kommunedelplaner og reguleringsplaner. Hvert lag
-      kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er kommunens arbeidsområde, så lag
-      kommer og går og innholdet varierer i kvalitet.
+      Kartportalen til Elverum kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (6
+      oppføringer da den ble sjekket). Katalogen er delt etter tema: natur, miljø, klima og landbruk, bygg og
+      eiendom, kommunalteknikk. Feeden er anonym og gir tittel, beskrivelse og lenker til kartlag og apper.
+      Innholdet i katalogen er portalens egne sider og kartlag, og endres uten varsel.
     category: kart-og-geodata
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [JSON]
     endpoints:
-      - https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services?f=json
-    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://ny-hub-elverum-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://ny-hub-elverum-kom.hub.arcgis.com/
+    probe_url: https://ny-hub-elverum-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Elverum]
+    tags: [no-auth, arcgis, dcat]
     caveats:
-      - Ingen lisens oppgitt.
-      - Laglisten er kommunens arbeidskart og endres uten varsel; noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere eller andre persondata, så sjekk laget før du bruker det.
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/Vxg3kcs1YZgWWwP2/arcgis/rest/services?f=json"
+      curl "https://ny-hub-elverum-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json"

@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: NTNUI (Norges teknisk-naturvitenskapelige universitets idrettsforening)
+  sector: privat
+apis:
+  - id: ntnui-api
+    title: NTNUI API (idrettsgrupper)
+    title_en: NTNUI API (sports groups)
+    description: >-
+      REST-API fra NTNU-idrettsforeningen NTNUI, bak medlemssystemet medlem.ntnui.no. Åpne endepunkter som
+      /groups/ gir idrettsgrupper og komiteer med norske og engelske navn uten nøkkel, mens medlemskap,
+      tilbakemelding og alt annet krever innlogging (cookie, basic eller JWT). OpenAPI 3-spesifikasjon ligger på
+      /schema/.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.ntnui.no/groups/
+      - https://api.ntnui.no/schema/
+    spec_url: https://api.ntnui.no/schema/
+    docs_url: https://api.ntnui.no/
+    probe_url: https://api.ntnui.no/groups/
+    keywords: [ntnui, idrett, student, ntnu, grupper, idrettslag, sports, membership]
+    tags: [no-auth, student]
+    caveats:
+      - Bare noen få lesende endepunkter er åpne; resten krever innlogging.
+    quick_start: |
+      curl "https://api.ntnui.no/groups/"

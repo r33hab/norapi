@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Easee
   orgnr: "920292046"
@@ -30,3 +30,28 @@ apis:
         -d '{"userName":"<bruker>","password":"<passord>"}'
       # 2. list laderne dine
       curl "https://api.easee.com/api/chargers" -H "Authorization: Bearer $EASEE_TOKEN"
+
+  - id: easee-driftsstatus
+    title: 'Easee: driftsstatus'
+    title_en: 'Easee: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Easee i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden har 17
+      komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.easee.com/api/v2/status.json
+      - https://status.easee.com/api/v2/summary.json
+      - https://status.easee.com/api/v2/components.json
+      - https://status.easee.com/history.rss
+    docs_url: https://status.easee.com/
+    probe_url: https://status.easee.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, easee, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.easee.com/api/v2/status.json"

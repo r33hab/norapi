@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Visma
   sector: privat
@@ -145,3 +145,73 @@ apis:
         -d '{"client_id":"$ID","client_secret":"$SECRET","scope":"customers:read"}'
       curl -H "Authorization: Bearer $TOKEN" "https://api.severa.visma.com/rest-api/v1.0/customers"
     probe_url: https://api.severa.visma.com/rest-api/openapidocs/v1.0/doc.json
+
+  - id: visma-eaccounting-api
+    title: Visma eAccounting API (regnskap for små bedrifter)
+    title_en: Visma eAccounting API (accounting for small businesses)
+    description: >-
+      REST-API mot Visma eAccounting (tidligere eEkonomi): kunder, fakturaer, bilag, artikler og leverandører.
+      Swagger og dokumentasjon er åpne på Visma Developer, men kallene krever OAuth 2.0-token fra Visma Identity
+      og et kundeforhold. Uten token svarer API-et 401.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://eaccountingapi.vismaonline.com/v2
+    docs_url: https://developer.visma.com/api/eaccounting
+    probe_url: https://eaccountingapi.vismaonline.com/v2/customers
+    keywords: [visma, eaccounting, regnskap, faktura, bilag, kunder, accounting]
+    tags: [oauth2, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever en app registrert hos Visma og samtykke fra kundens selskap.
+    quick_start: |
+      curl -i "https://eaccountingapi.vismaonline.com/v2/customers"  # 401 uten token
+
+  - id: visma-identity-oidc
+    title: Visma Identity (OpenID Connect for eAccounting)
+    title_en: Visma Identity (OpenID Connect for eAccounting)
+    description: >-
+      Innloggingstjenesten som brukes til å hente token for Visma eAccounting-API-et, med åpent OpenID
+      Connect-oppdagelsesdokument. Gir endepunkter for autorisasjon, token, userinfo og JWKS. Klient-id og
+      hemmelighet får du ved å registrere appen hos Visma.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://identity.vismaonline.com
+    docs_url: https://developer.visma.com/api/eaccounting
+    probe_url: https://identity.vismaonline.com/.well-known/openid-configuration
+    keywords: [visma, oidc, openid connect, oauth2, eaccounting]
+    tags: [no-auth, private-provider, oidc]
+    caveats:
+      - Oppdagelsesdokumentet er åpent; token krever registrert klient.
+    quick_start: |
+      curl "https://identity.vismaonline.com/.well-known/openid-configuration"
+
+  - id: visma-driftsstatus
+    title: 'Visma Cloud Services: driftsstatus'
+    title_en: 'Visma Cloud Services: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Visma Cloud Services i Atlassian Statuspage-format: samlet status i
+      status.json, komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten
+      nøkkel. Siden har 447 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.visma.com/api/v2/status.json
+      - https://status.visma.com/api/v2/summary.json
+      - https://status.visma.com/api/v2/components.json
+      - https://status.visma.com/history.rss
+    docs_url: https://status.visma.com/
+    probe_url: https://status.visma.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, visma cloud services, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.visma.com/api/v2/status.json"

@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: sokfirma
+  sector: privat
+apis:
+  - id: sokfirma-api
+    title: sokfirma API (selskapsdata, roller og kunngjøringer)
+    title_en: sokfirma API (company data, roles and announcements)
+    description: >-
+      REST-API for norsk selskapsdata: regnskap, roller, aksjonærer, konsern, kunngjøringer, konkurser,
+      nyregistrerte og anbud. OpenAPI-filen og Swagger er åpne, og /health svarer uten nøkkel, mens alle
+      dataendepunkter krever en Bearer-nøkkel fra et Lite- eller Pro-abonnement. Uten nøkkel svarer de 401.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api.sokfirma.no
+    spec_url: https://api.sokfirma.no/openapi.json
+    docs_url: https://api.sokfirma.no/
+    probe_url: https://api.sokfirma.no/me
+    keywords: [sokfirma, selskap, regnskap, roller, aksjonærer, konkurs, anbud, kunngjøringer]
+    tags: [api-key, private-provider, openapi]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever betalt abonnement for nøkkel.
+    quick_start: |
+      curl -i "https://api.sokfirma.no/me"  # 401 uten Bearer-nøkkel

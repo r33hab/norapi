@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Vossa Jazz
+  sector: privat
+apis:
+  - id: vossajazz-program
+    title: 'Vossa Jazz: program og steder (WordPress REST)'
+    title_en: 'Vossa Jazz festival: programme and venues (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Vossa Jazz, jazzfestivalen på Voss. Egne innholdstyper gir arrangementer og
+      spillesteder. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk per_page og _fields for å
+      avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så
+      feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://vossajazz.no/feed/
+      - https://vossajazz.no/wp-json/wp/v2/maota_event
+      - https://vossajazz.no/wp-json/wp/v2/maota_location
+    docs_url: https://vossajazz.no
+    probe_url: https://vossajazz.no/wp-json/wp/v2/maota_event?per_page=1&_fields=id,date,link,title
+    keywords: [voss, jazz, festival, program, konsert, spillested]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://vossajazz.no/wp-json/wp/v2/maota_event?per_page=1&_fields=id,date,link,title"

@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Kunsthøgskolen i Oslo
+  sector: stat
+apis:
+  - id: khio-bibliotek-alma-sru
+    title: KHiO Biblioteket (Alma SRU)
+    title_en: Oslo National Academy of the Arts Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen KHIO i Alma, som viser katalogen til KHiO Biblioteket med
+      CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten nøkkel. Sonen kan inkludere poster fra
+      nettverket, så treffantall er ikke det samme som institusjonens egen bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_KHIO
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_KHIO?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, Kunsthøgskolen i Oslo]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_KHIO?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

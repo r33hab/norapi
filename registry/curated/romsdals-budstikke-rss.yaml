@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Romsdals Budstikke
+  sector: privat
+apis:
+  - id: romsdals-budstikke-rss
+    title: Romsdals Budstikkes RSS-strøm (nyheter fra Molde)
+    title_en: Romsdals Budstikke RSS feed
+    description: >-
+      Lokalnyheter fra Molde og Romsdal. RSS 2.0 uten innlogging, med tittel, ingress, lenke og publiseringstid
+      per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.rbnett.no/rss
+    docs_url: https://www.rbnett.no/rss
+    probe_url: https://www.rbnett.no/rss
+    keywords: [romsdals budstikke, molde, romsdal, lokalavis, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.rbnett.no/rss"

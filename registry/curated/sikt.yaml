@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Sikt - Kunnskapssektorens tjenesteleverandør
   orgnr: "919477822"
@@ -191,3 +191,114 @@ apis:
       curl -H "Authorization: Bearer $FEIDE_TOKEN" \
         "https://groups-api.dataporten.no/groups/me/groups"
 
+  - id: sikt-nva-customer
+    title: NVA, institusjoner som bruker vitenarkivet
+    title_en: NVA customer institutions
+    description: >-
+      Liste over institusjonene som er tilknyttet Nasjonalt vitenarkiv (NVA): visningsnavn, Cristin-organisasjon,
+      sektor (for eksempel UHI, ABM, institutt) og om institusjonen er NVI- eller RBO-institusjon. Nyttig for å
+      slå opp institusjonsnøkler før søk i publikasjoner. Åpent uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.nva.unit.no/customer
+    docs_url: https://swagger-ui.nva.unit.no/
+    probe_url: https://api.nva.unit.no/customer
+    keywords: [institusjoner, forskning, nva, kunder, institutions]
+    tags: [no-auth, nva]
+    caveats:
+      - Samme API-gateway som resten av NVA; stikkprøve viste at /search/projects og /cristin/institution krever token eller ikke finnes.
+    quick_start: |
+      curl "https://api.nva.unit.no/customer"
+
+  - id: sikt-nva-cristin-keyword
+    title: NVA, Cristin emneord (nøkkelord med nb og en)
+    title_en: NVA Cristin keywords
+    description: >-
+      Søk i emneordene som brukes på forskningsprosjekter og resultater i Cristin/NVA, med tospråklige etiketter
+      (nb og en) og stabile identifikatorer. Søk med query og sidestørrelse med results. Åpent uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.nva.unit.no/cristin/keyword
+    docs_url: https://swagger-ui.nva.unit.no/
+    probe_url: https://api.nva.unit.no/cristin/keyword?query=klima&results=1
+    keywords: [emneord, nøkkelord, cristin, forskning, keywords]
+    tags: [no-auth, nva]
+    caveats:
+      - Spesifikasjonen i Swagger-grensesnittet kan ligge etter faktisk oppførsel.
+    quick_start: |
+      curl "https://api.nva.unit.no/cristin/keyword?query=klima&results=1"
+
+  - id: sikt-bibsys-alma-oai
+    title: Bibsys nettverkssone i Alma (OAI-PMH, bibliografiske poster)
+    title_en: Bibsys Alma network zone (OAI-PMH)
+    description: >-
+      OAI-PMH-endepunkt mot den felles bibliografiske katalogen til norske universitets-, høgskole- og
+      forskningsbibliotek (Alma-nettverkssonen). Brukes til å høste katalogposter i MARC21 og Dublin Core med sett
+      og datostempel. Åpent for Identify og lister; Sikt ber tunge brukere ta kontakt først.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/oai/47BIBSYS_NETWORK/request
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/oai/47BIBSYS_NETWORK/request?verb=Identify
+    keywords: [bibsys, alma, oai-pmh, marc21, bibliotek, katalog, høsting]
+    tags: [no-auth, oai-pmh]
+    caveats:
+      - Endepunktet videresender til bibsys-network.alma.exlibrisgroup.com; følg omdirigeringen i klienten.
+      - Sikt ber om at store høstinger avtales på forhånd.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/oai/47BIBSYS_NETWORK/request?verb=Identify"
+
+  - id: sikt-uh-intark-api-kataloger
+    title: UH:IntArk API-kataloger (universiteter og høyskoler)
+    title_en: UH:IntArk API catalogues (universities and colleges)
+    description: >-
+      Sektorplattformen UH:IntArk, der universiteter og høyskoler publiserer datadelings-API-er (for eksempel fra
+      studie- og personalsystemer) med OpenAPI-dokumentasjon i hver sin Gravitee-katalog. Katalogene finnes for
+      Universitetet i Bergen, Universitetet i Oslo, NTNU, OsloMet, UiT Norges arktiske universitet, Norges miljø-
+      og biovitenskapelige universitet (NMBU), Høgskulen på Vestlandet, Universitetet i Sørøst-Norge,
+      Universitetet i Agder, Norges Handelshøyskole, Nord universitet, Høgskolen i Innlandet, Universitetet i
+      Stavanger, Høgskolen i Molde, Kunsthøgskolen i Oslo, Arkitektur- og designhøgskolen i Oslo, Norges
+      idrettshøgskole, Norges musikkhøgskole, Sikt, på adressen api-<institusjon>.intark.uh-it.no/catalog/.
+      Katalogsidene er åpne, men API-ene krever abonnement og nøkkel fra institusjonen.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://gw-uib.intark.uh-it.no/
+      - https://gw-uio.intark.uh-it.no/
+      - https://gw-ntnu.intark.uh-it.no/
+      - https://gw-oslomet.intark.uh-it.no/
+      - https://gw-uit.intark.uh-it.no/
+      - https://gw-nmbu.intark.uh-it.no/
+      - https://gw-hvl.intark.uh-it.no/
+      - https://gw-usn.intark.uh-it.no/
+      - https://gw-uia.intark.uh-it.no/
+      - https://gw-nhh.intark.uh-it.no/
+      - https://gw-nord.intark.uh-it.no/
+      - https://gw-inn.intark.uh-it.no/
+      - https://gw-uis.intark.uh-it.no/
+      - https://gw-himolde.intark.uh-it.no/
+      - https://gw-khio.intark.uh-it.no/
+      - https://gw-aho.intark.uh-it.no/
+      - https://gw-nih.intark.uh-it.no/
+      - https://gw-nmh.intark.uh-it.no/
+      - https://gw-sikt.intark.uh-it.no/
+    docs_url: https://api-sikt.intark.uh-it.no/catalog/
+    probe_url: https://api-sikt.intark.uh-it.no/catalog/
+    keywords: [intark, gravitee, datadeling, uh-sektoren, api-katalog, openapi, uib, uio, ntnu, oslomet, uit, nmbu, hvl, usn, uia, nhh, nord, inn, uis, himolde, khio, aho, nih, nmh, sikt]
+    tags: [api-key, gravitee, uh-intark]
+    caveats:
+      - Krever abonnement og API-nøkkel via institusjonen; hvilke API-er som finnes og hvem som får tilgang, avgjøres av institusjonen.
+      - Kataloginnholdet er en JavaScript-app og ble ikke lest maskinelt, så API-listen er ikke verifisert her.
+    quick_start: |
+      curl "https://api-sikt.intark.uh-it.no/catalog/"

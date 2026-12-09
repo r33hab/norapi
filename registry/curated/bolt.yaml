@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Bolt
+  sector: privat
+apis:
+  - id: bolt-gbfs
+    title: Bolt GBFS (elsparkesykler)
+    title_en: Bolt GBFS feeds (e-scooters)
+    description: >-
+      Sanntidsdata for Bolt sine elsparkesykler i GBFS-format via Entur: ledige kjøretøy, soner og
+      systeminformasjon, med én strøm per by (Oslo, Fredrikstad, Drammen). Åpent og uten nøkkel, men Enturs
+      gateway struper ved mange kall på kort tid (HTTP 429), og vinterstid kan kjøretøylisten være tom.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/boltoslo/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/boltfredrikstad/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/boltdrammen/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/boltoslo/gbfs
+    keywords: [bolt, elsparkesykkel, oslo, gbfs, mikromobilitet, e-scooter, fredrikstad, drammen]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - 'Bolt har egen lisens for GBFS-feeden: https://bolt.eu/en/legal/security-gbfs-license/?category=micromobility'
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+      - Kjøretøylisten (free_bike_status) kan være tom vinterstid i enkelte byer; system_information svarer uansett.
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/boltoslo/free_bike_status"

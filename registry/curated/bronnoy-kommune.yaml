@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Brønnøy kommune
+  sector: kommune
+apis:
+  - id: bronnoy-bibliotek-quria-oai
+    title: Brønnøy bibliotek Brønnøysund (Quria OAI-PMH)
+    title_en: Brønnøy bibliotek Brønnøysund (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Brønnøy bibliotek Brønnøysund. Du høster
+      MARC21-poster i marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bronnoy.quria.axiell.com/integrations/oai-repository/f267d39d-84a6-4902-ab7c-8c68ffb90d93/NO-2181300
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://bronnoy.quria.axiell.com/integrations/oai-repository/f267d39d-84a6-4902-ab7c-8c68ffb90d93/NO-2181300?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Brønnøy, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bronnoy.quria.axiell.com/integrations/oai-repository/f267d39d-84a6-4902-ab7c-8c68ffb90d93/NO-2181300?verb=ListRecords&metadataPrefix=marc21_marcxchange"

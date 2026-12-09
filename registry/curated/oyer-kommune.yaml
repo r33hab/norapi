@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Øyer kommune
   orgnr: "961381185"
@@ -28,3 +28,27 @@ apis:
       curl "https://services-eu1.arcgis.com/RTSgna5zlREHThzX/arcgis/rest/services?f=json"
       # antall objekter i ett lag
       curl "https://services-eu1.arcgis.com/RTSgna5zlREHThzX/arcgis/rest/services/Kommuneplan/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: oyer-bibliotek-sru
+    title: Øyer folkebibliotek (katalogsøk via SRU)
+    title_en: Øyer folkebibliotek catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (Search/Retrieve via URL, versjon 1.2) mot Bibliofil-katalogen til Øyer folkebibliotek,
+      Øyer. Du søker med CQL, for eksempel dc.title, og får poster som Dublin Core eller MARCXML (NORMARC) i XML,
+      uten nøkkel. Katalogen dekker bare dette bibliotekets bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - http://oyrbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: http://oyrbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, folkebibliotek, katalog, sru, cql, bibliofil, dublin core, normarc, bøker, Øyer, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare http (ikke https) er oppgitt for endepunktet, og svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "http://oyrbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

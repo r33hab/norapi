@@ -1,30 +1,29 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Kongsberg kommune
   orgnr: "942402465"
   sector: kommune
 apis:
-  - id: kongsberg-kommune-agol
-    title: Kongsberg kommunes kartdata på ArcGIS Online (REST)
-    title_en: Kongsberg municipality map data on ArcGIS Online (REST)
+  - id: kongsberg-kommune-kartportal-hub
+    title: 'Kongsberg kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Kongsberg kommune: map portal data catalogue (DCAT feed)'
     description: >-
-      Kongsberg kommunes åpne tjenestekatalog på ArcGIS Online med 186 publiserte tjenester, blant annet badeplasser, barnehager, fredet eiendom og boligreserve. Hvert lag kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er et arbeidsområde, så lag kommer og går og innholdet varierer i kvalitet.
+      Kartportalen til Kongsberg kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (31
+      oppføringer da den ble sjekket). Katalogen omfatter blant annet temaplan bevaring, kulturminner og
+      bygningspunkter. Feeden er anonym og gir tittel, beskrivelse og lenker til kartlag og apper. Innholdet i
+      katalogen er portalens egne sider og kartlag, og endres uten varsel.
     category: kart-og-geodata
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [JSON]
     endpoints:
-      - https://services-eu1.arcgis.com/GTQv7BSJVIHXMx2p/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/GTQv7BSJVIHXMx2p/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/GTQv7BSJVIHXMx2p/arcgis/rest/services?f=json
-    keywords: [kongsberg, kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://kartportal-kongsbergkommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://kartportal-kongsbergkommune.hub.arcgis.com/
+    probe_url: https://kartportal-kongsbergkommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Kongsberg, kulturminne]
+    tags: [no-auth, arcgis, dcat]
     caveats:
-      - Ingen lisens oppgitt.
-      - Katalogen er et arbeidsområde der lag kommer og går, og noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere, så sjekk laget før du bruker det.
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/GTQv7BSJVIHXMx2p/arcgis/rest/services?f=json"
-      # antall objekter i ett lag
-      curl "https://services-eu1.arcgis.com/GTQv7BSJVIHXMx2p/arcgis/rest/services/frilufthcparkering/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      curl "https://kartportal-kongsbergkommune.hub.arcgis.com/api/feed/dcat-us/1.1.json"

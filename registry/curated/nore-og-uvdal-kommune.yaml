@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Nore og Uvdal kommune
+  sector: kommune
+apis:
+  - id: nore-og-uvdal-bibliotek-oai
+    title: Nore og Uvdal bibliotek (OAI-PMH)
+    title_en: Nore og Uvdal bibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot bibliotekkatalogen hos Nore og Uvdal bibliotek, levert av Tidemann
+      (bibliotekservice.no). Du høster poster uten nøkkel. Merk at metadataPrefix oai_dc og marcxchange gir samme
+      MARC21-XML i svaret, og at ListRecords bør ha from-parameter.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://asp.bibliotekservice.no/nuf/oai.aspx
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://asp.bibliotekservice.no/nuf/oai.aspx?verb=Identify
+    keywords: [bibliotek, katalog, oai-pmh, høsting, tidemann, marc21, library catalogue, Nore og Uvdal bibliotek]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARC21 i marcxchange-XML også for oai_dc.
+      - ListRecords uten from-parameter kan gå i tidsavbrudd.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://asp.bibliotekservice.no/nuf/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2026-01-01"

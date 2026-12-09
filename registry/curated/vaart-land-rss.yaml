@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Vårt Land
+  sector: privat
+apis:
+  - id: vaart-land-rss
+    title: Vårt Lands RSS-strøm (kirke, tro og samfunn)
+    title_en: Vårt Land RSS feed
+    description: >-
+      Nyheter om kirke, tro, samfunn og politikk fra Vårt Land. RSS 2.0 uten innlogging, med tittel, ingress,
+      lenke og publiseringstid per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking
+      krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.vl.no/?lab_viewport=rss
+    docs_url: https://www.vl.no/?lab_viewport=rss
+    probe_url: https://www.vl.no/?lab_viewport=rss
+    keywords: [vårt land, kirke, tro, livssyn, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.vl.no/?lab_viewport=rss"

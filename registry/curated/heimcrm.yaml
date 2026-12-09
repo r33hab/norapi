@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: HeimCRM
+  sector: privat
+apis:
+  - id: heimcrm-api
+    title: HeimCRM API (kundeoppfølging)
+    title_en: HeimCRM API (CRM)
+    description: >-
+      REST-API mot det norske CRM-systemet HeimCRM, med interaktiv dokumentasjon som er åpen. Du bruker en
+      API-nøkkel som Bearer-token for å lese og skrive kontakter og salgsdata. Uten nøkkel svarer API-et 401 med
+      feilmeldingen Authentication required.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://app.heimcrm.no/api/v1
+    docs_url: https://app.heimcrm.no/docs
+    probe_url: https://app.heimcrm.no/api/v1/contacts
+    keywords: [heimcrm, crm, kunder, salg, kontakter]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever HeimCRM-konto for nøkkel.
+    quick_start: |
+      curl -i "https://app.heimcrm.no/api/v1/contacts"  # 401 uten Bearer-nøkkel

@@ -1,0 +1,24 @@
+updated: 2026-12-09
+provider:
+  name: Forskerforum
+  sector: privat
+apis:
+  - id: forskerforum-rss
+    title: Forskerforum RSS-strøm
+    title_en: Forskerforum RSS feed
+    description: >-
+      RSS-strøm med artikler fra Forskerforum, nettavis om forskning og høyere utdanning. Åpen uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.forskerforum.no/feed/
+    docs_url: https://www.forskerforum.no/
+    probe_url: https://www.forskerforum.no/feed/
+    keywords: [forskerforum, forskning, høyere utdanning, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://www.forskerforum.no/feed/"

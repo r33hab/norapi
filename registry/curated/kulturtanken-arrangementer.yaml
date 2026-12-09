@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Kulturtanken
+  sector: stat
+apis:
+  - id: kulturtanken-arrangementer
+    title: 'Kulturtanken (Rikskonsertene): arrangementer og ressurser (WordPress REST)'
+    title_en: 'Kulturtanken: events and resources (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Kulturtanken, statlig formidler av kunst og kultur til skolen (tidligere
+      Rikskonsertene). Egne innholdstyper gir arrangementer, undervisningsressurser og prosjekter. Svarer anonymt
+      uten nøkkel som WordPress REST-API (JSON, bruk per_page og _fields for å avgrense). Strømmene er nettstedets
+      egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://www.kulturtanken.no/wp-json/wp/v2/event
+      - https://www.kulturtanken.no/wp-json/wp/v2/resource
+      - https://www.kulturtanken.no/wp-json/wp/v2/project
+    docs_url: https://www.kulturtanken.no
+    probe_url: https://www.kulturtanken.no/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title
+    keywords: [kulturtanken, rikskonsertene, skole, kultur, den kulturelle skolesekken, ressurser]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://www.kulturtanken.no/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title"

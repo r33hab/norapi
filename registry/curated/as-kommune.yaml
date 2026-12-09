@@ -1,0 +1,54 @@
+updated: 2026-12-09
+provider:
+  name: Ås kommune
+  sector: kommune
+apis:
+  - id: as-kommune-agol
+    title: Ås kommunes kartdata på ArcGIS Online (REST)
+    title_en: Ås kommune map data on ArcGIS Online (REST)
+    description: >-
+      Ås kommunes åpne tjenestekatalog på ArcGIS Online, med omtrent 150 kartlag, blant annet roder, skolekretser,
+      flomaktsomhet, grønn infrastruktur og AR5. Katalogen er kommunens åpne ArcGIS Online-tjeneste og kan spørres
+      uten nøkkel med /query, som gir JSON. Lagene er arbeidskart som endres uten varsel, og enkelte lag kan kreve
+      token.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://services-eu1.arcgis.com/Zar9OSgaBB0b1EGW/ArcGIS/rest/services
+    docs_url: https://services-eu1.arcgis.com/Zar9OSgaBB0b1EGW/ArcGIS/rest/services
+    probe_url: https://services-eu1.arcgis.com/Zar9OSgaBB0b1EGW/ArcGIS/rest/services?f=json
+    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service, Ås, roder, flom]
+    tags: [no-auth, arcgis]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Laglisten er kommunens arbeidskart og endres uten varsel.
+    quick_start: |
+      curl "https://services-eu1.arcgis.com/Zar9OSgaBB0b1EGW/ArcGIS/rest/services?f=json"
+      # roder (antall objekter)
+      curl "https://services-eu1.arcgis.com/Zar9OSgaBB0b1EGW/ArcGIS/rest/services/3021_Roder/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: as-bibliotek-quria-oai
+    title: Ås bibliotek (Quria OAI-PMH)
+    title_en: Ås bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Ås bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://as.quria.axiell.com/integrations/oai-repository/55c3f737-879a-4f21-8596-9e550811e42a/NO-2021400
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://as.quria.axiell.com/integrations/oai-repository/55c3f737-879a-4f21-8596-9e550811e42a/NO-2021400?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Ås, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://as.quria.axiell.com/integrations/oai-repository/55c3f737-879a-4f21-8596-9e550811e42a/NO-2021400?verb=ListRecords&metadataPrefix=marc21_marcxchange"

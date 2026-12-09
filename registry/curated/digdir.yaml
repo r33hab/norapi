@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Digitaliseringsdirektoratet
   orgnr: "991825827"
@@ -172,3 +172,30 @@ apis:
     quick_start: |
       curl "https://ansattporten.no/.well-known/openid-configuration"
       # deretter autorisasjonskode-flyt med PAR og PKCE mot endepunktene i discovery-dokumentet
+
+  - id: digdir-driftsstatus
+    title: 'Digitaliseringsdirektoratet (ID-porten, Maskinporten m.fl.): driftsstatus'
+    title_en: 'Digitaliseringsdirektoratet (ID-porten, Maskinporten m.fl.): service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Digitaliseringsdirektoratet (ID-porten, Maskinporten m.fl.) sine tjenester i
+      Atlassian Statuspage-format: samlet status, komponenter med status og pågående hendelser (summary.json),
+      pluss RSS og Atom for hendelseshistorikk. Åpent uten nøkkel. Nyttig for å varsle brukere eller pause
+      integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.digdir.no/api/v2/status.json
+      - https://status.digdir.no/api/v2/summary.json
+      - https://status.digdir.no/history.rss
+      - https://status.digdir.no/feed.atom
+    docs_url: https://status.digdir.no/
+    probe_url: https://status.digdir.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.digdir.no/api/v2/status.json"

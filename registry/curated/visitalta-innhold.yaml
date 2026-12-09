@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Visit Alta
+  sector: privat
+apis:
+  - id: visitalta-innhold
+    title: 'Visit Alta: leverandører, artikler og innlegg (WordPress REST)'
+    title_en: 'Visit Alta: suppliers, articles and posts (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Visit Alta, destinasjonsselskapet i Alta. Egne innholdstyper gir
+      reiselivsleverandører, artikler og innlegg. Svarer anonymt uten nøkkel som WordPress REST-API (JSON, bruk
+      per_page og _fields for å avgrense). Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller
+      garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://visitalta.no/wp-json/wp/v2/supplier
+      - https://visitalta.no/wp-json/wp/v2/article
+    docs_url: https://visitalta.no
+    probe_url: https://visitalta.no/wp-json/wp/v2/supplier?per_page=1&_fields=id,date,link,title
+    keywords: [alta, reiseliv, leverandører, nordlys, destinasjon, tourism, finnmark]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://visitalta.no/wp-json/wp/v2/supplier?per_page=1&_fields=id,date,link,title"

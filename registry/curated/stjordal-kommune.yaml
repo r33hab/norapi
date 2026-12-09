@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Stjørdal kommune
   orgnr: "939958851"
@@ -28,3 +28,26 @@ apis:
       curl "https://services-eu1.arcgis.com/WoQ61W4Nf8FizgpG/arcgis/rest/services?f=json"
       # antall objekter i ett lag
       curl "https://services-eu1.arcgis.com/WoQ61W4Nf8FizgpG/arcgis/rest/services/Skolekretser/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: stjordal-bibliotek-quria-oai
+    title: Stjørdal bibliotek (Quria OAI-PMH)
+    title_en: Stjørdal bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Stjørdal bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://stjordal.quria.axiell.com/integrations/oai-repository/47e26ea2-4a5a-4164-855f-d7ab731f9263/NO-2171400
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://stjordal.quria.axiell.com/integrations/oai-repository/47e26ea2-4a5a-4164-855f-d7ab731f9263/NO-2171400?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Stjørdal, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://stjordal.quria.axiell.com/integrations/oai-repository/47e26ea2-4a5a-4164-855f-d7ab731f9263/NO-2171400?verb=ListRecords&metadataPrefix=marc21_marcxchange"

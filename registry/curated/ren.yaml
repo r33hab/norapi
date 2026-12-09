@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: REN (Rådgivende Energiutvalg)
+  sector: privat
+apis:
+  - id: ren-webservice-api
+    title: REN API (nettbransjens sjekklister, kunder og prosjekter)
+    title_en: REN Webservice API (grid industry checklists, customers and projects)
+    description: >-
+      REST/JSON-API-er fra REN for strømnettbransjen: sjekklister, kunder, prosjekter og beregning, hver med egen
+      versjon og header api-version. Dokumentasjonen og en API-nettleser er åpne. Autentisering er OAuth 2.0 med
+      klient-id og hemmelighet utstedt av REN, og token hentes fra et åpent Keycloak-domene.
+    category: natur-og-miljo
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://www.ren.no/auth/realms/www.ren.no
+    docs_url: https://apidoc.ren.no/
+    probe_url: https://www.ren.no/auth/realms/www.ren.no/.well-known/openid-configuration
+    keywords: [ren, strømnett, nettselskap, sjekkliste, prosjekt, oauth2, energi]
+    tags: [oauth2, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever klient utstedt av REN. Kall kan ikke gjøres direkte fra nettleser.
+    quick_start: |
+      curl "https://www.ren.no/auth/realms/www.ren.no/.well-known/openid-configuration"

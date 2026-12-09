@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Direktoratet for forvaltning og økonomistyring (DFØ)
   orgnr: "986252932"
@@ -42,3 +42,29 @@ apis:
       - Noen fil-lenker er døde (Doffin-filen for 2022 svarer 404).
     quick_start: |
       curl "https://api.data.dfo.no/terms"
+
+  - id: dfo-driftsstatus
+    title: 'DFØ: driftsstatus'
+    title_en: 'DFØ: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for DFØ sine tjenester i Atlassian Statuspage-format: samlet status, komponenter
+      med status og pågående hendelser (summary.json), pluss RSS og Atom for hendelseshistorikk. Åpent uten
+      nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.dfo.no/api/v2/status.json
+      - https://status.dfo.no/api/v2/summary.json
+      - https://status.dfo.no/history.rss
+      - https://status.dfo.no/feed.atom
+    docs_url: https://status.dfo.no/
+    probe_url: https://status.dfo.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.dfo.no/api/v2/status.json"

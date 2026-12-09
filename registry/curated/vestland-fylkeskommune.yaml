@@ -1,4 +1,4 @@
-updated: 2026-11-10
+updated: 2026-12-09
 provider:
   name: Vestland fylkeskommune
   orgnr: "821311632"
@@ -28,3 +28,28 @@ apis:
       curl "https://kart.vlfk.no/arcgis/rest/services?f=json"
       # kulturminneskilt som GeoJSON
       curl "https://kart.vlfk.no/arcgis/rest/services/Kulturminnedata/Kulturminneskilt/MapServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&f=geojson"
+
+  - id: vestland-fylkeskommune-kartportal-hub
+    title: 'Vestland fylkeskommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Vestland fylkeskommune: map portal data catalogue (DCAT feed)'
+    description: >-
+      Kartportalen til Vestland fylkeskommune på ArcGIS Hub, med en maskinlesbar katalog i DCAT-US 1.1 JSON (34
+      oppføringer da den ble sjekket). Katalogen lister portalens egne kartapper og fortellinger, blant annet
+      regional plan for klima, folkehelseoversikt og kunnskapsgrunnlag for ferjekaier og senterstruktur. Feeden er
+      anonym og gir tittel, beskrivelse og lenker; den inneholder ikke selve kartlagene.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://kartportal-vestlandfylke.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://kartportal-vestlandfylke.hub.arcgis.com/
+    probe_url: https://kartportal-vestlandfylke.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kartportal, arcgis hub, datakatalog, dcat, kart, Vestland, folkehelse, klima, fylkeskommune]
+    tags: [no-auth, arcgis, dcat]
+    caveats:
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Innholdet er portalens egne sider og kartapper, og endres uten varsel.
+    quick_start: |
+      # katalogen i DCAT-US 1.1 JSON
+      curl "https://kartportal-vestlandfylke.hub.arcgis.com/api/feed/dcat-us/1.1.json"

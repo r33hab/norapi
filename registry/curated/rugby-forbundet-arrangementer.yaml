@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Norges Rugbyforbund
+  sector: privat
+apis:
+  - id: rugby-forbundet-arrangementer
+    title: 'Norges Rugbyforbund: arrangementer og nyheter (WordPress REST)'
+    title_en: 'Norwegian Rugby Union: events and news (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Norges Rugbyforbund, særforbundet for rugby. Arrangementer ligger i innholdstypen
+      mec-events, og nyheter som RSS og JSON. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk
+      per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://rugby.no/feed/
+      - https://rugby.no/wp-json/wp/v2/mec-events
+      - https://rugby.no/wp-json/wp/v2/posts
+    docs_url: https://rugby.no
+    probe_url: https://rugby.no/wp-json/wp/v2/mec-events?per_page=1&_fields=id,date,link,title
+    keywords: [rugby, idrett, forbund, arrangementer, sport]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://rugby.no/wp-json/wp/v2/mec-events?per_page=1&_fields=id,date,link,title"

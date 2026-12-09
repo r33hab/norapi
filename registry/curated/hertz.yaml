@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Hertz Bildeling
+  sector: privat
+apis:
+  - id: hertz-bildeling-gbfs
+    title: Hertz Bildeling (GBFS)
+    title_en: Hertz car sharing (GBFS)
+    description: >-
+      Stasjoner og antall ledige biler hos Hertz Bildeling (delebil) etter GBFS 2.3, med stasjonsinformasjon,
+      stasjonsstatus og kjøretøytyper. Feeden har ikke frittflytende biler, så free_bike_status finnes ikke. Åpent
+      uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/hertzbildeling/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/hertzbildeling/gbfs
+    keywords: [hertz, bildeling, delebil, bilpool, gbfs, car sharing]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - 'Ingen free_bike_status-feed: bruk station_information og station_status.'
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/hertzbildeling/station_status"

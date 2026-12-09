@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Vivaldi Technologies
+  sector: privat
+apis:
+  - id: vivaldi-social-mastodon-api
+    title: Vivaldi Social (Mastodon)
+    title_en: Vivaldi Social Mastodon instance API
+    description: >-
+      Mastodon-instansen til nettleserprodusenten Vivaldi, som har hovedkontor i Norge, men driver instansen fra
+      Island. Åpent Mastodon-API uten nøkkel for instansinfo, offentlige tidslinjer og søk, og OAuth2 for å poste
+      eller lese privat. Instansen har flere titusen kontoer og er et av de største Mastodon-endepunktene med
+      norsk tilknytning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://social.vivaldi.net/api/v1/instance
+      - https://social.vivaldi.net/api/v2/instance
+      - https://social.vivaldi.net/api/v1/timelines/public?local=true
+    docs_url: https://docs.joinmastodon.org/api/
+    probe_url: https://social.vivaldi.net/api/v1/instance
+    keywords: [mastodon, fediverse, vivaldi, sosiale medier, timeline, instans, activitypub]
+    tags: [no-auth, private-provider, fediverse]
+    caveats:
+      - Instansen kan stenge eller begrense anonyme kall uten forvarsel. Les offentlige tidslinjer med måte, siden de inneholder andres innlegg.
+      - Instansen drives fra Island, så vurder om den teller som norsk drift for dine formål.
+    quick_start: |
+      curl "https://social.vivaldi.net/api/v1/instance"

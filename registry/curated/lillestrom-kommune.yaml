@@ -1,29 +1,28 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Lillestrøm kommune
   sector: kommune
 apis:
-  - id: lillestrom-kommune-agol
-    title: Lillestrøm kommunes kartdata på ArcGIS Online (REST)
-    title_en: Lillestrøm municipality map data on ArcGIS Online (REST)
+  - id: lillestrom-bibliotek-quria-oai
+    title: Lillestrøm bibliotek (Quria OAI-PMH)
+    title_en: Lillestrøm bibliotek (Quria OAI-PMH)
     description: >-
-      Lillestrøm kommunes åpne tjenestekatalog på ArcGIS Online, med omtrent 413 publiserte kartlag, blant annet kommunegrenser, soneinndeling, kommuneplanforslag, arealinnspill, stedsanalyse og byggeforbud ved avløpskapasitet. Hvert lag
-      kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er kommunens arbeidsområde, så lag
-      kommer og går og innholdet varierer i kvalitet.
-    category: kart-og-geodata
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Lillestrøm bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [XML]
     endpoints:
-      - https://services-eu1.arcgis.com/ji6KVxnfkBVz87Ln/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/ji6KVxnfkBVz87Ln/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/ji6KVxnfkBVz87Ln/arcgis/rest/services?f=json
-    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://lillestrom.quria.axiell.com/integrations/oai-repository/70a2ef58-bc26-4f51-8639-69c0a7c41a60/NO-2022600
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://lillestrom.quria.axiell.com/integrations/oai-repository/70a2ef58-bc26-4f51-8639-69c0a7c41a60/NO-2022600?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Lillestrøm, library catalogue]
+    tags: [no-auth, undocumented]
     caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
       - Ingen lisens oppgitt.
-      - Laglisten er kommunens arbeidskart og endres uten varsel; noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere eller andre persondata, så sjekk laget før du bruker det.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/ji6KVxnfkBVz87Ln/arcgis/rest/services?f=json"
+      curl "https://lillestrom.quria.axiell.com/integrations/oai-repository/70a2ef58-bc26-4f51-8639-69c0a7c41a60/NO-2022600?verb=ListRecords&metadataPrefix=marc21_marcxchange"

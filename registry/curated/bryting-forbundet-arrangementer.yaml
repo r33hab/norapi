@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Norges Bryteforbund
+  sector: privat
+apis:
+  - id: bryting-forbundet-arrangementer
+    title: 'Norges Bryteforbund: arrangementer og nyheter (Events Calendar API og RSS)'
+    title_en: 'Norwegian Wrestling Federation: events and news (Events Calendar API and RSS)'
+    description: >-
+      Åpne innholdsstrømmer fra Norges Bryteforbund, særforbundet for bryting. Arrangementskalenderen har et
+      JSON-API (The Events Calendar), og nyheter finnes som RSS. Svarer anonymt uten nøkkel som RSS. Strømmene er
+      nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://bryting.no/feed/
+      - https://bryting.no/wp-json/tribe/events/v1/events
+    docs_url: https://bryting.no
+    probe_url: https://bryting.no/wp-json/tribe/events/v1/events?per_page=1
+    keywords: [bryting, idrett, forbund, kalender, arrangementer, wrestling, sport]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://bryting.no/wp-json/tribe/events/v1/events?per_page=1"

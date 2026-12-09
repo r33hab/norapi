@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Heimskringla.no
+  sector: privat
+apis:
+  - id: heimskringla-api
+    title: Heimskringla.no, norrøne tekster (MediaWiki API)
+    title_en: Heimskringla.no Old Norse texts (MediaWiki API)
+    description: >-
+      MediaWiki Action API for heimskringla.no, en wiki med sagaer, kongesagaer og andre norrøne tekster med
+      oversettelser. Søk og sidetekst som JSON uten nøkkel. Svarer anonymt, men vilkår og lisens er ikke oppgitt i
+      API-et.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://heimskringla.no/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://heimskringla.no/api.php?action=query&meta=siteinfo&format=json
+    keywords: [saga, norrønt, kongesagaer, heimskringla, mediawiki, old norse]
+    tags: [no-auth, mediawiki, private-provider]
+    caveats:
+      - Ingen lisens eller vilkår oppgitt i API-et; sjekk lisensen per tekst før gjenbruk.
+    quick_start: |
+      curl "https://heimskringla.no/api.php?action=query&list=search&srsearch=olav&srlimit=1&format=json"

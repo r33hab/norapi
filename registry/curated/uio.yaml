@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Universitetet i Oslo
   orgnr: "971035854"
@@ -74,3 +74,51 @@ apis:
     quick_start: |
       curl "https://journals.uio.no/index/oai?verb=Identify"
       curl "https://journals.uio.no/index/oai?verb=ListSets"
+
+  - id: uio-apne-data-studier
+    title: UiOs åpne data, studieinformasjon (emner og programmer)
+    title_en: University of Oslo open data, study information
+    description: >-
+      Studieinformasjon fra UiO som JSON: liste over alle emner, grunndata for enkeltemner og semesteremner,
+      timeplanaktiviteter, eksamensinformasjon og studieprogrammer, på bokmål, nynorsk eller engelsk. Åpent uten
+      nøkkel og lisensiert under NLOD. Den tilhørende pensumtjenesten (/syllabus/v1) svarte ikke i testen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://data.uio.no/studies/v1/
+    docs_url: https://data.uio.no/studies/v1/
+    probe_url: https://data.uio.no/studies/v1/courses
+    license: NLOD 2.0
+    keywords: [emner, studier, studieprogram, emnekode, uio, courses, study programmes]
+    tags: [no-auth]
+    caveats:
+      - Pensumtjenesten (/syllabus/v1, Leganto) ga tidsavbrudd da den ble prøvd.
+    quick_start: |
+      curl "https://data.uio.no/studies/v1/course/IN1000"
+
+  - id: uio-ub-alma-sru
+    title: Universitetsbiblioteket i Oslo (Alma SRU)
+    title_en: University of Oslo Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen UBO i Alma, som viser katalogen til
+      Universitetsbiblioteket i Oslo med CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten
+      nøkkel. Sonen kan inkludere poster fra nettverket, så treffantall er ikke det samme som institusjonens egen
+      bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBO
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBO?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, Universitetet i Oslo]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBO?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

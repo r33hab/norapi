@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Tek.no
+  sector: privat
+apis:
+  - id: tek-no-rss
+    title: Tek.nos RSS-strøm (teknologi og forbruker)
+    title_en: Tek.no RSS feed
+    description: >-
+      Nyheter og tester fra Tek.no om mobil, data, bil og forbrukerteknologi. RSS 2.0 uten innlogging, med tittel,
+      ingress, lenke og publiseringstid per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og
+      lenking krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.tek.no/api/rss/rss2/medium/collections
+    docs_url: https://www.tek.no/api/rss/rss2/medium/collections
+    probe_url: https://www.tek.no/api/rss/rss2/medium/collections
+    keywords: [tek.no, teknologi, gadgets, test, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.tek.no/api/rss/rss2/medium/collections"

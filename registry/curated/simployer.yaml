@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Simployer
+  sector: privat
+apis:
+  - id: simployer-driftsstatus
+    title: 'Simployer: driftsstatus'
+    title_en: 'Simployer: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Simployer i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 57 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.simployer.com/api/v2/status.json
+      - https://status.simployer.com/api/v2/summary.json
+      - https://status.simployer.com/api/v2/components.json
+      - https://status.simployer.com/history.rss
+    docs_url: https://status.simployer.com/
+    probe_url: https://status.simployer.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, simployer, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.simployer.com/api/v2/status.json"

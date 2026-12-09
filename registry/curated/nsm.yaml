@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-09
 provider:
   name: Nasjonal sikkerhetsmyndighet (NSM)
   orgnr: "985165262"
@@ -26,3 +26,4 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://nsm.no/rss/sarbarhetsvarsler-fra-nsm/"
+

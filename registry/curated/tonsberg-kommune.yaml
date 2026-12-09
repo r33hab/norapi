@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Tønsberg kommune
+  sector: kommune
+apis:
+  - id: tonsberg-kommune-agol
+    title: Tønsberg kommunes kartdata på ArcGIS Online (REST)
+    title_en: Tønsberg kommune map data on ArcGIS Online (REST)
+    description: >-
+      Tønsberg kommunes tjenestekatalog på ArcGIS Online. Katalogen er liten og inneholder vinterdrift
+      (publikumsversjon), altså brøyting og strøing. Katalogen er kommunens åpne ArcGIS Online-tjeneste og kan
+      spørres uten nøkkel med /query, som gir JSON. Lagene er arbeidskart som endres uten varsel, og enkelte lag
+      kan kreve token.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://services-eu1.arcgis.com/hYGX485uuvYWxgxy/ArcGIS/rest/services
+    docs_url: https://services-eu1.arcgis.com/hYGX485uuvYWxgxy/ArcGIS/rest/services
+    probe_url: https://services-eu1.arcgis.com/hYGX485uuvYWxgxy/ArcGIS/rest/services?f=json
+    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service, Tønsberg, vinterdrift, brøyting]
+    tags: [no-auth, arcgis]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Laglisten er kommunens arbeidskart og endres uten varsel.
+    quick_start: |
+      curl "https://services-eu1.arcgis.com/hYGX485uuvYWxgxy/ArcGIS/rest/services?f=json"

@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Sunnmørsposten
+  sector: privat
+apis:
+  - id: sunnmorsposten-rss
+    title: Sunnmørsposten RSS-strøm (nyheter fra Sunnmøre)
+    title_en: Sunnmørsposten RSS feed
+    description: >-
+      Nyheter fra Ålesund og Sunnmøre. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.smp.no/rss
+    docs_url: https://www.smp.no/rss
+    probe_url: https://www.smp.no/rss
+    keywords: [rss, feed, nyheter, sunnmørsposten, ålesund, sunnmøre, møre, og, romsdal]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+      - Mange saker kan være bak betalingsmur; strømmen har tittel, ingress og lenke.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.smp.no/rss"

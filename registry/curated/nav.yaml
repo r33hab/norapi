@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Nav
   orgnr: "889640782"
@@ -839,3 +839,25 @@ apis:
       dokumenterte stillingsfeedet, som har egne vilkår. Annonsetekster kan inneholde kontaktpersoner.
     quick_start: |
       curl "https://arbeidsplassen.nav.no/stillinger/api/search?q=sykepleier&size=5"
+
+  - id: nav-nyheter-rss
+    title: 'Nav: nyheter (RSS)'
+    title_en: 'Nav: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter fra nav.no fra Nav. Hentes med en vanlig GET uten nøkkel og kan leses av enhver
+      feedleser eller parser.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.nav.no/rss
+    docs_url: https://www.nav.no/
+    probe_url: https://www.nav.no/rss
+    keywords: [nav, arbeid, velferd, nyheter, rss, welfare]
+    tags: [no-auth, rss, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Kun overskrifter og ingress.
+    quick_start: |
+      curl -s "https://www.nav.no/rss"

@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Norges Bordtennisforbund
+  sector: privat
+apis:
+  - id: bordtennis-forbundet-nyheter
+    title: 'Norges Bordtennisforbund: nyheter (RSS)'
+    title_en: 'Norwegian Table Tennis Association: news (RSS)'
+    description: >-
+      Åpne innholdsstrømmer fra Norges Bordtennisforbund, særforbundet for bordtennis. Nyheter som RSS. Svarer
+      anonymt uten nøkkel som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller garanti,
+      så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://bordtennis.no/feed/
+    docs_url: https://bordtennis.no
+    probe_url: https://bordtennis.no/feed/
+    keywords: [bordtennis, table tennis, idrett, forbund, sport, rss]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://bordtennis.no/feed/"

@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Ballade
+  sector: privat
+apis:
+  - id: ballade-rss
+    title: Ballade RSS-strøm (klassisk musikk og kultur)
+    title_en: Ballade RSS feed
+    description: >-
+      Nettavis om klassisk musikk og kulturnyheter. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel,
+      ingress, lenke og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres
+      uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.ballade.no/rss
+    docs_url: https://www.ballade.no/rss
+    probe_url: https://www.ballade.no/rss
+    keywords: [rss, feed, nyheter, ballade, klassisk, musikk, kultur]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.ballade.no/rss"

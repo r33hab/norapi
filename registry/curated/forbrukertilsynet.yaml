@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Forbrukertilsynet
   orgnr: "974761335"
@@ -27,3 +27,25 @@ apis:
     quick_start: |
       # siste nyheter
       curl "https://www.forbrukertilsynet.no/wp-json/wp/v2/posts?per_page=5&_fields=id,date,link,title"
+
+  - id: forbrukertilsynet-nyheter-rss
+    title: 'Forbrukertilsynet: nyheter (RSS)'
+    title_en: 'Forbrukertilsynet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter og vedtak om markedsføring og forbrukervilkår fra Forbrukertilsynet. Hentes med en
+      vanlig GET uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.forbrukertilsynet.no/feed
+    docs_url: https://www.forbrukertilsynet.no/
+    probe_url: https://www.forbrukertilsynet.no/feed
+    keywords: [forbrukertilsynet, forbruker, markedsføring, vedtak, rss, consumer authority]
+    tags: [no-auth, rss]
+    caveats:
+      - Svaret er gzip-komprimert selv uten Accept-Encoding, så bruk curl --compressed.
+      - Kun overskrifter og ingress.
+    quick_start: |
+      curl -s --compressed "https://www.forbrukertilsynet.no/feed"

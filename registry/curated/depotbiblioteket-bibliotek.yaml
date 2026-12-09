@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Nasjonalbiblioteket
+  sector: stat
+apis:
+  - id: depotbiblioteket-sru
+    title: Depotbiblioteket (katalogsøk via SRU)
+    title_en: Depot Library catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (versjon 1.2) mot Depotbibliotekets Bibliofil-katalog i Rana. Du søker med CQL og får
+      Dublin Core eller MARCXML i XML, uten nøkkel. Katalogen dekker depotbibliotekets egen bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://depotbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: https://depotbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [depotbiblioteket, bibliotek, katalog, sru, cql, bibliofil, Nasjonalbiblioteket, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://depotbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

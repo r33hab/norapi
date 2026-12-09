@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Tvedestrand kommune
+  sector: kommune
+apis:
+  - id: tvedestrand-folkebibliotek-oai
+    title: Tvedestrand folkebibliotek (OAI-PMH)
+    title_en: Tvedestrand folkebibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Tvedestrand folkebibliotek, levert av Cicero Suite. Du høster
+      MARCXML-poster uten nøkkel. Biblioteket er identifisert med bibliotekkoden NO-2091400 i URL-en.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2091400
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2091400?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, cicero, katalog, marcxml, Tvedestrand, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML, ikke Dublin Core.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2091400?verb=ListRecords&metadataPrefix=marcxml"

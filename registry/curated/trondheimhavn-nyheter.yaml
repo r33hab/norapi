@@ -1,0 +1,31 @@
+updated: 2026-12-09
+provider:
+  name: Trondheim Havn
+  sector: kommune
+apis:
+  - id: trondheimhavn-nyheter
+    title: 'Trondheim Havn: nyheter, prosjekter og tjenester (RSS og WordPress REST)'
+    title_en: 'Port of Trondheim: news, projects and services (RSS and WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Trondheim Havn, havnen i Trondheim. Nyheter via RSS, og prosjekter og tjenester
+      som egne innholdstyper i JSON. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk per_page og
+      _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller
+      garanti, så feltnavn og innholdstyper kan endres.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://trondheimhavn.no/feed/
+      - https://trondheimhavn.no/wp-json/wp/v2/posts
+      - https://trondheimhavn.no/wp-json/wp/v2/project
+      - https://trondheimhavn.no/wp-json/wp/v2/service
+    docs_url: https://trondheimhavn.no
+    probe_url: https://trondheimhavn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title
+    keywords: [trondheim, havn, port, prosjekter, shipping, cruise]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://trondheimhavn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title"

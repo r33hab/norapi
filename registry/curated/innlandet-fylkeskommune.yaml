@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Innlandet fylkeskommune
   orgnr: "920717152"
@@ -29,26 +29,27 @@ apis:
       curl "https://geocortex3.innlandsgis.no/arcgis/rest/services?f=json"
       curl "https://geocortex3.innlandsgis.no/arcgis/rest/services/ifk/IFK_Vannregistrering/MapServer/0/query?where=1%3D1&outFields=*&resultRecordCount=2&f=geojson"
 
-  - id: innlandet-fylkeskommune-arcgis-online
-    title: Innlandet fylkeskommunes kartdata (ArcGIS Online)
-    title_en: Innlandet county map data (ArcGIS Online)
+  - id: innlandet-fylkeskommune-arealregnskap-hub
+    title: 'Innlandet fylkeskommune: arealregnskap med datakatalog (DCAT-feed)'
+    title_en: 'Innlandet fylkeskommune: land accounts data catalogue (DCAT feed)'
     description: >-
-      Fylkeskommunens hostede kartlag i ArcGIS Online, rundt 440 tjenester: holdeplasser, trafikkmengde og ulykker,
-      boliger og fritidsboliger, aktsomhetsområder for flom og andre analyser. Tjenestelisten er åpen, og de åpne
-      lagene spørres med /query som JSON eller GeoJSON.
+      Arealregnskapet for Innlandet på ArcGIS Hub, med en katalog i DCAT-US 1.1 JSON (9 oppføringer da den ble
+      sjekket). Katalogen lister kart-dashboard, konfliktkart, tallframstilling og metodebeskrivelse for
+      arealregnskapet. Feeden er anonym og gir tittel, beskrivelse og lenker til appene, ikke de underliggende
+      kartlagene.
     category: kart-og-geodata
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [JSON]
     endpoints:
-      - https://services2.arcgis.com/6xX4tYcngFeyBkz0/arcgis/rest/services
-    docs_url: https://kartportal-innlandsgis.hub.arcgis.com/
-    probe_url: https://services2.arcgis.com/6xX4tYcngFeyBkz0/arcgis/rest/services?f=json
-    keywords: [innlandet, fylkeskommune, kart, arcgis online, holdeplasser, trafikkmengde, ulykker, gis]
-    tags: [no-auth]
+      - https://arealregnskap-innlandet.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://arealregnskap-innlandet.hub.arcgis.com/
+    probe_url: https://arealregnskap-innlandet.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [arealregnskap, arcgis hub, datakatalog, dcat, kart, Innlandet, arealbruk, fylkeskommune]
+    tags: [no-auth, arcgis, dcat]
     caveats:
-      - Ingen lisens oppgitt.
-      - Omtrent halvparten av tjenestene vi prøvde krever innlogging og svarer med «Token Required».
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Innholdet er portalens egne sider og kartapper, og endres uten varsel.
     quick_start: |
-      curl "https://services2.arcgis.com/6xX4tYcngFeyBkz0/arcgis/rest/services?f=json"
-      curl "https://services2.arcgis.com/6xX4tYcngFeyBkz0/arcgis/rest/services/HoldeplasserInnlandet/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=2&f=geojson"
+      # katalogen i DCAT-US 1.1 JSON
+      curl "https://arealregnskap-innlandet.hub.arcgis.com/api/feed/dcat-us/1.1.json"

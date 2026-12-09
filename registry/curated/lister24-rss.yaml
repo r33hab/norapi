@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Lister24
+  sector: privat
+apis:
+  - id: lister24-rss
+    title: Lister24 RSS-strøm (nyheter fra Lister)
+    title_en: Lister24 RSS feed
+    description: >-
+      Lokalnyheter fra Lister i Agder. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.lister24.no/rss
+    docs_url: https://www.lister24.no/rss
+    probe_url: https://www.lister24.no/rss
+    keywords: [rss, feed, nyheter, lister24, lister, agder, lokalavis]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+      - Mange saker kan være bak betalingsmur; strømmen har tittel, ingress og lenke.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.lister24.no/rss"

@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Narvik Havn
+  sector: kommune
+apis:
+  - id: narvik-havn-kaier
+    title: 'Narvik Havn: kaier og nyheter (RSS og WordPress REST)'
+    title_en: 'Port of Narvik: quays and news (RSS and WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Narvik Havn, Narvik Havn. Egen innholdstype for kaier beskriver havnens kaianlegg,
+      og nyheter finnes som RSS. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk per_page og
+      _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller
+      garanti, så feltnavn og innholdstyper kan endres.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://www.narvikhavn.no/feed/
+      - https://www.narvikhavn.no/wp-json/wp/v2/quay
+      - https://www.narvikhavn.no/wp-json/wp/v2/posts
+    docs_url: https://www.narvikhavn.no
+    probe_url: https://www.narvikhavn.no/wp-json/wp/v2/quay?per_page=1&_fields=id,date,link,title
+    keywords: [narvik, havn, kai, quay, malmhavn, port, shipping]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://www.narvikhavn.no/wp-json/wp/v2/quay?per_page=1&_fields=id,date,link,title"

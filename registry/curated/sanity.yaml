@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Sanity
   orgnr: "918714529"
@@ -26,3 +26,29 @@ apis:
       - "Ingen lisens oppgitt."
     quick_start: |
       curl -H "Authorization: Bearer $SANITY_TOKEN" "https://$PROJECT_ID.api.sanity.io/v2021-06-07/data/query/production?query=*%5B0...3%5D"
+
+  - id: sanity-driftsstatus
+    title: 'Sanity: driftsstatus'
+    title_en: 'Sanity: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Sanity i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. status.sanity.io
+      videresender til sanity-status.com, så bruk den siste vertsnøkkelen direkte. Siden har 25 komponenter.
+      Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://www.sanity-status.com/api/v2/status.json
+      - https://www.sanity-status.com/api/v2/summary.json
+      - https://www.sanity-status.com/api/v2/components.json
+      - https://www.sanity-status.com/history.rss
+    docs_url: https://www.sanity-status.com/
+    probe_url: https://www.sanity-status.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, sanity, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://www.sanity-status.com/api/v2/status.json"

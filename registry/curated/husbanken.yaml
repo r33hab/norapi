@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Husbanken
+  sector: stat
+apis:
+  - id: husbanken-driftsstatus
+    title: 'Husbanken: driftsstatus'
+    title_en: 'Husbanken: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Husbanken i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 35 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.husbanken.no/api/v2/status.json
+      - https://status.husbanken.no/api/v2/summary.json
+      - https://status.husbanken.no/api/v2/components.json
+      - https://status.husbanken.no/history.rss
+    docs_url: https://status.husbanken.no/
+    probe_url: https://status.husbanken.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, husbanken, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.husbanken.no/api/v2/status.json"

@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Norled
+  sector: privat
+apis:
+  - id: norled-driftsmeldinger-rutetider
+    title: 'Norled: driftsmeldinger, rutetider og nyheter (WordPress REST)'
+    title_en: 'Norled ferries: service notices, timetables and news (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Norled, ferje- og hurtigbåtselskapet Norled. Egne innholdstyper gir
+      driftsmeldinger, rutetidssider og nyheter fra nettstedet. Svarer anonymt uten nøkkel som WordPress REST-API
+      (JSON, bruk per_page og _fields for å avgrense). Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://www.norled.no/wp-json/wp/v2/driftsmeldinger
+      - https://www.norled.no/wp-json/wp/v2/rutetid
+      - https://www.norled.no/wp-json/wp/v2/nyhet
+    docs_url: https://www.norled.no
+    probe_url: https://www.norled.no/wp-json/wp/v2/driftsmeldinger?per_page=1&_fields=id,date,link,title
+    keywords: [norled, ferje, hurtigbåt, rutetid, driftsmelding, ferry, timetable]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://www.norled.no/wp-json/wp/v2/driftsmeldinger?per_page=1&_fields=id,date,link,title"

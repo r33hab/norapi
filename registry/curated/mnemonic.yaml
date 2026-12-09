@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: mnemonic
   sector: privat
@@ -26,3 +26,28 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl --header "Argus-API-Key: <nøkkel>" "https://api.mnemonic.no/assets/v1/host"
+
+  - id: mnemonic-driftsstatus
+    title: 'mnemonic: driftsstatus'
+    title_en: 'mnemonic: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for mnemonic i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 3 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://mnemonic.statuspage.io/api/v2/status.json
+      - https://mnemonic.statuspage.io/api/v2/summary.json
+      - https://mnemonic.statuspage.io/api/v2/components.json
+      - https://mnemonic.statuspage.io/history.rss
+    docs_url: https://mnemonic.statuspage.io/
+    probe_url: https://mnemonic.statuspage.io/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, mnemonic, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://mnemonic.statuspage.io/api/v2/status.json"

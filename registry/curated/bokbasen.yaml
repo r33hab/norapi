@@ -1,0 +1,49 @@
+updated: 2026-12-09
+provider:
+  name: Bokbasen
+  sector: privat
+apis:
+  - id: bokbasen-api
+    title: Bokbasen API (bokbransjens distribusjon og metadata)
+    title_en: Bokbasen API (book industry distribution and metadata)
+    description: >-
+      Bokbasens API-er for bokbransjen: bokmetadata (ONIX 3), bibliotektjenester, rapportering og distribusjon av
+      e-bøker og lydbøker. Dokumentasjonen ligger åpent på en Confluence-wiki, men API-et krever avtale med
+      Bokbasen og et OAuth-token. Uten token svarer gatewayen 401.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON, XML]
+    endpoints:
+      - https://api.bokbasen.io
+    docs_url: https://bokbasen.jira.com/wiki/spaces/API/overview
+    probe_url: https://api.bokbasen.io/
+    keywords: [bokbasen, bøker, onix, metadata, lydbøker, e-bøker, bibliotek]
+    tags: [oauth2, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever avtale med Bokbasen. Konkrete stier og versjoner står i den tekniske dokumentasjonen, ikke på forsiden.
+    quick_start: |
+      curl -i "https://api.bokbasen.io/"  # 401 Unauthorized uten token
+
+  - id: bokbasen-login-oidc
+    title: Bokbasen Login (OpenID Connect)
+    title_en: Bokbasen Login (OpenID Connect)
+    description: >-
+      Bokbasens innloggingstjeneste for API-ene deres, publisert med åpen OpenID Connect-oppdagelse (well-known).
+      Dokumentet lister endepunkter for autorisasjon, token, device code, userinfo og JWKS. Selve innloggingen
+      krever konto eller klient hos Bokbasen.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://login.bokbasen.io
+    docs_url: https://bokbasen.jira.com/wiki/spaces/API/overview
+    probe_url: https://login.bokbasen.io/.well-known/openid-configuration
+    keywords: [bokbasen, oidc, openid connect, oauth2, innlogging]
+    tags: [no-auth, private-provider, oidc]
+    caveats:
+      - Oppdagelsesdokumentet er åpent; token og brukerinfo krever konto/klient.
+    quick_start: |
+      curl "https://login.bokbasen.io/.well-known/openid-configuration"

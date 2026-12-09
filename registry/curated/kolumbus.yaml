@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-09
 provider:
   name: Kolumbus
   orgnr: "914749360"
@@ -28,3 +28,25 @@ apis:
     quick_start: |
       # -k slår av sertifikatkontrollen; bruk Entur for produksjon
       curl -k "https://api.kolumbus.no/api/platforms"
+
+  - id: kolumbus-bysykkel-gbfs
+    title: Kolumbus Bysykkel (GBFS)
+    title_en: Kolumbus city bikes (GBFS)
+    description: >-
+      Stasjoner, ledige sykler og låser i Kolumbus Bysykkel i Stavanger-regionen etter GBFS 2.3, med
+      systeminformasjon, stasjonsstatus og prisplaner. Feeden leveres via Entur og er ikke på Kolumbus egne
+      servere. Åpent uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/kolumbusbysykkel/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/kolumbusbysykkel/gbfs
+    keywords: [kolumbus, bysykkel, stavanger, rogaland, gbfs, bike share]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/kolumbusbysykkel/station_status"

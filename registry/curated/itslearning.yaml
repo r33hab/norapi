@@ -1,0 +1,51 @@
+updated: 2026-12-09
+provider:
+  name: itslearning
+  sector: privat
+apis:
+  - id: itslearning-developer-apis
+    title: itslearning API-er (læringsplattform)
+    title_en: itslearning developer APIs (learning platform)
+    description: >-
+      Utviklerportal for itslearning, læringsplattformen som mange norske skoler og kommuner bruker. Portalen
+      dokumenterer REST-API-er og integrasjoner for blant annet kurs, brukere og vurdering. Tilgang og nøkler
+      utstedes av itslearning til skoleeiere og partnere.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://developer.itslearning.com
+    docs_url: https://developer.itslearning.com/
+    keywords: [itslearning, skole, læring, lms, integrasjon, utdanning]
+    tags: [oauth2, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Kun dokumentasjonssiden er verifisert anonymt; konkrete API-stier står i portalen.
+    quick_start: |
+      curl -s "https://developer.itslearning.com/" | head
+
+  - id: itslearning-driftsstatus
+    title: 'itslearning: driftsstatus'
+    title_en: 'itslearning: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for itslearning i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 1 komponent. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.itslearning.com/api/v2/status.json
+      - https://status.itslearning.com/api/v2/summary.json
+      - https://status.itslearning.com/api/v2/components.json
+      - https://status.itslearning.com/history.rss
+    docs_url: https://status.itslearning.com/
+    probe_url: https://status.itslearning.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, itslearning, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.itslearning.com/api/v2/status.json"

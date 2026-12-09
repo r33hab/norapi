@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Riksantikvaren
   orgnr: "974760819"
@@ -54,3 +54,24 @@ apis:
     quick_start: |
       # siste nyheter
       curl "https://www.kulturminnesok.no/wp-json/wp/v2/posts?per_page=5&_fields=id,date,link,title"
+
+  - id: riksantikvaren-nyheter-rss
+    title: 'Riksantikvaren: nyheter (RSS)'
+    title_en: 'Riksantikvaren: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter om kulturminner, fredning og tilskudd fra Riksantikvaren. Hentes med en vanlig GET
+      uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.riksantikvaren.no/feed/
+    docs_url: https://www.riksantikvaren.no/
+    probe_url: https://www.riksantikvaren.no/feed/
+    keywords: [riksantikvaren, kulturminner, fredning, nyheter, rss, cultural heritage]
+    tags: [no-auth, rss, wordpress]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.riksantikvaren.no/feed/"

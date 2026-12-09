@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Purehelp
+  sector: privat
+apis:
+  - id: purehelp-business-api
+    title: Purehelp Business API (selskapsdata)
+    title_en: Purehelp Business API (company data)
+    description: >-
+      API for norske selskapsdata fra Purehelp. Rotstien svarer åpent med en JSON-beskrivelse av autentiseringen:
+      Bearer-nøkkel i Authorization eller X-API-Key, og en MCP-adresse for AI-agenter. Resten krever nøkkel; vi
+      fant ingen offentlig OpenAPI-fil.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api.purehelp.no
+    docs_url: https://api.purehelp.no/
+    probe_url: https://api.purehelp.no/
+    keywords: [purehelp, selskap, bedrift, mcp, selskapsdata]
+    tags: [api-key, private-provider, mcp]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Offentlig dokumentasjonsside ikke funnet; kun rotsvaret er verifisert.
+    quick_start: |
+      curl "https://api.purehelp.no/"

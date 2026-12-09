@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Nord-Norge reiseliv (nordnorge.com)
+  sector: privat
+apis:
+  - id: nordnorge-reiseliv-innhold
+    title: 'Nord-Norge: reisemål, opplevelser og historier (WordPress REST)'
+    title_en: 'Northern Norway: destinations, experiences and stories (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Nord-Norge reiseliv (nordnorge.com), den felles reiselivssiden for Nord-Norge.
+      Egne innholdstyper gir reisemål, opplevelser og redaksjonelle historier. Svarer anonymt uten nøkkel som
+      WordPress REST-API (JSON, bruk per_page og _fields for å avgrense). Strømmene er nettstedets egne
+      innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nordnorge.com/wp-json/wp/v2/destinations
+      - https://nordnorge.com/wp-json/wp/v2/experience
+      - https://nordnorge.com/wp-json/wp/v2/story
+    docs_url: https://nordnorge.com
+    probe_url: https://nordnorge.com/wp-json/wp/v2/destinations?per_page=1&_fields=id,date,link,title
+    keywords: [nord-norge, reiseliv, opplevelser, reisemål, destinasjon, northern norway, tourism]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://nordnorge.com/wp-json/wp/v2/destinations?per_page=1&_fields=id,date,link,title"

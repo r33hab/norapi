@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Tromsø Havn
+  sector: kommune
+apis:
+  - id: tromso-havn-nyheter
+    title: 'Tromsø Havn: nyheter (RSS og WordPress REST)'
+    title_en: 'Port of Tromsø: news (RSS and WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Tromsø Havn, havnen i Tromsø. Nyheter og meldinger fra havnevesenet som RSS og
+      JSON. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk per_page og _fields for å avgrense) og
+      som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og
+      innholdstyper kan endres.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://tromso.havn.no/feed/
+      - https://tromso.havn.no/wp-json/wp/v2/posts
+    docs_url: https://tromso.havn.no
+    probe_url: https://tromso.havn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title
+    keywords: [tromsø, havn, port, cruise, shipping, arktis]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://tromso.havn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title"

@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Vestnytt
+  sector: privat
+apis:
+  - id: vestnytt-rss
+    title: Vestnytts RSS-strøm (nyheter fra Askøy og Vestland)
+    title_en: Vestnytt RSS feed
+    description: >-
+      Lokalnyheter fra Askøy og omegn. RSS 2.0 uten innlogging, med tittel, ingress, lenke og publiseringstid per
+      sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.vestnytt.no/rss
+    docs_url: https://www.vestnytt.no/rss
+    probe_url: https://www.vestnytt.no/rss
+    keywords: [vestnytt, askøy, lokalavis, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.vestnytt.no/rss"

@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Brønnøysundregistrene
   orgnr: "974760673"
@@ -184,3 +184,51 @@ apis:
     quick_start: |
       curl "https://stottetiltak-registerinfo-api.app.brreg.no/api/v1/kodeliste/stoettegiver"
       curl "https://stottetiltak-registerinfo-api.app.brreg.no/api/v1/kodeliste/region"
+
+  - id: brreg-driftsstatus
+    title: 'Brønnøysundregistrene: driftsstatus'
+    title_en: 'Brønnøysundregistrene: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Brønnøysundregistrene sine tjenester i Atlassian Statuspage-format: samlet
+      status, komponenter med status og pågående hendelser (summary.json), pluss RSS og Atom for
+      hendelseshistorikk. Åpent uten nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.brreg.no/api/v2/status.json
+      - https://status.brreg.no/api/v2/summary.json
+      - https://status.brreg.no/history.rss
+      - https://status.brreg.no/feed.atom
+    docs_url: https://status.brreg.no/
+    probe_url: https://status.brreg.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.brreg.no/api/v2/status.json"
+
+  - id: brreg-nyheter-rss
+    title: 'Brønnøysundregistrene: nyheter (RSS)'
+    title_en: 'Brønnøysundregistrene: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter om registrene, nye tjenester og endringer i API-ene fra Brønnøysundregistrene. Hentes
+      med en vanlig GET uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.brreg.no/feed/
+    docs_url: https://www.brreg.no/
+    probe_url: https://www.brreg.no/feed/
+    keywords: [brreg, brønnøysund, registre, nyheter, rss, endringer]
+    tags: [no-auth, rss, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Kun overskrifter og ingress, ikke hele innholdet.
+    quick_start: |
+      curl -s "https://www.brreg.no/feed/"

@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Værøy kommune
+  sector: kommune
+apis:
+  - id: vaeroy-bibliotek-sru
+    title: Værøy folkebibliotek (katalogsøk via SRU)
+    title_en: Værøy folkebibliotek catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (Search/Retrieve via URL, versjon 1.2) mot Bibliofil-katalogen til Værøy folkebibliotek,
+      Værøy. Du søker med CQL, for eksempel dc.title, og får poster som Dublin Core eller MARCXML (NORMARC) i XML,
+      uten nøkkel. Katalogen dekker bare dette bibliotekets bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - http://varbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: http://varbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, folkebibliotek, katalog, sru, cql, bibliofil, dublin core, normarc, bøker, Værøy, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare http (ikke https) er oppgitt for endepunktet, og svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "http://varbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

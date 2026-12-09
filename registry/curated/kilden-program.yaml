@@ -1,0 +1,31 @@
+updated: 2026-12-09
+provider:
+  name: Kilden Teater- og Konserthus
+  sector: kommune
+apis:
+  - id: kilden-program
+    title: 'Kilden: program, produksjoner og hendelser (WordPress REST)'
+    title_en: 'Kilden Performing Arts Centre: programme and events (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Kilden Teater- og Konserthus, teater- og konserthuset i Kristiansand. Egen
+      innholdstype for hendelser gir programmet, med saler og sjangre som egne lister. Svarer anonymt uten nøkkel,
+      som WordPress REST-API (JSON, bruk per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets
+      egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://kilden.com/feed/
+      - https://kilden.com/wp-json/wp/v2/event
+      - https://kilden.com/wp-json/wp/v2/event_hall
+      - https://kilden.com/wp-json/wp/v2/event_genre
+    docs_url: https://kilden.com
+    probe_url: https://kilden.com/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title
+    keywords: [kilden, kristiansand, konserthus, teater, program, konsert, venue, events]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://kilden.com/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title"

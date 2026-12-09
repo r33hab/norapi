@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Landbruksdirektoratet
   orgnr: "981544315"
@@ -48,3 +48,24 @@ apis:
     caveats:
       - Krever API-bruker-rollen i registeret eller innlogging som jeger; kallene bruker en JWT fra innloggingsendepunktet.
       - Jaktdata er knyttet til jegere og vald og kan inneholde personopplysninger.
+
+  - id: landbruksdirektoratet-nyheter-rss
+    title: 'Landbruksdirektoratet: nyhetsarkiv (RSS)'
+    title_en: 'Landbruksdirektoratet: news archive (RSS)'
+    description: >-
+      RSS-strøm med nyheter om landbruk, tilskudd og regelverk fra Landbruksdirektoratet. Hentes med en vanlig GET
+      uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.landbruksdirektoratet.no/nb/nyhetsrom/nyhetsarkiv/rss
+    docs_url: https://www.landbruksdirektoratet.no/
+    probe_url: https://www.landbruksdirektoratet.no/nb/nyhetsrom/nyhetsarkiv/rss
+    keywords: [landbruksdirektoratet, landbruk, tilskudd, nyheter, rss, agriculture]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.landbruksdirektoratet.no/nb/nyhetsrom/nyhetsarkiv/rss"

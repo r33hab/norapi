@@ -1,0 +1,271 @@
+updated: 2026-12-09
+provider:
+  name: Wikimedia Foundation (norske språkversjoner)
+  sector: privat
+apis:
+  - id: wikimedia-no-wikipedia-api
+    title: Wikipedia på bokmål og riksmål (MediaWiki API)
+    title_en: Norwegian Bokmål Wikipedia (MediaWiki API)
+    description: >-
+      MediaWiki Action API for den norske (bokmål og riksmål) Wikipedia: søk, sidetekst, revisjoner, kategorier og
+      lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten
+      429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning. Har også REST-API-et rest_v1 (for
+      eksempel sammendrag av en side).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikipedia.org/w/api.php
+      - https://no.wikipedia.org/api/rest_v1/page/summary/{tittel}
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikipedia.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [bokmål, riksmål, leksikon, encyclopedia, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikipedia.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-nn-wikipedia-api
+    title: Wikipedia på nynorsk (MediaWiki API)
+    title_en: Norwegian Nynorsk Wikipedia (MediaWiki API)
+    description: >-
+      MediaWiki Action API for den nynorske Wikipedia: søk, sidetekst, revisjoner, kategorier og lenker som JSON
+      uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten 429. Innholdet
+      er fritt lisensiert og kan gjenbrukes med kildehenvisning. Har også REST-API-et rest_v1 (for eksempel
+      sammendrag av en side).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nn.wikipedia.org/w/api.php
+      - https://nn.wikipedia.org/api/rest_v1/page/summary/{tittel}
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://nn.wikipedia.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [nynorsk, leksikon, encyclopedia, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://nn.wikipedia.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-se-wikipedia-api
+    title: Wikipedia på nordsamisk (MediaWiki API)
+    title_en: Northern Sami Wikipedia (MediaWiki API)
+    description: >-
+      MediaWiki Action API for den nordsamiske Wikipedia (davvisámegiella): søk, sidetekst, revisjoner, kategorier
+      og lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer
+      tjenesten 429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://se.wikipedia.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://se.wikipedia.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [nordsamisk, samisk, davvisámegiella, sami, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://se.wikipedia.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wiktionary-api
+    title: Wiktionary på norsk (MediaWiki API)
+    title_en: Norwegian Wiktionary (MediaWiki API)
+    description: >-
+      MediaWiki Action API for det norske Wiktionary (ordbok med bøyning, uttale og etymologi): søk, sidetekst,
+      revisjoner, kategorier og lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten
+      lav, ellers svarer tjenesten 429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wiktionary.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wiktionary.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [ordbok, wiktionary, bøyning, dictionary, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wiktionary.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-nn-wiktionary-api
+    title: Wiktionary på nynorsk (MediaWiki API)
+    title_en: Nynorsk Wiktionary (MediaWiki API)
+    description: >-
+      MediaWiki Action API for det nynorske Wiktionary (ordbok): søk, sidetekst, revisjoner, kategorier og lenker
+      som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten 429.
+      Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nn.wiktionary.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://nn.wiktionary.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [ordbok, nynorsk, wiktionary, dictionary, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://nn.wiktionary.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wikisource-api
+    title: Wikikilden, norske kildetekster (MediaWiki API)
+    title_en: Norwegian Wikisource (MediaWiki API)
+    description: >-
+      MediaWiki Action API for Wikikilden, fritt tilgjengelige norske og nordiske kildetekster: søk, sidetekst,
+      revisjoner, kategorier og lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten
+      lav, ellers svarer tjenesten 429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikisource.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikisource.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [wikikilden, kildetekster, wikisource, tekster, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikisource.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wikiquote-api
+    title: Wikiquote på bokmål (MediaWiki API)
+    title_en: Norwegian Wikiquote (MediaWiki API)
+    description: >-
+      MediaWiki Action API for norsk Wikiquote (sitatsamling): søk, sidetekst, revisjoner, kategorier og lenker
+      som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten 429.
+      Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikiquote.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikiquote.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [sitater, wikiquote, quotes, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikiquote.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-nn-wikiquote-api
+    title: Wikiquote på nynorsk (MediaWiki API)
+    title_en: Nynorsk Wikiquote (MediaWiki API)
+    description: >-
+      MediaWiki Action API for nynorsk Wikiquote (sitatsamling): søk, sidetekst, revisjoner, kategorier og lenker
+      som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten 429.
+      Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nn.wikiquote.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://nn.wikiquote.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [sitater, nynorsk, wikiquote, quotes, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://nn.wikiquote.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wikibooks-api
+    title: Wikibøker på norsk (MediaWiki API)
+    title_en: Norwegian Wikibooks (MediaWiki API)
+    description: >-
+      MediaWiki Action API for norske Wikibøker (frie lærebøker og manualer): søk, sidetekst, revisjoner,
+      kategorier og lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers
+      svarer tjenesten 429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikibooks.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikibooks.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [wikibøker, lærebøker, wikibooks, textbooks, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikibooks.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wikinews-api
+    title: Wikinytt på norsk (MediaWiki API)
+    title_en: Norwegian Wikinews (MediaWiki API)
+    description: >-
+      MediaWiki Action API for norsk Wikinytt (frie nyhetsartikler): søk, sidetekst, revisjoner, kategorier og
+      lenker som JSON uten nøkkel. Bruk en egen User-Agent, og hold forespørselsraten lav, ellers svarer tjenesten
+      429. Innholdet er fritt lisensiert og kan gjenbrukes med kildehenvisning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikinews.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikinews.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [wikinytt, nyheter, wikinews, news, wikipedia, mediawiki, api.php, wiki]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+      - Innholdet ligger under CC BY-SA 4.0 (enkelte sider og filer har egne vilkår), så kildehenvisning og samme lisens kreves ved gjenbruk.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikinews.org/w/api.php?action=query&list=search&srsearch=fjord&srlimit=1&format=json"
+
+  - id: wikimedia-no-wikimedia-chapter-api
+    title: Wikimedia Norge, foreningens wiki (MediaWiki API)
+    title_en: Wikimedia Norway chapter wiki (MediaWiki API)
+    description: >-
+      MediaWiki Action API for no.wikimedia.org, wikien til Wikimedia Norge med prosjektsider, møtereferater og
+      samarbeid med kulturinstitusjoner. Søk, sidetekst og kategorier som JSON uten nøkkel. Bruk en egen
+      User-Agent og lav forespørselsrate.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://no.wikimedia.org/w/api.php
+    docs_url: https://www.mediawiki.org/wiki/API:Main_page
+    probe_url: https://no.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json
+    license: CC BY-SA 4.0
+    keywords: [wikimedia norge, mediawiki, api.php, forening, chapter]
+    tags: [no-auth, mediawiki, private-provider, wikimedia]
+    caveats:
+      - Wikimedias retningslinjer krever en identifiserende User-Agent og rimelig forespørselsrate; for mye trafikk gir 429.
+    quick_start: |
+      curl -A "mitt-prosjekt/1.0" "https://no.wikimedia.org/w/api.php?action=query&meta=siteinfo&format=json"
