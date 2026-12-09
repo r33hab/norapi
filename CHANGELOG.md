@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
 - Transport: Voi, Bolt and Ryde GBFS (one entry per operator, cities as endpoints), Hertz Bildeling, Otto, Hyre and Kolumbus bysykkel GBFS, Entur's GBFS index, Oslo and Bergen bysykkel trip history, Ruter journey suggestions, Statens vegvesen OGC services and DCAT catalogues, Kystverket ArcGIS Enterprise, Avinor flight reference data.
 - Private: PostNord, Nets Easy, Visma eAccounting, Bokbasen, Eventor, sokfirma, ReAI, eSigner, Gigahost, HeimCRM, REN, Infotorg, itslearning, Purehelp and Schibsted account; Mastodon and Pixelfed instances, UiB and NORCE GitLab, and the Abakus and NTNUI student APIs.
 - Media: feeds from 57 more outlets, among them DN, Sunnmørsposten, Agderposten, Vårt Land, Morgenbladet, Dag og Tid, Sagat and Ruijan Kaiku, and local papers across the country. Also feeds from NIFU, IFE, Forskerforum and Veterinærinstituttet.
+### Fixed
+- Pages deploy failed with "No artifacts named github-pages": the workflow now grants `actions: read`, which deploy-pages needs to list the run's artifacts.
 ### Removed
 - 41 map catalogue entries added in earlier rounds. A field-level check of every layer (metadata only) found person-level data in them, such as names with contact details or birth dates, or layers open to anonymous editing. Which catalogues, and why, is deliberately not listed; the owners are being told.
 ### Changed
