@@ -1,0 +1,31 @@
+updated: 2026-12-09
+provider:
+  name: Ryde
+  sector: privat
+apis:
+  - id: ryde-gbfs
+    title: Ryde GBFS (elsparkesykler)
+    title_en: Ryde GBFS feeds (e-scooters)
+    description: >-
+      Sanntidsdata for Ryde sine elsparkesykler i GBFS-format via Entur: ledige kjøretøy, soner og
+      systeminformasjon, med én strøm per by (Oslo, Bergen, Trondheim, Stavanger, Tromsø). Åpent og uten nøkkel,
+      men Enturs gateway struper ved mange kall på kort tid (HTTP 429), og vinterstid kan kjøretøylisten være tom.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/rydeoslo/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/rydebergen/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/rydetrondheim/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/rydestavanger/gbfs
+      - https://api.entur.io/mobility/v2/gbfs/v2/rydetromso/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/rydeoslo/gbfs
+    keywords: [ryde, elsparkesykkel, oslo, gbfs, mikromobilitet, e-scooter, bergen, trondheim, stavanger, tromsø]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+      - Kjøretøylisten (free_bike_status) kan være tom vinterstid i enkelte byer; system_information svarer uansett.
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/rydeoslo/free_bike_status"

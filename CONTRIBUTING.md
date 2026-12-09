@@ -65,6 +65,12 @@ Regler som holder kvaliteten oppe:
 - **Private tjenester** tas med når de er åpne og brukes mye av norske utviklere, med `sector: privat`.
 - **Åpne, men uannonserte API-er** (JSON bak en offentlig nettside, en Swagger ingen lenker til) tas med når de
   svarer uten innlogging, med taggen `undocumented`.
+- **Kartkataloger sjekkes felt for felt.** En ArcGIS-, GeoServer- eller WFS-katalog tas bare med etter at feltlisten
+  til hvert lag er lest (bare metadata: `<tjeneste>/<lag>?f=json`, aldri rader, `outFields` eller geometri). Hele
+  katalogen holdes utenfor hvis et lag med innhold har personopplysninger: navn, e-post, telefon eller fødselsdato,
+  eiere med navn, folkeregisteruttrekk med én rad per person, eller innspill og skjemasvar med kontaktinformasjon.
+  Det gjelder også kataloger der lag med innhold kan redigeres anonymt. Hvilke kataloger som er holdt utenfor, og
+  hvorfor, skrives aldri i registeret, i commit-meldinger eller i pull requests: si fra til eieren i stedet.
 - **Forbehold står i `caveats`**, ett kort punkt per forbehold: udokumentert eller ustabilt grensesnitt, vilkår som
   begrenser bruken, testserver, innlogging for deler av API-et, personopplysninger, utløpt sertifikat. De vises som
   «Forbehold» på API-siden, i `llms.txt` og i MCP-svarene, så både folk og KI-agenter ser dem før de tar API-et i bruk.

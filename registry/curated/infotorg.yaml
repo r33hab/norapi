@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Infotorg
+  sector: privat
+apis:
+  - id: infotorg-api-bibliotek
+    title: Infotorg API-bibliotek (registeroppslag)
+    title_en: Infotorg API library (register lookups)
+    description: >-
+      Infotorgs REST-API-er for oppslag i foretaks-, eiendoms-, kjøretøy-, båt-, løsøre- og arbeidsgiverregistre
+      samt telefonregisteret. Swagger-dokumentasjonen og OpenAPI-filene er åpne på GitHub Pages, mens selve
+      kallene krever avtale og innlogging. Flere av registrene gir personopplysninger, så krav til rettslig
+      grunnlag følger med.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON, SOAP]
+    endpoints:
+      - https://api.infotorg.no
+    spec_url: https://infotorg.github.io/company/assets/openapi/company_openapi.json
+    docs_url: https://infotorg.github.io
+    keywords: [infotorg, register, eiendom, foretak, kjøretøy, løsøre, båt, oppslag]
+    tags: [oauth2, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever kundeavtale med Infotorg. Flere API-er gir personopplysninger (GDPR).
+      - Kun dokumentasjonen er verifisert anonymt; en 401-sti er ikke funnet.
+    quick_start: |
+      curl -s "https://infotorg.github.io/company/assets/openapi/company_openapi.json" | head -c 300

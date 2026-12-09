@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Babb.no
+  sector: privat
+apis:
+  - id: babb-pixelfed-api
+    title: Babb.no Pixelfed (norsk bildedeling i fediverset)
+    title_en: Babb.no Pixelfed instance API
+    description: >-
+      Norsk instans av Pixelfed, en bildedelingstjeneste i fediverset med Mastodon-kompatibelt API. Instansinfo
+      svarer uten nøkkel, mens tidslinjer og profiler krever innlogget konto (anonyme kall får «Unauthenticated»).
+      Registrering er stengt, så instansen er mest nyttig for å lese instansinformasjon.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://pixelfed.no/api/v1/instance
+    docs_url: https://docs.pixelfed.org/
+    probe_url: https://pixelfed.no/api/v1/instance
+    keywords: [pixelfed, fediverse, bilder, babb, activitypub, instans, sosiale medier]
+    tags: [no-auth, private-provider, fediverse]
+    caveats:
+      - Bare instansinfo svarer anonymt; tidslinjer krever innlogging.
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+    quick_start: |
+      curl "https://pixelfed.no/api/v1/instance"

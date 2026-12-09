@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Norges teknisk-naturvitenskapelige universitet (NTNU)
   orgnr: "974767880"
@@ -26,3 +26,27 @@ apis:
     quick_start: |
       curl "https://www.ntnu.no/ojs/index.php/index/oai?verb=Identify"
       curl "https://www.ntnu.no/ojs/index.php/index/oai?verb=ListSets"
+
+  - id: ntnu-ub-alma-sru
+    title: NTNU Universitetsbiblioteket (Alma SRU)
+    title_en: NTNU University Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen NTNU_UB i Alma, som viser katalogen til NTNU
+      Universitetsbiblioteket med CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten nøkkel.
+      Sonen kan inkludere poster fra nettverket, så treffantall er ikke det samme som institusjonens egen bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NTNU_UB
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NTNU_UB?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, Norges teknisk-naturvitenskapelige universitet (NTNU)]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NTNU_UB?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

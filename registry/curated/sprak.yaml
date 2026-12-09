@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Universitetet i Bergen og Språkrådet
   orgnr: "874789542"
@@ -25,3 +25,24 @@ apis:
     quick_start: |
       curl "https://ord.uib.no/api/articles?w=hus&dict=bm,nn&scope=e"
       curl "https://ord.uib.no/bm/article/5513.json"
+
+  - id: sprakradet-nyheter-rss
+    title: 'Språkrådet: nyheter (RSS)'
+    title_en: 'Språkrådet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter om norsk språk, språkpolitikk og rådgiving fra Språkrådet. Hentes med en vanlig GET
+      uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.sprakradet.no/feed/
+    docs_url: https://www.sprakradet.no/
+    probe_url: https://www.sprakradet.no/feed/
+    keywords: [språkrådet, norsk, språk, nyheter, rss, language council]
+    tags: [no-auth, rss, wordpress]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.sprakradet.no/feed/"

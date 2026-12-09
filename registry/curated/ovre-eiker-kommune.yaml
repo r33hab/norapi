@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Øvre Eiker kommune
+  sector: kommune
+apis:
+  - id: ovre-eiker-bibliotek-quria-oai
+    title: Øvre Eiker bibliotek (Quria OAI-PMH)
+    title_en: Øvre Eiker bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Øvre Eiker bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://ovreeiker.quria.axiell.com/integrations/oai-repository/ac8292c2-cc8b-4ba3-9cbb-958af9c5ec02/NO-2062400
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://ovreeiker.quria.axiell.com/integrations/oai-repository/ac8292c2-cc8b-4ba3-9cbb-958af9c5ec02/NO-2062400?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Øvre Eiker, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://ovreeiker.quria.axiell.com/integrations/oai-repository/ac8292c2-cc8b-4ba3-9cbb-958af9c5ec02/NO-2062400?verb=ListRecords&metadataPrefix=marc21_marcxchange"

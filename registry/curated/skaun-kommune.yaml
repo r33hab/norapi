@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Skaun kommune
+  sector: kommune
+apis:
+  - id: skaun-bibliotek-quria-oai
+    title: Skaun folkebibliotek (Quria OAI-PMH)
+    title_en: Skaun folkebibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Skaun folkebibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://skaun.quria.axiell.com/integrations/oai-repository/dd352937-f2ea-4c45-9e87-ffea29cec4df/NO-2165700
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://skaun.quria.axiell.com/integrations/oai-repository/dd352937-f2ea-4c45-9e87-ffea29cec4df/NO-2165700?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Skaun, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://skaun.quria.axiell.com/integrations/oai-repository/dd352937-f2ea-4c45-9e87-ffea29cec4df/NO-2165700?verb=ListRecords&metadataPrefix=marc21_marcxchange"

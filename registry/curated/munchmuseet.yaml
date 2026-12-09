@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Munchmuseet
+  sector: kommune
+apis:
+  - id: munchmuseet-fotoweb-api
+    title: Munchmuseets samlinger (FotoWeb API)
+    title_en: Munch Museum collections (FotoWeb API)
+    description: >-
+      Munchmuseets åpne FotoWeb-arkiver som JSON: malerier, grafikk, tegninger, skulpturer, fotografi,
+      dokumentarfoto og Stenersen-samlingene, med arkivliste, søk og metadata per bilde. Offentlig inngang uten
+      nøkkel. Dokumentert i museets GitHub-repo og i FotoWares API-dokumentasjon.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://foto.munchmuseet.no/fotoweb/archives/
+    docs_url: https://github.com/Munchmuseet/FotoWeb-API
+    probe_url: https://foto.munchmuseet.no/fotoweb/archives/5013-Malerier/
+    keywords: [munch, edvard munch, kunst, malerier, grafikk, tegninger, fotoweb, samling]
+    tags: [no-auth, fotoweb, private-provider]
+    caveats:
+      - 'Send Accept: application/json; uten header svarer FotoWeb med HTML.'
+      - Ingen lisens oppgitt i dokumentasjonen; sjekk bruksvilkår for bildene hos museet.
+    quick_start: |
+      curl -H "Accept: application/json" "https://foto.munchmuseet.no/fotoweb/archives/5013-Malerier/"

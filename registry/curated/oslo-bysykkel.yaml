@@ -1,4 +1,4 @@
-updated: 2026-10-15
+updated: 2026-12-09
 provider:
   name: Oslo Bysykkel
   sector: privat
@@ -20,3 +20,27 @@ apis:
     tags: [no-auth, private-provider]
     quick_start: |
       curl -H "Client-Identifier: norapi-demo" "https://gbfs.urbansharing.com/oslobysykkel.no/station_status.json"
+
+  - id: oslobysykkel-historiske-turer
+    title: Oslo Bysykkel historiske turdata (månedlige filer)
+    title_en: Oslo Bysykkel historical trip data (monthly files)
+    description: >-
+      Anonymisert turhistorikk for Oslo Bysykkel som månedlige filer fra flere år tilbake og fram til inneværende
+      måned, med start- og sluttstasjon, tidspunkt, varighet og koordinater. Filene ligger som både JSON og CSV på
+      data.urbansharing.com. Brukes til analyser av bysykkelbruk, og den inneværende måneden oppdateres daglig.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints:
+      - https://data.urbansharing.com/oslobysykkel.no/trips/v1/
+    docs_url: https://oslobysykkel.no/apne-data/historisk
+    probe_url: https://data.urbansharing.com/oslobysykkel.no/trips/v1/2024/01.json
+    license: NLOD 2.0
+    keywords: [bysykkel, turdata, historiske data, sykkelturer, urban sharing, oslo, trip data, bike share]
+    tags: [no-auth, private-provider, csv]
+    caveats:
+      - Filene med .json-endelse leveres med content-type text/csv, men innholdet er JSON-liste.
+      - Filene er store (en måned med turer), så last dem ned en gang i stedet for å hente dem gjentatte ganger.
+    quick_start: |
+      curl -sS "https://data.urbansharing.com/oslobysykkel.no/trips/v1/2024/01.csv" | head -3

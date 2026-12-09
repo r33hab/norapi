@@ -1,0 +1,25 @@
+updated: 2026-12-09
+provider:
+  name: Otto Mobility
+  sector: privat
+apis:
+  - id: otto-gbfs
+    title: Otto Mobility delebiler (GBFS)
+    title_en: Otto Mobility car sharing (GBFS)
+    description: >-
+      Biler som kan leies hos Otto Mobility (elbiler i delebiltjeneste) med posisjon, kjøretøytyper og prisplaner
+      etter GBFS 2.3. Feeden oppdateres omtrent hvert femte minutt (ttl 300). Åpent uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/otto/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/otto/gbfs
+    keywords: [otto, delebil, bilutleie, elbil, gbfs, car sharing]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/otto/free_bike_status"

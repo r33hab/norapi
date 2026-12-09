@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Universitetet i Bergen
   orgnr: "874789542"
@@ -122,3 +122,52 @@ apis:
       - Adressen svarer med omdirigering (301), så bruk curl -L.
     quick_start: |
       curl -L "https://samla.no/viewer/api/v2/collections/DC"
+
+  - id: uib-gitlab-api
+    title: UiB GitLab (offentlige prosjekter)
+    title_en: University of Bergen GitLab API
+    description: >-
+      Universitetet i Bergens GitLab-instans med standard GitLab REST API v4. Anonym lesing av offentlige
+      prosjekter, grupper og kode fungerer uten nøkkel (omtrent seks tusen offentlige prosjekter), mens privat
+      innhold og skriving krever personlig token. Nyttig for å finne åpen kildekode og undervisningsmateriell fra
+      UiB.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://git.app.uib.no/api/v4/projects
+      - https://git.app.uib.no/api/v4/groups
+    docs_url: https://docs.gitlab.com/ee/api/rest/
+    probe_url: https://git.app.uib.no/api/v4/projects?per_page=1
+    keywords: [gitlab, uib, universitetet i bergen, kildekode, prosjekter, git, open source, undervisning]
+    tags: [no-auth, gitlab]
+    caveats:
+      - Anonym lesing er rate-begrenset (GitLab sender RateLimit-headere), og det er bare offentlige prosjekter som vises.
+    quick_start: |
+      curl "https://git.app.uib.no/api/v4/projects?per_page=1"
+
+  - id: uib-ub-alma-sru
+    title: Universitetsbiblioteket i Bergen (Alma SRU)
+    title_en: University of Bergen Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen UBB i Alma, som viser katalogen til
+      Universitetsbiblioteket i Bergen med CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten
+      nøkkel. Sonen kan inkludere poster fra nettverket, så treffantall er ikke det samme som institusjonens egen
+      bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBB
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBB?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, Universitetet i Bergen]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBB?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

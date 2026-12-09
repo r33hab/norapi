@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Fjaler kommune
+  sector: kommune
+apis:
+  - id: fjaler-bibliotek-quria-oai
+    title: Fjaler folkebibliotek (Quria OAI-PMH)
+    title_en: Fjaler folkebibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Fjaler folkebibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://fjaler.quria.axiell.com/integrations/oai-repository/75ec82df-16b9-433f-b304-9de2be599d6b/NO-2142900
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://fjaler.quria.axiell.com/integrations/oai-repository/75ec82df-16b9-433f-b304-9de2be599d6b/NO-2142900?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Fjaler, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://fjaler.quria.axiell.com/integrations/oai-repository/75ec82df-16b9-433f-b304-9de2be599d6b/NO-2142900?verb=ListRecords&metadataPrefix=marc21_marcxchange"

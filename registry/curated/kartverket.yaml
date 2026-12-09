@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-09
 provider:
   name: Kartverket
   orgnr: "971040238"
@@ -292,3 +292,26 @@ apis:
       - Bare GetCapabilities er kjørt; GetFeature er ikke prøvd.
     quick_start: |
       curl "https://wfs.geonorge.no/skwms1/wfs.farligebolger?service=WFS&request=GetCapabilities"
+
+  - id: kartverket-driftsstatus
+    title: 'Kartverket: driftsstatus'
+    title_en: 'Kartverket: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Kartverket sine tjenester: samlet status, pågående hendelser og planlagt
+      vedlikehold, samt en komponentliste med status per tjeneste. Åpent JSON-API uten nøkkel, dokumentert av
+      eieren på statussiden. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://status.kartverket.no/v3/summary.json
+      - https://status.kartverket.no/v3/components.json
+    docs_url: https://status.kartverket.no/public-api
+    probe_url: https://status.kartverket.no/v3/summary.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status]
+    caveats:
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.kartverket.no/v3/summary.json"

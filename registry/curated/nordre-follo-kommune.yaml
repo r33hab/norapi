@@ -1,0 +1,52 @@
+updated: 2026-12-09
+provider:
+  name: Nordre Follo kommune
+  sector: kommune
+apis:
+  - id: nordre-follo-kommune-kartportal-hub
+    title: 'Nordre Follo kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Nordre Follo kommune: map portal data catalogue (DCAT feed)'
+    description: >-
+      Kartportalen til Nordre Follo kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (12
+      oppføringer da den ble sjekket). Katalogen er delt etter tema: plan, bygg og eiendom, vei og park, natur,
+      klima og miljø. Feeden er anonym og gir tittel, beskrivelse og lenker til kartlag og apper. Innholdet i
+      katalogen er portalens egne sider og kartlag, og endres uten varsel.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://kartportal-nordrefollo-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://kartportal-nordrefollo-kom.hub.arcgis.com/
+    probe_url: https://kartportal-nordrefollo-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Nordre Follo]
+    tags: [no-auth, arcgis, dcat]
+    caveats:
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
+    quick_start: |
+      curl "https://kartportal-nordrefollo-kom.hub.arcgis.com/api/feed/dcat-us/1.1.json"
+
+  - id: nordre-follo-bibliotek-quria-oai
+    title: Nordre Follo bibliotek (Quria OAI-PMH)
+    title_en: Nordre Follo bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Nordre Follo bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://nordrefollo.quria.axiell.com/integrations/oai-repository/171bb8d6-6ee4-4608-8b50-b2ceb43433f7/NO-2021300
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://nordrefollo.quria.axiell.com/integrations/oai-repository/171bb8d6-6ee4-4608-8b50-b2ceb43433f7/NO-2021300?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Nordre Follo, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://nordrefollo.quria.axiell.com/integrations/oai-repository/171bb8d6-6ee4-4608-8b50-b2ceb43433f7/NO-2021300?verb=ListRecords&metadataPrefix=marc21_marcxchange"

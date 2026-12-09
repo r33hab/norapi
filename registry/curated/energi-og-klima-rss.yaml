@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Energi og Klima
+  sector: privat
+apis:
+  - id: energi-og-klima-rss
+    title: Energi og Klima RSS-strøm (energi og klima)
+    title_en: Energi og Klima RSS feed
+    description: >-
+      Nettavis fra Norsk klimastiftelse om energi og klima. Åpen RSS-strøm uten nøkkel eller innlogging, med
+      tittel, ingress, lenke og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan
+      endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.energiogklima.no/feed
+    docs_url: https://www.energiogklima.no/feed
+    probe_url: https://www.energiogklima.no/feed
+    keywords: [rss, feed, nyheter, energi, og, klima, klimastiftelse, energi]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.energiogklima.no/feed"

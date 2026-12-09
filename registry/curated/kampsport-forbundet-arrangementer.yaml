@@ -1,0 +1,30 @@
+updated: 2026-12-09
+provider:
+  name: Norges Kampsportforbund
+  sector: privat
+apis:
+  - id: kampsport-forbundet-arrangementer
+    title: 'Norges Kampsportforbund: arrangementer og nyheter (WordPress REST)'
+    title_en: 'Norwegian Martial Arts Federation: events and news (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Norges Kampsportforbund, særforbundet for kampsport. Egen innholdstype for
+      arrangementer, og nyheter som RSS og JSON. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk
+      per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://kampsport.no/feed/
+      - https://kampsport.no/wp-json/wp/v2/events
+      - https://kampsport.no/wp-json/wp/v2/posts
+    docs_url: https://kampsport.no
+    probe_url: https://kampsport.no/wp-json/wp/v2/events?per_page=1&_fields=id,date,link,title
+    keywords: [kampsport, idrett, forbund, arrangementer, martial arts, sport]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://kampsport.no/wp-json/wp/v2/events?per_page=1&_fields=id,date,link,title"

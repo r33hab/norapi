@@ -1,4 +1,4 @@
-updated: 2026-11-10
+updated: 2026-12-09
 provider:
   name: Trøndelag fylkeskommune
   orgnr: "817920632"
@@ -28,3 +28,28 @@ apis:
     quick_start: |
       curl "https://webgis.trondelagfylke.no/arcgis/rest/services?f=json"
       curl "https://webgis.trondelagfylke.no/arcgis/rest/services/POI_TRFK/POI_TRFK/MapServer/0/query?where=1%3D1&outFields=*&resultRecordCount=5&f=geojson"
+
+  - id: trondelag-fylkeskommune-nettsted-for-kart-hub
+    title: 'Trøndelag fylkeskommune: nettsted for kart med datakatalog (DCAT-feed)'
+    title_en: 'Trøndelag fylkeskommune: map site data catalogue (DCAT feed)'
+    description: >-
+      Nettstedet for kart til Trøndelag fylkeskommune på ArcGIS Hub, med en katalog i DCAT-US 1.1 JSON (26
+      oppføringer da den ble sjekket). Katalogen peker på temakart for samferdsel, kultur, kulturminner,
+      tannhelse, plan, klima, utdanning og næring. Feeden er anonym og gir tittel, beskrivelse og lenker til
+      kartappene, ikke kartlagene selv.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nettstedforkart-stfk-gis.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://nettstedforkart-stfk-gis.hub.arcgis.com/
+    probe_url: https://nettstedforkart-stfk-gis.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kartportal, arcgis hub, datakatalog, dcat, kart, Trøndelag, samferdsel, kulturminner, plan, fylkeskommune]
+    tags: [no-auth, arcgis, dcat]
+    caveats:
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Innholdet er portalens egne sider og kartapper, og endres uten varsel.
+    quick_start: |
+      # katalogen i DCAT-US 1.1 JSON
+      curl "https://nettstedforkart-stfk-gis.hub.arcgis.com/api/feed/dcat-us/1.1.json"

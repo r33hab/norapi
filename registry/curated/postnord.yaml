@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: PostNord Norge
+  sector: privat
+apis:
+  - id: postnord-norge-api
+    title: PostNord API (sporing, booking og hentesteder)
+    title_en: PostNord API (tracking, booking and pickup)
+    description: >-
+      PostNords utviklerportal for Norge med Tracking-, Booking- og Pickups-API: sporing av pakker,
+      leveringsprodukter og priser, og bestilling av henting. Du får client-id og hemmelighet ved innlogging i
+      portalen. Uten nøkkel svarer API-et 403 med melding om manglende API-nøkkel.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api2.postnord.com/rest
+    docs_url: https://developer.postnord.no/
+    probe_url: https://api2.postnord.com/rest/shipment/v5/trackandtrace/findByIdentifier.json?id=1
+    keywords: [postnord, pakke, sporing, tracking, booking, levering, logistikk]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever konto i PostNords utviklerportal.
+    quick_start: |
+      curl -i "https://api2.postnord.com/rest/shipment/v5/trackandtrace/findByIdentifier.json?id=1"  # 403 Missing API Key

@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Langrenn.com
+  sector: privat
+apis:
+  - id: langrenn-com-rss
+    title: Langrenn.com RSS-strøm (langrennsnyheter)
+    title_en: Langrenn.com RSS feed
+    description: >-
+      Nyheter og resultater fra langrenn. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke
+      og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.langrenn.com/rss
+    docs_url: https://www.langrenn.com/rss
+    probe_url: https://www.langrenn.com/rss
+    keywords: [rss, feed, nyheter, langrenn, ski, skisport, sport]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.langrenn.com/rss"

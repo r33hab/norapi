@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Gigahost
+  sector: privat
+apis:
+  - id: gigahost-api
+    title: Gigahost API (domener, DNS og hosting)
+    title_en: Gigahost API (domains, DNS and hosting)
+    description: >-
+      REST-API for den norske vertstjenesten Gigahost: DNS-soner, dynamisk DNS, BGP/ASN og servere.
+      Dokumentasjonen er åpen. Du bruker en personlig API-nøkkel som Bearer-token, og uten den svarer API-et 401
+      med token_invalid. Rotstien svarer 405.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api.gigahost.no/api/v0
+    docs_url: https://gigahost.no/api-dokumentasjon
+    probe_url: https://api.gigahost.no/api/v0/dns/zones
+    keywords: [gigahost, dns, dyndns, hosting, domene, bgp]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - API-et er versjon 0 og kan endres.
+    quick_start: |
+      curl -i "https://api.gigahost.no/api/v0/dns/zones"  # 401 uten token

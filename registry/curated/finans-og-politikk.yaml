@@ -1,4 +1,4 @@
-updated: 2026-11-10
+updated: 2026-12-09
 provider:
   name: Norges Bank
   orgnr: "937884117"
@@ -93,3 +93,35 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://www.nbim.no/LiveNavHandler/Current.ashx?l=en&PreviousNavValue=0&key=263c30dd-d5ba-41d6-a9b1-c1fb59cf30da"
+
+  - id: norges-bank-rss
+    title: 'Norges Bank: RSS-strømmer'
+    title_en: Norges Bank RSS feeds
+    description: >-
+      RSS-strømmer fra Norges Bank: pressemeldinger, dagens valutakurser, pengepolitisk rapport, foredrag og
+      taler, working papers, bloggen bankplassen, regionalt nettverk, importveid kursindeks i-44. Valutakursene
+      har én strøm per valuta, listet på norges-bank.no/RSS. Hentes med vanlig GET uten nøkkel. Til tidsserier er
+      SDMX-API-et (norges-bank-open-data) bedre egnet.
+    category: finans
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.norges-bank.no/RSS/Pressemeldinger---Norges-Bank/
+      - https://www.norges-bank.no/RSS/Amerikanske-dollar-USD---dagens-valutakurs-fra-Norges-Bank/
+      - https://www.norges-bank.no/RSS/Norges-Bank-Pengepolitisk-rapport-med-vurdering-av-finansiell-stablitet/
+      - https://www.norges-bank.no/RSS/Foredrag-og-taler---Norges-Bank/
+      - https://www.norges-bank.no/RSS/Working-papers---Norges-Bank/
+      - https://www.norges-bank.no/RSS/bankplassen-blogg/
+      - https://www.norges-bank.no/RSS/Regionalt-nettverk---oppsummeringer-fra-Norges-Bank/
+      - https://www.norges-bank.no/RSS/Importveid-kursindeks-I-44---Norges-Bank/
+    docs_url: https://www.norges-bank.no/RSS/
+    probe_url: https://www.norges-bank.no/RSS/Pressemeldinger---Norges-Bank/
+    keywords: [norges bank, rente, styringsrente, pressemelding, rss, central bank, valutakurs, kurs, usd, exchange rate, pengepolitisk rapport, rapport, monetary policy, taler, foredrag, speeches, working papers, forskning, economics research, blogg, bankplassen, blog, regionalt nettverk, konjunktur, regional network, kursindeks, i-44, exchange rate index]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+      - Eksempelet gjelder USD. Andre valutaer har egne adresser som står på https://www.norges-bank.no/RSS/.
+      - For strukturerte historiske kurser, bruk Norges Banks data-API.
+    quick_start: |
+      curl -s "https://www.norges-bank.no/RSS/Pressemeldinger---Norges-Bank/"

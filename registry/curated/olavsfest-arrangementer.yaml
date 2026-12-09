@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Olavsfestdagene
+  sector: privat
+apis:
+  - id: olavsfest-arrangementer
+    title: 'Olavsfestdagene: arrangementer og nyheter (WordPress REST)'
+    title_en: 'St. Olav Festival Trondheim: events and news (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Olavsfestdagene, festivalen i Trondheim rundt Olsok. Egen innholdstype for
+      arrangementer gir programmet. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk per_page og
+      _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller
+      garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://olavsfestdagene.no/feed/
+      - https://olavsfestdagene.no/wp-json/wp/v2/arrangementer
+    docs_url: https://olavsfestdagene.no
+    probe_url: https://olavsfestdagene.no/wp-json/wp/v2/arrangementer?per_page=1&_fields=id,date,link,title
+    keywords: [trondheim, olavsfest, festival, kultur, arrangementer, olsok]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://olavsfestdagene.no/wp-json/wp/v2/arrangementer?per_page=1&_fields=id,date,link,title"

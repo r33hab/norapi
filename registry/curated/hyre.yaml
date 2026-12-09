@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Hyre
   sector: privat
@@ -27,3 +27,25 @@ apis:
       - Krever partneravtale og egen broker-ID fra Hyre.
     quick_start: |
       curl -H "Authorization: Token $HYRE_API_TOKEN" "https://api.hyre.no/$BROKER/locations/"
+
+  - id: hyre-gbfs
+    title: Hyre bilutleie (GBFS)
+    title_en: Hyre car rental (GBFS)
+    description: >-
+      Biler tilgjengelig for utleie hos Hyre (blant annet elbiler) med posisjon og kjøretøytype etter GBFS 2.3,
+      uten innlogging. Komplementerer Hyre Broker API, som gir reservasjoner men krever avtale. Feeden oppdateres
+      hvert tredje minutt (ttl 180).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs/v2/hyrenorge/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs/v2/hyrenorge/gbfs
+    keywords: [hyre, bilutleie, delebil, gbfs, car sharing]
+    tags: [no-auth, gbfs, private-provider]
+    caveats:
+      - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/hyrenorge/free_bike_status"

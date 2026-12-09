@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Lier kommune
   orgnr: "857566122"
@@ -28,3 +28,26 @@ apis:
       curl "https://services-eu1.arcgis.com/dJBizkSjMhPl6CgU/arcgis/rest/services?f=json"
       # antall objekter i ett lag
       curl "https://services-eu1.arcgis.com/dJBizkSjMhPl6CgU/arcgis/rest/services/Kulturmiljo_Lier/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: lier-bibliotek-quria-oai
+    title: Lier bibliotek (Quria OAI-PMH)
+    title_en: Lier bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Lier bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://lier.quria.axiell.com/integrations/oai-repository/9a0c5c8b-a393-4085-ab5a-f0859bf7c33c/NO-2062600
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://lier.quria.axiell.com/integrations/oai-repository/9a0c5c8b-a393-4085-ab5a-f0859bf7c33c/NO-2062600?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Lier, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://lier.quria.axiell.com/integrations/oai-repository/9a0c5c8b-a393-4085-ab5a-f0859bf7c33c/NO-2062600?verb=ListRecords&metadataPrefix=marc21_marcxchange"

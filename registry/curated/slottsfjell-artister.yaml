@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Slottsfjell
+  sector: privat
+apis:
+  - id: slottsfjell-artister
+    title: 'Slottsfjell: artister og nyheter (WordPress REST)'
+    title_en: 'Slottsfjell Festival: artists and news (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Slottsfjell, musikkfestivalen Slottsfjell i Tønsberg. Egne innholdstyper gir
+      artistlisten og nyheter. Svarer anonymt uten nøkkel som WordPress REST-API (JSON, bruk per_page og _fields
+      for å avgrense). Strømmene er nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn
+      og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://slottsfjell.no/wp-json/wp/v2/artister
+      - https://slottsfjell.no/wp-json/wp/v2/nyheter
+    docs_url: https://slottsfjell.no
+    probe_url: https://slottsfjell.no/wp-json/wp/v2/artister?per_page=1&_fields=id,date,link,title
+    keywords: [slottsfjell, tønsberg, festival, artister, musikk, konsert]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://slottsfjell.no/wp-json/wp/v2/artister?per_page=1&_fields=id,date,link,title"

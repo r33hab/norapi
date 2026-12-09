@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Hvaler kommune
+  sector: kommune
+apis:
+  - id: hvaler-bibliotek-sru
+    title: Hvaler folkebibliotek (katalogsøk via SRU)
+    title_en: Hvaler folkebibliotek catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (Search/Retrieve via URL, versjon 1.2) mot Bibliofil-katalogen til Hvaler
+      folkebibliotek, Hvaler. Du søker med CQL, for eksempel dc.title, og får poster som Dublin Core eller MARCXML
+      (NORMARC) i XML, uten nøkkel. Katalogen dekker bare dette bibliotekets bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - http://hvalbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: http://hvalbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, folkebibliotek, katalog, sru, cql, bibliofil, dublin core, normarc, bøker, Hvaler, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare http (ikke https) er oppgitt for endepunktet, og svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "http://hvalbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

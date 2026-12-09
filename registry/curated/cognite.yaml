@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Cognite
   orgnr: "918274758"
@@ -25,3 +25,29 @@ apis:
       - "Ingen lisens oppgitt."
     quick_start: |
       curl -H "Authorization: Bearer $TOKEN" "https://api.cognitedata.com/api/v1/projects/{project}/timeseries?limit=1"
+
+  - id: cognite-driftsstatus
+    title: 'Cognite: driftsstatus'
+    title_en: 'Cognite: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Cognite i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      bruker ikke Atlassian Statuspage, men har samme felter i status.json og summary.json. Siden har 16
+      komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.cognite.com/api/v2/status.json
+      - https://status.cognite.com/api/v2/summary.json
+      - https://status.cognite.com/api/v2/components.json
+      - https://status.cognite.com/history.rss
+    docs_url: https://status.cognite.com/
+    probe_url: https://status.cognite.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, cognite, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.cognite.com/api/v2/status.json"

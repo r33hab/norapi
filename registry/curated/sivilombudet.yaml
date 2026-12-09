@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Sivilombudet
   orgnr: "974761270"
@@ -29,3 +29,24 @@ apis:
       curl "https://www.sivilombudet.no/wp-json/wp/v2/posts?per_page=5&_fields=id,date,link,title"
       # uttalelser
       curl "https://www.sivilombudet.no/wp-json/wp/v2/uttalelser?per_page=5&_fields=id,date,link,title"
+
+  - id: sivilombudet-nyheter-rss
+    title: 'Sivilombudet: nyheter (RSS)'
+    title_en: 'Sivilombudet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter og uttalelser fra ombudet fra Sivilombudet. Hentes med en vanlig GET uten nøkkel og
+      kan leses av enhver feedleser eller parser.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.sivilombudet.no/rss
+    docs_url: https://www.sivilombudet.no/
+    probe_url: https://www.sivilombudet.no/rss
+    keywords: [sivilombudet, ombud, forvaltning, uttalelser, rss, ombudsman]
+    tags: [no-auth, rss, wordpress]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.sivilombudet.no/rss"

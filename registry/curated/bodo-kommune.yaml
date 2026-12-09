@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Bodø kommune
+  sector: kommune
+apis:
+  - id: bodo-kommune-kartportal-hub
+    title: 'Bodø kommune: kartportal med datakatalog (DCAT-feed)'
+    title_en: 'Bodø kommune: map portal data catalogue (DCAT feed)'
+    description: >-
+      Kartportalen til Bodø kommune på ArcGIS Hub, med en maskinlesbar datakatalog i DCAT-US 1.1 JSON (71
+      oppføringer da den ble sjekket). Katalogen omfatter blant annet boliganalyse, overvann, kommuneplanens
+      arealdel og tiltaksplan mot fremmede plantearter. Feeden er anonym og gir tittel, beskrivelse og lenker til
+      kartlag og apper. Innholdet i katalogen er portalens egne sider og kartlag, og endres uten varsel.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://bodokart-bodo-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    docs_url: https://bodokart-bodo-kommune.hub.arcgis.com/
+    probe_url: https://bodokart-bodo-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json
+    keywords: [kommune, kartportal, arcgis hub, datakatalog, dcat, geodata, kart, Bodø, overvann, kommuneplan]
+    tags: [no-auth, arcgis, dcat]
+    caveats:
+      - Ingen lisens oppgitt for feeden som helhet.
+      - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
+    quick_start: |
+      curl "https://bodokart-bodo-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json"

@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: ReAI
+  sector: privat
+apis:
+  - id: reai-public-api
+    title: ReAI API (regnskap, prosjekter og timer)
+    title_en: ReAI API (accounting, projects and hours)
+    description: >-
+      REST-API for regnskapssystemet ReAI: kontoplan, prosjekter, avdelinger, timer, utlegg og lønnsbetalinger.
+      OpenAPI-kontrakt og interaktiv dokumentasjon er åpne. Du lager en API-nøkkel på profilsiden, enten
+      brukernøkkel for alle selskaper (med X-Tenant-Id) eller selskapsnøkkel med scopes, og sender den som
+      Bearer-token. Uten nøkkel svarer API-et 401.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://app.reai.no/api
+    spec_url: https://app.reai.no/openapi/public
+    docs_url: https://app.reai.no/openapi/public/ui
+    probe_url: https://app.reai.no/api/me
+    keywords: [reai, regnskap, timer, prosjekt, lønn, utlegg, kontoplan]
+    tags: [api-key, private-provider, openapi]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever ReAI-konto for nøkkel.
+    quick_start: |
+      curl -i "https://app.reai.no/api/me"  # 401 uten Bearer-nøkkel

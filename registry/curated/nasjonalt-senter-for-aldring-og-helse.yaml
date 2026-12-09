@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Nasjonalt senter for aldring og helse
+  sector: stat
+apis:
+  - id: nasjonalt-senter-for-aldring-og-helse-bibliotek-quria-oai
+    title: Nasjonalt senter for aldring og helse, biblioteket (Quria OAI-PMH)
+    title_en: Nasjonalt senter for aldring og helse, biblioteket (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Nasjonalt senter for aldring og helse, biblioteket.
+      Du høster MARC21-poster i marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://aldhels.quria.axiell.com/integrations/oai-repository/72d6c835-bf3b-4f88-ba3a-f8e1e5193e90/NO-1070404
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://aldhels.quria.axiell.com/integrations/oai-repository/72d6c835-bf3b-4f88-ba3a-f8e1e5193e90/NO-1070404?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Tønsberg, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://aldhels.quria.axiell.com/integrations/oai-repository/72d6c835-bf3b-4f88-ba3a-f8e1e5193e90/NO-1070404?verb=ListRecords&metadataPrefix=marc21_marcxchange"

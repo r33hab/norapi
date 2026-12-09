@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-09
 provider:
   name: Deichman (Oslo kommune)
   sector: kommune
@@ -25,3 +25,26 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://deichman.no/api/search?search=ibsen"
+
+  - id: deichman-bjorvika-oai
+    title: Deichman Bjørvika (OAI-PMH)
+    title_en: Deichman Bjorvika (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Deichman Bjørvika, levert av Cicero Suite. Du høster MARCXML-poster
+      uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2030000
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2030000?verb=Identify
+    keywords: [Deichman, Oslo, bibliotek, oai-pmh, cicero, marcxml, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2030000?verb=ListRecords&metadataPrefix=marcxml"

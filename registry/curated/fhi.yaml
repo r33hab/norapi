@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Folkehelseinstituttet (FHI)
   orgnr: "983744516"
@@ -29,3 +29,50 @@ apis:
       curl "https://www.fhi.no/api/search?term=influensa"
       # neste side
       curl "https://www.fhi.no/api/search?term=influensa&pageNumber=2"
+
+  - id: fhi-driftsstatus
+    title: 'Folkehelseinstituttet: driftsstatus'
+    title_en: 'Folkehelseinstituttet: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Folkehelseinstituttet sine tjenester i Atlassian Statuspage-format: samlet
+      status, komponenter med status og pågående hendelser (summary.json), pluss RSS og Atom for
+      hendelseshistorikk. Åpent uten nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.fhi.no/api/v2/status.json
+      - https://status.fhi.no/api/v2/summary.json
+      - https://status.fhi.no/history.rss
+      - https://status.fhi.no/feed.atom
+    docs_url: https://status.fhi.no/
+    probe_url: https://status.fhi.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.fhi.no/api/v2/status.json"
+
+  - id: fhi-nyheter-rss
+    title: 'Folkehelseinstituttet: nyheter (RSS)'
+    title_en: 'Folkehelseinstituttet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter om folkehelse, smittevern og statistikk fra Folkehelseinstituttet. Hentes med en
+      vanlig GET uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.fhi.no/rss/nyheter
+    docs_url: https://www.fhi.no/rss/nyheter/
+    probe_url: https://www.fhi.no/rss/nyheter
+    keywords: [fhi, folkehelse, smittevern, nyheter, rss, public health]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.fhi.no/rss/nyheter"

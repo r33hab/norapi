@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-09
 provider:
   name: Statens helsetilsyn
   orgnr: "974761394"
@@ -23,3 +23,28 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://www.helsetilsynet.no/rss"
+
+  - id: helsetilsynet-bibliotek-oai
+    title: Statens helsetilsyn, biblioteket (OAI-PMH)
+    title_en: Statens helsetilsyn, biblioteket (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot bibliotekkatalogen hos Statens helsetilsyn, biblioteket, levert av Tidemann
+      (bibliotekservice.no). Du høster poster uten nøkkel. Merk at metadataPrefix oai_dc og marcxchange gir samme
+      MARC21-XML i svaret, og at ListRecords bør ha from-parameter.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://asp.bibliotekservice.no/helsetilsynet/oai.aspx
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://asp.bibliotekservice.no/helsetilsynet/oai.aspx?verb=Identify
+    keywords: [bibliotek, katalog, oai-pmh, høsting, tidemann, marc21, library catalogue, 'Statens helsetilsyn, biblioteket']
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARC21 i marcxchange-XML også for oai_dc.
+      - ListRecords uten from-parameter kan gå i tidsavbrudd.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://asp.bibliotekservice.no/helsetilsynet/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2026-01-01"

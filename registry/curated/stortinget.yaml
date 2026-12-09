@@ -1,4 +1,4 @@
-updated: 2026-10-15
+updated: 2026-12-09
 provider:
   name: Stortinget
   orgnr: "971524960"
@@ -22,3 +22,30 @@ apis:
     tags: [no-auth]
     quick_start: |
       curl "https://data.stortinget.no/eksport/representanter?format=json"
+
+  - id: stortinget-rss
+    title: 'Stortinget: RSS-strømmer'
+    title_en: Storting RSS feeds
+    description: >-
+      RSS-strømmer fra Stortinget: aktuelle saker, høringer, innstillinger, lovvedtak, representantforslag,
+      referater. Hentes med vanlig GET uten nøkkel. For saker, voteringer og representanter er Stortingets
+      data-API mer strukturert.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.stortinget.no/no/Stottemeny/RSS/Aktuelt-saker/
+      - https://www.stortinget.no/no/Stottemeny/RSS/Horingsliste/
+      - https://www.stortinget.no/no/Stottemeny/RSS/Innstillinger-til-Stortinget/
+      - https://www.stortinget.no/no/Stottemeny/RSS/Lovbeslutninger/
+      - https://www.stortinget.no/no/Stottemeny/RSS/Representantforslag/
+      - https://www.stortinget.no/no/Stottemeny/RSS/Referater-fra-Stortinget/
+    docs_url: https://www.stortinget.no/no/Stottemeny/RSS/
+    probe_url: https://www.stortinget.no/no/Stottemeny/RSS/Aktuelt-saker/
+    keywords: [stortinget, politikk, aktuelle saker, rss, parliament, høringer, innstillinger, lovvedtak, representantforslag, referater]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.stortinget.no/no/Stottemeny/RSS/Aktuelt-saker/"

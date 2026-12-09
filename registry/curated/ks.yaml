@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: KS (Kommunesektorens organisasjon)
   orgnr: "971032146"
@@ -30,3 +30,29 @@ apis:
     quick_start: |
       curl "https://statistikk.ks.no/api/ConnectionInfo/Validmeasures"
       curl "https://statistikk.ks.no/swagger/v2/swagger.json"
+
+  - id: ks-fiks-driftsstatus
+    title: 'Fiks-plattformen (KS): driftsstatus'
+    title_en: 'Fiks-plattformen (KS): service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Fiks-plattformen (KS) sine tjenester i Atlassian Statuspage-format: samlet
+      status, komponenter med status og pågående hendelser (summary.json), pluss RSS og Atom for
+      hendelseshistorikk. Åpent uten nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.fiks.ks.no/api/v2/status.json
+      - https://status.fiks.ks.no/api/v2/summary.json
+      - https://status.fiks.ks.no/history.rss
+      - https://status.fiks.ks.no/feed.atom
+    docs_url: https://status.fiks.ks.no/
+    probe_url: https://status.fiks.ks.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.fiks.ks.no/api/v2/status.json"

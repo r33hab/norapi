@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Ruter
   orgnr: "991609407"
@@ -27,3 +27,27 @@ apis:
       - Dokumentert bare i Ruters llms.txt, ikke i en egen utviklerportal.
     quick_start: |
       curl "https://ruter.no/api/traffic-status.json"
+
+  - id: ruter-reiseforslag
+    title: Ruter reiseforslag (JSON)
+    title_en: Ruter journey suggestions (JSON)
+    description: >-
+      Reiseforslag mellom to steder i Ruters område, gitt som stedsnavn eller adresse, med valgfri avgangs- eller
+      ankomsttid og antall forslag (opptil 12). Svaret er JSON med fetchedAt og staleAfter, og oppdateres omtrent
+      hvert minutt. Et enkelt alternativ til å sette opp Entur Journey Planner når du bare trenger noen forslag.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://ruter.no/api/journey.json
+    docs_url: https://ruter.no/llms.txt
+    probe_url: https://ruter.no/api/journey.json?from=Jernbanetorget&to=Majorstuen&trips=1
+    keywords: [reiseplanlegger, reiseforslag, kollektiv, Oslo, Akershus, reiseruter, journey planner, trip planner]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke formelt dokumentert som API, men beskrevet i Ruters llms.txt. Kan endres uten forvarsel.
+      - Ingen lisens oppgitt.
+      - Dekker bare Ruters område (Oslo og Akershus); bruk Entur for hele landet.
+    quick_start: |
+      curl "https://ruter.no/api/journey.json?from=Jernbanetorget&to=Majorstuen&trips=1"

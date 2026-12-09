@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Nets (Nexi Group)
+  sector: privat
+apis:
+  - id: nets-easy-api
+    title: Nexi Nets Easy API (betalinger og checkout)
+    title_en: Nexi Nets Easy API (payments and checkout)
+    description: >-
+      Betalings-API for nettbutikker i Norden: opprett betalinger, hent status, refunder og trekk beløp, med Nets
+      Easy Checkout. Du får testnøkler fra Nexi-portalen, og API-et svarer 401 uten nøkkel i
+      Authorization-headeren. Brukes mye av norske nettbutikker, ofte via plugin.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api.dibspayment.eu/v1/payments
+      - https://test.api.dibspayment.eu/v1/payments
+    docs_url: https://developer.nexigroup.com/nexi-checkout/en-EU/api/
+    probe_url: https://api.dibspayment.eu/v1/payments/0
+    keywords: [nets, nexi, easy, betaling, checkout, kort, nettbutikk, payments]
+    tags: [api-key, private-provider]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Krever avtale og nøkkel fra Nexi; test-API finnes på test.api.dibspayment.eu.
+    quick_start: |
+      curl -i "https://api.dibspayment.eu/v1/payments/0"  # 401 uten Authorization-nøkkel

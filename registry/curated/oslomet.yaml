@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: OsloMet - storbyuniversitetet
   sector: stat
@@ -25,3 +25,27 @@ apis:
     quick_start: |
       curl "https://journals.oslomet.no/index.php/index/oai?verb=Identify"
       curl "https://journals.oslomet.no/index.php/index/oai?verb=ListSets"
+
+  - id: oslomet-bibliotek-alma-sru
+    title: OsloMet Biblioteket (Alma SRU)
+    title_en: OsloMet Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen HIOA i Alma, som viser katalogen til OsloMet Biblioteket
+      med CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten nøkkel. Sonen kan inkludere poster
+      fra nettverket, så treffantall er ikke det samme som institusjonens egen bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIOA
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIOA?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, OsloMet - storbyuniversitetet]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIOA?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

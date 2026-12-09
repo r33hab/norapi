@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Norkart
   sector: privat
@@ -93,3 +93,28 @@ apis:
       - Krever kommersiell avtale og API-nøkkel; endepunktet svarer 401 uten nøkkel.
     quick_start: |
       curl "https://takflater.api.norkart.no/takflater/punkt?Y=59.908&X=10.767&api_key=$NORKART_API_KEY"
+
+  - id: norkart-driftsstatus
+    title: 'Norkart: driftsstatus'
+    title_en: 'Norkart: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Norkart i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 23 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.norkart.no/api/v2/status.json
+      - https://status.norkart.no/api/v2/summary.json
+      - https://status.norkart.no/api/v2/components.json
+      - https://status.norkart.no/history.rss
+    docs_url: https://status.norkart.no/
+    probe_url: https://status.norkart.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, norkart, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.norkart.no/api/v2/status.json"

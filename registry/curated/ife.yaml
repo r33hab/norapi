@@ -1,0 +1,25 @@
+updated: 2026-12-09
+provider:
+  name: Institutt for energiteknikk (IFE)
+  sector: privat
+apis:
+  - id: ife-rss
+    title: IFE nyheter (RSS)
+    title_en: IFE news (RSS)
+    description: >-
+      RSS-strøm med nyheter fra Institutt for energiteknikk (IFE), forskning på energi, kjernekraft og
+      digitalisering. Åpen uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://ife.no/feed/
+    docs_url: https://ife.no/
+    probe_url: https://ife.no/feed/
+    keywords: [ife, energi, forskning, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://ife.no/feed/"

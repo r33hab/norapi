@@ -1,0 +1,31 @@
+updated: 2026-12-09
+provider:
+  name: Blaafarveværket
+  sector: privat
+apis:
+  - id: blaafarvevaerket-arrangement
+    title: 'Blaafarveværket: arrangementer, utstillinger og anlegg (WordPress REST)'
+    title_en: 'Blaafarveværket: events, exhibitions and sites (WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Blaafarveværket, kulturanlegget Blaafarveværket i Modum. Egne innholdstyper gir
+      arrangementer, utstillinger og anlegg. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON, bruk
+      per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://blaa.no/feed/
+      - https://blaa.no/wp-json/wp/v2/arrangement
+      - https://blaa.no/wp-json/wp/v2/utstilling
+      - https://blaa.no/wp-json/wp/v2/anlegg
+    docs_url: https://blaa.no
+    probe_url: https://blaa.no/wp-json/wp/v2/arrangement?per_page=1&_fields=id,date,link,title
+    keywords: [blaafarveværket, modum, museum, kunst, arrangementer, utstilling]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://blaa.no/wp-json/wp/v2/arrangement?per_page=1&_fields=id,date,link,title"

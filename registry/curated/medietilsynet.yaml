@@ -1,0 +1,25 @@
+updated: 2026-12-09
+provider:
+  name: Medietilsynet
+  sector: stat
+apis:
+  - id: medietilsynet-nyheter-rss
+    title: 'Medietilsynet: nyheter (RSS)'
+    title_en: 'Medietilsynet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter og aktuelle saker fra Medietilsynet. Hentes med en vanlig GET uten nøkkel og kan leses
+      av enhver feedleser eller parser.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.medietilsynet.no/rss
+    docs_url: https://www.medietilsynet.no/rss
+    probe_url: https://www.medietilsynet.no/rss
+    keywords: [medietilsynet, medier, nyheter, rss, mediepolitikk, media authority]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.medietilsynet.no/rss"

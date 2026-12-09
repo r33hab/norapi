@@ -1,0 +1,52 @@
+updated: 2026-12-09
+provider:
+  name: Trondheim kommune
+  sector: kommune
+apis:
+  - id: trondheim-bibliotek-sru
+    title: Trondheim folkebibliotek (katalogsøk via SRU)
+    title_en: Trondheim library catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (Search/Retrieve via URL, versjon 1.2) mot Bibliofil-katalogen til Trondheim
+      folkebibliotek, Trondheim, Trøndelag. Du søker med CQL, for eksempel dc.title, og får poster som Dublin Core
+      eller MARCXML (NORMARC) i XML, uten nøkkel. Operasjonen explain beskriver indekser og formater. Katalogen
+      dekker bare dette bibliotekets bestand, ikke et felles katalogutvalg.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - http://trhbib1.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: http://trhbib1.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, folkebibliotek, katalog, sru, cql, bibliofil, dublin core, normarc, bøker, Trondheim, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare http (ikke https) er oppgitt for endepunktet, og svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "http://trhbib1.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: trondheim-folkebibliotek-oai
+    title: Trondheim folkebibliotek (OAI-PMH)
+    title_en: Trondheim public library (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Trondheim folkebibliotek. Støtter oai_dc, oai_bsdc og marcxchange,
+      og du høster poster uten nøkkel. Bruk resumptionToken for å bla gjennom hele bestanden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://www.tfb.no/cgi-bin/oai
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://www.tfb.no/cgi-bin/oai?verb=Identify
+    keywords: [bibliotek, oai-pmh, høsting, katalog, Trondheim, marcxchange, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er XML, og Identify oppgir et uryddig repositorynavn.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://www.tfb.no/cgi-bin/oai?verb=ListRecords&metadataPrefix=oai_dc"

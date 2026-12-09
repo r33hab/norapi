@@ -1,0 +1,25 @@
+updated: 2026-12-09
+provider:
+  name: Veterinærinstituttet
+  sector: stat
+apis:
+  - id: vetinst-rss-nyheter
+    title: Veterinærinstituttet nyheter (RSS)
+    title_en: Norwegian Veterinary Institute news (RSS)
+    description: >-
+      RSS-strøm med nyheter fra Veterinærinstituttet om dyrehelse, fiskehelse, mattrygghet og smittevern. Åpen
+      uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.vetinst.no/rss-nyheter
+    docs_url: https://www.vetinst.no/
+    probe_url: https://www.vetinst.no/rss-nyheter
+    keywords: [veterinærinstituttet, dyrehelse, fiskehelse, smittevern, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://www.vetinst.no/rss-nyheter"

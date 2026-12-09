@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Nasjonalbiblioteket
+  sector: stat
+apis:
+  - id: det-flerspraklige-bibliotek-sru
+    title: Det flerspråklige bibliotek (katalogsøk via SRU)
+    title_en: Multilingual Library catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (versjon 1.2) mot katalogen til Det flerspråklige bibliotek, som ligger under
+      Nasjonalbiblioteket. Du søker med CQL og får Dublin Core eller MARCXML i XML, uten nøkkel. Katalogen er
+      liten og dekker bare dette bibliotekets bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://dfbbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: https://dfbbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [flerspråklig, bibliotek, katalog, sru, cql, bibliofil, Nasjonalbiblioteket, multilingual library]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://dfbbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

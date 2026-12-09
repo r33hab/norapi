@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: 24SevenOffice
+  sector: privat
+apis:
+  - id: 24sevenoffice-driftsstatus
+    title: '24SevenOffice: driftsstatus'
+    title_en: '24SevenOffice: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for 24SevenOffice i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 7 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.24sevenoffice.com/api/v2/status.json
+      - https://status.24sevenoffice.com/api/v2/summary.json
+      - https://status.24sevenoffice.com/api/v2/components.json
+      - https://status.24sevenoffice.com/history.rss
+    docs_url: https://status.24sevenoffice.com/
+    probe_url: https://status.24sevenoffice.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, 24sevenoffice, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.24sevenoffice.com/api/v2/status.json"

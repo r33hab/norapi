@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Norges idrettshøgskole
+  sector: stat
+apis:
+  - id: nih-bibliotek-alma-sru
+    title: Norges idrettshøgskole, biblioteket (Alma SRU)
+    title_en: Norwegian School of Sport Sciences Library (Alma SRU)
+    description: >-
+      SRU-endepunkt (versjon 1.2) mot institusjonssonen NIH i Alma, som viser katalogen til Norges
+      idrettshøgskole, biblioteket med CQL-indekser fra alma-settet. Du får Dublin Core eller MARCXML uten nøkkel.
+      Sonen kan inkludere poster fra nettverket, så treffantall er ikke det samme som institusjonens egen bestand.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NIH
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NIH?version=1.2&operation=explain
+    keywords: [bibliotek, universitetsbibliotek, alma, sru, cql, katalog, bibsys, library catalogue, Norges idrettshøgskole]
+    tags: [no-auth]
+    caveats:
+      - Svaret er XML, ikke JSON.
+      - Instituttkoden er hentet fra Sikts Alma-oppsett, og feil kode gir en SRU-diagnostikk om ugyldig institusjon.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NIH?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"

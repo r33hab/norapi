@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Digipost
   sector: privat
@@ -27,3 +27,28 @@ apis:
     quick_start: |
       # se klientbibliotekene (Java/.NET) for signering med virksomhetssertifikat
       # eksempelkall: GET https://api.digipost.no/ med Accept: application/vnd.digipost-v8+xml
+
+  - id: digipost-driftsstatus
+    title: 'Digipost: driftsstatus'
+    title_en: 'Digipost: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Digipost i Atlassian Statuspage-format: samlet status i status.json,
+      komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden
+      har 10 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.digipost.no/api/v2/status.json
+      - https://status.digipost.no/api/v2/summary.json
+      - https://status.digipost.no/api/v2/components.json
+      - https://status.digipost.no/history.rss
+    docs_url: https://status.digipost.no/
+    probe_url: https://status.digipost.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, digipost, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.digipost.no/api/v2/status.json"

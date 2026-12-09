@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Melhus kommune
+  sector: kommune
+apis:
+  - id: melhus-bibliotek-quria-oai
+    title: Melhus bibliotek (Quria OAI-PMH)
+    title_en: Melhus bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Melhus bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://melhus.quria.axiell.com/integrations/oai-repository/fdeb7c16-e86f-4ed9-a1c2-f73d103ee767/NO-2165300
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://melhus.quria.axiell.com/integrations/oai-repository/fdeb7c16-e86f-4ed9-a1c2-f73d103ee767/NO-2165300?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Melhus, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://melhus.quria.axiell.com/integrations/oai-repository/fdeb7c16-e86f-4ed9-a1c2-f73d103ee767/NO-2165300?verb=ListRecords&metadataPrefix=marc21_marcxchange"

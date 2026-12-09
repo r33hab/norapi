@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Stavanger Konserthus
+  sector: kommune
+apis:
+  - id: stavanger-konserthus-nyheter
+    title: 'Stavanger Konserthus: nyheter (RSS)'
+    title_en: 'Stavanger Concert Hall: news (RSS)'
+    description: >-
+      Åpne innholdsstrømmer fra Stavanger Konserthus, konserthuset i Stavanger, hjemmet til Stavanger
+      Symfoniorkester. Nyheter og saker som RSS. Svarer anonymt uten nøkkel som RSS. Strømmene er nettstedets egne
+      innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.stavanger-konserthus.no/feed/
+    docs_url: https://www.stavanger-konserthus.no
+    probe_url: https://www.stavanger-konserthus.no/feed/
+    keywords: [stavanger, konserthus, symfoniorkester, konsert, rss]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://www.stavanger-konserthus.no/feed/"

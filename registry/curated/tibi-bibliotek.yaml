@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Nasjonalbiblioteket
+  sector: stat
+apis:
+  - id: tibi-oai
+    title: Tibi, Biblioteket for tilrettelagt litteratur (OAI-PMH)
+    title_en: Tibi library for accessible literature (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Tibi, biblioteket for tilrettelagt litteratur. Støtter oai_dc,
+      oai_bsdc og marcxchange og kan høstes uten nøkkel. Ikke det samme som NLBs eget JSON-API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://websok.nlb.no/cgi-bin/oai
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://websok.nlb.no/cgi-bin/oai?verb=Identify
+    keywords: [Tibi, tilrettelagt litteratur, bibliotek, oai-pmh, katalog, accessible literature]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er XML.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://websok.nlb.no/cgi-bin/oai?verb=ListRecords&metadataPrefix=oai_dc"

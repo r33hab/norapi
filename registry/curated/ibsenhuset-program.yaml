@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Ibsenhuset
+  sector: kommune
+apis:
+  - id: ibsenhuset-program
+    title: 'Ibsenhuset: program og hendelser (RSS og WordPress REST)'
+    title_en: 'Ibsenhuset Skien: programme and events (RSS and WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Ibsenhuset, kultur- og konserthuset i Skien. RSS-strømmen er programmet, med rundt
+      90 oppføringer, og hendelser finnes også som JSON. Svarer anonymt uten nøkkel, som WordPress REST-API (JSON,
+      bruk per_page og _fields for å avgrense) og som RSS. Strømmene er nettstedets egne innholdsfeeder uten
+      dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://www.ibsenhuset.no/feed/
+      - https://www.ibsenhuset.no/wp-json/wp/v2/event
+    docs_url: https://www.ibsenhuset.no
+    probe_url: https://www.ibsenhuset.no/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title
+    keywords: [ibsenhuset, skien, konserthus, teater, program, venue, events]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://www.ibsenhuset.no/wp-json/wp/v2/event?per_page=1&_fields=id,date,link,title"

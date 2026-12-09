@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-09
 provider:
   name: Skatteetaten
   orgnr: "974761076"
@@ -1897,3 +1897,55 @@ apis:
     caveats:
       - "Bare SSB har lovhjemmel til tilgang, så API-et er ikke åpent for andre virksomheter."
       - "Leverer personopplysninger, så virksomheten må ha behandlingsgrunnlag for oppslagene."
+
+  - id: skatteetaten-driftsstatus
+    title: 'Skatteetaten: driftsstatus'
+    title_en: 'Skatteetaten: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Skatteetaten sine tjenester i Atlassian Statuspage-format: samlet status,
+      komponenter med status og pågående hendelser (summary.json), pluss RSS og Atom for hendelseshistorikk. Åpent
+      uten nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.skatteetaten.no/api/v2/status.json
+      - https://status.skatteetaten.no/api/v2/summary.json
+      - https://status.skatteetaten.no/history.rss
+      - https://status.skatteetaten.no/feed.atom
+    docs_url: https://status.skatteetaten.no/
+    probe_url: https://status.skatteetaten.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.skatteetaten.no/api/v2/status.json"
+
+  - id: skatteetaten-rss
+    title: 'Skatteetaten: RSS-strømmer'
+    title_en: Norwegian Tax Administration RSS feeds
+    description: >-
+      RSS-strømmer fra Skatteetaten: pressemeldinger og nyheter, vedtak fra skatteklagenemnda, uttalelser
+      (rettskilder), skattekalender for bedrift, nytt om a-meldingen. Hentes med vanlig GET uten nøkkel, og egner
+      seg til å følge med på endringer i regelverk, frister og a-meldingen.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.skatteetaten.no/rss/presse/pressemeldinger/
+      - https://www.skatteetaten.no/rss/rettskilder/vedtak/skatteklagenemnda/
+      - https://www.skatteetaten.no/rss/rettskilder/uttalelser/
+      - https://www.skatteetaten.no/rss/skattekalender-for-bedrift/
+      - https://www.skatteetaten.no/rss/sbs/a-meldingen/
+    docs_url: https://www.skatteetaten.no/rss/
+    probe_url: https://www.skatteetaten.no/rss/presse/pressemeldinger/
+    keywords: [skatteetaten, skatt, pressemelding, rss, tax administration, skatteklagenemnda, vedtak, rettskilder, tax appeals, uttalelser, tax rulings, skattekalender, frister, bedrift, tax deadlines, a-melding, arbeidsgiver, payroll reporting]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.skatteetaten.no/rss/presse/pressemeldinger/"

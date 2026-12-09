@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Forbrukerrådet
   orgnr: "871033382"
@@ -55,3 +55,24 @@ apis:
       #    POST https://finans-api.forbrukerradet.no/auth/token   (grantType: external_consumer)
       # 2. Kall feeden:
       curl -H "Authorization: Bearer $TOKEN" "https://finans-api.forbrukerradet.no/feed/banks"
+
+  - id: forbrukerradet-nyheter-rss
+    title: 'Forbrukerrådet: nyheter (RSS)'
+    title_en: 'Forbrukerrådet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter, tester og saker for forbrukere fra Forbrukerrådet. Hentes med en vanlig GET uten
+      nøkkel og kan leses av enhver feedleser eller parser.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.forbrukerradet.no/feed/
+    docs_url: https://www.forbrukerradet.no/
+    probe_url: https://www.forbrukerradet.no/feed/
+    keywords: [forbrukerrådet, forbruker, tester, nyheter, rss, consumer council]
+    tags: [no-auth, rss, wordpress]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.forbrukerradet.no/feed/"

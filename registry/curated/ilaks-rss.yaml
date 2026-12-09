@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: iLaks
+  sector: privat
+apis:
+  - id: ilaks-rss
+    title: iLaks RSS-strøm (næringsnyheter om havbruk og laks)
+    title_en: iLaks RSS feed
+    description: >-
+      Nyheter fra havbruksnæringen: oppdrett, laks og fiskehelse. Åpen RSS-strøm uten nøkkel eller innlogging, med
+      tittel, ingress, lenke og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan
+      endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.ilaks.no/rss
+    docs_url: https://www.ilaks.no/rss
+    probe_url: https://www.ilaks.no/rss
+    keywords: [rss, feed, nyheter, ilaks, laks, havbruk, oppdrett, fiskeri, akvakultur]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.ilaks.no/rss"

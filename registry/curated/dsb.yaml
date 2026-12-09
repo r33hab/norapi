@@ -1,0 +1,53 @@
+updated: 2026-12-09
+provider:
+  name: Direktoratet for samfunnssikkerhet og beredskap (DSB)
+  sector: stat
+apis:
+  - id: dsb-rss
+    title: 'DSB: RSS-strømmer'
+    title_en: DSB RSS feeds
+    description: >-
+      RSS-strømmer fra Direktoratet for samfunnssikkerhet og beredskap: aktuelt, el-sikkerhet, høringer, nødnett.
+      Hentes med vanlig GET uten nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.dsb.no/rss/rss-dsb---aktuelt/
+      - https://www.dsb.no/rss/rss-dsb---el-sikkerhet/
+      - https://www.dsb.no/rss/rss-dsb---horinger/
+      - https://www.dsb.no/rss/rss-dsb---nodnett/
+    docs_url: https://www.dsb.no/rss/
+    probe_url: https://www.dsb.no/rss/rss-dsb---aktuelt/
+    keywords: [dsb, beredskap, brann, samfunnssikkerhet, nyheter, rss, civil protection, elsikkerhet, elektrisk, tilbakekalling, electrical safety, høringer, regelverk, consultations, nødnett, emergency network]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.dsb.no/rss/rss-dsb---aktuelt/"
+
+  - id: dsb-bibliotek-oai
+    title: Direktoratet for samfunnssikkerhet og beredskap (DSB) (OAI-PMH)
+    title_en: Direktoratet for samfunnssikkerhet og beredskap (DSB) (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot bibliotekkatalogen hos Direktoratet for samfunnssikkerhet og beredskap (DSB),
+      levert av Tidemann (bibliotekservice.no). Du høster poster uten nøkkel. Merk at metadataPrefix oai_dc og
+      marcxchange gir samme MARC21-XML i svaret, og at ListRecords bør ha from-parameter.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://asp.bibliotekservice.no/dsb/oai.aspx
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://asp.bibliotekservice.no/dsb/oai.aspx?verb=Identify
+    keywords: [bibliotek, katalog, oai-pmh, høsting, tidemann, marc21, library catalogue, Direktoratet for samfunnssikkerhet og beredskap (DSB)]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARC21 i marcxchange-XML også for oai_dc.
+      - ListRecords uten from-parameter kan gå i tidsavbrudd.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://asp.bibliotekservice.no/dsb/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2026-01-01"

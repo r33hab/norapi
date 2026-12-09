@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Avinor
   orgnr: "985198292"
@@ -45,3 +45,28 @@ apis:
       curl "https://services-eu1.arcgis.com/WCiVfG6duh6vR43N/arcgis/rest/services?f=json"
       # antall objekter i ett lag
       curl "https://services-eu1.arcgis.com/WCiVfG6duh6vR43N/arcgis/rest/services/Reisetider_grunnkrets_kommune/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: avinor-flydata-referanse
+    title: Avinor flydata, referanselister (flyplasser, flyselskap og statuskoder)
+    title_en: Avinor flight data reference lists (airports, airlines, status codes)
+    description: >-
+      Tre små oppslagstjenester ved siden av Avinors flydata-feed: flyplassnavn per IATA-kode, flyselskapsnavn per
+      kode og statuskoder for fly (som ankommet, avgått og kansellert). Brukes til å gjøre kodene i flydata-feeden
+      om til lesbar tekst. Svarer som XML uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://asrv.avinor.no/airportNames/v1.0
+      - https://asrv.avinor.no/airlineNames/v1.0
+      - https://asrv.avinor.no/flightStatuses/v1.0
+    docs_url: https://avinor.no/konsern/tjenester/flydata/
+    probe_url: https://asrv.avinor.no/airportNames/v1.0
+    keywords: [avinor, flyplasser, iata, flyselskap, flystatus, referansedata, airport codes, airlines]
+    tags: [no-auth]
+    caveats:
+      - Tegnsettet er ISO-8859-1, selv om enkelte svar sier UTF-8 i headeren.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://asrv.avinor.no/airportNames/v1.0"

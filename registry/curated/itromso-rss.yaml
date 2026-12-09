@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: iTromsø
+  sector: privat
+apis:
+  - id: itromso-rss
+    title: iTromsøs RSS-strøm (nyheter fra Tromsø)
+    title_en: iTromsø RSS feed
+    description: >-
+      Lokalnyheter fra Tromsø og omegn. RSS 2.0 uten innlogging, med tittel, ingress, lenke og publiseringstid per
+      sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.itromso.no/rss
+    docs_url: https://www.itromso.no/rss
+    probe_url: https://www.itromso.no/rss
+    keywords: [itromsø, tromsø, lokalavis, troms, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.itromso.no/rss"

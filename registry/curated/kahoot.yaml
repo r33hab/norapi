@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Kahoot
+  sector: privat
+apis:
+  - id: kahoot-driftsstatus
+    title: 'Kahoot: driftsstatus'
+    title_en: 'Kahoot: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Kahoot i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden har 20
+      komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.kahoot.com/api/v2/status.json
+      - https://status.kahoot.com/api/v2/summary.json
+      - https://status.kahoot.com/api/v2/components.json
+      - https://status.kahoot.com/history.rss
+    docs_url: https://status.kahoot.com/
+    probe_url: https://status.kahoot.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, kahoot, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.kahoot.com/api/v2/status.json"

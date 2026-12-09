@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Norsk helsenett (helsenorge.no)
   orgnr: "994598759"
@@ -254,3 +254,29 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl -H "Authorization: Bearer $TOKEN" "<adresse fra NHN>/<FHIR-ressurs>"
+
+  - id: nhn-driftsstatus
+    title: 'Norsk helsenett: driftsstatus'
+    title_en: 'Norsk helsenett: service status API'
+    description: >-
+      Maskinlesbar driftsstatus for Norsk helsenett sine tjenester i Atlassian Statuspage-format: samlet status,
+      komponenter med status og pågående hendelser (summary.json), pluss RSS og Atom for hendelseshistorikk. Åpent
+      uten nøkkel. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS, Atom]
+    endpoints:
+      - https://status.nhn.no/api/v2/status.json
+      - https://status.nhn.no/api/v2/summary.json
+      - https://status.nhn.no/history.rss
+      - https://status.nhn.no/feed.atom
+    docs_url: https://status.nhn.no/
+    probe_url: https://status.nhn.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, service status, uptime]
+    tags: [no-auth, status, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
+    quick_start: |
+      curl -s "https://status.nhn.no/api/v2/status.json"

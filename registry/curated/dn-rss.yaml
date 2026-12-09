@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Dagens Næringsliv
+  sector: privat
+apis:
+  - id: dn-rss
+    title: Dagens Næringsliv RSS-strøm (næringsliv og økonomi)
+    title_en: Dagens Næringsliv RSS feed
+    description: >-
+      Siste saker fra Dagens Næringsliv. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke
+      og publiseringstid per sak. Utgiveren har en egen side som lister RSS-strømmene.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://services.dn.no/api/feed/rss/
+    docs_url: https://services.dn.no/tools/rss
+    probe_url: https://services.dn.no/api/feed/rss/
+    keywords: [rss, feed, nyheter, dn, dagens, næringsliv, næringsliv, økonomi]
+    tags: [no-auth, private-provider, rss]
+    caveats:
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+      - Mesteparten av innholdet er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://services.dn.no/api/feed/rss/"

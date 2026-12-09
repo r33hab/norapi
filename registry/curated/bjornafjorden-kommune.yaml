@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Bjørnafjorden kommune
+  sector: kommune
+apis:
+  - id: bjornafjorden-bibliotek-quria-oai
+    title: Bjørnafjorden bibliotek (Quria OAI-PMH)
+    title_en: Bjørnafjorden bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Bjørnafjorden bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://bjornafjorden.quria.axiell.com/integrations/oai-repository/4c318424-8c15-4bcb-acb0-2a99cddd5afc/NO-2124100
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://bjornafjorden.quria.axiell.com/integrations/oai-repository/4c318424-8c15-4bcb-acb0-2a99cddd5afc/NO-2124100?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Bjørnafjorden, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://bjornafjorden.quria.axiell.com/integrations/oai-repository/4c318424-8c15-4bcb-acb0-2a99cddd5afc/NO-2124100?verb=ListRecords&metadataPrefix=marc21_marcxchange"

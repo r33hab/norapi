@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Frogn kommune
   sector: kommune
@@ -27,3 +27,27 @@ apis:
     quick_start: |
       # tjenestene i organisasjonens katalog
       curl "https://services-eu1.arcgis.com/zrC7Gaqeb4Hd0SV2/arcgis/rest/services?f=json"
+
+  - id: frogn-bibliotek-quria-oai
+    title: Frogn bibliotek (Quria OAI-PMH)
+    title_en: Frogn bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Frogn bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://frogn.quria.axiell.com/integrations/oai-repository/7b5013f6-588c-4818-b007-f2a3f11226d9/NO-2021500
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://frogn.quria.axiell.com/integrations/oai-repository/7b5013f6-588c-4818-b007-f2a3f11226d9/NO-2021500?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Frogn, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://frogn.quria.axiell.com/integrations/oai-repository/7b5013f6-588c-4818-b007-f2a3f11226d9/NO-2021500?verb=ListRecords&metadataPrefix=marc21_marcxchange"

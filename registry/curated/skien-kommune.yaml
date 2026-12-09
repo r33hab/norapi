@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Skien kommune
+  sector: kommune
+apis:
+  - id: skien-kommune-agol
+    title: Skien kommunes kartdata på ArcGIS Online (REST)
+    title_en: Skien kommune map data on ArcGIS Online (REST)
+    description: >-
+      Skien kommunes tjenestekatalog på ArcGIS Online, med et lite utvalg kartlag: roder og vinterdrift
+      (publikumsversjon). Katalogen er kommunens åpne ArcGIS Online-tjeneste og kan spørres uten nøkkel med
+      /query, som gir JSON. Lagene er arbeidskart som endres uten varsel, og enkelte lag kan kreve token.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://services-eu1.arcgis.com/CFtO11rF8qQijVMK/ArcGIS/rest/services
+    docs_url: https://services-eu1.arcgis.com/CFtO11rF8qQijVMK/ArcGIS/rest/services
+    probe_url: https://services-eu1.arcgis.com/CFtO11rF8qQijVMK/ArcGIS/rest/services?f=json
+    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service, Skien, vinterdrift, roder]
+    tags: [no-auth, arcgis]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Laglisten er kommunens arbeidskart og endres uten varsel.
+    quick_start: |
+      curl "https://services-eu1.arcgis.com/CFtO11rF8qQijVMK/ArcGIS/rest/services?f=json"
+      # roder (antall objekter)
+      curl "https://services-eu1.arcgis.com/CFtO11rF8qQijVMK/ArcGIS/rest/services/Roder_Skien_visning/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"

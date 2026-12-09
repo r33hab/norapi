@@ -1,29 +1,27 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Nesodden kommune
   sector: kommune
 apis:
-  - id: nesodden-kommune-agol
-    title: Nesodden kommunes kartdata på ArcGIS Online (REST)
-    title_en: Nesodden municipality map data on ArcGIS Online (REST)
+  - id: nesodden-bibliotek-quria-oai
+    title: Nesodden bibliotek (Quria OAI-PMH)
+    title_en: Nesodden bibliotek (Quria OAI-PMH)
     description: >-
-      Nesodden kommunes åpne tjenestekatalog på ArcGIS Online, med omtrent 97 publiserte kartlag, blant annet kommuneplan, reguleringsplaner, strandsone, flomveier og dreneringslinjer. Hvert lag
-      kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er kommunens arbeidsområde, så lag
-      kommer og går og innholdet varierer i kvalitet.
-    category: kart-og-geodata
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Nesodden bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
     access: open
     auth: none
-    formats: [JSON, GeoJSON]
+    formats: [XML]
     endpoints:
-      - https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services?f=json
-    keywords: [kommune, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
+      - https://nesodden.quria.axiell.com/integrations/oai-repository/df34adeb-8d6e-4767-bc1c-c04c15d68730/NO-2021600
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://nesodden.quria.axiell.com/integrations/oai-repository/df34adeb-8d6e-4767-bc1c-c04c15d68730/NO-2021600?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Nesodden, library catalogue]
+    tags: [no-auth, undocumented]
     caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
       - Ingen lisens oppgitt.
-      - Laglisten er kommunens arbeidskart og endres uten varsel; noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere eller andre persondata, så sjekk laget før du bruker det.
     quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/pjKK828PffsHWkjX/arcgis/rest/services?f=json"
+      curl "https://nesodden.quria.axiell.com/integrations/oai-repository/df34adeb-8d6e-4767-bc1c-c04c15d68730/NO-2021600?verb=ListRecords&metadataPrefix=marc21_marcxchange"

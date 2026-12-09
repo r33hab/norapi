@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Finanstilsynet
   orgnr: "840747972"
@@ -75,3 +75,24 @@ apis:
     quick_start: |
       curl "https://www.finanstilsynet.no/api/search/global?q=bank"
       curl "https://www.finanstilsynet.no/api/search/nyhetsarkiv?q=bank"
+
+  - id: finanstilsynet-nyheter-rss
+    title: 'Finanstilsynet: nyheter (Atom) (RSS)'
+    title_en: 'Finanstilsynet: news (Atom) (RSS)'
+    description: >-
+      RSS-strøm med nyheter og pressemeldinger i Atom-format fra Finanstilsynet. Hentes med en vanlig GET uten
+      nøkkel og kan leses av enhver feedleser eller parser.
+    category: finans
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.finanstilsynet.no/rss/nyheter
+    docs_url: https://www.finanstilsynet.no/
+    probe_url: https://www.finanstilsynet.no/rss/nyheter
+    keywords: [finanstilsynet, tilsyn, finans, nyheter, atom, rss]
+    tags: [no-auth, atom, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.finanstilsynet.no/rss/nyheter"

@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: Horten kommune
+  sector: kommune
+apis:
+  - id: horten-bibliotek-sru
+    title: Horten bibliotek (katalogsøk via SRU)
+    title_en: Horten library catalogue (SRU)
+    description: >-
+      Åpent SRU-endepunkt (Search/Retrieve via URL, versjon 1.2) mot Bibliofil-katalogen til Horten bibliotek,
+      Horten, Vestfold. Du søker med CQL, for eksempel dc.title, og får poster som Dublin Core eller MARCXML
+      (NORMARC) i XML, uten nøkkel. Operasjonen explain beskriver indekser og formater. Katalogen dekker bare
+      dette bibliotekets bestand, ikke et felles katalogutvalg.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - http://htnbib.bib.no/cgi-bin/sru
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: http://htnbib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, folkebibliotek, katalog, sru, cql, bibliofil, dublin core, normarc, bøker, Horten, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare http (ikke https) er oppgitt for endepunktet, og svaret er XML, ikke JSON.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "http://htnbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"

@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: NORCE Norwegian Research Centre
+  sector: privat
+apis:
+  - id: norce-gitlab-api
+    title: NORCE GitLab (offentlige prosjekter)
+    title_en: NORCE GitLab API
+    description: >-
+      Forskningsinstituttet NORCEs GitLab-instans med standard GitLab REST API v4. Anonym lesing av offentlige
+      prosjekter, for eksempel Earth Observation-kode, fungerer uten nøkkel, mens versjonsinfo og privat innhold
+      krever innlogging. Brukes for å finne åpen forskningskode fra NORCE.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://gitlab.norceresearch.no/api/v4/projects
+    docs_url: https://docs.gitlab.com/ee/api/rest/
+    probe_url: https://gitlab.norceresearch.no/api/v4/projects?per_page=1
+    keywords: [gitlab, norce, forskning, kildekode, prosjekter, git, open source, earth observation]
+    tags: [no-auth, gitlab]
+    caveats:
+      - Anonym lesing er rate-begrenset (GitLab sender RateLimit-headere), og det er bare offentlige prosjekter som vises.
+      - /api/v4/version og andre endepunkter svarer 401 uten token.
+    quick_start: |
+      curl "https://gitlab.norceresearch.no/api/v4/projects?per_page=1"

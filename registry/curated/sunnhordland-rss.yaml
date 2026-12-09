@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Sunnhordland
+  sector: privat
+apis:
+  - id: sunnhordland-rss
+    title: Sunnhordlands RSS-strøm (nyheter fra Stord og Sunnhordland)
+    title_en: Sunnhordland RSS feed
+    description: >-
+      Lokalnyheter fra Stord, Bømlo og Sunnhordland. RSS 2.0 uten innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever
+      avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.sunnhordland.no/rss
+    docs_url: https://www.sunnhordland.no/rss
+    probe_url: https://www.sunnhordland.no/rss
+    keywords: [sunnhordland, stord, bømlo, lokalavis, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.sunnhordland.no/rss"

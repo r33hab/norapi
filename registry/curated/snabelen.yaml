@@ -1,0 +1,29 @@
+updated: 2026-12-09
+provider:
+  name: snabelen.no
+  sector: privat
+apis:
+  - id: snabelen-mastodon-api
+    title: snabelen.no (Mastodon, norsk instans)
+    title_en: snabelen.no Mastodon instance API
+    description: >-
+      Norsk Mastodon-instans på nynorsk og bokmål. Standard Mastodon-API uten nøkkel for instansinfo
+      (/api/v1/instance, /api/v2/instance), lokale og offentlige tidslinjer og søk, mens å poste og lese privat
+      krever OAuth2-token fra en konto. Bruk den som et lite, ekte Mastodon-endepunkt å teste klienter mot, eller
+      for å lese norsk fediverse-innhold.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://snabelen.no/api/v1/instance
+      - https://snabelen.no/api/v2/instance
+      - https://snabelen.no/api/v1/timelines/public?local=true
+    docs_url: https://docs.joinmastodon.org/api/
+    probe_url: https://snabelen.no/api/v1/instance
+    keywords: [mastodon, fediverse, snabelen, sosiale medier, nynorsk, timeline, instans, activitypub]
+    tags: [no-auth, private-provider, fediverse]
+    caveats:
+      - Instansen kan stenge eller begrense anonyme kall uten forvarsel. Les offentlige tidslinjer med måte, siden de inneholder andres innlegg.
+    quick_start: |
+      curl "https://snabelen.no/api/v1/instance"

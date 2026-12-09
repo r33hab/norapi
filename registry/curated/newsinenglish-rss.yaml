@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Norway's News in English
+  sector: privat
+apis:
+  - id: newsinenglish-rss
+    title: Norway's News in English RSS-strøm (nyheter på engelsk om Norge)
+    title_en: Norway's News in English RSS feed
+    description: >-
+      Nyheter om Norge på engelsk. Åpen RSS-strøm uten nøkkel eller innlogging, med tittel, ingress, lenke og
+      publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.newsinenglish.no/rss
+    docs_url: https://www.newsinenglish.no/rss
+    probe_url: https://www.newsinenglish.no/rss
+    keywords: [rss, feed, nyheter, newsinenglish, norge, engelsk, english, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.newsinenglish.no/rss"

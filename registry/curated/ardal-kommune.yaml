@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Årdal kommune
+  sector: kommune
+apis:
+  - id: ardal-bibliotek-oai
+    title: Årdal bibliotek (OAI-PMH)
+    title_en: Årdal bibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Årdal bibliotek, levert av Cicero Suite. Du høster MARCXML-poster
+      uten nøkkel. Biblioteket er identifisert med bibliotekkoden i URL-en.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2142400
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2142400?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, cicero, katalog, marcxml, Årdal, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML, ikke Dublin Core.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2142400?verb=ListRecords&metadataPrefix=marcxml"

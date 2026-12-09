@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Havforskningsinstituttet
   orgnr: "971349077"
@@ -28,3 +28,23 @@ apis:
       curl "https://erddap.hi.no/erddap/info/index.json?page=1&itemsPerPage=5"
       # fritekstsøk
       curl "https://erddap.hi.no/erddap/search/index.json?page=1&itemsPerPage=3&searchFor=temperature"
+
+  - id: hi-rss-nyheter
+    title: Havforskningsinstituttet nyheter (RSS)
+    title_en: Institute of Marine Research news (RSS)
+    description: >-
+      RSS-strøm med nyheter fra Havforskningsinstituttet om hav, fisk, havbruk og marint miljø. Åpen uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.hi.no/hi/rss/nyheter.rss
+    docs_url: https://www.hi.no/
+    probe_url: https://www.hi.no/hi/rss/nyheter.rss
+    keywords: [havforskningsinstituttet, hav, fisk, havbruk, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://www.hi.no/hi/rss/nyheter.rss"

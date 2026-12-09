@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Schibsted
+  sector: privat
+apis:
+  - id: schibsted-account-oidc
+    title: Schibsted Account (OpenID Connect)
+    title_en: Schibsted Account (OpenID Connect)
+    description: >-
+      Innloggingstjenesten som mange norske Schibsted-medier bruker, med åpent OpenID Connect-oppdagelsesdokument
+      for autorisasjon, token, introspeksjon og JWKS. Du må ha en klient registrert hos Schibsted for å bruke den.
+      Oppdagelsesdokumentet er åpent og gir deg alle endepunktene.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://login.schibsted.com
+    docs_url: https://login.schibsted.com/.well-known/openid-configuration
+    probe_url: https://login.schibsted.com/.well-known/openid-configuration
+    keywords: [schibsted, oidc, openid connect, oauth2, innlogging, schibsted account]
+    tags: [no-auth, private-provider, oidc]
+    caveats:
+      - Oppdagelsesdokumentet er åpent; klient-id og hemmelighet utstedes av Schibsted.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://login.schibsted.com/.well-known/openid-configuration"

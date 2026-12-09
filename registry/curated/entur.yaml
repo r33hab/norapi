@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-09
 provider:
   name: Entur
   orgnr: "917422575"
@@ -935,3 +935,52 @@ apis:
       - Krever avtale med Entur, og tilgang gis til fylkeskommuner og deres leverandører.
       - Behandler personopplysninger om elever.
       - Ingen lisens oppgitt.
+
+  - id: entur-mobility-gbfs
+    title: Delingsmobilitet som rå GBFS-feeder (alle operatører)
+    title_en: Shared mobility as raw GBFS feeds (all operators)
+    description: >-
+      Oversikt over alle GBFS-feeder for delte sparkesykler, sykler og biler i Norge, samlet hos Entur: ett
+      ID-oppslag per operatør og by (for eksempel voioslo, boltoslo, rydebergen, kolumbusbysykkel og
+      getaroundbergen). Indeksen gir GBFS 2.3-adresser, og /gbfs/v3/manifest.json lister også v3-feedene. Bruk
+      GraphQL-API-et når du vil ha alt samlet, og rå GBFS når du vil ha operatørens egne feeder.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GBFS]
+    endpoints:
+      - https://api.entur.io/mobility/v2/gbfs
+    docs_url: https://developer.entur.org/pages-mobility-docs-mobility-v2/
+    probe_url: https://api.entur.io/mobility/v2/gbfs
+    keywords: [gbfs, delt mobilitet, sparkesykkel, bysykkel, delebil, operatører, mikromobilitet, shared mobility, feeds]
+    tags: [no-auth, gbfs]
+    caveats:
+      - 'Hold deg til ttl i feedene og send en ET-Client-Name-header: da svarer Entur med HTTP 429 om du henter for ofte.'
+      - Fant rundt 76 systemer da vi sjekket; listen endrer seg når operatører kommer til eller slutter.
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs"
+
+  - id: entur-driftsstatus
+    title: 'Entur: driftsstatus'
+    title_en: 'Entur: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Entur i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden har 34
+      komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.entur.org/api/v2/status.json
+      - https://status.entur.org/api/v2/summary.json
+      - https://status.entur.org/api/v2/components.json
+      - https://status.entur.org/history.rss
+    docs_url: https://status.entur.org/
+    probe_url: https://status.entur.org/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, entur, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.entur.org/api/v2/status.json"

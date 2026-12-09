@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Sokkeldirektoratet
   orgnr: "870917732"
@@ -28,3 +28,26 @@ apis:
     quick_start: |
       # to brønnbaner med navn, formål og ferdigdato
       curl "https://factmaps.sodir.no/api/rest/services/DataService/Data/FeatureServer/5000/query?where=1%3D1&outFields=wlbWellboreName,wlbPurpose,wlbCompletionDate&resultRecordCount=2&f=json"
+
+  - id: sodir-factpages-csv
+    title: Faktasider, tabelleksport som CSV
+    title_en: Factpages, table export as CSV
+    description: >-
+      Faktasidenes tabeller (felt, brønner, funn, selskaper og flere) som CSV-nedlasting fra rapporttjenesten bak
+      factpages.sodir.no. Åpent uten nøkkel: bytt tabellnavn i URL-en og legg på rs:Format=CSV. Enklere enn
+      FactMaps når du vil ha hele tabellen på én gang.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV, HTML]
+    endpoints:
+      - https://factpages.sodir.no/public?/Factpages/external/tableview/
+    docs_url: https://factpages.sodir.no/
+    probe_url: https://factpages.sodir.no/public?/Factpages/external/tableview/field&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=en&rs:Format=CSV
+    keywords: [faktasider, felt, brønner, petroleum, olje og gass, sokkel, csv, factpages]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert som API av eieren, og kan endres uten forvarsel.
+      - Svaret har BOM i starten av CSV-filen.
+    quick_start: |
+      curl "https://factpages.sodir.no/public?/Factpages/external/tableview/field&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=en&rs:Format=CSV"

@@ -1,4 +1,4 @@
-updated: 2026-10-19
+updated: 2026-12-09
 provider:
   name: Fiskeridirektoratet
   orgnr: "971203420"
@@ -72,3 +72,24 @@ apis:
       curl "https://gis.fiskeridir.no/server/rest/services?f=json"
       # stengte områder for kysttorsk (lag 2), ett objekt
       curl "https://gis.fiskeridir.no/server/rest/services/Fiskeridir_vern/MapServer/2/query?where=1%3D1&outFields=omraade&resultRecordCount=1&returnGeometry=false&f=json"
+
+  - id: fiskeridir-nyheter-rss
+    title: 'Fiskeridirektoratet: nyheter (RSS)'
+    title_en: 'Fiskeridirektoratet: news (RSS)'
+    description: >-
+      RSS-strøm med nyheter om fiskeri, havbruk og regelverk fra Fiskeridirektoratet. Hentes med en vanlig GET
+      uten nøkkel og kan leses av enhver feedleser eller parser.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.fiskeridir.no/rss/nyheter
+    docs_url: https://www.fiskeridir.no/
+    probe_url: https://www.fiskeridir.no/rss/nyheter
+    keywords: [fiskeridirektoratet, fiskeri, havbruk, nyheter, rss, fisheries]
+    tags: [no-auth, rss]
+    caveats:
+      - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
+    quick_start: |
+      curl -s "https://www.fiskeridir.no/rss/nyheter"

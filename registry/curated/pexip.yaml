@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Pexip
   sector: privat
@@ -24,3 +24,28 @@ apis:
       - Krever egen Pexip Infinity-installasjon, det finnes ingen felles offentlig adresse.
     quick_start: |
       curl -u "$ADMIN_USER:$ADMIN_PASSWORD" "https://$MANAGER/api/admin/configuration/v1/conference/?limit=5"
+
+  - id: pexip-driftsstatus
+    title: 'Pexip: driftsstatus'
+    title_en: 'Pexip: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Pexip i Atlassian Statuspage-format: samlet status i status.json, komponenter
+      og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten nøkkel. Siden har 21
+      komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.pexip.com/api/v2/status.json
+      - https://status.pexip.com/api/v2/summary.json
+      - https://status.pexip.com/api/v2/components.json
+      - https://status.pexip.com/history.rss
+    docs_url: https://status.pexip.com/
+    probe_url: https://status.pexip.com/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, pexip, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.pexip.com/api/v2/status.json"

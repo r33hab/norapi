@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Norsk Polarinstitutt
   orgnr: "971022264"
@@ -45,3 +45,44 @@ apis:
       curl "https://geodata.npolar.no/arcgis/rest/services/Temadata?f=json"
       # sjøfuglkolonier på Svalbard (lag 1)
       curl "https://geodata.npolar.no/arcgis/rest/services/Temadata/F_Seabirds_Svalbard/MapServer/1/query?where=1%3D1&outFields=*&resultRecordCount=1&f=json"
+
+  - id: npolar-datasett
+    title: Norsk Polardata, datasettkatalog (api.npolar.no/dataset)
+    title_en: Norwegian Polar Data, dataset catalogue (api.npolar.no/dataset)
+    description: >-
+      Metadata om polarinstituttets forskningsdatasett som JSON, med DOI, sammendrag, geometri og tidsrom. Åpent
+      uten nøkkel; søk med q og begrens med limit. Dokumentasjonen ligger på docs.data.npolar.no. Selve datafilene
+      lastes ned via lenkene i hvert datasett.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.npolar.no/dataset/
+    docs_url: https://docs.data.npolar.no/npdc/
+    probe_url: https://api.npolar.no/dataset/?q=&limit=1&format=json
+    keywords: [polardata, svalbard, arktis, forskningsdata, datasett, doi, metadata, polar data]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://api.npolar.no/dataset/?q=isfjorden&limit=1&format=json"
+
+  - id: npolar-plankton
+    title: Norsk Polarinstitutt plankton-API
+    title_en: Norwegian Polar Institute plankton API
+    description: >-
+      Planktondata fra polarinstituttet som JSON, delt i ressursene event, occurrence, taxon, expedition, origin
+      og vocab (Darwin Core-lignende struktur). Åpent uten nøkkel. Roten lister endepunktene.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.npolar.no/plankton/
+    docs_url: https://docs.data.npolar.no/npdc/
+    probe_url: https://api.npolar.no/plankton/
+    keywords: [plankton, marin biologi, arter, forekomst, svalbard, arktis, occurrence, taxon]
+    tags: [no-auth]
+    caveats:
+      - Ikke nærmere dokumentert enn endepunktlisten; sjekk feltnavn i svarene.
+    quick_start: |
+      curl "https://api.npolar.no/plankton/"

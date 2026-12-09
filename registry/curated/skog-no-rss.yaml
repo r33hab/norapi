@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Norges Skogeierforbund
+  sector: privat
+apis:
+  - id: skog-no-rss
+    title: Norges Skogeierforbund RSS-strøm (nyheter fra skognæringen)
+    title_en: Norges Skogeierforbund RSS feed
+    description: >-
+      Nyheter fra Norges Skogeierforbund om skogbruk og skognæring. Åpen RSS-strøm uten nøkkel eller innlogging,
+      med tittel, ingress, lenke og publiseringstid per sak. Utgiveren omtaler ikke strømmen som et API, så den
+      kan endres uten forvarsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.skog.no/rss.xml
+    docs_url: https://www.skog.no/rss.xml
+    probe_url: https://www.skog.no/rss.xml
+    keywords: [rss, feed, nyheter, skog, skogeierforbundet, skogbruk]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Innholdet er opphavsrettsbeskyttet; bruk ut over lenking og personlig lesing krever avtale med utgiveren.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.skog.no/rss.xml"

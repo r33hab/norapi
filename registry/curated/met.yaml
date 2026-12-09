@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Meteorologisk institutt
   orgnr: "971274042"
@@ -171,3 +171,103 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://test-nbs.csw.met.no/stac/search?limit=1"
+
+  - id: met-oslofjord
+    title: Oslofjord (havvarsel for Oslofjorden som bilder)
+    title_en: Oslofjord (sea forecast images for the Oslo fjord)
+    description: >-
+      Varselbilder for Oslofjorden fra MET sitt Weather API, per område og time (for eksempel Ytre fjord). Hent
+      oversikten over tilgjengelige kombinasjoner fra available.json og bruk parameterne area og hour i neste
+      kall. Krever en identifiserende User-Agent. Produktet er versjon 0.1 og kan endre seg.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON, PNG]
+    endpoints:
+      - https://api.met.no/weatherapi/oslofjord/0.1/
+    docs_url: https://api.met.no/weatherapi/oslofjord/0.1/documentation
+    probe_url: https://api.met.no/weatherapi/oslofjord/0.1/available.json
+    license: CC BY 4.0
+    keywords: [oslofjorden, havvarsel, strøm, sjø, varselkart, ocean, fjord, forecast]
+    tags: [no-auth]
+    caveats:
+      - Krever identifiserende User-Agent, ellers blir du blokkert.
+      - Versjon 0.1, så grensesnittet kan endres.
+    quick_start: |
+      curl -H "User-Agent: norapi-demo/0.1 github.com/r33hab/norapi" \
+        "https://api.met.no/weatherapi/oslofjord/0.1/available.json"
+
+  - id: met-polarsatellite
+    merge_with: https://api.met.no/weatherapi/polarsatellite/1.1/
+    title: Polarsatellite (satellittbilder fra polarbane)
+    title_en: Polarsatellite (images from polar-orbiting satellites)
+    description: >-
+      Satellittbilder fra satellitter i polarbane (NOAA og andre) over norske områder, som ferdige bilder i ulike
+      kanaler og størrelser. Hent listen over tilgjengelige bilder fra available.json og bruk parameterne area,
+      channel, satellite, size og time. Krever en identifiserende User-Agent.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON, PNG]
+    endpoints:
+      - https://api.met.no/weatherapi/polarsatellite/1.1/
+    docs_url: https://api.met.no/weatherapi/polarsatellite/1.1/documentation
+    probe_url: https://api.met.no/weatherapi/polarsatellite/1.1/available.json
+    license: CC BY 4.0
+    keywords: [satellitt, satellittbilde, polarbane, noaa, fjernmåling, satellite imagery]
+    tags: [no-auth]
+    caveats:
+      - Krever identifiserende User-Agent, ellers blir du blokkert.
+    quick_start: |
+      curl -H "User-Agent: norapi-demo/0.1 github.com/r33hab/norapi" \
+        "https://api.met.no/weatherapi/polarsatellite/1.1/available.json"
+
+  - id: met-sigcharts
+    merge_with: https://api.met.no/weatherapi/sigcharts/2.0/
+    title: Sigcharts (signifikante værkart)
+    title_en: Sigcharts (significant weather charts)
+    description: >-
+      Signifikante værkart for Norden fra MET: ferdige kart for et område, tidspunkt og eventuelt tidsforskyvning.
+      Hent oversikten fra available.json og bruk parameterne area, time og offset. Krever en identifiserende
+      User-Agent.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON, PNG]
+    endpoints:
+      - https://api.met.no/weatherapi/sigcharts/2.0/
+    docs_url: https://api.met.no/weatherapi/sigcharts/2.0/documentation
+    probe_url: https://api.met.no/weatherapi/sigcharts/2.0/available.json
+    license: CC BY 4.0
+    keywords: [værkart, signifikant vær, luftfart, analysekart, significant weather chart, aviation]
+    tags: [no-auth]
+    caveats:
+      - Krever identifiserende User-Agent, ellers blir du blokkert.
+    quick_start: |
+      curl -H "User-Agent: norapi-demo/0.1 github.com/r33hab/norapi" \
+        "https://api.met.no/weatherapi/sigcharts/2.0/available.json"
+
+  - id: met-driftsstatus
+    title: 'Meteorologisk institutt: driftsstatus'
+    title_en: 'Meteorologisk institutt: service status feed'
+    description: >-
+      Maskinlesbar driftsstatus for Meteorologisk institutt i Atlassian Statuspage-format: samlet status i
+      status.json, komponenter og pågående hendelser i summary.json, og hendelseshistorikk som RSS. Åpent uten
+      nøkkel. Siden har 10 komponenter. Nyttig for å varsle brukere eller pause integrasjoner ved nedetid.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON, RSS]
+    endpoints:
+      - https://status.met.no/api/v2/status.json
+      - https://status.met.no/api/v2/summary.json
+      - https://status.met.no/api/v2/components.json
+      - https://status.met.no/history.rss
+    docs_url: https://status.met.no/
+    probe_url: https://status.met.no/api/v2/status.json
+    keywords: [driftsstatus, status, nedetid, hendelser, meteorologisk institutt, service status, uptime, incident]
+    tags: [no-auth, status, private-provider]
+    caveats:
+      - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
+    quick_start: |
+      curl "https://status.met.no/api/v2/status.json"

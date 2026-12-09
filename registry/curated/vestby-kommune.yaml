@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-09
 provider:
   name: Vestby kommune
   sector: kommune
@@ -27,3 +27,26 @@ apis:
     quick_start: |
       # tjenestene i organisasjonens katalog
       curl "https://services-eu1.arcgis.com/l7aLl6HuPxMTA38h/arcgis/rest/services?f=json"
+
+  - id: vestby-bibliotek-quria-oai
+    title: Vestby bibliotek (Quria OAI-PMH)
+    title_en: Vestby bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Vestby bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://vestby.quria.axiell.com/integrations/oai-repository/11e2aea6-7438-497f-9a15-7e1478931b95/NO-2021100
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://vestby.quria.axiell.com/integrations/oai-repository/11e2aea6-7438-497f-9a15-7e1478931b95/NO-2021100?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Vestby, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://vestby.quria.axiell.com/integrations/oai-repository/11e2aea6-7438-497f-9a15-7e1478931b95/NO-2021100?verb=ListRecords&metadataPrefix=marc21_marcxchange"

@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Bodø Havn
+  sector: kommune
+apis:
+  - id: bodo-havn-nyheter
+    title: 'Bodø Havn: nyheter (RSS og WordPress REST)'
+    title_en: 'Port of Bodø: news (RSS and WordPress REST)'
+    description: >-
+      Åpne innholdsstrømmer fra Bodø Havn, havnen i Bodø. Nyheter og meldinger som RSS og JSON. Svarer anonymt
+      uten nøkkel, som WordPress REST-API (JSON, bruk per_page og _fields for å avgrense) og som RSS. Strømmene er
+      nettstedets egne innholdsfeeder uten dokumentasjon eller garanti, så feltnavn og innholdstyper kan endres.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, JSON]
+    endpoints:
+      - https://bodohavn.no/feed/
+      - https://bodohavn.no/wp-json/wp/v2/posts
+    docs_url: https://bodohavn.no
+    probe_url: https://bodohavn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title
+    keywords: [bodø, havn, port, nordland, shipping, cruise]
+    tags: [no-auth, rss, undocumented, wordpress]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens eller vilkår oppgitt for innholdet.
+    quick_start: |
+      curl "https://bodohavn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title"

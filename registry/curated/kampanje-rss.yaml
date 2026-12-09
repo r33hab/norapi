@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Kampanje
+  sector: privat
+apis:
+  - id: kampanje-rss
+    title: Kampanjes RSS-strøm (media, reklame og kommunikasjon)
+    title_en: Kampanje RSS feed
+    description: >-
+      Nyheter om media, kommunikasjon, reklame og PR fra Kampanje. RSS 2.0 uten innlogging, med tittel, ingress,
+      lenke og publiseringstid per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking
+      krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://kampanje.com/?lab_viewport=rss
+    docs_url: https://kampanje.com/?lab_viewport=rss
+    probe_url: https://kampanje.com/?lab_viewport=rss
+    keywords: [kampanje, reklame, media, pr, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://kampanje.com/?lab_viewport=rss"

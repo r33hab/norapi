@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-09
 provider:
   name: Statens vegvesen
   orgnr: "971032081"
@@ -324,31 +324,6 @@ apis:
     quick_start: |
       curl -L -o pkk.zip "https://github.com/vegvesen/periodisk-kjoretoy-kontroll/raw/main/PKK-2024-kvartal1.zip"
 
-  - id: vegvesen-agol
-    title: Statens vegvesens kartdata på ArcGIS Online (REST)
-    title_en: Norwegian Public Roads Administration map data on ArcGIS Online (REST)
-    description: >-
-      Statens vegvesens åpne tjenestekatalog på ArcGIS Online med 684 publiserte tjenester, blant annet sykkeltilbud, rasteplasser, gjennomføringsplaner og planavgrensninger for vegprosjekter. Hvert lag kan spørres med /query og gir JSON eller GeoJSON, uten nøkkel. Katalogen er et arbeidsområde, så lag kommer og går og innholdet varierer i kvalitet.
-    category: kart-og-geodata
-    access: open
-    auth: none
-    formats: [JSON, GeoJSON]
-    endpoints:
-      - https://services-eu1.arcgis.com/Omqj1DhF7kfdN8lE/arcgis/rest/services
-    docs_url: https://services-eu1.arcgis.com/Omqj1DhF7kfdN8lE/arcgis/rest/services
-    probe_url: https://services-eu1.arcgis.com/Omqj1DhF7kfdN8lE/arcgis/rest/services?f=json
-    keywords: [statens vegvesen, kart, arcgis, arcgis online, kartlag, gis, geodata, feature service]
-    tags: [no-auth]
-    caveats:
-      - Ingen lisens oppgitt.
-      - Katalogen er et arbeidsområde der lag kommer og går, og noen lag er under arbeid eller test.
-      - Noen lag kan inneholde innspill fra innbyggere, så sjekk laget før du bruker det.
-    quick_start: |
-      # tjenestene i organisasjonens katalog
-      curl "https://services-eu1.arcgis.com/Omqj1DhF7kfdN8lE/arcgis/rest/services?f=json"
-      # antall objekter i ett lag
-      curl "https://services-eu1.arcgis.com/Omqj1DhF7kfdN8lE/arcgis/rest/services/32_sykkeltilbud_Viken_fylke/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
-
   - id: vegvesen-ruteplan
     title: Ruteplan API for bil og tungbil (v3)
     title_en: Route planner API for cars and heavy vehicles (v3)
@@ -647,3 +622,139 @@ apis:
     tags: [agreement]
     caveats:
       - API-et har rate limiting, og tokenet gjelder ikke for andre NVDB-API-er.
+
+  - id: vegvesen-ows-vegbilder
+    title: Vegbilder (WMS og WFS)
+    title_en: Road images (WMS and WFS)
+    description: >-
+      Bildepunkter fra Statens vegvesens vegbildeserie som WFS og WMS, ett lag per år (2014 til 2026), i tillegg
+      til 360-bilder og dekningsoversikter per fylke. Hver feature har posisjon, vegreferanse, tidspunkt, retning
+      og URL til selve bildet. Samme lag finnes også i OGC API Features-tjenesten, men dette er den klassiske
+      OWS-inngangen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [WMS, WFS, GeoJSON, XML]
+    endpoints:
+      - https://www.vegvesen.no/kart/ogc/vegbilder_1_0/ows
+    docs_url: https://dataut.vegvesen.no/dataset/ogc-karttjenester
+    probe_url: https://www.vegvesen.no/kart/ogc/vegbilder_1_0/ows?service=WFS&request=GetCapabilities
+    keywords: [vegbilder, veibilder, vegfoto, 360-bilder, wfs, wms, road images, street view]
+    tags: [no-auth, wms, wfs]
+    caveats:
+      - Koordinatene kommer i EPSG:25833 hvis du ikke ber om noe annet (srsName).
+      - Ingen lisens oppgitt på selve tjenesten.
+    quick_start: |
+      curl "https://www.vegvesen.no/kart/ogc/vegbilder_1_0/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=vegbilder_1_0:Vegbilder_2024&count=1&outputFormat=application/json"
+
+  - id: vegvesen-ows-rapportweb
+    title: Geofaglige rapporter i Rapportweb (WMS og WFS)
+    title_en: Geotechnical reports in Rapportweb (WMS and WFS)
+    description: >-
+      Kartlag over geofaglige rapporter fra Statens vegvesen: skred, geoteknikk, geologi, hydrologi, hydraulikk,
+      oseanografi, naturfare, drivsnø og vegteknologi. Hver feature gir oppdragsnavn, oppdragstype, dato,
+      dokument-ID og en lenke til rapporten. Nyttig for å finne eksisterende utredninger langs en vegstrekning.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [WMS, WFS, GeoJSON, XML]
+    endpoints:
+      - https://www.vegvesen.no/kart/ogc/rapportweb_1_0/ows
+    docs_url: https://dataut.vegvesen.no/dataset/ogc-karttjenester
+    probe_url: https://www.vegvesen.no/kart/ogc/rapportweb_1_0/ows?service=WFS&request=GetCapabilities
+    keywords: [rapportweb, geoteknikk, skred, geologi, hydrologi, naturfare, geotechnical, landslide, wfs, wms]
+    tags: [no-auth, wms, wfs]
+    caveats:
+      - Koordinatene kommer i EPSG:25833 hvis du ikke ber om noe annet (srsName).
+      - Ingen lisens oppgitt på selve tjenesten.
+    quick_start: |
+      curl "https://www.vegvesen.no/kart/ogc/rapportweb_1_0/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rapportweb_1_0:Skred&count=1&outputFormat=application/json"
+
+  - id: vegvesen-ows-geodata
+    title: 'Vegvesenets geodata: ladestasjoner, kvikkleire og skredløp (WMS og WFS)'
+    title_en: 'Road Administration geodata: charging stations, quick clay and avalanche paths (WMS and WFS)'
+    description: >-
+      Ni kartlag fra Statens vegvesen som WMS og WFS: ladestasjoner for elbil (to versjoner med operatør, antall
+      ladepunkter og adresse), kvikkleireområder og -punkter, skredløp, fiskevandringshinder, losneområder,
+      ferjeruter og stengningsutsatte strekninger. Svarer anonymt som GeoJSON, GML eller kartbilder.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [WMS, WFS, GeoJSON, XML]
+    endpoints:
+      - https://www.vegvesen.no/kart/ogc/geodata_1_0/ows
+    docs_url: https://dataut.vegvesen.no/dataset/ogc-karttjenester
+    probe_url: https://www.vegvesen.no/kart/ogc/geodata_1_0/ows?service=WFS&request=GetCapabilities
+    keywords: [ladestasjoner, elbil, kvikkleire, skredløp, ferjeruter, stengningsutsatte strekninger, charging stations, quick clay, wfs, wms]
+    tags: [no-auth, wms, wfs]
+    caveats:
+      - Koordinatene kommer i EPSG:25833 hvis du ikke ber om noe annet (srsName).
+      - Ingen lisens oppgitt på selve tjenesten.
+    quick_start: |
+      curl "https://www.vegvesen.no/kart/ogc/geodata_1_0/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geodata_1_0:Ladestasjoner_v2&count=1&outputFormat=application/json"
+
+  - id: vegvesen-dcat-datasettkatalog
+    title: Datasettkatalog fra Statens vegvesen (DCAT, Turtle)
+    title_en: Road Administration dataset catalogue (DCAT, Turtle)
+    description: >-
+      Maskinlesbar katalog (DCAT-AP-NO i Turtle) over rundt 60 datasett fra Statens vegvesen, med tittel,
+      beskrivelse, lisens og distribusjoner. Praktisk når du vil oppdage datasett programmatisk i stedet for å bla
+      i dataportalen. Hele katalogen hentes i én fil.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Turtle, RDF]
+    endpoints:
+      - https://dataut.vegvesen.no/catalog.ttl
+    docs_url: https://dataut.vegvesen.no/
+    probe_url: https://dataut.vegvesen.no/catalog.ttl
+    keywords: [dcat, datakatalog, turtle, rdf, datasett, metadata, vegvesen, data catalog]
+    tags: [no-auth, dcat, rdf]
+    caveats:
+      - Katalogen er en ren fil uten søk eller filter; hent hele og filtrer selv.
+    quick_start: |
+      curl -sS "https://dataut.vegvesen.no/catalog.ttl" | head -20
+
+  - id: vegvesen-dcat-api-katalog
+    title: API-katalog fra Statens vegvesen (DCAT, Turtle)
+    title_en: Road Administration API catalogue (DCAT, Turtle)
+    description: >-
+      Maskinlesbar liste (DCAT-AP-NO i Turtle) over Statens vegvesens API-er som dcat:DataService, med tittel,
+      lisens og endepunkter. Dekker rundt 24 tjenester, fra NVDB og kjøretøyopplysninger til DATEX. Bruk den som
+      utgangspunkt hvis du vil holde et register over vegvesenets API-er oppdatert.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Turtle, RDF]
+    endpoints:
+      - https://dataut.vegvesen.no/api-catalog.ttl
+    docs_url: https://dataut.vegvesen.no/
+    probe_url: https://dataut.vegvesen.no/api-catalog.ttl
+    keywords: [dcat, api-katalog, turtle, rdf, dataservice, metadata, vegvesen, api catalogue]
+    tags: [no-auth, dcat, rdf]
+    caveats:
+      - Mange av API-ene som listes krever egen tilgang; katalogen sier bare at de finnes.
+    quick_start: |
+      curl -sS "https://dataut.vegvesen.no/api-catalog.ttl" | head -20
+
+  - id: vegvesen-delutb
+    title: DelUTB (meteorologiske og oseanografiske data, innlogging)
+    title_en: DelUTB (meteorological and oceanographic data, login required)
+    description: >-
+      Datadelingstjeneste fra Statens vegvesen for meteorologiske og oseanografiske data. Nettsiden og API-et
+      krever innlogging, og anonyme kall til /api/ svarer 401. Ta kontakt med vegvesenet for tilgang.
+    category: vaer-og-klima
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints:
+      - https://delutb-ext.atlas.vegvesen.no/api/
+    docs_url: https://delutb-ext.atlas.vegvesen.no/
+    probe_url: https://delutb-ext.atlas.vegvesen.no/api/
+    keywords: [delutb, meteorologi, oseanografi, havdata, vegvesen, oceanography]
+    tags: [restricted]
+    caveats:
+      - Vi har ikke sett API-dokumentasjon eller hvordan tilgang gis; oppføringen bygger på åpen metadata og at endepunktet svarer 401 uten innlogging.
+    quick_start: |
+      curl -i "https://delutb-ext.atlas.vegvesen.no/api/"
+      # 401 uten innlogging

@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-09
 provider:
   name: Kystverket
   orgnr: "874783242"
@@ -81,3 +81,26 @@ apis:
       - Ruter har gyldighetsperiode, så listen endrer seg.
     quick_start: |
       curl "https://kystverket.avadaptive.no/api/kyv/routeinfo/v1/rtz/routes/list"
+
+  - id: kystverket-agol-enterprise
+    title: Kystverkets kartserver (ArcGIS Enterprise REST)
+    title_en: Norwegian Coastal Administration map server (ArcGIS Enterprise REST)
+    description: >-
+      ArcGIS REST-katalog hos Kystverket med produksjonstjenestene for navigasjonsinstallasjoner og skilt (mapper
+      PROD, DEV og TEST). Svarer anonymt med JSON, og lagene kan spørres med /query og leveres som GeoJSON. Nyttig
+      når du trenger attributter og geometri direkte, ikke bare kartbilder.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints:
+      - https://maps.kystverket.cloudgis.no/enterprise/rest/services
+    docs_url: https://www.kystverket.no/
+    probe_url: https://maps.kystverket.cloudgis.no/enterprise/rest/services/PROD?f=json
+    keywords: [kystverket, arcgis, navigasjonsinstallasjoner, skilt, farled, sjøkart, navigation aids]
+    tags: [no-auth, arcgis]
+    caveats:
+      - Mappene DEV, TEST og Hosted er også synlige i katalogen, men er ikke ment som stabile tjenester; hold deg til PROD.
+      - Ingen lisens oppgitt på selve tjenesten.
+    quick_start: |
+      curl "https://maps.kystverket.cloudgis.no/enterprise/rest/services/PROD?f=json"

@@ -1,0 +1,28 @@
+updated: 2026-12-09
+provider:
+  name: Lørenskog kommune
+  sector: kommune
+apis:
+  - id: lorenskog-bibliotek-quria-oai
+    title: Lørenskog bibliotek (Quria OAI-PMH)
+    title_en: Lørenskog bibliotek (Quria OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot Quria-katalogen (Axiell) til Lørenskog bibliotek. Du høster MARC21-poster i
+      marcxchange-format uten nøkkel. URL-en inneholder en fast UUID og bibliotekkoden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://lorenskog.quria.axiell.com/integrations/oai-repository/592bacee-edc1-4094-9cd4-f05056288518/NO-2023000
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://lorenskog.quria.axiell.com/integrations/oai-repository/592bacee-edc1-4094-9cd4-f05056288518/NO-2023000?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, quria, axiell, katalog, marc21, Lørenskog, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Bare marc21_marcxchange støttes, ikke oai_dc.
+      - URL-en peker på én bibliotekenhet (kode i slutten), og andre enheter i samme kommune kan ha egne endepunkter.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://lorenskog.quria.axiell.com/integrations/oai-repository/592bacee-edc1-4094-9cd4-f05056288518/NO-2023000?verb=ListRecords&metadataPrefix=marc21_marcxchange"

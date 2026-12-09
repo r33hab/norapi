@@ -1,0 +1,27 @@
+updated: 2026-12-09
+provider:
+  name: Åseral kommune
+  sector: kommune
+apis:
+  - id: aseral-bibliotek-oai
+    title: Åseral bibliotek (OAI-PMH)
+    title_en: Åseral bibliotek (OAI-PMH)
+    description: >-
+      OAI-PMH 2.0-endepunkt mot katalogen til Åseral bibliotek, levert av Cicero Suite. Du høster MARCXML-poster
+      uten nøkkel. Biblioteket er identifisert med bibliotekkoden NO-2102600 i URL-en.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2102600
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2102600?verb=Identify
+    keywords: [bibliotek, folkebibliotek, oai-pmh, cicero, katalog, marcxml, Åseral, library catalogue]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Svaret er MARCXML, ikke Dublin Core.
+      - Ingen lisens oppgitt.
+    quick_start: |
+      curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2102600?verb=ListRecords&metadataPrefix=marcxml"

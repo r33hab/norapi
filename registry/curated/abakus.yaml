@@ -1,0 +1,31 @@
+updated: 2026-12-09
+provider:
+  name: Abakus (linjeforening for informatikk, NTNU)
+  sector: privat
+apis:
+  - id: abakus-lego-api
+    title: Abakus LEGO API (arrangementer og bedrifter)
+    title_en: Abakus LEGO API (events and companies)
+    description: >-
+      Åpent REST-API fra linjeforeningen Abakus, bak abakus.no. Du kan hente arrangementer, artikler, bedrifter,
+      banner og forsideinnhold som JSON uten nøkkel, med cursor-paginering. Resten, som påmelding og medlemsdata,
+      krever innlogging. Programvaren er åpen kildekode (webkom/lego) med egen dokumentasjon.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://lego.abakus.no/api/v1/
+      - https://lego.abakus.no/api/v1/events/
+      - https://lego.abakus.no/api/v1/articles/
+      - https://lego.abakus.no/api/v1/companies/
+      - https://lego.abakus.no/api/v1/frontpage/
+    docs_url: https://lego.abakus.no/docs/
+    probe_url: https://lego.abakus.no/api/v1/events/?page_size=1
+    keywords: [abakus, linjeforening, ntnu, student, arrangementer, bedrifter, informatikk, student events, lego]
+    tags: [no-auth, student, open-source]
+    caveats:
+      - Artikler og andre lister kan inneholde navn på enkeltpersoner, så behandle dem etter personvernreglene.
+      - Ikke versjonert utover /api/v1/, og kan endres uten forvarsel.
+    quick_start: |
+      curl "https://lego.abakus.no/api/v1/events/?page_size=1"

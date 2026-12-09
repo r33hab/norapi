@@ -1,0 +1,26 @@
+updated: 2026-12-09
+provider:
+  name: Oppland Arbeiderblad (Opp)
+  sector: privat
+apis:
+  - id: opp-rss
+    title: Opps RSS-strøm (nyheter fra Gjøvik og Oppland)
+    title_en: Opp RSS feed
+    description: >-
+      Lokalnyheter fra Gjøvik og Innlandet. RSS 2.0 uten innlogging, med tittel, ingress, lenke og publiseringstid
+      per sak. Innholdet tilhører utgiveren, og bruk ut over personlig lesing og lenking krever avtale.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints:
+      - https://www.opp.no/rss
+    docs_url: https://www.opp.no/rss
+    probe_url: https://www.opp.no/rss
+    keywords: [opp, gjøvik, innlandet, lokalavis, rss, feed, nyheter]
+    tags: [no-auth, private-provider, rss, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Ingen lisens oppgitt. Artikkelinnhold er opphavsrettsbeskyttet; mange saker er bak betalingsmur.
+    quick_start: |
+      curl -A "min-app/1.0" "https://www.opp.no/rss"

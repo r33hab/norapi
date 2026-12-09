@@ -1,0 +1,25 @@
+updated: 2026-12-09
+provider:
+  name: NIFU
+  sector: privat
+apis:
+  - id: nifu-rss
+    title: NIFU nyheter og publikasjoner (RSS)
+    title_en: NIFU news and publications (RSS)
+    description: >-
+      RSS-strøm med nyheter og nye publikasjoner fra NIFU, Nordisk institutt for studier av innovasjon, forskning
+      og utdanning. Åpen uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints:
+      - https://www.nifu.no/feed/
+    docs_url: https://www.nifu.no/
+    probe_url: https://www.nifu.no/feed/
+    keywords: [nifu, forskning, utdanning, rss, nyheter, feed]
+    tags: [no-auth, rss]
+    caveats:
+      - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
+    quick_start: |
+      curl "https://www.nifu.no/feed/"
