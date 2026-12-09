@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # deploy-pages lists this run's artifacts through the API
   pages: write
   id-token: write
 
