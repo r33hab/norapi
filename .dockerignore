@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+.pytest_cache
+.ruff_cache
+.hallmark
+.playwright-mcp
+.stagecraft
+_site
+data
+docs
+tests
+registry/.index.sqlite
+registry/.index.tmp
+**/__pycache__

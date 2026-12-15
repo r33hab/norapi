@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://r33hab.github.io/norapi/"><img src="site/assets/og.png" alt="norapi: norske offentlige API-er, samlet og søkbare" width="760"></a>
+  <a href="https://norapi.no/"><img src="site/assets/og.png" alt="norapi: norske offentlige API-er, samlet og søkbare" width="760"></a>
 </p>
 
 <h1 align="center">norapi</h1>
@@ -10,19 +10,19 @@
 </p>
 
 <p align="center">
-  <a href="https://r33hab.github.io/norapi/"><img alt="Live site" src="https://img.shields.io/badge/live-r33hab.github.io%2Fnorapi-1d5fd6"></a>
-  <a href="https://r33hab.github.io/norapi/registry.json"><img alt="APIs in the registry" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fr33hab.github.io%2Fnorapi%2Fregistry.json&query=%24.count&label=API-er&color=1d5fd6"></a>
-  <a href="https://r33hab.github.io/norapi/operations.json"><img alt="Operations indexed" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fr33hab.github.io%2Fnorapi%2Foperations.json&query=%24.count&label=endepunkter&color=1d5fd6"></a>
+  <a href="https://norapi.no/"><img alt="Live site" src="https://img.shields.io/badge/live-norapi.no-1d5fd6"></a>
+  <a href="https://norapi.no/registry.json"><img alt="APIs in the registry" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnorapi.no%2Fregistry.json&query=%24.count&label=API-er&color=1d5fd6"></a>
+  <a href="https://norapi.no/operations.json"><img alt="Operations indexed" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnorapi.no%2Foperations.json&query=%24.count&label=endepunkter&color=1d5fd6"></a>
   <a href="https://github.com/r33hab/norapi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/r33hab/norapi/ci.yml?label=ci"></a>
   <a href="https://github.com/r33hab/norapi/actions/workflows/harvest.yml"><img alt="Weekly harvest" src="https://img.shields.io/github/actions/workflow/status/r33hab/norapi/harvest.yml?label=weekly%20harvest"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/licence-MIT-24282f"></a>
 </p>
 
 <p align="center">
-  <a href="https://r33hab.github.io/norapi/"><b>Søk på nettsiden</b></a> ·
-  <a href="https://r33hab.github.io/norapi/llms.txt">llms.txt</a> ·
-  <a href="https://r33hab.github.io/norapi/registry.json">registry.json</a> ·
-  <a href="https://r33hab.github.io/norapi/bidra/">Bidra</a> ·
+  <a href="https://norapi.no/"><b>Søk på nettsiden</b></a> ·
+  <a href="https://norapi.no/llms.txt">llms.txt</a> ·
+  <a href="https://norapi.no/registry.json">registry.json</a> ·
+  <a href="https://norapi.no/bidra/">Bidra</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -31,7 +31,7 @@
 > wants to grow. If you know a Norwegian API that is missing, [suggest it](https://github.com/r33hab/norapi/issues/new?template=nytt-api.yml).
 
 <p align="center">
-  <a href="https://r33hab.github.io/norapi/"><img src="docs/images/site.png" alt="The norapi front page: the search field next to a console replaying a real call to Enhetsregisteret and its answer, and the registry in numbers" width="900"></a>
+  <a href="https://norapi.no/"><img src="docs/images/site.png" alt="The norapi front page: the search field next to a console replaying a real call to Enhetsregisteret and its answer, and the registry in numbers" width="900"></a>
 </p>
 
 ## Why
@@ -48,10 +48,10 @@ fetches the OpenAPI documents where they exist, and serves the result four ways.
 
 | | What you get | How |
 |---|---|---|
-| **Web** | One page per API with access, auth, formats, docs, a first call that works, and the endpoints from its OpenAPI document. Guide pages (open APIs with no key, Maskinporten, API key, OpenAPI) and an English landing page. Instant search and a ⌘K palette. | [r33hab.github.io/norapi](https://r33hab.github.io/norapi/) |
+| **Web** | One page per API with access, auth, formats, docs, a first call that works, and the endpoints from its OpenAPI document. Guide pages (open APIs with no key, Maskinporten, API key, OpenAPI) and an English landing page. Instant search and a ⌘K palette. | [norapi.no](https://norapi.no/) |
 | **CLI** | The same search locally, plus operation search across every indexed specification. | `uv run norapi search "kjøretøy"` |
-| **MCP** | Five tools for an AI assistant: `search_apis`, `search_operations`, `get_api`, `list_providers`, `list_categories`. | `claude mcp add norapi -- uv run --directory norapi norapi-mcp` |
-| **llms.txt** | One line per API, ready to paste into a prompt or a system message. | [llms.txt](https://r33hab.github.io/norapi/llms.txt) |
+| **MCP** | Five tools for an AI assistant: `search_apis`, `search_operations`, `get_api`, `list_providers`, `list_categories`. Hosted, no install, or run locally over stdio. | `claude mcp add --transport http norapi https://norapi.no/mcp` |
+| **llms.txt** | One line per API, ready to paste into a prompt or a system message. | [llms.txt](https://norapi.no/llms.txt) |
 
 ## Quick start
 
@@ -84,6 +84,23 @@ uv run norapi site --out _site       # the static site
 ```
 
 A GitHub Actions workflow does the same every Monday and commits the result.
+
+## For AI assistants
+
+The MCP server is hosted at `https://norapi.no/mcp` (streamable HTTP, no key, read-only):
+
+```sh
+claude mcp add --transport http norapi https://norapi.no/mcp
+```
+
+Other MCP clients take the same URL. To run it locally over stdio instead, from a clone:
+
+```sh
+claude mcp add norapi -- uv run --directory /path/to/norapi norapi-mcp
+```
+
+`norapi serve` runs the hosted setup on your own machine: the generated site plus `/mcp`
+(`make serve-app`). The tools only read the registry; they never call the APIs they describe.
 
 ## What is inside
 

@@ -2,13 +2,14 @@
 
 Run over stdio: `norapi-mcp`.
 Claude Code: `claude mcp add norapi -- uv run --directory <repo> norapi-mcp`.
+Over HTTP the same tools are served at /mcp by `norapi serve` (see norapi.serve).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from norapi.search import Registry
 
@@ -26,7 +27,16 @@ INSTRUCTIONS = (
     "and terms before use."
 )
 
-mcp = FastMCP("norapi", instructions=INSTRUCTIONS)
+# The tools are public at norapi.no/mcp: cap what one call can ask for.
+MAX_APIS = 50
+MAX_OPERATIONS = 100
+
+
+def _clamp(limit: int, ceiling: int) -> int:
+    return max(1, min(int(limit), ceiling))
+
+
+mcp = MCPServer("norapi", instructions=INSTRUCTIONS, website_url="https://norapi.no/")
 
 
 @mcp.tool()
@@ -44,7 +54,9 @@ def search_apis(
     query: free text, Norwegian or English. access: open | restricted | non-public | unknown.
     auth: none | api-key | maskinporten | id-porten | oauth2 | unknown. provider: substring of
     the organisation name. format: JSON, XML, WMS, ... category: see list_categories.
+    limit: at most 50.
     """
+    limit = _clamp(limit, MAX_APIS)
     registry = Registry.open()
     try:
         results = registry.search(
@@ -68,8 +80,9 @@ def search_operations(
     """Find a concrete endpoint: method, path and summary from indexed OpenAPI documents.
 
     query: words from the path or summary, for example 'vegobjekter', 'enheter orgnr',
-    'stations'. api_id narrows to one API (id from search_apis).
+    'stations'. api_id narrows to one API (id from search_apis). limit: at most 100.
     """
+    limit = _clamp(limit, MAX_OPERATIONS)
     registry = Registry.open()
     try:
         return registry.search_operations(query, limit=limit, api_id=api_id)

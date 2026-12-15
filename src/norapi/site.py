@@ -462,7 +462,9 @@ class Site:
             "terminal",
             '<span class="cmt">$</span> uv run norapi search <span class="tok">"kjøretøy"</span> --access open\n'
             '<span class="cmt">$</span> uv run norapi ops <span class="tok">"enheter orgnr"</span>\n'
-            '<span class="cmt">$</span> claude mcp add norapi -- uv run --directory norapi norapi-mcp\n'
+            '<span class="cmt">$</span> claude mcp add --transport http norapi '
+            + e(self.url("mcp"))
+            + "\n"
             '<span class="cmt">$</span> curl -s ' + e(self.url("llms.txt")) + " | head\n"
             '<span class="ok">200 OK</span> <span class="cmt">· '
             + nb_int(len(self.apis))
@@ -1415,12 +1417,13 @@ begrensende vilkår eller innlogging for deler av det, skriv dem som korte punkt
 {crumbs}
 <header class="head-hang"><h1>Personvern</h1><p class="meta">sist oppdatert {e(self.generated)}</p></header>
 <div class="text">
-<p>norapi er en statisk nettside uten innlogging, skjemaer som sender data, informasjonskapsler eller sporing.
+<p>norapi er en nettside uten innlogging, skjemaer som sender data, informasjonskapsler eller sporing.
 Søket kjører i nettleseren din mot en nedlastet indeksfil, så søkeordene dine forlater ikke maskinen.</p>
 <h2>Det som likevel registreres</h2>
 <ul>
-<li>Siden ligger på GitHub Pages. GitHub logger IP-adresse og forespørsler for drift, etter
-<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubs personvernerklæring</a>.</li>
+<li>Siden driftes hos Railway, på servere i EU (Nederland). Serveren og Railway logger IP-adresse og forespørsler for drift og feilsøking, etter
+<a href="https://railway.com/legal/privacy">Railways personvernerklæring</a>. Loggene brukes ikke til statistikk eller profilering.</li>
+<li>KI-verktøy som bruker MCP-serveren på <code>/mcp</code> sender søkeordene sine dit. Serveren logger at forespørselen kom (tid og IP-adresse), ikke hva den inneholdt.</li>
 <li>Skrifttypene (Geist og Geist Mono, SIL Open Font License) ligger på samme server som siden. Ingen tredjepart får vite at du besøker den.</li>
 <li>Temavalget (lyst eller mørkt) lagres i nettleseren din hvis du bytter det, og sendes ingen steder.</li>
 <li>Lenker til dokumentasjon og endepunkter går til leverandørenes egne nettsteder, med deres vilkår.</li>
@@ -1662,3 +1665,42 @@ def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
         encoding="utf-8",
     )
     return written
+
+
+def write_redirect_stubs(out_dir: Path, target_base: str, old_prefix: str) -> int:
+    """Turn a generated site into a forwarding address: every page becomes a stub to its twin.
+
+    For a static host that cannot send a 301 (GitHub Pages): each page gets a canonical link
+    and an instant meta refresh to the same path under target_base, which search engines treat
+    as a permanent move. 404.html maps any other path by script, dropping old_prefix (the
+    project path, for example /norapi/). Data files (registry.json, llms.txt) stay as they are,
+    so a script that still fetches them from the old address keeps working.
+    """
+    target_base = target_base if target_base.endswith("/") else target_base + "/"
+    prefix = "/" + old_prefix.strip("/") + "/" if old_prefix.strip("/") else "/"
+    count = 0
+    for page in out_dir.rglob("*.html"):
+        rel = page.relative_to(out_dir).as_posix()
+        if rel == "404.html":
+            continue
+        path = rel[: -len("index.html")] if rel.endswith("index.html") else rel
+        page.write_text(_redirect_stub(target_base + path), encoding="utf-8")
+        count += 1
+    script = (
+        "<script>var p=location.pathname;"
+        f"if(p.indexOf({json.dumps(prefix)})===0)p=p.slice({len(prefix)});else p=p.replace(/^\\//,'');"
+        f"location.replace({json.dumps(target_base)}+p+location.search+location.hash);</script>"
+    )
+    (out_dir / "404.html").write_text(_redirect_stub(target_base, script), encoding="utf-8")
+    return count + 1
+
+
+def _redirect_stub(url: str, script: str = "") -> str:
+    u = html.escape(url, quote=True)
+    return (
+        '<!doctype html>\n<html lang="nb"><meta charset="utf-8">'
+        "<title>norapi har flyttet</title>"
+        f'<link rel="canonical" href="{u}">'
+        f'<meta http-equiv="refresh" content="0; url={u}">{script}'
+        f'<p>norapi har flyttet til <a href="{u}">{u}</a>.</p></html>\n'
+    )
