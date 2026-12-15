@@ -1,4 +1,4 @@
-updated: 2026-10-20
+updated: 2026-12-15
 provider:
   name: Utdanningsdirektoratet
   orgnr: "970018131"
@@ -116,3 +116,112 @@ apis:
     quick_start: |
       curl -G "https://sparql-data.udir.no/repositories/201906" -H "Accept: application/sparql-results+json" \
         --data-urlencode 'query=PREFIX u: <http://psi.udir.no/ontologi/kl06/> SELECT ?kode ?tittel WHERE { ?lp a u:laereplan_lk20 ; u:kode ?kode ; u:tittel ?tittel } LIMIT 5'
+
+  - id: udir-npr-pp-tjenester
+    merge_with: https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/657865cd62c1e74d12c6925f
+    title: Nasjonalt register for PP-tjenester (NPR) API
+    title_en: National register of educational-psychological services (NPR) API
+    description: >-
+      REST-API med virksomheter fra Enhetsregisteret som er registrert som PP-tjenester
+      (pedagogisk-psykologisk rådgivningstjeneste), med kommune, fylke og næringskode. Åpent uten nøkkel,
+      paginert med sidenummer og antallPerSide. Samme oppsett som NSR og NBR (v4), men noen stier under
+      /v4/innlogget krever innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data-npr.udir.no/v4/enheter", "https://data-npr.udir.no/v4/enhet/{organisasjonsnummer}", "https://data-npr.udir.no/v4/enheter/kommune/{kommunenummer}"]
+    docs_url: https://data-npr.udir.no/swagger/index.html
+    spec_url: https://data-npr.udir.no/swagger/v4/swagger.json
+    probe_url: https://data-npr.udir.no/v4/enheter?antallPerSide=1
+    keywords: [PP-tjeneste, pedagogisk-psykologisk tjeneste, PPT, Udir, register, educational psychology service]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-npr.udir.no/v4/enheter?sidenummer=1&antallPerSide=5"
+
+  - id: udir-nxr-fellestjeneste
+    merge_with: https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/6579a2d962c1e74d12c69263
+    title: NXR Fellestjeneste API (fylker, kommuner, bydeler, postnummer og KOSTRA-grupper)
+    title_en: NXR common service API (counties, municipalities, districts, postcodes, KOSTRA groups)
+    description: >-
+      Utdanningsdirektoratets fellestjeneste for geografiske referansedata brukt av skole- og
+      barnehageregistrene. Gir historiske og gjeldende fylker og kommuner med forløpere og arvtakere, bydeler,
+      postnummer og KOSTRA-grupper. Åpent uten nøkkel. Nyttig når du må følge kommunenummer gjennom
+      sammenslåinger og delinger.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data-nxr-fellestjeneste.udir.no/api/v2/kommunedata", "https://data-nxr-fellestjeneste.udir.no/api/v2/fylkedata", "https://data-nxr-fellestjeneste.udir.no/api/v2/bydeldata", "https://data-nxr-fellestjeneste.udir.no/api/v2/enhetinfo/{organisasjonsnummer}"]
+    docs_url: https://data-nxr-fellestjeneste.udir.no/swagger/index.html
+    spec_url: https://data-nxr-fellestjeneste.udir.no/swagger/v2/swagger.json
+    probe_url: https://data-nxr-fellestjeneste.udir.no/api/v2/kommunedata
+    keywords: [kommunenummer, fylkesnummer, kommunereform, historiske kommuner, postnummer, KOSTRA, bydel, municipality history]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-nxr-fellestjeneste.udir.no/api/v2/kommunedata"
+
+  - id: udir-nor-opplaeringskontor
+    merge_with: https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/650ad797e79420195108fb8b
+    title: Nasjonalt register for opplæringskontorer (NOR) API
+    title_en: National register of training offices (NOR) API
+    description: >-
+      Register over opplæringskontor og eierne deres, hentet fra Enhetsregisteret, med fylke, kommune og
+      aktiv-status. Åpent uten nøkkel, v4-oppsett som NSR (paginert liste, oppslag på organisasjonsnummer og
+      endretetter for inkrementell synk). Feltet ErAktiv viser at listen også inneholder nedlagte enheter.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data-nor.udir.no/v4/enheter", "https://data-nor.udir.no/v4/enhet/{organisasjonsnummer}"]
+    docs_url: https://data-nor.udir.no/swagger/index.html
+    spec_url: https://data-nor.udir.no/swagger/v4/swagger.json
+    probe_url: https://data-nor.udir.no/v4/enheter?antallPerSide=1
+    keywords: [opplæringskontor, fagopplæring, lærlinger, Udir, apprenticeship, training office]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-nor.udir.no/v4/enheter?sidenummer=1&antallPerSide=5"
+
+  - id: udir-nfr-skolefritidsordning
+    merge_with: https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/657865b162c1e74d12c6925e
+    title: Nasjonalt register for skolefritidsordningen (NFR) API
+    title_en: National register of after-school programmes (NFR) API
+    description: >-
+      Register over skolefritidsordninger (SFO) og eierne deres, hentet fra Enhetsregisteret, med fylke,
+      kommune og kategori. Åpent uten nøkkel, samme v4-oppsett som NSR og NBR. Listen inneholder mange private
+      eiere (AS), så sjekk ErSkolefritidsordning og ErAktiv når du filtrerer.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data-nfr.udir.no/v4/enheter", "https://data-nfr.udir.no/v4/enhet/{organisasjonsnummer}"]
+    docs_url: https://data-nfr.udir.no/swagger/index.html
+    spec_url: https://data-nfr.udir.no/swagger/v4/swagger.json
+    probe_url: https://data-nfr.udir.no/v4/enheter?antallPerSide=1
+    keywords: [SFO, skolefritidsordning, AKS, aktivitetsskole, after-school care, Udir]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-nfr.udir.no/v4/enheter?sidenummer=1&antallPerSide=5"
+
+  - id: udir-nlr-laerebedrifter
+    merge_with: https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/657865da62c1e74d12c69260
+    title: Register for lærebedrifter (NLR) API
+    title_en: Register of approved apprenticeship companies (NLR) API
+    description: >-
+      Lærebedrifter fra Enhetsregisteret med minst én løpende lærekontrakt, med lærefag og geografisk
+      plassering fra Vigo. Swagger-dokumentasjonen er åpen, men alle datastier svarer 401 uten tilgang.
+      Kontaktadressen for tilgang og driftsmeldinger står i API-beskrivelsen i swagger.json.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://data-nlr.udir.no/v4/enheter", "https://data-nlr.udir.no/v4/enhet/{organisasjonsnummer}"]
+    docs_url: https://data-nlr.udir.no/swagger/index.html
+    spec_url: https://data-nlr.udir.no/swagger/v4/swagger.json
+    keywords: [lærebedrift, lærling, lærefag, Vigo, fagopplæring, apprenticeship companies]
+    tags: [registration]
+    caveats:
+      - Autentiseringsmetode er ikke bekreftet (verifisert kun at GET gir 401)
+      - Samme type data finnes delvis åpent via utdanning.no finnlarebedrift-endepunktene
+    quick_start: |
+      curl -i "https://data-nlr.udir.no/v4/enheter?antallPerSide=1"   # 401 uten tilgang

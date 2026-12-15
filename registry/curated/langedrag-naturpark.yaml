@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Langedrag Naturpark
+  sector: privat
+apis:
+  - id: langedrag-arrangementer-aktiviteter
+    title: 'Langedrag Naturpark: arrangementer (Events Calendar REST)'
+    title_en: 'Langedrag Nature Park: events (Events Calendar REST)'
+    description: >-
+      Åpent REST-API fra The Events Calendar med arrangementer og aktiviteter i Langedrag naturpark, i tillegg
+      til dyr (dyr) og steder (venues). Ingen nøkkel. Standard Tribe-format med paginering.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.langedrag.no/wp-json/tribe/events/v1/events", "https://www.langedrag.no/wp-json/wp/v2/dyr"]
+    docs_url: https://www.langedrag.no/wp-json/tribe/events/v1/events
+    probe_url: https://www.langedrag.no/wp-json/tribe/events/v1/events
+    keywords: [naturpark, dyrepark, arrangementer, Langedrag, attraksjon]
+    tags: [no-auth, documented-plugin]
+    caveats:
+      - Standard-API fra The Events Calendar; sidens innhold kan endres uten varsel.
+    quick_start: |
+      curl "https://www.langedrag.no/wp-json/tribe/events/v1/events?per_page=1"

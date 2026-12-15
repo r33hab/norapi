@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Platekompaniet
+  sector: privat
+apis:
+  - id: platekompaniet-produktsok-algolia
+    title: Platekompaniet produktsøk (Algolia, musikk og film)
+    title_en: Platekompaniet product search (Algolia, music and film)
+    description: >-
+      Algolia-indeksen bak søket på platekompaniet.no: rundt 1,4 million produkter (plater, filmer, spill) med
+      navn, URL, pris, kategorier og lagerstatus. App-ID er H4ZQSN0RMC og indeksen heter
+      plate_prod_default_products; nøkkelen ligger i sidens JavaScript, i forsidens klient-bunt
+      (client.<hash>.js).
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://H4ZQSN0RMC-dsn.algolia.net/1/indexes/plate_prod_default_products/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [platekompaniet, musikk, vinyl, film, produktsøk, music, records, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://H4ZQSN0RMC-dsn.algolia.net/1/indexes/plate_prod_default_products/query" \
+        -H "X-Algolia-Application-Id: H4ZQSN0RMC" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=beatles&hitsPerPage=3&attributesToRetrieve=name,url,price"}'

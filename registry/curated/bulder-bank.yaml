@@ -1,0 +1,47 @@
+updated: 2026-12-15
+provider:
+  name: Bulder Bank
+  sector: privat
+apis:
+  - id: bulder-bank-psd2-api
+    title: Bulder Bank PSD2-API
+    title_en: Bulder Bank PSD2 API
+    description: >-
+      PSD2-API for tredjeparter hos Bulder Bank, delt plattform og dokumentasjon med Sparebanken Norge og
+      Bulder (developer.spvapi.no). Dokumentasjonen og et felles sandbox-miljø er åpne uten registrering.
+      Produksjons-API-et krever eIDAS-sertifikat (QWAC for mTLS), og avviser ellers med 401.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://psd2-bulder.spvapi.no", "https://psd2-sandbox.spvapi.no"]
+    docs_url: https://developer.spvapi.no/documentation/psd2/
+    keywords: [psd2, open banking, åpen bank, Bulder Bank, kontoinformasjon]
+    tags: [psd2, eidas-certificate, registration]
+    caveats:
+      - Krever eIDAS-QWAC og PSD2-lisens
+    quick_start: |
+      curl -i https://psd2-bulder.spvapi.no/
+
+  - id: bulder-bank-boligrenter-sanity
+    title: Bulder Bank rentesatser (Sanity)
+    title_en: Bulder Bank interest rates (Sanity)
+    description: >-
+      Rundt 70 rentedokumenter (interestRate) fra Bulder Bank med tittel, nominell rente, belåningsgrad
+      (interestltv) og lånetype, brukt til å vise priser på nettsiden. Sanity-prosjektet er offentlig lesbart;
+      prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden. Dokumentene er
+      nettstedets visningsdata og er ikke en offisiell rentekilde; sjekk gjeldende vilkår hos banken.
+    category: finans
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://q0svb88u.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [bulder bank, rente, boliglån, nominell rente, interest rates, mortgage, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://q0svb88u.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="interestRate"][0...5]{title,interest,interestltv,loantype}'

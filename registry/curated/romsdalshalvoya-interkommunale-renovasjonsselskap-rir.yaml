@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Romsdalshalvøya Interkommunale Renovasjonsselskap (RIR)
+  sector: kommune
+apis:
+  - id: rir-hentekalender-adressesok
+    title: RIR hentekalender (adresseforslag)
+    title_en: RIR waste calendar address suggestions
+    description: >-
+      Craft-CMS-endepunkt på rir.no som gir adresseforslag (bygger på Norkarts fritekstsøk) til
+      hentekalenderen for Molde og omegn. Svaret har adresse-id og matrikkeldata; id-en brukes mot
+      get-pickup-dates-by-address-id, som returnerer HTML-fragmenter og må skrapes. Uoffisielt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, HTML]
+    endpoints: ["https://www.rir.no/actions/rir/location/get-address-suggestion", "https://www.rir.no/actions/rir/content/get-pickup-dates-by-address-id"]
+    docs_url: https://www.rir.no/hentekalender
+    probe_url: https://www.rir.no/actions/rir/location/get-address-suggestion?query=Storgata
+    keywords: [rir, molde, romsdal, renovasjon, hentekalender, avfall]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Kalenderdatoer leveres som HTML
+      - Uoffisielt endepunkt, kan endres uten varsel
+      - Parameteren heter query; q gir tomt svar
+    quick_start: |
+      curl "https://www.rir.no/actions/rir/location/get-address-suggestion?query=Storgata"

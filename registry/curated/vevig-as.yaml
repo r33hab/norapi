@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Vevig AS
+  sector: privat
+apis:
+  - id: vevig-avbruddskart-outagemap
+    title: Vevig avbruddskart (strømstans per område, Tekla OutageMap)
+    title_en: Vevig outage map data (Tekla OutageMap)
+    description: >-
+      Sammendrag av pågående feil og planlagte avbrudd (antall kunder og antall saker) fra Vevigs
+      avbruddskart. Samme produkt som Lede bruker, men uten /OutageMap-prefiks i stien. Serveren svarer på
+      HTTP, mens HTTPS ga 404 ved test.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["http://avbruddskart.vevig.no/geoserver-api/content/outageTableData.json"]
+    docs_url: http://avbruddskart.vevig.no/
+    probe_url: http://avbruddskart.vevig.no/geoserver-api/content/outageTableData.json
+    keywords: [strømbrudd, avbrudd, nettselskap, Vevig, Telemark, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Bak kartet på nettsiden, kan endres uten varsel.
+      - Kun HTTP fungerte ved test.
+    quick_start: |
+      curl "http://avbruddskart.vevig.no/geoserver-api/content/outageTableData.json"

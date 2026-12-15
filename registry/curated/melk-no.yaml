@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Melk.no
+  sector: privat
+apis:
+  - id: melk-oppskrifter-sanity
+    title: Melk.no oppskrifter og ingredienser (Sanity)
+    title_en: Melk.no recipes and ingredients (Sanity)
+    description: >-
+      Rundt 830 oppskrifter med porsjoner, tilberedningstid, vanskelighetsgrad og ingredienslister, og 1 800
+      ingrediensdokumenter. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Dokumenttypen person (8 stk) skal ikke hentes.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://me2oluor.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [melk, oppskrifter, ingredienser, recipes, dairy, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://me2oluor.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="recipe"][0...3]{_id,title,portions,prep_time,difficulty}'

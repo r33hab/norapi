@@ -1,0 +1,51 @@
+updated: 2026-12-15
+provider:
+  name: Hennig-Olsen Is
+  sector: privat
+apis:
+  - id: hennig-olsen-oppskrifter-og-produkter-sanity
+    title: Hennig-Olsen Is oppskrifter og produkter (Sanity)
+    title_en: Hennig-Olsen ice cream recipes and products (Sanity)
+    description: >-
+      Rundt 30 oppskrifter og 180 aktive pluss 250 arkiverte produkter (iskrem) med kategori, merke, vekt og
+      ingredienser. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene
+      (cdn.sanity.io) på forsiden. Samme innhold er søkbart i Algolia (egen oppføring).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://lcslabsc.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [hennig-olsen, iskrem, produkter, oppskrifter, ice cream, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://lcslabsc.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="product"][0...3]{_id,title,"slug":slug.current}'
+
+  - id: hennig-olsen-produkter-algolia
+    title: Hennig-Olsen Is produkt- og innholdssøk (Algolia)
+    title_en: Hennig-Olsen Is product and content search (Algolia)
+    description: >-
+      Algolia-indekser bak hennig-olsen.no: products_prod (rundt 180 isprodukter med merke, kategori, vekt,
+      innhold og lenke), archived_products_prod og content_prod. App-ID er O54MHTZBDI; nøkkelen ligger i et
+      Next.js-chunk. Samme innhold finnes i Sanity (egen oppføring).
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://O54MHTZBDI-dsn.algolia.net/1/indexes/products_prod/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [hennig-olsen, iskrem, produkter, ice cream, products, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://O54MHTZBDI-dsn.algolia.net/1/indexes/products_prod/query" \
+        -H "X-Algolia-Application-Id: O54MHTZBDI" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=krem&hitsPerPage=3&attributesToRetrieve=label,brand,nettoWeight,path"}'

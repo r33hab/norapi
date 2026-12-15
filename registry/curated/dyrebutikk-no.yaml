@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Dyrebutikk.no
+  sector: privat
+apis:
+  - id: dyrebutikk-produkter-algolia
+    title: Dyrebutikk.no produktsøk (Algolia, kjæledyrutstyr)
+    title_en: Dyrebutikk.no product search (Algolia, pet supplies)
+    description: >-
+      Algolia-indeksen bak søket på dyrebutikk.no: rundt 6 000 produkter med tittel, SKU, EAN, merke, farge,
+      pris og lenke, med replikaindekser for prissortering. App-ID er E7G5YIW4PR og indeksen heter
+      dyr_searchable_posts; nøkkelen ligger i window.tasConfig i forsidens HTML.
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://E7G5YIW4PR-dsn.algolia.net/1/indexes/dyr_searchable_posts/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [dyrebutikk, kjæledyr, hund, katt, hundefor, pet supplies, ean, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://E7G5YIW4PR-dsn.algolia.net/1/indexes/dyr_searchable_posts/query" \
+        -H "X-Algolia-Application-Id: E7G5YIW4PR" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=hundefor&hitsPerPage=3&attributesToRetrieve=post_title,sku,ean,price,permalink"}'

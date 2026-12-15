@@ -1,0 +1,49 @@
+updated: 2026-12-15
+provider:
+  name: Sport 1
+  sector: privat
+apis:
+  - id: sport1-produktkatalog-sanity
+    title: Sport 1 produktkatalog (Sanity, nettbutikkens innhold)
+    title_en: Sport 1 product catalogue (Sanity content dataset)
+    description: >-
+      Produktdokumenter fra Sport 1 sin nettbutikk (omtrent 50 000), med navn, merke, kategorier, beskrivelse
+      og lagerstatus per lager. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Hent bare feltene du trenger med GROQ-projeksjon; hele
+      dokumenter er store.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://gsabfq9z.apicdn.sanity.io/v2021-06-07/data/query/sport1-prod"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [sport 1, sportsutstyr, produkter, nettbutikk, sanity, groq, product catalogue, sports retail]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://gsabfq9z.apicdn.sanity.io/v2021-06-07/data/query/sport1-prod" \
+        --data-urlencode 'query=*[_type=="product" && isActive==true][0...3]{_id,name,"brand":brand->name}'
+
+  - id: sport1-butikker-sanity
+    title: Sport 1 butikker (Sanity)
+    title_en: Sport 1 stores (Sanity)
+    description: >-
+      Butikkdokumenter med navn, adresse, koordinater og åpningstider for Sport 1-kjeden (rundt 190 poster).
+      Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene
+      (cdn.sanity.io) på forsiden. Noen butikker er merket isPublicVisible=false; filtrer på det.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://gsabfq9z.apicdn.sanity.io/v2021-06-07/data/query/sport1-prod"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [sport 1, butikker, åpningstider, stores, opening hours, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://gsabfq9z.apicdn.sanity.io/v2021-06-07/data/query/sport1-prod" \
+        --data-urlencode 'query=*[_type=="store" && isPublicVisible==true][0...3]{_id,name,"city":address.city,lat,lng}'

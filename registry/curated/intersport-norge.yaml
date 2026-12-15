@@ -1,0 +1,47 @@
+updated: 2026-12-15
+provider:
+  name: Intersport Norge
+  sector: privat
+apis:
+  - id: intersport-produktkatalog-sanity
+    title: Intersport produktkatalog (Sanity)
+    title_en: Intersport product catalogue (Sanity)
+    description: >-
+      Produktdokumenter fra Intersport sin nettbutikk (over 40 000) med navn, merke og kategorier, delt
+      dataplattform med Sport 1. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Bruk GROQ-projeksjon for å begrense svaret.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://3pd3oe9e.apicdn.sanity.io/v2021-06-07/data/query/intersport-production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [intersport, sportsutstyr, produkter, sanity, groq, sports retail]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://3pd3oe9e.apicdn.sanity.io/v2021-06-07/data/query/intersport-production" \
+        --data-urlencode 'query=*[_type=="product"][0...3]{_id,name,"brand":brand->name}'
+
+  - id: intersport-butikker-sanity
+    title: Intersport butikker (Sanity)
+    title_en: Intersport stores (Sanity)
+    description: >-
+      Rundt 100 butikkdokumenter med navn, adresse og koordinater for Intersport-kjeden. Sanity-prosjektet er
+      offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://3pd3oe9e.apicdn.sanity.io/v2021-06-07/data/query/intersport-production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [intersport, butikker, stores, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://3pd3oe9e.apicdn.sanity.io/v2021-06-07/data/query/intersport-production" \
+        --data-urlencode 'query=*[_type=="store"][0...3]{_id,name,"city":address.city,"street":address.streetName,location}'

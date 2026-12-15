@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Insomnia Festival
+  sector: privat
+apis:
+  - id: insomnia-festival-lineup
+    title: 'Insomnia Festival: utgaver og lineup (WordPress REST)'
+    title_en: 'Insomnia Festival: editions and lineups (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST med utgaver (edition) og artister (artist) for Insomnia-festivalen i Tromsø. Ingen
+      nøkkel. Inneholder historiske lineup tilbake til 2011.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.insomniafestival.no/wp-json/wp/v2/edition", "https://www.insomniafestival.no/wp-json/wp/v2/artist"]
+    docs_url: https://www.insomniafestival.no/wp-json/wp/v2/edition
+    probe_url: https://www.insomniafestival.no/wp-json/wp/v2/edition
+    keywords: [festival, Tromsø, lineup, artister, musikk]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon; kan endres uten varsel.
+      - Artister er scenenavn for kunstnere som opptrer offentlig.
+    quick_start: |
+      curl "https://www.insomniafestival.no/wp-json/wp/v2/edition?per_page=1"

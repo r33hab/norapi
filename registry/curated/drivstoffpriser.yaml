@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Drivstoffpriser (community-prosjekt)
+  sector: privat
+apis:
+  - id: drivstoffpriser-open-data
+    title: Drivstoffpriser åpne data (stasjoner og brukerrapporterte priser)
+    title_en: Drivstoffpriser open data (stations and crowd-reported fuel prices)
+    description: >-
+      Statiske JSON-filer med alle bensinstasjoner i Norge (merke, adresse, koordinater, fra OpenStreetMap) og
+      nåværende brukerrapporterte priser for bensin 95, 98 og diesel. Filene eksporteres fra appen
+      Drivstoffpriser hvert 12. time via GitHub Actions og er fri til bruk. Prisene er rapportert av brukere
+      og dekker langt fra alle stasjoner.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://drivstoffpriser.github.io/Drivstoffpriser-App/data/stations.json", "https://drivstoffpriser.github.io/Drivstoffpriser-App/data/prices.json"]
+    docs_url: https://drivstoffpriser.github.io/Drivstoffpriser-App/data/index.html
+    probe_url: https://drivstoffpriser.github.io/Drivstoffpriser-App/data/prices.json
+    keywords: [drivstoff, bensin, diesel, priser, bensinstasjoner, fuel prices, petrol stations]
+    tags: [no-auth, community]
+    caveats:
+      - Ikke offisiell kilde; priser rapportert av appbrukere og kan være utdaterte
+      - Statiske filer, ingen filtrering; hent hele filen
+      - Tjenesten kan endres uten varsel
+    quick_start: |
+      curl "https://drivstoffpriser.github.io/Drivstoffpriser-App/data/prices.json"

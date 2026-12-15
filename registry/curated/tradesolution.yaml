@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Tradesolution AS
+  sector: privat
+apis:
+  - id: tradesolution-mybrand-epd-api
+    title: Mybrand EPD API (produktdata for dagligvare og byggevarer)
+    title_en: Mybrand EPD API (Tradesolution product data)
+    description: >-
+      REST/JSON-API (v2) mot Tradesolutions produktdatabase EPD med merker, selskaper, varianter,
+      klassifisering og innhold. Krever Tradesolution-bruker og OAuth2 via Microsoft Entra; ekstern
+      systemtilgang beskrives i Tradesolutions GitHub-dokumentasjon. OpenAPI-spesifikasjonen er åpen (274
+      paths).
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://epdapi.tradesolution.no/v2"]
+    docs_url: https://epdapi.tradesolution.no/v2/swagger/
+    spec_url: https://epdapi.tradesolution.no/v2/swagger/v2/swagger.json
+    probe_url: https://epdapi.tradesolution.no/v2/swagger/v2/swagger.json
+    keywords: [Tradesolution, EPD, produktdata, GTIN, dagligvare, product information, Mybrand]
+    tags: [oauth2, openapi]
+    caveats:
+      - Krever Tradesolution-bruker og godkjenning
+      - Mange endepunkter er skrivende (POST); bruk kun lesende kall
+    quick_start: |
+      curl -H "Authorization: Bearer $TOKEN" "https://epdapi.tradesolution.no/v2/api/Brand"

@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Larvik kommune
   sector: kommune
@@ -27,3 +27,23 @@ apis:
     quick_start: |
       # tjenestene i organisasjonens katalog
       curl "https://services7.arcgis.com/CEcuZ7f76BpUHFP0/arcgis/rest/services?f=json"
+
+  - id: opencom-skolerute-larvik
+    title: Skolerute for Larvik
+    title_en: School calendar for Larvik
+    description: >-
+      Skoleruten for kommunen: dato, skole og om det er elev-, lærer- eller SFO-dag. Hentes uten nøkkel som
+      fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/79ad4c2a-d0fd-4af6-b135-1cae5eb966f9/resource/e21bd779-fc6b-438a-b8de-f104f72be455/download/skolerutalarvik.csv"]
+    docs_url: https://opencom.no/dataset/skolerute-larvik
+    probe_url: https://opencom.no/dataset/79ad4c2a-d0fd-4af6-b135-1cae5eb966f9/resource/e21bd779-fc6b-438a-b8de-f104f72be455/download/skolerutalarvik.csv
+    license: NLOD 1.0
+    keywords: [skolerute, skoleferie, skolekalender, school calendar, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/79ad4c2a-d0fd-4af6-b135-1cae5eb966f9/resource/e21bd779-fc6b-438a-b8de-f104f72be455/download/skolerutalarvik.csv" | head -c 400

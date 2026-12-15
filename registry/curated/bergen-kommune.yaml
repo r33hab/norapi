@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Bergen kommune
+  orgnr: "964338531"
+  sector: kommune
+apis:
+  - id: datahotellet-bergen-budsjett-dokart
+    title: 'Bergen kommune: budsjettforslag 2012-2013, offentlige toaletter og lekeplasser (arkiv)'
+    title_en: 'Bergen municipality: budget proposals 2012-2013, public toilets and playgrounds (archive)'
+    description: >-
+      Rådmannens budsjettforslag og økonomiplan 2012-2015 og 2013-2016 (drift og investering) samt Dokart for
+      Bergen sentrum og lekeplasser i Bergen kommune med koordinater. Statiske CSV-filer på GitHub Pages i
+      arkivet datahotellet/dataset- archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/driftsbudsjett/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/investeringsbudsjett/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2013/driftsbudsjett/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/bergen/dokart/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/bergen/lekeplasser/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/29b0454e-9d27-3be9-b754-7e493100b6b7
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/driftsbudsjett/dataset.csv
+    license: NLOD 1.0
+    keywords: [Bergen, budsjett, økonomiplan, toaletter, lekeplasser, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/driftsbudsjett/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/investeringsbudsjett/dataset.csv" | head -5

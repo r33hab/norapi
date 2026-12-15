@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Budbee
+  sector: privat
+apis:
+  - id: budbee-api
+    title: Budbee API (hjemlevering og boxer)
+    title_en: Budbee API
+    description: >-
+      REST-API for Budbee Box og hjemlevering, brukt i norske nettbutikkers checkout: boxer,
+      postnummervalidering og leveringsintervaller. Bruker HTTP Basic med kundelegitimasjon fra Budbee, og
+      dokumentasjonen på developer.budbee.com viser endepunkt som /boxes/postalcodes/validate/NO/{postnummer}.
+      Svensk selskap som leverer i Norge.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.budbee.com/boxes/postalcodes/validate/NO/0150"]
+    docs_url: https://developer.budbee.com
+    keywords: [Budbee, levering, pakkeboks, checkout, e-handel, home delivery]
+    tags: [registration]
+    caveats:
+      - Svensk selskap
+      - Basic-auth med kundenøkler
+    quick_start: |
+      curl -u "$KEY:$SECRET" "https://api.budbee.com/boxes/postalcodes/validate/NO/0150"

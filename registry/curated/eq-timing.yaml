@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: EQ Timing
+  sector: privat
+apis:
+  - id: eqtiming-timing-public-api-v2
+    title: EQ Timing offentlig API v2 (løp og arrangementer)
+    title_en: EQ Timing public API v2 (race events)
+    description: >-
+      Offentlig API fra tidtakerselskapet EQ Timing med Swagger-dokumentasjon. GET /api/v2/Events gir løp og
+      arrangementer (navn, tid, sport, arrangørorganisasjon, påmelding) uten nøkkel. Andre ruter
+      (Organizations, SportParents) og v1 krever tilgang eller svarer ikke anonymt. Resultatlister med
+      deltakernavn er ikke tatt med.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://api.eqtiming.com/api/v2/Events"]
+    docs_url: https://api.eqtiming.com/docs
+    spec_url: https://api.eqtiming.com/docs/v2
+    probe_url: https://api.eqtiming.com/api/v2/Events?dateFrom=2026-12-01
+    keywords: [EQ Timing, tidtaking, løp, arrangementer, langrenn, race timing]
+    tags: [no-auth, openapi]
+    caveats:
+      - Organizations-ruten ga 403 uten nøkkel ved test.
+      - Deltaker-/resultatdata inneholder navn og er personopplysninger; ikke del av oppføringen.
+    quick_start: |
+      curl "https://api.eqtiming.com/api/v2/Events?dateFrom=2026-12-01"

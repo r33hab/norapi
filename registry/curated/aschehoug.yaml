@@ -1,0 +1,31 @@
+updated: 2026-12-15
+provider:
+  name: Aschehoug
+  sector: privat
+apis:
+  - id: aschehoug-boksok-algolia
+    title: Aschehoug bokkatalog (Algolia)
+    title_en: Aschehoug book catalogue (Algolia)
+    description: >-
+      Algolia-indeksen bak søket på aschehoug.no: rundt 5 000 bokprodukter med navn, SKU, pris, format og
+      kategorier. App-ID er 6OU8SG3HKU og indeksen heter asche_aschehoug_store_view_products; nøkkelen ligger
+      i Magento-konfigurasjonen (algoliaConfig) i forsidens HTML. Det finnes også indekser for sider og
+      forfattere; forfatterindeksen er ikke vurdert og skal ikke hentes uten egen vurdering.
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://6OU8SG3HKU-dsn.algolia.net/1/indexes/asche_aschehoug_store_view_products/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [aschehoug, bøker, forlag, bokkatalog, books, publisher, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Nøkkelen er en lang, sikret søkenøkkel med innebygde begrensninger og kan ha utløpstid; hent en ny fra forsiden hvis den avvises.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://6OU8SG3HKU-dsn.algolia.net/1/indexes/asche_aschehoug_store_view_products/query" \
+        -H "X-Algolia-Application-Id: 6OU8SG3HKU" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=krim&hitsPerPage=3&attributesToRetrieve=name,sku,price,url"}'

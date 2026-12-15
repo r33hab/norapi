@@ -1,0 +1,50 @@
+updated: 2026-12-15
+provider:
+  name: Norsk Byggtjeneste AS
+  sector: privat
+apis:
+  - id: norsk-byggtjeneste-nobb-export-api
+    title: NOBB Export API (Norsk byggevarebase)
+    title_en: NOBB Export API (Norwegian building products database)
+    description: >-
+      REST/JSON-API mot Norsk byggevarebase (NOBB) med varer, sortimenter, lisenser, bilder og
+      produktdokumenter (HMS, FDV m.m.). Krever abonnement hos Byggtjeneste og OAuth 2.0 client credentials
+      mot auth.byggtjeneste.no. OpenAPI-spesifikasjonen er åpen, men alle datakall gir 401 uten token.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://export.byggtjeneste.no/api/v2/items", "https://export.byggtjeneste.no/api/v1/assortments", "https://auth.byggtjeneste.no/api/v1/token"]
+    docs_url: https://support.byggtjeneste.no/nea/v1/architecture-and-technical-information
+    spec_url: https://export.byggtjeneste.no/swagger/v1/swagger.json
+    probe_url: https://export.byggtjeneste.no/swagger/v1/swagger.json
+    keywords: [NOBB, byggevarer, byggevarebase, produktdata, byggtjeneste, FDV, HMS-datablad, building products]
+    tags: [oauth2, subscription, openapi]
+    caveats:
+      - Krever aktivt abonnement og klient-id/secret fra Byggtjeneste
+      - Eldre versjon dokumentert med basic auth, bruk OAuth2-siden
+    quick_start: |
+      # 1) hent token (client credentials, scope fra dokumentasjonen)
+      # 2) kall API med Bearer-token
+      curl -H "Authorization: Bearer $TOKEN" "https://export.byggtjeneste.no/api/v2/items"
+
+  - id: norsk-byggtjeneste-nobb-kontrakt-api
+    title: NOBB Kontrakt API (kontraktsdata for byggevarer)
+    title_en: NOBB Contract API
+    description: >-
+      REST/JSON-API for kontrakter og avtalepriser knyttet til NOBB-varer (NKA). Tilgang via abonnement og
+      samme OAuth 2.0-tokentjeneste som øvrige Byggtjeneste-API. Swagger UI er åpen, men API-kall avvises uten
+      token.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://nobbkontraktapi.byggtjeneste.no/api/v1/"]
+    docs_url: https://support.byggtjeneste.no/nka/v1/architecture-and-technical-information
+    keywords: [NOBB, kontrakt, avtalepris, byggevarer, byggtjeneste, contract]
+    tags: [oauth2, subscription]
+    caveats:
+      - Fant ikke en direkte URL til OpenAPI-JSON, kun Swagger UI
+      - Breaking changes kommer i ny versjon, gamle versjoner utfases med minst 6 måneders varsel (ifølge dokumentasjonen)
+    quick_start: |
+      curl -H "Authorization: Bearer $TOKEN" "https://nobbkontraktapi.byggtjeneste.no/api/v1/contracts"

@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Sjøfartsdirektoratet
   orgnr: "974761262"
@@ -53,3 +53,115 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://www.sdir.no/api/sdir/search?Search=fritidsbat"
+
+  - id: sdir-commonvessel-api
+    title: Sjøfartsdirektoratet Fartøy-API (Maskinporten)
+    title_en: Directorate of Shipping vessel API (Maskinporten)
+    description: >-
+      Oppslag av fartøy på kallesignal, IMO-nummer og navn, samt fartøysdetaljer og -data. Del av Sdirs
+      utviklerportal; krever Maskinporten-token med scope fra Sdir (sdir:-prefiks) og abonnementsnøkkel
+      (Ocp-Apim-Subscription-Key). Tilgang søkes via Samarbeidsportalen.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/core-commonvessel-external/v1/vessels/search/callsign/{callsignal}", "https://api.sdir.no/core-commonvessel-external/v1/vessels/search/imo/{imonumber}", "https://api.sdir.no/core-commonvessel-external/v1/vessels/search/name/{vesselname}", "https://api.sdir.no/core-commonvessel-external/v1/vessels/details/{id}"]
+    docs_url: https://developer.sdir.no/api-reference/commonvessel/
+    spec_url: https://developer.sdir.no/api-specs/commonvessel.json
+    keywords: [fartøy, skip, kallesignal, IMO, skipsregister, vessel, "sdir:vessel", maskinporten]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/core-commonvessel-external/v1/vessels/search/name/test"
+
+  - id: sdir-digitalcertificate-api
+    title: Sjøfartsdirektoratet Fartøy-sertifikat-API (Maskinporten)
+    title_en: Directorate of Shipping vessel certificate API (Maskinporten)
+    description: >-
+      Henter endringer i fartøyers digitale sertifikater fra Sjøfartsdirektoratet. Krever Maskinporten-token
+      og abonnementsnøkkel (Ocp-Apim-Subscription-Key). Tilgang søkes via Samarbeidsportalen.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/et-digitalcertificate-external/v1/certificate/changes"]
+    docs_url: https://developer.sdir.no/api-reference/digitalcertificate/
+    spec_url: https://developer.sdir.no/api-specs/digitalcertificate.json
+    keywords: [sertifikat, fartøy, skip, certificate, vessel, maskinporten]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/et-digitalcertificate-external/v1/certificate/changes"
+
+  - id: sdir-seagoing-api
+    title: Sjøfartsdirektoratet Fartstid-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seagoing service API (Maskinporten)
+    description: >-
+      API for innrapportering og oppslag av fartstid for sjøfolk, med referanselister for stillinger/yrker.
+      Krever Maskinporten-token med scope sdir:seafarer.seagoingservice.write og abonnementsnøkkel. Rettet mot
+      rederi og systemleverandører.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/aps-seagoing-external/v1/occupations/reference", "https://api.sdir.no/aps-seagoing-external/v1/occupations/mapping"]
+    docs_url: https://developer.sdir.no/api-reference/seagoing/
+    spec_url: https://developer.sdir.no/api-specs/seagoing.json
+    keywords: [fartstid, sjøfolk, seafarer, "sdir:seafarer.seagoingservice.write", sea service, maskinporten]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-seagoing-external/v1/occupations/reference"
+
+  - id: sdir-course-api
+    title: Sjøfartsdirektoratet Kurs-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer course API (Maskinporten)
+    description: >-
+      API for kursleverandører som rapporterer gjennomførte sjøfolkskurs, med kodelister. Krever
+      Maskinporten-token med scope sdir:seafarer.course.write og abonnementsnøkkel.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/aps-course-external/v1/codes", "https://api.sdir.no/aps-course-external/v1/courses"]
+    docs_url: https://developer.sdir.no/api-reference/course/
+    spec_url: https://developer.sdir.no/api-specs/course.json
+    keywords: [kurs, sjøfolk, kursleverandør, seafarer, "sdir:seafarer.course.write", course, maskinporten]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-course-external/v1/codes"
+
+  - id: sdir-additionalcompetence-api
+    title: Sjøfartsdirektoratet Tilleggskompetanse-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer additional competence API (Maskinporten)
+    description: >-
+      API for innrapportering av tilleggskompetanse for sjøfolk, med kodeliste. Krever Maskinporten-token med
+      scope sdir:seafarer.additionalcompetance.write og abonnementsnøkkel.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/aps-additionalcompetence-external/v1/codes", "https://api.sdir.no/aps-additionalcompetence-external/v1/additionalcompetences/batch"]
+    docs_url: https://developer.sdir.no/api-reference/additionalcompetence/
+    spec_url: https://developer.sdir.no/api-specs/additionalcompetence.json
+    keywords: [tilleggskompetanse, sjøfolk, seafarer, "sdir:seafarer.additionalcompetance.write", competence, maskinporten]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-additionalcompetence-external/v1/codes"
+
+  - id: sdir-personalcertificate-api
+    title: Sjøfartsdirektoratet Personlig sertifikat-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer personal certificate API (Maskinporten)
+    description: >-
+      API for deling av sjøfolks personlige sertifikater (rapporter til Forsvarets personell- og
+      vernepliktssenter og delt kompetanse for alle sjøfolk). Krever Maskinporten-token med scope
+      sdir:seafarer.shared.certificates og abonnementsnøkkel. Inneholder personopplysninger ved bruk, så
+      tilgang er avtalebasert.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.sdir.no/aps-personalcertificate-external/v1/personalcertificatereports/FPVS", "https://api.sdir.no/aps-personalcertificate-external/v1/shared-competence/all-seafarers"]
+    docs_url: https://developer.sdir.no/api-reference/personalcertificate/
+    spec_url: https://developer.sdir.no/api-specs/personalcertificate.json
+    keywords: [sjøfolk, personlig sertifikat, seafarer, "sdir:seafarer.shared.certificates", maskinporten, certificate]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-personalcertificate-external/v1/personalcertificatereports/FPVS"

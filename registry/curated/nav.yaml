@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Nav
   orgnr: "889640782"
@@ -861,3 +861,305 @@ apis:
       - Kun overskrifter og ingress.
     quick_start: |
       curl -s "https://www.nav.no/rss"
+
+  - id: datahotellet-nav-arbeidssokere-yrke
+    title: 'Nav: antall arbeidssøkere etter yrke og år (arkiv)'
+    title_en: 'Nav: job seekers by occupation and year (archive)'
+    description: >-
+      Antall arbeidssøkere per yrke (grov- og fingruppe, yrkeskode, ISCO-versjon) og år fra 2002, som én CSV.
+      Statiske CSV- filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/nav/arbeidssokere-yrke/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/a56d54a2-f57b-35e9-a59d-4d0c87e69664
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/nav/arbeidssokere-yrke/dataset.csv
+    license: NLOD 1.0
+    keywords: [arbeidssøkere, yrke, ledighet, ISCO, job seekers, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/nav/arbeidssokere-yrke/dataset.csv" | head -5
+
+  - id: nav-aap-api
+    title: Nav AAP-API (arbeidsavklaringspenger, AFP og tjenestepensjon, Maskinporten)
+    title_en: Nav AAP API (work assessment allowance, Maskinporten)
+    description: >-
+      API for AAP-informasjon til eksterne konsumenter med hjemmel eller samtykke: vedtaksperioder for AFP
+      offentlig, AFP privat/Fellesordningen og tjenestepensjonsordninger. Dokumentert i åpen
+      OpenAPI-spesifikasjon. Krever Maskinporten-token med scope som nav:aap:afpprivat.read, pluss
+      samtykketoken for de uten hjemmel. Endepunktene er POST.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://aap-api.nav.no/afp/fellesordningen", "https://aap-api.nav.no/afp/offentlig", "https://aap-api.nav.no/tp-samhandling"]
+    docs_url: https://aap-api.nav.no/swagger
+    spec_url: https://aap-api.nav.no/swagger/openapi.yaml
+    keywords: [AAP, arbeidsavklaringspenger, AFP, tjenestepensjon, "nav:aap:afpprivat.read", maskinporten, samtykke]
+    tags: [maskinporten, consent]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Content-Type: application/json" -d @request.json "https://aap-api.nav.no/afp/offentlig"
+
+  - id: nav-narmesteleder-api
+    title: Nav nærmeste leder-API for LPS (Maskinporten og Altinn systembruker)
+    title_en: Nav line manager API for payroll/HR systems
+    description: >-
+      API for å registrere nærmeste leder for sykmeldte ansatte. Behovet leveres som melding via Dialogporten,
+      og leder angis via dette API-et. Åpen OpenAPI-spesifikasjon, krever bearer-token (Maskinporten med
+      Altinn systembruker). Rettet mot lønns- og personalsystemer.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://narmesteleder-api.nav.no/api/v1/linemanager", "https://narmesteleder-api.nav.no/api/v1/linemanager/requirement"]
+    docs_url: https://github.com/navikt/esyfo-narmesteleder/wiki
+    spec_url: https://narmesteleder-api.nav.no/openapi/documentation.yaml
+    keywords: [nærmeste leder, sykefravær, LPS, Dialogporten, line manager, sick leave, systembruker]
+    tags: [maskinporten, systembruker]
+    quick_start: |
+      curl -H "Authorization: Bearer $TOKEN" "https://narmesteleder-api.nav.no/api/v1/linemanager/requirement"
+
+  - id: nav-sykefravaersdokumenter-dokumentporten-api
+    title: Nav sykefraværsdokumenter-API (Dokumentporten, for LPS)
+    title_en: Nav sick-leave documents API (Dokumentporten)
+    description: >-
+      API for å hente sykefraværsdokumenter som Nav har sendt til Dialogporten, for lønns- og
+      personalsystemer. Åpen OpenAPI-spesifikasjon. Krever bearer-token (Maskinporten og Altinn systembruker).
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://syfo-dokumentporten.nav.no/api/v1/documents"]
+    docs_url: https://github.com/navikt/syfo-dokumentporten/wiki
+    spec_url: https://syfo-dokumentporten.nav.no/openapi/documentation.yaml
+    keywords: [sykefravær, dokumenter, Dialogporten, LPS, sick leave, documents]
+    tags: [maskinporten, systembruker]
+    quick_start: |
+      curl -H "Authorization: Bearer $TOKEN" "https://syfo-dokumentporten.nav.no/api/v1/documents"
+
+  - id: nav-oppgjorsrapporter-api
+    title: Nav oppgjørsrapporter-API (refusjoner, trekkoppgjør, trekkhendelser)
+    title_en: Nav settlement reports API
+    description: >-
+      API for oppgjørsrapporter fra Nav: refusjoner til arbeidsgiver (tidl. K27), trekkoppgjør til kreditor
+      (T14) og trekkhendelser (T12). Åpen OpenAPI 3.1-spesifikasjon. Autentisering via Altinn systembruker,
+      Entra ID eller TokenX. Søk er POST.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://sokos-oppgjorsrapporter.nav.no/api/rapport/v1"]
+    docs_url: https://sokos-oppgjorsrapporter.nav.no/api/rapport/v1/docs
+    spec_url: https://sokos-oppgjorsrapporter.nav.no/api/rapport/v1/docs/rapport-v1.yaml
+    keywords: [oppgjørsrapport, refusjon, trekk, K27, T14, T12, kreditor, settlement report]
+    tags: [systembruker]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d @sok.json "https://sokos-oppgjorsrapporter.nav.no/api/rapport/v1"
+
+  - id: nav-yrkesskade-api
+    title: Nav yrkesskade-API (skademelding og kodeverk)
+    title_en: Nav occupational injury API (injury report and code lists)
+    description: >-
+      API for innmelding av yrkesskade og yrkessykdom med én felles datamodell, samt kodeverk-API for gyldige
+      feltverdier. Dokumentasjon på navikt.github.io/yrkesskade, Swagger for kodeverk er åpen. Kall krever
+      Maskinporten-token (scopes yrkesskade:skademelding.write og yrkesskade:kodeverk.read).
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://yrkesskade-ekstern-gateway.nav.no/kodeverk/api/v1/kodeverk", "https://yrkesskade-ekstern-gateway.nav.no/skademelding/api"]
+    docs_url: https://navikt.github.io/yrkesskade/
+    keywords: [yrkesskade, yrkessykdom, skademelding, kodeverk, "yrkesskade:skademelding.write", occupational injury, maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://yrkesskade-ekstern-gateway.nav.no/kodeverk/api/v1/kodeverk"
+
+  - id: nav-inntektsmelding-foreldrepenger-api
+    title: Nav inntektsmelding-API for foreldrepenger og svangerskapspenger
+    title_en: Nav income statement API for parental benefits
+    description: >-
+      API for lønns- og personalsystemer: forespørsler om inntektsmelding, innsending og uthenting av
+      inntektsmelding og lønnsinntekter fra A-ordningen for foreldrepenger og svangerskapspenger. Krever
+      Altinn systembruker og Maskinporten-token (scope nav:inntektsmelding/foreldrepenger). Swagger-siden i
+      prod svarer 403 uten token.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://foreldrepenger-inntektsmelding-api.nav.no/"]
+    docs_url: https://github.com/navikt/fp-inntektsmelding-api/wiki
+    keywords: [inntektsmelding, foreldrepenger, svangerskapspenger, LPS, systembruker, A-ordningen, income statement]
+    tags: [maskinporten, systembruker]
+    caveats:
+      - Eksakte endepunktstier er bare dokumentert i wiki og Swagger bak innlogging
+    quick_start: |
+      # Se wiki for flyt: registrer system i Altinn, opprett systembruker, hent token
+      curl -H "Authorization: Bearer $TOKEN" "https://foreldrepenger-inntektsmelding-api.nav.no/"
+
+  - id: nav-inntektsmelding-sykdom-i-familien-api
+    title: Nav inntektsmelding-API for sykdom i familien (omsorgspenger, pleiepenger m.m.)
+    title_en: Nav income statement API for family illness benefits
+    description: >-
+      API for lønns- og personalsystemer: forespørsel om inntektsmelding, innsending, refusjonskrav for
+      omsorgspenger og inntekt fra A-ordningen for omsorgspenger, opplæringspenger og pleiepenger. Krever
+      Altinn systembruker og Maskinporten-token med scope nav:inntektsmelding/sif. Swagger i prod svarer 403
+      uten token.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://k9-inntektsmelding-api.nav.no/"]
+    docs_url: https://github.com/navikt/k9-inntektsmelding-api/wiki
+    keywords: [inntektsmelding, omsorgspenger, pleiepenger, opplæringspenger, "nav:inntektsmelding/sif", systembruker, LPS]
+    tags: [maskinporten, systembruker]
+    caveats:
+      - Eksakte endepunktstier er bare dokumentert i wiki og Swagger bak innlogging
+    quick_start: |
+      # Se wiki: registrer system i Altinn, opprett systembruker, hent token med scope nav:inntektsmelding/sif
+      curl -H "Authorization: Bearer $TOKEN" "https://k9-inntektsmelding-api.nav.no/"
+
+  - id: nav-pensjon-fellesordningen-afp-privat
+    title: Nav pensjon, AFP-privat for Fellesordningen (Maskinporten)
+    title_en: Nav pension, AFP private sector API for Fellesordningen
+    description: >-
+      Tjenester for Fellesordningen for AFP: søkere, uføreperioder, resultat og vedtak i AFP-privat-saker.
+      Åpen OpenAPI-spesifikasjon i navikt/pensjon-ekstern-api, Maskinporten-token med scope
+      nav:pensjon/afpprivat/fellesordningen. Avtalebasert, personopplysninger ved bruk.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://pensjon-gw.nav.no/pensjon/fellesordningen/afp-privat/sokere", "https://pensjon-gw.nav.no/pensjon/fellesordningen/afp-privat/vedtak", "https://pensjon-gw.nav.no/pensjon/fellesordningen/afp-privat/resultat", "https://pensjon-gw.nav.no/pensjon/fellesordningen/afp-privat/uforeperioder"]
+    docs_url: https://navikt.github.io/pensjon-ekstern-api/fellesordningen/fellesordningen.html
+    spec_url: https://raw.githubusercontent.com/navikt/pensjon-ekstern-api/main/docs/api/fellesordningen/fellesordningen.yaml
+    keywords: [AFP, Fellesordningen, afp privat, "nav:pensjon/afpprivat/fellesordningen", pensjon, maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://pensjon-gw.nav.no/pensjon/fellesordningen/afp-privat/vedtak"
+
+  - id: nav-pensjonsopptjening-hendelser
+    title: Nav pensjonsopptjening, hendelser (tynne hendelser om endret opptjening, Maskinporten)
+    title_en: Nav pension accrual event feed (Maskinporten)
+    description: >-
+      Hendelsesstrøm fra opptjeningsregisteret i Nav: tynne hendelser (minimalt innhold) som varsler om
+      endringer i brukers pensjonsopptjening eller -beholdning. Konsumenter slår opp ny informasjon i andre
+      endepunkter. Åpen spesifikasjon, Maskinporten-scope nav:pensjonopptjening:ekstern.hendelse.read.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://pensjonopptjening-gw.nav.no/opptjening/hendelser"]
+    docs_url: https://navikt.github.io/pensjon-ekstern-api/api/opptjening/hendelser/hendelser.html
+    spec_url: https://raw.githubusercontent.com/navikt/pensjon-ekstern-api/main/docs/api/opptjening/hendelser/hendelser.yaml
+    keywords: [pensjonsopptjening, hendelser, beholdning, "nav:pensjonopptjening:ekstern.hendelse.read", event feed, maskinporten]
+    tags: [maskinporten, feed]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://pensjonopptjening-gw.nav.no/opptjening/hendelser"
+
+  - id: nav-pensjonsopptjening-spk-beholdninger
+    title: Nav pensjonsopptjening, beholdninger til SPK (prognose, Maskinporten)
+    title_en: Nav pension accrual balances for SPK (Maskinporten)
+    description: >-
+      Deling av pensjonsopptjening og pensjonsbeholdning til Statens pensjonskasse for prognoseformål.
+      POST-endepunkt, åpen spesifikasjon, Maskinporten-scope
+      nav:pensjonopptjening:ekstern.spk.beholdning.read. Avtalebasert, personopplysninger.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://pensjonopptjening-gw.nav.no/opptjening/spk/beholdning"]
+    docs_url: https://navikt.github.io/pensjon-ekstern-api/api/opptjening/spk/spk-beholdninger.html
+    spec_url: https://raw.githubusercontent.com/navikt/pensjon-ekstern-api/main/docs/api/opptjening/spk/spk-beholdninger.yaml
+    keywords: [SPK, pensjonsbeholdning, prognose, "nav:pensjonopptjening:ekstern.spk.beholdning.read", maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Content-Type: application/json" -d @foresporsel.json "https://pensjonopptjening-gw.nav.no/opptjening/spk/beholdning"
+
+  - id: nav-spapi-sykepengeinformasjon
+    title: Nav Spaπ (SP-API), sykepengeperioder til tjenestepensjon (Maskinporten)
+    title_en: Nav Spaπ sick pay information API (Maskinporten)
+    description: >-
+      Sykepengeinformasjon til eksterne konsumenter med hjemmel, i praksis AFP- og tjenestepensjonsordninger
+      (Fellesordningen for AFP og avtalefestet pensjon). POST-endepunkt for utbetalte perioder. Åpen
+      OpenAPI-spesifikasjon. Maskinporten-token med riktig audience (https://spapi.nav.no) og scope
+      nav:sykepenger:fellesordningenforafp.read eller nav:sykepenger:avtalefestetpensjon.read.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://spapi.nav.no/fellesordningen-for-afp"]
+    docs_url: https://spapi.nav.no/swagger
+    spec_url: https://spapi.nav.no/swagger/prod-openapi.yml
+    keywords: [sykepenger, AFP, avtalefestet pensjon, "nav:sykepenger:fellesordningenforafp.read", audience, maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Content-Type: application/json" -d @foresporsel.json "https://spapi.nav.no/fellesordningen-for-afp"
+
+  - id: nav-ur-ekstern-api-ytelser
+    title: Nav UR ekstern-API, finn ytelser (utbetalinger, Maskinporten)
+    title_en: Nav payment system external API, find benefits (Maskinporten)
+    description: >-
+      API som eksponerer ytelser fra Navs utbetalingssystem (UR) til andre organisasjoner via Maskinporten:
+      finn ytelser for person og for organisasjonsnummer (ytelseskoder som AAP m.fl.). Åpen
+      OpenAPI-spesifikasjon. POST-endepunkter, avtalebasert tilgang.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://sokos-ur-ekstern-api.nav.no/ur-ekstern/api/v1/finn-ytelser", "https://sokos-ur-ekstern-api.nav.no/ur-ekstern/api/v1/finn-ytelser-for-orgnummer"]
+    docs_url: https://sokos-ur-ekstern-api.nav.no/api/v1/docs
+    spec_url: https://sokos-ur-ekstern-api.nav.no/api/v1/docs/ur-ekstern-api-v1-openapi-spec.yaml
+    keywords: [utbetaling, ytelser, UR, AAP, finn ytelser, Oppdragssystemet, maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "x-correlation-id: $(uuidgen)" -H "Content-Type: application/json" -d @ytelseoppslag.json "https://sokos-ur-ekstern-api.nav.no/ur-ekstern/api/v1/finn-ytelser"
+
+  - id: nav-aap-api-2
+    title: AAP API (arbeidsavklaringspenger, AFP og tjenestepensjon-samhandling)
+    title_en: AAP API (work assessment allowance, for authorised consumers)
+    description: >-
+      Nav sitt eksterne API for AAP-informasjon: perioder med AAP for privat sektor (fellesordningen) og
+      offentlig sektor, samt vedtak og utbetalinger til tjenestepensjonsordninger. Krever Maskinporten-token,
+      og konsumenter uten lovhjemmel trenger i tillegg samtykketoken fra bruker. OpenAPI-spec og Swagger UI er
+      åpne; selve kallene er POST.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://aap-api.nav.no"]
+    docs_url: https://aap-api.nav.no/swagger
+    spec_url: https://aap-api.nav.no/swagger/openapi.yaml
+    keywords: [aap, arbeidsavklaringspenger, afp, tjenestepensjon, nav, maskinporten, samtykke]
+    tags: [maskinporten, openapi]
+    caveats:
+      - Svarene er personopplysninger; tilgang krever hjemmel eller samtykke og avtale med Nav
+      - 'Utviklingsmiljø: aap-api.ekstern.dev.nav.no'
+    quick_start: |
+      curl -s https://aap-api.nav.no/swagger/openapi.yaml | head -20   # OpenAPI-spec
+      curl -i https://aap-api.nav.no/afp/offentlig                     # GET gir 405; API-et bruker POST med Maskinporten-token
+
+  - id: nav-spapi-sykepenger
+    title: 'Spaπ (SP-API): sykepengeinformasjon til AFP- og pensjonsordninger'
+    title_en: 'Spaπ (SP-API): sickness benefit periods for pension schemes'
+    description: >-
+      Nav sitt API for utbetalte sykepengeperioder til tilsluttede virksomheter, delt i Fellesordningen for
+      AFP og Avtalefestet pensjon, med egne Maskinporten-scope per ordning. Krever Maskinporten-token med
+      riktig audience og scope. OpenAPI-spec og Swagger UI er åpne; datakallene er POST per person.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://spapi.nav.no"]
+    docs_url: https://spapi.nav.no/swagger
+    spec_url: https://spapi.nav.no/swagger/prod-openapi.yml
+    keywords: [sykepenger, afp, avtalefestet pensjon, fellesordningen, nav, maskinporten]
+    tags: [maskinporten, openapi]
+    caveats:
+      - Personopplysninger; krever hjemmel og avtale med Nav
+      - GET mot sti-ene i spec-en svarer 404; bruk POST med token
+    quick_start: |
+      curl -s https://spapi.nav.no/swagger/prod-openapi.yml | head -30   # OpenAPI-spec med scope og audience

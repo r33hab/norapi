@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Personvernnemnda
+  sector: stat
+apis:
+  - id: personvernnemnda-wp-api
+    title: Personvernnemnda.no (innholds-API for nemndas avgjørelser)
+    title_en: Privacy Appeals Board content API
+    description: >-
+      WordPress REST-API for personvernnemnda.no med innlegg for hver avgjørelse (PVN-år-nummer) og tittel som
+      beskriver saken. Åpent uten nøkkel; bruk posts-endepunktet med _fields. Siste innlegg er fra 2025, så
+      sjekk dekningen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.personvernnemnda.no/wp-json/wp/v2"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.personvernnemnda.no/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title,link
+    keywords: [personvern, GDPR, klagenemnd, avgjørelser, privacy appeals]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Standard WordPress-API uten dokumentasjon fra tilbyderen; kan endres uten varsel
+      - Avgjørelser er anonymisert av nemnda, men kontroller innhold før videre bruk
+    quick_start: |
+      curl "https://www.personvernnemnda.no/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title,link"

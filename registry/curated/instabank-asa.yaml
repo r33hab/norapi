@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Instabank ASA
+  sector: privat
+apis:
+  - id: instabank-open-banking-api
+    title: Instabank Open Banking API (PSD2, Berlin Group)
+    title_en: Instabank Open Banking API (PSD2, Berlin Group)
+    description: >-
+      PSD2-API fra Instabank etter Berlin Group NextGenPSD2: samtykker, kontoer, saldo, transaksjoner, norske
+      innenlandske kredittoverføringer og bekreftelse av midler. Dokumentasjonen på forsiden er åpen med
+      eksempel-kall; API-et krever klientsertifikat (eIDAS) og avviser ellers med 401 CERTIFICATE_MISSING.
+      Kontakt Instabank for testtilgang.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://openbanking.instabank.no/v1/accounts", "https://openbanking.instabank.no/v1/consents", "https://openbanking.instabank.no/v1/payments/norwegian-domestic-credit-transfers"]
+    docs_url: https://openbanking.instabank.no/
+    keywords: [psd2, instabank, berlin group, open banking, åpen bank]
+    tags: [psd2, eidas-certificate, registration]
+    caveats:
+      - Krever eIDAS-klientsertifikat; testtilgang via instasupport hos banken
+    quick_start: |
+      curl -i https://openbanking.instabank.no/v1/accounts

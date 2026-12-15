@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Bank Norwegian
+  sector: privat
+apis:
+  - id: bank-norwegian-open-banking
+    title: Bank Norwegian Open Banking (PSD2)
+    title_en: Bank Norwegian Open Banking (PSD2)
+    description: >-
+      Utviklerportal for Bank Norwegians PSD2-API, åpent for betalingstjenesteleverandører i EU/EØS. Portalen
+      publiserer dokumentasjon og kvartalsvise PSD2-statistikkrapporter (PDF). Registrering og
+      eIDAS-sertifikat kreves for API-bruk.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.banknorwegian.com"]
+    docs_url: https://developer.banknorwegian.com/documentation/openbanking
+    keywords: [psd2, bank norwegian, open banking]
+    tags: [psd2, registration]
+    caveats:
+      - Dokumentasjonssiden /documentation/openbanking ikke lastet separat; portalens forside svarte 200
+    quick_start: |
+      curl -i https://api.banknorwegian.com/

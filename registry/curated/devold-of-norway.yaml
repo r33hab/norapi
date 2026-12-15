@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Devold of Norway
+  sector: privat
+apis:
+  - id: devold-produkter-algolia
+    title: Devold produkter (Algolia, ull og tekniske klær)
+    title_en: Devold products (Algolia, wool and technical clothing)
+    description: >-
+      Algolia-indeksen bak devold.com: rundt 390 produkter per marked med overskrift, beskrivelse, kjønn,
+      aktiviteter, sertifikater og produktnummer. App-ID er IEM60721XI; indeksen heter DEVOLD_PROD_<MARKED>,
+      for eksempel DEVOLD_PROD_NO. Nøkkelen ligger i sidens JavaScript, i et Next.js-chunk.
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://IEM60721XI-dsn.algolia.net/1/indexes/DEVOLD_PROD_NO/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [devold, ull, klær, produkter, wool, apparel, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://IEM60721XI-dsn.algolia.net/1/indexes/DEVOLD_PROD_NO/query" \
+        -H "X-Algolia-Application-Id: IEM60721XI" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=ull&hitsPerPage=3&attributesToRetrieve=headline,fenixproductnumber,gender"}'

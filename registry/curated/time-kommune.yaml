@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Time kommune
+  orgnr: "964969590"
+  sector: kommune
+apis:
+  - id: time-kommune-fritidstilbud-i-time-kommune
+    title: Fritidstilbud i Time Kommune (åpne data)
+    description: >-
+      Fritidstilbud i Time Kommune Data fra Time kommune på opencom.no i formatene GEOJSON. Statisk fil med
+      stabil URL fra opencom.no; last ned hele filen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/3ec76cb0-7c24-45f3-88e6-7220b32e147b/resource/fb217a18-aeb1-4905-a4c5-f2437bb7903a/download/fritidstilbud_time.geojson"]
+    docs_url: https://opencom.no/dataset/fritidstilbud-i-time-kommune
+    license: NLOD-1.0
+    keywords: [opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/3ec76cb0-7c24-45f3-88e6-7220b32e147b/resource/fb217a18-aeb1-4905-a4c5-f2437bb7903a/download/fritidstilbud_time.geojson"

@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Foretak.dev (registry-mcp)
+  sector: privat
+apis:
+  - id: foretak-dev-registry-api
+    title: Foretak.dev selskapsregister-API (NO, GB, SE) og MCP
+    title_en: Foretak.dev company registry API (NO, GB, SE) and MCP
+    description: >-
+      REST-API og MCP-server som gir ett felles JSON-skjema (CompanyReport) for Enhetsregisteret (Norge),
+      Companies House (UK) og Bolagsverket (Sverige): status, organisasjonsform, mva-status, adresser,
+      næringskoder og lovbestemte frister, med kilde og lisens per svar. Norsk oppslag på orgnr og navn er
+      åpent uten nøkkel. OpenAPI-spesifikasjon er publisert.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [JSON, MCP]
+    endpoints: ["https://api.foretak.dev/v1/NO/company/{orgnr}", "https://api.foretak.dev/mcp"]
+    docs_url: https://api.foretak.dev/llms.txt
+    spec_url: https://api.foretak.dev/openapi.json
+    probe_url: https://api.foretak.dev/v1/NO/company/923609016
+    keywords: [enhetsregisteret, brreg, selskap, MCP, company registry, orgnr]
+    tags: [no-auth, openapi, mcp]
+    caveats:
+      - Tynn innpakning rundt Brønnøysundregistrenes åpne API; bruk gjerne kilden direkte
+      - Uoffisiell tjeneste uten SLA
+    quick_start: |
+      curl https://api.foretak.dev/v1/NO/company/923609016

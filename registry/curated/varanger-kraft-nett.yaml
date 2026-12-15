@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Varanger Kraft Nett
+  sector: privat
+apis:
+  - id: varanger-kraft-stromstans-arcgis
+    title: Varanger Kraft strømstans og planlagte utkoblinger (ArcGIS)
+    title_en: Varanger Kraft power outages and planned shutdowns (ArcGIS)
+    description: >-
+      ADMS-tjenestene StromstansPublic og PlanlagtUtkoblingPublic (FeatureServer og MapServer) fra Varanger
+      Kraft, med EVENTID, STATE_TXT, TYPE_TXT, NUM_AB og LAST_UPDATED. Åpent uten nøkkel. Svaret var tomt da
+      jeg testet, fordi det ikke var aktive stanser.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://arcgiskart.varanger-kraft.no/arcgis/rest/services/ADMS/StromstansPublic/MapServer/0/query", "https://arcgiskart.varanger-kraft.no/arcgis/rest/services/ADMS/PlanlagtUtkoblingPublic/MapServer/0/query"]
+    docs_url: https://arcgiskart.varanger-kraft.no/stromstans/
+    probe_url: https://arcgiskart.varanger-kraft.no/arcgis/rest/services/ADMS?f=json
+    keywords: [strømstans, avbrudd, Varanger, Finnmark, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - ArcGIS REST-tjeneste bak kartet, kan endres uten varsel.
+      - Tom featureliste ved test.
+    quick_start: |
+      curl "https://arcgiskart.varanger-kraft.no/arcgis/rest/services/ADMS/StromstansPublic/MapServer/0/query?where=1%3D1&outFields=EVENTID,STATE_TXT,NUM_AB&f=json&returnGeometry=false"

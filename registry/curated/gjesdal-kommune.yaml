@@ -1,0 +1,142 @@
+updated: 2026-12-15
+provider:
+  name: Gjesdal kommune
+  orgnr: "964979812"
+  sector: kommune
+apis:
+
+  - id: opencom-gjesdal-steder
+    title: 'Gjesdal kommune: grillplasser, fiskeplasser og returpunkt'
+    title_en: 'Gjesdal municipality: places and services'
+    description: >-
+      Grillplasser, fiskeplasser og returpunkt i Gjesdal kommune med koordinater. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; enkelte delressurser
+      er i stedet ferdige filer. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/dataset/d1a3a50b-0566-48c1-acc0-15049da971b3/resource/fd6dc8bc-5df7-469f-81ec-9df61b67179e/download/grillplasser-i-gjesdal-kommune.csv", "https://opencom.no/api/3/action/datastore_search?resource_id=eac99e21-33b4-4bf6-81d4-608b2a4de7f1", "https://opencom.no/dataset/0827894d-5db2-443b-b8fb-e58e60cb6962/resource/250bf3b6-3aee-4e4e-8fb6-f80faf916b6c/download/avfallspunkter.gjesdal.kommune.csv"]
+    docs_url: https://opencom.no/dataset/grillplasser-i-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/d1a3a50b-0566-48c1-acc0-15049da971b3/resource/fd6dc8bc-5df7-469f-81ec-9df61b67179e/download/grillplasser-i-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [Gjesdal, grillplasser, fiskeplasser, returpunkt, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/d1a3a50b-0566-48c1-acc0-15049da971b3/resource/fd6dc8bc-5df7-469f-81ec-9df61b67179e/download/grillplasser-i-gjesdal-kommune.csv" | head -c 400
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=eac99e21-33b4-4bf6-81d4-608b2a4de7f1&limit=3"
+
+  - id: opencom-skolerute-gjesdal
+    title: Skolerute for Gjesdal
+    title_en: School calendar for Gjesdal
+    description: >-
+      Skoleruten for kommunen: dato, skole og om det er elev-, lærer- eller SFO-dag. Hentes uten nøkkel som
+      fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/c1a060b6-350c-433d-ac78-964ae8b0a9e3/resource/667ed24a-d3a0-4210-9086-f1d336429081/download/skolerute-2016-2017-gjesdal-kommune-ny.csv"]
+    docs_url: https://opencom.no/dataset/skoleruten-for-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/c1a060b6-350c-433d-ac78-964ae8b0a9e3/resource/667ed24a-d3a0-4210-9086-f1d336429081/download/skolerute-2016-2017-gjesdal-kommune-ny.csv
+    license: NLOD 1.0
+    keywords: [skolerute, skoleferie, skolekalender, school calendar, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/c1a060b6-350c-433d-ac78-964ae8b0a9e3/resource/667ed24a-d3a0-4210-9086-f1d336429081/download/skolerute-2016-2017-gjesdal-kommune-ny.csv" | head -c 400
+
+  - id: gjesdal-barnehagerute-for-gjesdal-kommune
+    title: Barnehagerute Gjesdal (CSV)
+    title_en: Kindergarten calendar Gjesdal (CSV)
+    description: >-
+      Åpningsdager per barnehage fra 2017, med kommentar om stengte dager. Fil-URL fra Opencom (CKAN), uten
+      nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/e753aea4-7857-46c7-a385-ff3cfb7da823/resource/57e30ec6-758e-4561-a220-703f8fad1b69/download/barnehagerute-2016-2017-gjesdal-kommune.csv"]
+    docs_url: https://opencom.no/dataset/barnehagerute-for-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/e753aea4-7857-46c7-a385-ff3cfb7da823/resource/57e30ec6-758e-4561-a220-703f8fad1b69/download/barnehagerute-2016-2017-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [barnehagerute, gjesdal, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/e753aea4-7857-46c7-a385-ff3cfb7da823/resource/57e30ec6-758e-4561-a220-703f8fad1b69/download/barnehagerute-2016-2017-gjesdal-kommune.csv"
+
+  - id: gjesdal-apningstider-svommehall-2017-gjesdal-kommune
+    title: Åpningstider svømmehall Gjesdal 2017
+    title_en: Swimming hall opening hours Gjesdal 2017
+    description: >-
+      Åpningstider per dato for svømmehallene, med pris og info. Dekker bare 2017. Fil-URL fra Opencom (CKAN),
+      uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/d5a69a1b-40b4-474f-87a7-efe8cb404fb4/resource/4680f498-85e2-412c-b57c-c0d9d00d0b87/download/apningstider-svommehall-2017-gjesdal-kommune.csv"]
+    docs_url: https://opencom.no/dataset/apningstider-svommehall-2017-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/d5a69a1b-40b4-474f-87a7-efe8cb404fb4/resource/4680f498-85e2-412c-b57c-c0d9d00d0b87/download/apningstider-svommehall-2017-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [åpningstider, svømmehall, gjesdal, "2017", opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/d5a69a1b-40b4-474f-87a7-efe8cb404fb4/resource/4680f498-85e2-412c-b57c-c0d9d00d0b87/download/apningstider-svommehall-2017-gjesdal-kommune.csv"
+
+  - id: gjesdal-utleigelokaler-i-gjesdal-kommune
+    title: Utleielokaler i Gjesdal
+    title_en: Venues for hire in Gjesdal
+    description: >-
+      Lokaler til utleie med navn, adresse, beskrivelse og koordinater. Fil-URL fra Opencom (CKAN), uten
+      nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/975491e3-bb7a-49bf-a575-7e75ffdca0bd/resource/168be511-8654-4a31-b341-514b42d6c286/download/utleielokaler-i-gjesdal-kommune.csv"]
+    docs_url: https://opencom.no/dataset/utleigelokaler-i-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/975491e3-bb7a-49bf-a575-7e75ffdca0bd/resource/168be511-8654-4a31-b341-514b42d6c286/download/utleielokaler-i-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [utleielokaler, gjesdal, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/975491e3-bb7a-49bf-a575-7e75ffdca0bd/resource/168be511-8654-4a31-b341-514b42d6c286/download/utleielokaler-i-gjesdal-kommune.csv"
+
+  - id: gjesdal-overnatting-i-gjesdal-kommune
+    title: Overnattingssteder i Gjesdal
+    title_en: Accommodation in Gjesdal
+    description: >-
+      Overnattingssteder med adresse, beskrivelse og koordinater. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/4298b3a3-d06e-40bc-9097-4229e993988e/resource/e4741add-b8ef-47ac-ad6b-be83882653d0/download/overnatting-i-gjesdal-kommune.csv"]
+    docs_url: https://opencom.no/dataset/overnatting-i-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/4298b3a3-d06e-40bc-9097-4229e993988e/resource/e4741add-b8ef-47ac-ad6b-be83882653d0/download/overnatting-i-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [overnattingssteder, gjesdal, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/4298b3a3-d06e-40bc-9097-4229e993988e/resource/e4741add-b8ef-47ac-ad6b-be83882653d0/download/overnatting-i-gjesdal-kommune.csv"
+
+  - id: gjesdal-badeplasser-i-gjesdal-kommune
+    title: Badeplasser i Gjesdal
+    title_en: Bathing places in Gjesdal
+    description: >-
+      Badeplasser med navn, beskrivelse og koordinater. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/12bf3448-ec94-4188-8a1f-c89255e6217c/resource/b4ee365c-b1e4-4e4b-8590-41ade09a6896/download/badeplasser-i-gjesdal-kommune.csv"]
+    docs_url: https://opencom.no/dataset/badeplasser-i-gjesdal-kommune
+    probe_url: https://opencom.no/dataset/12bf3448-ec94-4188-8a1f-c89255e6217c/resource/b4ee365c-b1e4-4e4b-8590-41ade09a6896/download/badeplasser-i-gjesdal-kommune.csv
+    license: NLOD 1.0
+    keywords: [badeplasser, gjesdal, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/12bf3448-ec94-4188-8a1f-c89255e6217c/resource/b4ee365c-b1e4-4e4b-8590-41ade09a6896/download/badeplasser-i-gjesdal-kommune.csv"

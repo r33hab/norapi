@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Statsforvalteren
   sector: stat
@@ -28,3 +28,26 @@ apis:
       curl "https://kart.statsforvalteren.no/server/rest/services?f=json"
       # kommuner og fylker som GeoJSON
       curl "https://kart.statsforvalteren.no/server/rest/services/Hosted/Kommuner_og_fylker/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&f=geojson"
+
+  - id: datahotellet-partistotte-2011-2014
+    title: Partistøtte til lokale partiledd 2011-2014 (arkiv)
+    title_en: Party support to local party branches 2011-2014 (archive)
+    description: >-
+      Statlig partistøtte per parti, fylke og kommune for 2011 til 2014: stemmer, relativ andel, mandater,
+      grunnstøtte og stemmestøtte. Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive,
+      åpent uten nøkkel. Semikolonseparert med BOM.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2011/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2012/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2013/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2014/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/43f0ba40-7749-3872-9652-f78fcae02f44
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2011/dataset.csv
+    license: NLOD 1.0
+    keywords: [partistøtte, stemmer, mandater, valg, party funding, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2011/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2012/dataset.csv" | head -5

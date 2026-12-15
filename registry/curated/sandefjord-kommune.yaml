@@ -1,0 +1,70 @@
+updated: 2026-12-15
+provider:
+  name: Sandefjord kommune
+  sector: kommune
+apis:
+
+  - id: opencom-sandefjord-badevannskvalitet
+    title: Badevannskvalitet i Sandefjord
+    title_en: Bathing water quality in Sandefjord
+    description: >-
+      Badevannsprøver (tarmbakterier og kvalitetsklasse) og badeplassinformasjon for Sandefjord. Hentes uten
+      nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/675892cf-d3e7-4737-84ea-1520ba4818cf/resource/d4cf5c1e-baf9-4457-ae30-e861dd4f042d/download/badevannskvalitretuke22_2019.csv", "https://opencom.no/dataset/9f39f2fe-17e3-40b7-9866-e27bd9061a95/resource/a7a79bba-c999-4496-85ee-67c5bf8f63f1/download/badevanntemperaturer_sandefjord.csv"]
+    docs_url: https://opencom.no/dataset/badevannskvalitet-sandefjord
+    probe_url: https://opencom.no/dataset/675892cf-d3e7-4737-84ea-1520ba4818cf/resource/d4cf5c1e-baf9-4457-ae30-e861dd4f042d/download/badevannskvalitretuke22_2019.csv
+    license: NLOD 1.0
+    keywords: [badevann, badeplasser, Sandefjord, bathing water, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/675892cf-d3e7-4737-84ea-1520ba4818cf/resource/d4cf5c1e-baf9-4457-ae30-e861dd4f042d/download/badevannskvalitretuke22_2019.csv" | head -c 400
+      curl "https://opencom.no/dataset/9f39f2fe-17e3-40b7-9866-e27bd9061a95/resource/a7a79bba-c999-4496-85ee-67c5bf8f63f1/download/badevanntemperaturer_sandefjord.csv" | head -c 400
+
+  - id: opencom-sandefjord-steder
+    title: 'Sandefjord kommune: toaletter, minibanker, parkering og sortering'
+    title_en: 'Sandefjord municipality: facilities'
+    description: >-
+      Offentlige toaletter, minibanker, kommunale parkeringsplasser og kildesorteringskalender for Sandefjord,
+      som CSV med koordinater. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/afed449b-a962-459c-b880-fe253d0095c0/resource/473b9a7d-c36f-4cbf-b976-d923da1c3d06/download/offentlige-toaletter-sandefjord-v1_6.csv", "https://opencom.no/dataset/bc6025b3-0a0b-4477-a319-32aea703bab2/resource/f2d6921b-c984-4c48-ab07-984ece4b2417/download/minibanker_sandefjord_2019.csv", "https://opencom.no/dataset/6652c8fb-271f-4464-a65e-070ba535848a/resource/46d57064-9e01-46a4-8812-951e4b755a40/download/parkeringsplassersandefjordv3.csv", "https://opencom.no/dataset/e2823015-cf6d-4297-a5e7-0a233116dcf1/resource/45fd795b-50de-49c7-b6b3-92b8b1c89883/download/avfall-og-gjennvinning-2019.csv"]
+    docs_url: https://opencom.no/dataset/offentlige-toaletter-sandefjord
+    probe_url: https://opencom.no/dataset/afed449b-a962-459c-b880-fe253d0095c0/resource/473b9a7d-c36f-4cbf-b976-d923da1c3d06/download/offentlige-toaletter-sandefjord-v1_6.csv
+    license: NLOD 1.0
+    keywords: [Sandefjord, toaletter, minibanker, parkering, sortering, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/afed449b-a962-459c-b880-fe253d0095c0/resource/473b9a7d-c36f-4cbf-b976-d923da1c3d06/download/offentlige-toaletter-sandefjord-v1_6.csv" | head -c 400
+      curl "https://opencom.no/dataset/bc6025b3-0a0b-4477-a319-32aea703bab2/resource/f2d6921b-c984-4c48-ab07-984ece4b2417/download/minibanker_sandefjord_2019.csv" | head -c 400
+
+  - id: sandefjord-sykkeltellere-sandefjord-januar-2016-mars-2019
+    title: Sykkeltellere Sandefjord 2016-2019
+    title_en: Bicycle counters Sandefjord 2016-2019
+    description: >-
+      Månedlige tellinger per sted fra januar 2016 til mars 2019. Avsluttet serie. Fil-URL fra Opencom (CKAN),
+      uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/c5192627-4647-4ff4-9be2-066fdc67319b/resource/afa97d56-9f5a-4f47-9d46-10e40771a5c2/download/sykkeltellere-2016-2017-2018-2019-sandefjord-redigert.csv"]
+    docs_url: https://opencom.no/dataset/sykkeltellere-sandefjord-januar-2016-mars-2019
+    probe_url: https://opencom.no/dataset/c5192627-4647-4ff4-9be2-066fdc67319b/resource/afa97d56-9f5a-4f47-9d46-10e40771a5c2/download/sykkeltellere-2016-2017-2018-2019-sandefjord-redigert.csv
+    license: NLOD 1.0
+    keywords: [sykkeltellere, sandefjord, 2016-2019, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/c5192627-4647-4ff4-9be2-066fdc67319b/resource/afa97d56-9f5a-4f47-9d46-10e40771a5c2/download/sykkeltellere-2016-2017-2018-2019-sandefjord-redigert.csv"

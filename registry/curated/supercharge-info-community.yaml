@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Supercharge.info (community)
+  sector: privat
+apis:
+  - id: supercharge-info-alle-ladere
+    title: Supercharge.info Tesla Supercharger-steder (inkl. Norge)
+    title_en: Supercharge.info Tesla Supercharger sites (incl. Norway)
+    description: >-
+      Åpen JSON-liste over alle Tesla Supercharger-steder globalt med status, koordinater, antall plasser,
+      effekt og åpningsdato. Filtrer på address.country lik Norway (214 steder ved test) for norske ladere.
+      Drives av community og er ikke Teslas eget API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://supercharge.info/service/supercharge/allSites"]
+    docs_url: https://supercharge.info/
+    probe_url: https://supercharge.info/service/supercharge/allSites
+    keywords: [Tesla, Supercharger, ladestasjon, elbil, lading, EV charging]
+    tags: [no-auth, community]
+    caveats:
+      - Ca. 11 500 steder i ett svar, filtrer selv på land.
+      - Ikke offisielt fra Tesla og kan endre seg.
+    quick_start: |
+      curl -s "https://supercharge.info/service/supercharge/allSites" | jq '[.[] | select(.address.country=="Norway")] | length'

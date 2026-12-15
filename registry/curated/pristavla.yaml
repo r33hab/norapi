@@ -1,0 +1,31 @@
+updated: 2026-12-15
+provider:
+  name: Pristavla
+  sector: privat
+apis:
+  - id: pristavla-priser-i-norge-api
+    title: Pristavla (dagens priser i Norge som statisk JSON og MCP)
+    title_en: Pristavla Norwegian price data (static JSON and MCP)
+    description: >-
+      Statiske JSON-filer og MCP-server med tall om strøm, drivstoff, bolig, kommunale avgifter, matpriser,
+      abonnementer og reiseavgifter, oppdatert hver time, med kilde og lisens per tall. Indeks på
+      /api/v1/index.json, én fil per side og serier per datasett; OpenAPI 3.1 er publisert. Gratis til
+      personlig bruk, forskning og AI-assistenter, men ikke ment for å drive andres nettsider (skriftlig
+      avtale kreves).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON, MCP]
+    endpoints: ["https://pristavla.no/api/v1/index.json", "https://pristavla.no/api/v1/pages/{slug}.json", "https://pristavla.no/api/v1/series/{dataset}.json", "https://pristavla.no/api/v1/search.json"]
+    docs_url: https://pristavla.no/bruk-tallene/#api
+    spec_url: https://pristavla.no/api/v1/openapi.json
+    probe_url: https://pristavla.no/api/v1/index.json
+    license: CC BY 4.0 (Pristavlas egne tall; andre kilder beholder sin lisens)
+    keywords: [priser, strømpris, drivstoff, boligpris, nettleie, kommunale avgifter, prisstatistikk, MCP]
+    tags: [no-auth, openapi, mcp]
+    caveats:
+      - 'Vilkår: ikke for å drive andres nettsider uten skriftlig avtale'
+      - Noen sider er gated på grunn av tredjepartslisenser
+    quick_start: |
+      curl https://pristavla.no/api/v1/index.json
+      curl https://pristavla.no/api/v1/pages/diesel.json

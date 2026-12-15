@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Norway's Best
+  sector: privat
+apis:
+  - id: norways-best-myrkdalen-opplevelser-sanity
+    title: Norway's Best og Myrkdalen opplevelser og overnatting (Sanity)
+    title_en: Norway's Best and Myrkdalen activities and accommodation (Sanity)
+    description: >-
+      Rundt 1 060 produktdokumenter (productData, synket fra Citybreak) for opplevelser, utleie og overnatting
+      rundt Voss, Flåm og Myrkdalen, med navn, koordinater, kategori-ID-er og bilde-URL-er, pluss
+      destinasjoner og rutetider (timetable). Sanity-prosjektet er offentlig lesbart; prosjekt-ID og
+      datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden. Samme prosjekt brukes av
+      norwaysbest.com og myrkdalen.no.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ycnqsi1u.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [voss, flåm, myrkdalen, opplevelser, turisme, citybreak, tourism, activities, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://ycnqsi1u.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="productData"][0...3]{name,coordinates,categoryIds,citybreakId}'

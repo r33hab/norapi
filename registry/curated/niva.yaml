@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Norsk institutt for vannforskning (NIVA)
   sector: privat
@@ -25,3 +25,81 @@ apis:
       - "Rotkatalogen /thredds/catalog.xml omdirigerer (302) til /thredds/catalog/catalog.xml."
     quick_start: |
       curl -L "https://thredds.niva.no/thredds/catalog.xml"
+
+  - id: niva-thredds-loggers
+    title: Vannkvalitetsloggere (NIVA THREDDS)
+    title_en: Water quality loggers (NIVA THREDDS)
+    description: >-
+      Tidsserier fra faste vannloggere, blant annet MULTISOURCE/DIGIVEIVANN innløp og utløp, som
+      NetCDF/OPeNDAP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.niva.no/thredds/catalog/subcatalogs/loggers.xml"]
+    docs_url: https://thredds.niva.no/thredds/catalog.html
+    probe_url: https://thredds.niva.no/thredds/catalog/subcatalogs/loggers.xml
+    keywords: [NIVA, THREDDS, OPeNDAP, vannkvalitet]
+    tags: [no-auth, opendap]
+    caveats:
+      - Delkatalog under det listede NIVA THREDDS; eget innhold og egen nytte
+    quick_start: |
+      curl "https://thredds.niva.no/thredds/catalog/subcatalogs/loggers.xml"
+
+  - id: niva-thredds-ferryboxes
+    title: FerryBox-målinger (NIVA THREDDS)
+    title_en: FerryBox measurements (NIVA THREDDS)
+    description: >-
+      Daglige og NRT-data fra FerryBox-systemer på ferger (blant annet Color Fantasy). Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.niva.no/thredds/catalog/subcatalogs/ferryboxes.xml"]
+    docs_url: https://thredds.niva.no/thredds/catalog.html
+    probe_url: https://thredds.niva.no/thredds/catalog/subcatalogs/ferryboxes.xml
+    keywords: [NIVA, THREDDS, OPeNDAP, vannkvalitet]
+    tags: [no-auth, opendap]
+    caveats:
+      - Delkatalog under det listede NIVA THREDDS; eget innhold og egen nytte
+    quick_start: |
+      curl "https://thredds.niva.no/thredds/catalog/subcatalogs/ferryboxes.xml"
+
+  - id: niva-thredds-samples
+    title: Vannkjemi og prøvetakingsdata (NIVA THREDDS)
+    title_en: Water chemistry sample data (NIVA THREDDS)
+    description: >-
+      Renset vannkjemi fra overvåkingsstasjoner, for eksempel Glomma ved Sarpsfossen 1990-2024. Åpent uten
+      nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.niva.no/thredds/catalog/subcatalogs/samples.xml"]
+    docs_url: https://thredds.niva.no/thredds/catalog.html
+    probe_url: https://thredds.niva.no/thredds/catalog/subcatalogs/samples.xml
+    keywords: [NIVA, THREDDS, OPeNDAP, vannkvalitet]
+    tags: [no-auth, opendap]
+    caveats:
+      - Delkatalog under det listede NIVA THREDDS; eget innhold og egen nytte
+    quick_start: |
+      curl "https://thredds.niva.no/thredds/catalog/subcatalogs/samples.xml"
+
+  - id: niva-thredds-archive
+    title: NIVA arkiv, hydrografi (NIVA THREDDS)
+    title_en: NIVA archive, hydrography (NIVA THREDDS)
+    description: >-
+      Arkiverte datasett, blant annet hydrografi fra Iddefjorden. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.niva.no/thredds/catalog/subcatalogs/archive.xml"]
+    docs_url: https://thredds.niva.no/thredds/catalog.html
+    probe_url: https://thredds.niva.no/thredds/catalog/subcatalogs/archive.xml
+    keywords: [NIVA, THREDDS, OPeNDAP, vannkvalitet]
+    tags: [no-auth, opendap]
+    caveats:
+      - Delkatalog under det listede NIVA THREDDS; eget innhold og egen nytte
+    quick_start: |
+      curl "https://thredds.niva.no/thredds/catalog/subcatalogs/archive.xml"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Trondheim kommune
   orgnr: "942110464"
@@ -55,3 +55,41 @@ apis:
       curl "https://services-eu1.arcgis.com/cP67F5hEFes3aL4J/ArcGIS/rest/services?f=json"
       # skolekretser (antall objekter)
       curl "https://services-eu1.arcgis.com/cP67F5hEFes3aL4J/ArcGIS/rest/services/skolekrets/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: trondheim-skoler-trondheim
+    title: Skolerute Trondheim (CSV)
+    title_en: School calendar Trondheim (CSV)
+    description: >-
+      Skolerute per skole fra 2016 med elevdag, lærerdag og SFO-dag. Navnet «skoler-trondheim» er misvisende;
+      innholdet er kalenderen. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/7f6df84e-409c-4509-ba95-23a13d0a6730/resource/d0d3294e-adbc-4aec-af0d-360e9b935a5f/download/skoleruta-2016-2017-trondheim-kommune.csv"]
+    docs_url: https://opencom.no/dataset/skoler-trondheim
+    probe_url: https://opencom.no/dataset/7f6df84e-409c-4509-ba95-23a13d0a6730/resource/d0d3294e-adbc-4aec-af0d-360e9b935a5f/download/skoleruta-2016-2017-trondheim-kommune.csv
+    license: NLOD 1.0
+    keywords: [skolerute, trondheim, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/7f6df84e-409c-4509-ba95-23a13d0a6730/resource/d0d3294e-adbc-4aec-af0d-360e9b935a5f/download/skoleruta-2016-2017-trondheim-kommune.csv"
+
+  - id: trondheim-skoler-i-trondheim
+    title: Skoler i Trondheim (navn og koordinater)
+    title_en: Schools in Trondheim (names and coordinates)
+    description: >-
+      Skolenavn med lengde- og breddegrad. Koordinatene bruker punktum som tusenskille (63.419.711), så de må
+      rettes opp før bruk. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/055880c9-cb7e-4919-ab9f-e6d6ee096346/resource/70148039-78b7-43e5-b1d1-ee779971f65b/download/skolertrondheim.csv"]
+    docs_url: https://opencom.no/dataset/skoler-i-trondheim
+    probe_url: https://opencom.no/dataset/055880c9-cb7e-4919-ab9f-e6d6ee096346/resource/70148039-78b7-43e5-b1d1-ee779971f65b/download/skolertrondheim.csv
+    license: NLOD 2.0
+    keywords: [skoler, trondheim, navn, koordinater, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/055880c9-cb7e-4919-ab9f-e6d6ee096346/resource/70148039-78b7-43e5-b1d1-ee779971f65b/download/skolertrondheim.csv"

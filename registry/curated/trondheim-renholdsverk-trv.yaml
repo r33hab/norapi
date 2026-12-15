@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Trondheim Renholdsverk (TRV)
+  sector: kommune
+apis:
+  - id: trv-tommekalender-api
+    title: TRV tømmekalender (adressesøk og kalender)
+    title_en: Trondheim Renholdsverk waste calendar
+    description: >-
+      WordPress REST-endepunkter på trv.no for adressesøk og tømmekalender for Trondheim. Søk gir en
+      adresse-id, og calendar-kallet gir datoer per fraksjon (restavfall, matavfall, papir m.m.) med
+      symbol-id. Ikke offisielt dokumentert; svaret inneholder også en feilstreng ("errors") selv ved gyldig
+      data.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://trv.no/wp-json/wasteplan/v2/adress", "https://trv.no/wp-json/wasteplan/v2/calendar/{id}"]
+    docs_url: https://trv.no
+    probe_url: https://trv.no/wp-json/wasteplan/v2/adress?s=Kongens%20gate
+    keywords: [trondheim, renovasjon, tømmekalender, hentedager, avfall, trv]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Uoffisielt WordPress-endepunkt, kan endres uten varsel
+      - Calendar-svaret har et errors-felt selv når kalenderen er fylt
+    quick_start: |
+      curl "https://trv.no/wp-json/wasteplan/v2/adress?s=Kongens%20gate"
+      curl "https://trv.no/wp-json/wasteplan/v2/calendar/{id}"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Hovedredningssentralen
+  sector: stat
+apis:
+  - id: hovedredningssentralen-wp-api
+    title: Hovedredningssentralen.no (innholds-API for nyheter og beredskapsmeldinger)
+    title_en: Joint Rescue Coordination Centre content API (WordPress REST)
+    description: >-
+      Standard WordPress REST-API på hovedredningssentralen.no med innlegg (nyheter og meldinger om
+      beredskap), sider og vedlegg som JSON. Åpent og uten nøkkel, men ikke et dedikert datasett-API; ingen
+      oppdragsdata.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.hovedredningssentralen.no/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/
+    probe_url: https://www.hovedredningssentralen.no/wp-json/wp/v2/posts?per_page=1
+    keywords: [HRS, hovedredningssentralen, redningstjeneste, beredskap, nyheter, rescue coordination]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - Innholds-API, kan endres ved nettsideoppgradering
+      - Bruk _fields og per_page for å begrense svar
+    quick_start: |
+      curl "https://www.hovedredningssentralen.no/wp-json/wp/v2/posts?per_page=5&_fields=id,date,title,link"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: BIT Teatergarasjen
+  sector: privat
+apis:
+  - id: bit-teatergarasjen-program
+    title: 'BIT Teatergarasjen: program (WordPress REST)'
+    title_en: 'BIT Teatergarasjen: programme (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST for programmet til scenekunstscenen BIT Teatergarasjen i Bergen, med egne typer for
+      program, festival og scener. Ingen nøkkel. Bruk _fields for å begrense svaret. Typene employees og
+      contributor inneholder personer og er ikke tatt med.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://bitteater.no/wp-json/wp/v2/program", "https://bitteater.no/wp-json/wp/v2/festival", "https://bitteater.no/wp-json/wp/v2/venues"]
+    docs_url: https://bitteater.no/wp-json/wp/v2/program
+    probe_url: https://bitteater.no/wp-json/wp/v2/program?per_page=1&_fields=id,title,link
+    keywords: [teater, scenekunst, Bergen, program, BIT]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon; kan endres uten varsel.
+      - 'Bruk ikke employees/contributor: personopplysninger.'
+    quick_start: |
+      curl "https://bitteater.no/wp-json/wp/v2/program?per_page=1&_fields=id,title,link"

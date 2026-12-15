@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Domino's Pizza Norge
+  sector: privat
+apis:
+  - id: dominos-produkter-og-butikker-sanity
+    title: Domino's produkter og butikker (Sanity)
+    title_en: Domino's products and stores (Sanity)
+    description: >-
+      Rundt 160 produkter med allergener og kategori, 800 produktvarianter og 50 butikker med navn og adresse.
+      Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene
+      (cdn.sanity.io) på forsiden. Butikkdokumentene har også telefonnummer og leveringsområder; bruk
+      projeksjon.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://dycwrm08.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [dominos, pizza, butikker, allergener, stores, allergens, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://dycwrm08.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="store" && isActive==true][0...3]{name,"city":address.city}'

@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Brilleland
+  sector: privat
+apis:
+  - id: brilleland-produktsok-algolia
+    title: Brilleland produktsøk (Algolia, briller og solbriller)
+    title_en: Brilleland product search (Algolia, glasses and sunglasses)
+    description: >-
+      Algolia-indeksen bak søket på brilleland.no: rundt 900 produkter (innfatninger, solbriller) med navn,
+      produkttype, materialer, farger, kategorier og pris. App-ID er BIASZB3PRO og indeksen heter
+      no-brilleland-production-products; nøkkelen ligger i algoliaConfig i forsidens HTML (__NEXT_DATA__).
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://BIASZB3PRO-dsn.algolia.net/1/indexes/no-brilleland-production-products/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [brilleland, briller, solbriller, optikk, glasses, eyewear, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://BIASZB3PRO-dsn.algolia.net/1/indexes/no-brilleland-production-products/query" \
+        -H "X-Algolia-Application-Id: BIASZB3PRO" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=solbriller&hitsPerPage=3&attributesToRetrieve=name,productType,sortingPrice,slug"}'

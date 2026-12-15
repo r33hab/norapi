@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: DNV
+  orgnr: "945748931"
+  sector: privat
+apis:
+  - id: dnv-veracity-api
+    title: DNV Veracity API (identitet, profil og dataplattform)
+    title_en: DNV Veracity APIs
+    description: >-
+      Utviklerportalen for DNVs Veracity-plattform, med tjenester for brukerprofil, tilgang, data og
+      maritime/energi- produkter. Alle kall går gjennom Azure API Management og krever Veracity-innlogging
+      (OAuth 2.0 / Azure AD B2C) pluss en subscription key. Uten nøkkel svarer API-et 401 med en tydelig
+      melding.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.veracity.com/veracity/services/v3"]
+    docs_url: https://developer.veracity.com
+    keywords: [DNV, Veracity, maritim, energi, dataplattform, Azure API Management, subscription key]
+    tags: [oauth2, api-key, registration]
+    caveats:
+      - Krever bruker og subscription key
+      - Ulike produkter har egne API-er under samme portal
+    quick_start: |
+      curl "https://api.veracity.com/veracity/services/v3/my/profile"
+      # gir 401 uten Ocp-Apim-Subscription-Key og Bearer-token

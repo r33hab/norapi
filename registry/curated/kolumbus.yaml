@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Kolumbus
   orgnr: "914749360"
@@ -50,3 +50,47 @@ apis:
       - Feeden kommer via Entur, som setter opp en felles GBFS-inngang for alle operatører. Send gjerne en ET-Client-Name-header, og ikke hent oftere enn ttl i feeden tilsier (hyppige kall gir 429).
     quick_start: |
       curl -H "ET-Client-Name: norapi-curation" "https://api.entur.io/mobility/v2/gbfs/v2/kolumbusbysykkel/station_status"
+
+  - id: opencom-bysykler-rogaland
+    title: 'Bysykler Rogaland: stasjoner og ledige sykler'
+    title_en: 'City bikes Rogaland: stations and availability'
+    description: >-
+      Stasjonene til bysykkelordningen i Rogaland (Kolumbus) med antall ledige sykler og låser, hentet fra
+      Enturs mobilitets-API og lagt ut i Opencom. Leses uten nøkkel via CKAN-APIets datastore_search
+      (resource_id), med filter, sortering og limit/offset; alle ressurser tilbys også som filnedlasting.
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=3c523e8d-e11d-4039-8731-d9d445d1aa92"]
+    docs_url: https://opencom.no/dataset/bysykler-rogaland
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=3c523e8d-e11d-4039-8731-d9d445d1aa92
+    license: NLOD 2.0
+    keywords: [bysykkel, Kolumbus, Rogaland, bike sharing, GBFS, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=3c523e8d-e11d-4039-8731-d9d445d1aa92&limit=3"
+
+  - id: opencom-kolumbus-holdeplasser-ruter
+    title: 'Kolumbus: holdeplasser, kaier og ruter'
+    title_en: 'Kolumbus: stops, piers and routes'
+    description: >-
+      Holdeplasser, hurtigbåtkaier, rutelinjer og soner for Kolumbus i Rogaland som JSON og GeoJSON. Hentes
+      uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://opencom.no/dataset/7eabd20f-f493-438b-a334-80bbd2d28249/resource/544612fc-961f-4633-a833-31c45eadba9e/download/busbusplatformsdata.json", "https://opencom.no/dataset/ff39612d-c5e8-48c8-ae31-37aaef81e98b/resource/c336f123-32ec-4f1e-b41d-c380c8036ce8/download/havnplatformsdata.json", "https://opencom.no/dataset/6e335722-9895-4a82-b359-32445e0c0eba/resource/f0c2d7c4-6e98-4daf-b26f-6f66d6d9dc12/download/kolumbusjourneyspolyline.geojson", "https://opencom.no/dataset/cbc79fe6-9095-4608-a814-57c14bf98199/resource/cbcc60d2-3bfd-45b0-b261-6342bb990b75/download/kolumbussonerkombinert.topojson"]
+    docs_url: https://opencom.no/dataset/bussholdeplasser-kolumbus
+    probe_url: https://opencom.no/dataset/7eabd20f-f493-438b-a334-80bbd2d28249/resource/544612fc-961f-4633-a833-31c45eadba9e/download/busbusplatformsdata.json
+    license: NLOD 2.0
+    keywords: [Kolumbus, holdeplasser, ruter, kollektiv, Rogaland, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/7eabd20f-f493-438b-a334-80bbd2d28249/resource/544612fc-961f-4633-a833-31c45eadba9e/download/busbusplatformsdata.json" | head -c 400
+      curl "https://opencom.no/dataset/ff39612d-c5e8-48c8-ae31-37aaef81e98b/resource/c336f123-32ec-4f1e-b41d-c380c8036ce8/download/havnplatformsdata.json" | head -c 400

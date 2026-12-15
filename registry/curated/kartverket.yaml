@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Kartverket
   orgnr: "971040238"
@@ -315,3 +315,47 @@ apis:
       - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
     quick_start: |
       curl -s "https://status.kartverket.no/v3/summary.json"
+
+  - id: kartverket-nrl-api-luftfartshindre
+    title: Nasjonalt register over luftfartshindre (NRL) API
+    title_en: National register of aviation obstacles (NRL) API
+    description: >-
+      OGC-lignende API for å rapportere og hente luftfartshindre (master, kraftlinjer, vindturbiner) fra eiers
+      eget register. Beskyttet med Maskinporten (scope kartverk:nrl.rapportering) og Altinn-rettigheter;
+      krever skriftlig godkjenning fra Kartverket for API-bruk. Test-miljø finnes på nrl-test.kartverket.no.
+    category: kart-og-geodata
+    access: restricted
+    auth: maskinporten
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://nrl.kartverket.no/nrl/api/ekstern/nrl_rapportering/features"]
+    docs_url: https://www.kartverket.no/globalassets/geodataarbeid/luftfartshindre/brukerveiledning-for-nrl-api-bm.pdf
+    keywords: [luftfartshindre, NRL, master, vindkraft, kraftlinjer, maskinporten, aviation obstacles]
+    tags: [maskinporten, altinn]
+    caveats:
+      - Kun for rapporteringseiere med Altinn-tilgang
+      - Data er ikke komplett og skal ikke brukes til flyplanlegging (ifølge datasettbeskrivelsen)
+      - Fant ikke direkte OpenAPI-JSON, kun Swagger UI
+    quick_start: |
+      # token fra Maskinporten (scope kartverk:nrl.rapportering), se brukerveiledningen
+      curl -H "Authorization: Bearer $TOKEN" "https://nrl.kartverket.no/nrl/api/ekstern/nrl_rapportering/features?eierId=<eierid>&CRS=5973&limit=10"
+
+  - id: opencom-vannstand-stavanger
+    title: Vannstand og tidevann i Stavanger (Kartverket)
+    title_en: Sea level and tide in Stavanger (Kartverket)
+    description: >-
+      Observert vannstand, astronomisk tidevann og 24-timers prognose for Stavanger, målt i cm over
+      referansenivå. Leses uten nøkkel via CKAN-APIets datastore_search (resource_id), med filter, sortering
+      og limit/offset; alle ressurser tilbys også som filnedlasting. Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=2136be71-9c6d-4a02-a963-f598f5f8226b"]
+    docs_url: https://opencom.no/dataset/vannstand-stavanger-kartverket
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=2136be71-9c6d-4a02-a963-f598f5f8226b
+    license: CC BY 4.0
+    keywords: [vannstand, tidevann, Stavanger, sea level, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=2136be71-9c6d-4a02-a963-f598f5f8226b&limit=3"

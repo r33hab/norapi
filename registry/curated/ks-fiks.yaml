@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-15
 provider:
   name: KS Digitale fellestjenester (Fiks-plattformen)
   orgnr: "931796003"
@@ -514,3 +514,642 @@ apis:
       - "Spesifikasjonen oppgir en intern klyngeadresse som server; bruk api.fiks.ks.no."
       - "Returnerer eierforhold og dermed personopplysninger."
       - "Ingen lisens oppgitt."
+
+  - id: ks-fiks-brukersynkronisering-api
+    title: Fiks ekstern brukerstyring, API for brukersynkronisering
+    title_en: Fiks external user management sync API
+    description: >-
+      API for å synkronisere brukere og grupper mellom en kommunes brukerkatalog og Fiks-plattformen (ekstern
+      brukerstyring). Krever Maskinporten-token og Fiks-integrasjon. Test-miljø på api.fiks.test.ks.no.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/brukersynkronisering/sync/api/v1/", "https://api.fiks.test.ks.no/brukersynkronisering/sync/api/v1/"]
+    docs_url: https://developers.fiks.ks.no/felles/ekstern-brukerstyring/sync-api/
+    keywords: [brukersynkronisering, brukerstyring, grupper, SCIM, "ks:fiks", maskinporten, user provisioning]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "IntegrasjonId: $FIKS_INTEGRASJON_ID" -H "IntegrasjonPassord: $FIKS_PASSORD" "https://api.fiks.ks.no/brukersynkronisering/sync/api/v1/"
+
+  - id: ks-fiks-bekymringsmelding-svarinn-mottak
+    title: Fiks Bekymringsmelding SvarInn-mottak
+    title_en: Fiks Concern Report SvarInn intake
+    description: >-
+      Mottaksløype for bekymringsmeldinger til barnevernet som sendes via SvarInn: hent nye forsendelser, last
+      ned PDF og kvitter ut mottak eller feil. Krever Fiks-integrasjon med tilgang, og er først og fremst for
+      fagsystemleverandører til barnevern. OpenAPI-spec er publisert på developers.fiks.ks.no.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/bekymringsmelding-svarinn-mottak/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/bekymringsmelding-svarinn-mottak-api-v1.json
+    keywords: [fiks, ks, kommune, api, bekymringsmelding svarinn mottak]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/bekymringsmelding-svarinn-mottak/api/v1/mottaker/hentNyeForsendelser"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-brreg-oppslag
+    title: Fiks Brreg-oppslag (enhetsregisteret via Fiks)
+    title_en: Fiks Brreg lookup (Business Register proxy)
+    description: >-
+      Proxy mot Enhetsregisteret for Fiks-integrasjoner: hent enhet på organisasjonsnummer eller søk enheter.
+      Krever Fiks-token (Maskinporten/Fiks-porten), og er et alternativ til det åpne Brreg-APIet når du
+      allerede bygger mot Fiks. Spec er publisert på developers.fiks.ks.no.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/brreg/api"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/brreg-api-v1.json
+    keywords: [fiks, ks, kommune, api, brreg oppslag]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/brreg/api/brreg/enhet/974760673"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-caas-konfigurasjon
+    title: Fiks CaaS (konfigurasjon som tjeneste)
+    title_en: Fiks Configuration as a Service (CaaS)
+    description: >-
+      Henter organisasjonens konfigurasjon for en gitt Fiks-tjeneste, slik at fagsystem og integrasjoner
+      slipper å holde egne innstillinger. Krever Fiks-token. Lite flate: ett lesekall per organisasjon og
+      tjeneste.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/caas/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/caas-api-v1.json
+    keywords: [fiks, ks, kommune, api, caas konfigurasjon]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/caas/api/v1/konfigurasjon/00000000-0000-0000-0000-000000000000/tjeneste/SVARUT"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-dpi-verifisering
+    title: Fiks DPI-verifisering (Digital post til innbygger)
+    title_en: Fiks DPI verification (digital post to citizens)
+    description: >-
+      Sjekker om en organisasjon har Maskinporten-scopet digitalpostinnbygger:send knyttet til en Fiks-konto.
+      Nyttig som forhåndssjekk før oppsett av utsendelse til innbyggere. Krever Fiks-token.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/dpi/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/dpi-api-v1.json
+    keywords: [fiks, ks, kommune, api, dpi verifisering]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/dpi/api/v1/verifiser/1/974760673"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-edialog
+    title: Fiks eDialog (maler, mottakere og forsendelsestyper)
+    title_en: Fiks eDialog (templates, recipients, shipment types)
+    description: >-
+      Administrer eDialog-oppsett: forsendelsestyper, maler og koblingen mellom mottaker og mal, samt skjema
+      og oppslag. Brukes av kommuner og leverandører som tilbyr skjemabasert dialog med innbyggere og
+      virksomheter. Krever Fiks-token.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/edialog/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/edialog-mottaker-api-v1.json
+    keywords: [fiks, ks, kommune, api, edialog]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/edialog/api/v1/forsendelsestyper"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-esignering
+    title: Fiks eSignering
+    title_en: Fiks eSignering (electronic signing)
+    description: >-
+      Opprett signeringsoppdrag, følg status og last ned signert dokument som ZIP. Kommuner og leverandører
+      bruker det til elektronisk signering av dokumenter. Krever Fiks-integrasjon og Maskinporten-basert
+      token.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/esignering/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/esignering-send-api-v1.json
+    keywords: [fiks, ks, kommune, api, esignering]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/esignering/api/v1/send/1/1"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-fullmakt
+    title: Fiks Fullmakt
+    title_en: Fiks Authorisation to act on behalf
+    description: >-
+      Sjekk om en autentisert person har fullmakt til å handle på vegne av en aktør, enten generelt eller per
+      ressurs. Bygger på Altinn-fullmakter. Krever Fiks-token (ID-porten-bruker eller integrasjon).
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/fullmakt/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/fullmakt-api-v1.json
+    keywords: [fiks, ks, kommune, api, fullmakt]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/fullmakt/api/v1/alle"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-klinikermelding
+    title: Fiks Klinikermelding (kodeverk og meldinger)
+    title_en: Fiks Clinician Report (code lists and reports)
+    description: >-
+      Klinikermelding til kommunen fra helsepersonell, med omfattende kodeverk (bosted, årsak til opphold,
+      arbeidsplasskategori og flere) og endepunkter for innsending. Krever Fiks-token; kodeverkene er likevel
+      fine å se på i den publiserte spec-en.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/klinikermelding/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/klinikermelding-api-v1.json
+    keywords: [fiks, ks, kommune, api, klinikermelding]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/klinikermelding/api/v1/kodeverk/bosted"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-konsesjon
+    title: Fiks Konsesjon
+    title_en: Fiks Concession (property acquisition clearance)
+    description: >-
+      Konsesjonsbehandling for eiendom: hent eiendom på matrikkelnummer, søk etter erverver, opprett
+      konsesjonsavklaring og følg saken. Fiks-token kreves, og flere kall krever personopplysninger i
+      forespørselen. Stor flate (28 stier) som er dokumentert i OpenAPI.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/konsesjon-api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/konsesjon-api-v1.json
+    keywords: [fiks, ks, kommune, api, konsesjon]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/konsesjon-api/v1/eiendom/1/1/1/1/1"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-konsesjon-megler
+    title: Fiks Konsesjon megler-API (avklaring mot Landbruksdirektoratet)
+    title_en: Fiks Concession broker API
+    description: >-
+      API for eiendomsmeglere som skal avklare konsesjonsforhold ved salg: start avklaring, kjør hovedsjekk,
+      hent skjemapunkter og send inn manuelt. Bare for Fiks-integrasjoner, med Maskinporten-token og scope
+      ks:fiks i følge spec-en.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/konsesjon/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/konsesjon-megler-api-v1.json
+    keywords: [fiks, ks, kommune, api, konsesjon megler]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -s https://developers.fiks.ks.no/api/konsesjon-megler-api-v1.json | head   # OpenAPI-spec
+
+  - id: ks-fiks-krr
+    title: Fiks KRR (kontaktinfo fra Kontakt- og reservasjonsregisteret)
+    title_en: Fiks KRR (contact information)
+    description: >-
+      Fiks sitt oppslag mot KRR: hent kontaktinformasjon for én eller flere personer og informasjon om
+      innlogget bruker. Egen sti (/krr/api) ved siden av register-APIet. Krever Fiks-token og avtale; svarene
+      inneholder personopplysninger, så bruk må ha hjemmel.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/krr/api"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/krr-api-v1.json
+    keywords: [fiks, ks, kommune, api, krr]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/krr/api/krr/me"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-kskunnskap-eksterne-brukere
+    title: 'KS Kunnskap: eksterne brukere og synkronisering'
+    title_en: KS Kunnskap external users and sync
+    description: >-
+      Registrering og godkjenning av eksterne brukere hos kommuner i KS Kunnskap, pluss orgstruktur,
+      statistikk og konfigurasjon. Fiks-token kreves. Mest relevant for leverandører som integrerer
+      læringsplattformen.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/kskunnskap-synkronisering/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/kskunnskap-synkronisering-eksterne-brukere-api-v1.json
+    keywords: [fiks, ks, kommune, api, kskunnskap eksterne brukere]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/kskunnskap-synkronisering/api/v1/eksterne-brukere/registrering/kommuner"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-manuell-forsendelse
+    title: Fiks SvarUt Manuell forsendelse
+    title_en: Fiks SvarUt manual shipment
+    description: >-
+      Hent og last opp filer til manuelle forsendelser i SvarUt, inkludert ZIP-opplasting. Egen tjeneste ved
+      siden av SvarUt-REST-APIet. Krever Fiks-token.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/manuell-forsendelse/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/manuell-forsendelse-api-v1.json
+    keywords: [fiks, ks, kommune, api, manuell forsendelse]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/manuell-forsendelse/api/v1/forsendelser/1/filer/1"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-orgstruktur
+    title: KS Læring Orgstruktur
+    title_en: KS Læring organisation structure
+    description: >-
+      Organisasjonsstruktur-tjeneste for KS Læring: hent og vedlikehold enheter som brukere kobles til. Følger
+      Fiks-malen for integrasjons-APIer. Fiks-token kreves.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/orgstruktur/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/orgstruktur-api-v1.json
+    keywords: [fiks, ks, kommune, api, orgstruktur]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/orgstruktur/api/v1/integrasjon"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-personidentifikator-beriking
+    title: Fiks Personidentifikator-beriking
+    title_en: Fiks person identifier enrichment
+    description: >-
+      Beriker synkroniserte brukere med personidentifikator (fødselsnummer eller D-nummer) per kilde, med
+      endringsuttrekk. Svarene er person-identifiserende, så tilgang krever hjemmel hos Fiks. Spec er åpent
+      publisert.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/identitet/synkronisering/beriking/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/personidentifikator-api-v1.json
+    keywords: [fiks, ks, kommune, api, personidentifikator beriking]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/identitet/synkronisering/beriking/api/v1/brukere/1/1/personidentifikator"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-postnummer
+    title: Fiks Postnummer
+    title_en: Fiks Postal codes
+    description: >-
+      Slå opp poststed og informasjon på postnummer via Fiks. Krever Fiks-token selv om postnumre er
+      offentlige; bruk Bring eller Kartverket for helt åpent oppslag.
+    category: kart-og-geodata
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/postnummer/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/postnummer-api-v1.json
+    keywords: [fiks, ks, kommune, api, postnummer]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/postnummer/api/v1/0150"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-provesvar
+    title: Fiks Prøvesvar
+    title_en: Fiks Lab test results
+    description: >-
+      Søk i prøvesvar for kommuner (søk, søk for kommune, søk med parametre) fra Labdatabasen. Helsedata, så
+      krever Fiks-token og hjemmel; spec er åpent publisert.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/provesvar/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/provesvar-api-v1.json
+    keywords: [fiks, ks, kommune, api, provesvar]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/provesvar/api/v1/sokForKommune"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-tilskuddssoknad
+    title: Fiks Tilskuddssøknad
+    title_en: Fiks Grant application
+    description: >-
+      Henter og oppdaterer tilskuddssøknader (søknadsregister) for en person eller organisasjon i Fiks
+      Tilskudd. Fiks-token kreves.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/tilskuddssoknad/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/tilskudd-soknad-api-v1.json
+    keywords: [fiks, ks, kommune, api, tilskuddssoknad]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/tilskuddssoknad/api/v1"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-vaksine
+    title: Fiks Vaksine (vaksinasjonsstatus mot SYSVAK)
+    title_en: Fiks Vaccine lookup
+    description: >-
+      Hent vaksinasjonsinformasjon for flere personer i batch, og liste over hvem som har tilgang i en
+      kommune. Helsedata; krever Fiks-token og hjemmel. Spec-en er åpent publisert.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/vaksine/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/vaksine-api-v1.json
+    keywords: [fiks, ks, kommune, api, vaksine]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/vaksine/api/v1/hentTilganger/0301"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-fiks-io-konto
+    title: Fiks IO Konto
+    title_en: Fiks IO account service
+    description: >-
+      Administrer Fiks IO-kontoer: aksepterte avsendere, aktivering og adresser som blir tilgjengelige for
+      oppslag i katalogen. Fiks-token kreves.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/fiks-io/konto/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/fiksio-konto-api-v1.json
+    keywords: [fiks, ks, kommune, api, fiks io konto]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/fiks-io/konto/api/v1/kontoer/1/aksepterteAvsendere"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-fiks-io-meldingssporing
+    title: Fiks IO Meldingssporing
+    title_en: Fiks IO message tracking
+    description: >-
+      Spor meldinger sendt via Fiks IO: hent dialogen en melding hører til, for en gitt Fiks-organisasjon og
+      system. Nyttig ved feilsøking av integrasjoner. Fiks-token kreves.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/fiks-io/meldingssporing/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/fiksio-meldingssporing-api-v1.json
+    keywords: [fiks, ks, kommune, api, fiks io meldingssporing]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/fiks-io/meldingssporing/api/v1/root/meldinger/1/dialog"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-audit
+    title: Fiks Audit (søk og indeksering av innsynslogg)
+    title_en: Fiks Audit (log index and search)
+    description: >-
+      Søk i og indekser revisjonslogg for innsyn i Fiks Innsyn: hvem har sett hva, per organisasjon. Egen
+      stiprefix ved siden av innsyn-APIene. Fiks-token kreves; spec finnes i v1 og v2.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/audit-sok/api/v1", "https://api.fiks.ks.no/audit-index/api/v2"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/openapi-audit-sok-v1.json
+    keywords: [fiks, ks, kommune, api, audit]
+    tags: [registration, openapi]
+    caveats:
+      - Krever Fiks-token (Fiks-porten/Maskinporten) og tjenesteavtale med KS; bare OpenAPI-spec er åpen
+    quick_start: |
+      curl -i "https://api.fiks.ks.no/audit-sok/api/v1/sok"   # uten token: 401, med Bearer-token fra Fiks-porten: data
+
+  - id: ks-fiks-avtaledata
+    title: Fiks Avtaledata (organisasjoner og tjenester med Fiks-avtale)
+    title_en: Fiks agreement data (public)
+    description: >-
+      Åpent endepunkt som lister organisasjoner (kommuner, virksomheter) med signert Fiks-avtale og hvilke
+      tjenester de har (SvarUt, Digisos, Hovedavtale og så videre), samt mulige tjenester. Ingen
+      autentisering. Svaret er stort; filtrer på din side. Skiller seg fra de beskyttede
+      /avtale/api-endepunktene.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/avtale/public/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/public-avtale-api-v1.json
+    probe_url: https://api.fiks.ks.no/avtale/public/api/v1/tjenester
+    keywords: [fiks, ks, kommune, api, avtaledata]
+    tags: [no-auth, openapi]
+    quick_start: |
+      curl "https://api.fiks.ks.no/avtale/public/api/v1/tjenester"
+
+  - id: ks-fiks-tilskuddsregister
+    title: Fiks Tilskuddsregister (utlysninger)
+    title_en: Fiks Grant register (calls for applications)
+    description: >-
+      Oppslag på utlysninger av tilskuddsordninger fra kommuner og andre. Lesekallet fungerer uten token og er
+      paginert. Ved sjekk var listen tom (totaltAntallUtlysinger 0), så mengden data varierer; endringskall
+      krever Fiks-token.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/tilskuddsregister/api/v1"]
+    docs_url: https://developers.fiks.ks.no/
+    spec_url: https://developers.fiks.ks.no/api/tilskudd-register-api-v1.json
+    probe_url: https://api.fiks.ks.no/tilskuddsregister/api/v1/oppslag/utlysing
+    keywords: [fiks, ks, kommune, api, tilskuddsregister]
+    tags: [no-auth, openapi]
+    quick_start: |
+      curl "https://api.fiks.ks.no/tilskuddsregister/api/v1/oppslag/utlysing"
+
+  - id: ks-fiks-brukersynkronisering-oppslag
+    title: Fiks brukersynkronisering, oppslag
+    title_en: Fiks user synchronisation lookup
+    description: >-
+      Oppslagstjeneste for brukere og grupper som kommunen har synkronisert inn i Fiks fra egne kilder (for
+      eksempel Entra ID), slik at fagsystemer kan slå opp brukerdata per kilde og gruppe. Krever
+      Fiks-integrasjon med Maskinporten-token og integrasjons-id.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/brukersynkronisering/oppslag/api/v1"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/brukersynkronisering-oppslag-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/brukersynkronisering-oppslag-api-v1.json
+    keywords: [brukersynkronisering, brukere, grupper, identitet, fiks]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://api.fiks.ks.no/brukersynkronisering/oppslag/api/v1/oppslag/me"
+
+  - id: ks-fiks-dokumentdeling
+    title: Fiks Dokumentdeling
+    title_en: Fiks document sharing
+    description: >-
+      Del dokumenter fra en Fiks-konto med mottakere, blant annet ved å sende dem på e-post. Brukes av
+      kommunale fagsystemer som vil dele dokumenter uten å sende dem som vedlegg. Ligger på
+      forvaltning.fiks.ks.no og krever Fiks-innlogging eller integrasjon.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://forvaltning.fiks.ks.no/melding-dokumentdeling/api/v1"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/dokumentdeling-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/dokumentdeling-api-v1.json
+    keywords: [dokumentdeling, deling, dokumenter, fiks melding]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://forvaltning.fiks.ks.no/melding-dokumentdeling/api/v1/kontoer"
+
+  - id: ks-fiks-folkeregister-hendelser
+    title: Fiks Folkeregister hendelser
+    title_en: Fiks population register events
+    description: >-
+      Hendelser fra Folkeregisteret for kommunens innbyggere, med typer og statistikk, til kommunale
+      fagsystemer som må holde personregistre oppdatert. Krever avtale i Fiks, Maskinporten-token og
+      rettighetspakke for kommunen.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/folkeregister/api/v1/hendelser"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/folkeregister-hendelser-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/folkeregister-hendelser-api-v1.json
+    keywords: [folkeregister, hendelser, flytting, personregister, kommune]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://api.fiks.ks.no/folkeregister/api/v1/hendelser/typer"
+
+  - id: ks-fiks-folkeregister-uttrekk
+    title: Fiks Folkeregister uttrekk
+    title_en: Fiks population register extracts
+    description: >-
+      Bestill uttrekk fra Folkeregisteret for kommunens innbyggere for kommunale formål med hjemmel. Krever
+      avtale i Fiks, Maskinporten-token og rettighetspakke; svarene inneholder personopplysninger og er bare
+      for autoriserte virksomheter.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/folkeregister/api/v1/uttrekk"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/folkeregister-uttrekk-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/folkeregister-uttrekk-api-v1.json
+    keywords: [folkeregister, uttrekk, innbyggere, personregister]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://api.fiks.ks.no/folkeregister/api/v1/uttrekk/verdier"
+
+  - id: ks-fiks-register-innbyggerliste
+    title: Fiks register innbyggerliste
+    title_en: Fiks resident list register
+    description: >-
+      Lister over innbyggere per rolle for kommunale tjenester, hentet fra Folkeregisteret via Fiks register.
+      Krever Fiks-integrasjon med Maskinporten-token og tildelt rolle.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/register/api/v1/ks/innbyggerliste"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/register-innbyggerliste-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/register-innbyggerliste-api-v1.json
+    keywords: [innbyggerliste, folkeregister, register, kommune]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://api.fiks.ks.no/register/api/v1/ks/innbyggerliste/v1/rolle/verdier"
+
+  - id: ks-fiks-register-rolleoppslag
+    title: Fiks register rolleoppslag
+    title_en: Fiks register role lookup
+    description: >-
+      Slå opp hvilke roller (tilgangsprofiler i Fiks register) en integrasjon har, før den kaller
+      oppslagstjenestene i Fiks register. Krever Fiks-integrasjon med Maskinporten-token.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiks.ks.no/register/api/v1/oppslag"]
+    docs_url: https://developers.fiks.ks.no/api/?spec=https://developers.fiks.ks.no/api/register-rolle-oppslag-api-v1.json
+    spec_url: https://developers.fiks.ks.no/api/register-rolle-oppslag-api-v1.json
+    keywords: [roller, tilgang, fiks register]
+    tags: [maskinporten, fiks]
+    caveats:
+      - Krever avtale med KS om Fiks-tjenesten og en Fiks-integrasjon (integrasjons-id og -passord) i tillegg til Maskinporten-token.
+    quick_start: |
+      # Uten token avviser API-et kallet (401/403)
+      curl -i "https://api.fiks.ks.no/register/api/v1/oppslag/roller"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Landbruksdirektoratet
   orgnr: "981544315"
@@ -69,3 +69,27 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.landbruksdirektoratet.no/nb/nyhetsrom/nyhetsarkiv/rss"
+
+  - id: landbruksdirektoratet-landbruksregisteret-eiendommer
+    title: 'Landbruksregisteret: landbrukseiendommer og grunneiendommer (CSV)'
+    title_en: 'Agricultural Register: agricultural and land properties (CSV)'
+    description: >-
+      Eiendomsnivå-uttrekk fra Landbruksregisteret som CSV i Landbruksdirektoratets åpne GitHub-repo:
+      gårds-/bruksnummer, bruksnavn og arealer (jordbruk, skog, fulldyrket, innmarksbeite). Åpent uten nøkkel
+      via raw.githubusercontent.com. Filene er store og oppdateres uregelmessig; semikolonseparert med
+      anførselstegn.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/landbrukseiendommer/dataset.csv", "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/grunneiendommer/dataset.csv"]
+    docs_url: https://github.com/LandbruksdirektoratetGIT/opendata
+    probe_url: https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/landbrukseiendommer/dataset.csv
+    license: NLOD 2.0
+    keywords: [landbruksregisteret, landbrukseiendom, gårdsnummer, bruksnummer, jordbruksareal, skog]
+    tags: [no-auth, github, bulk-fil]
+    caveats:
+      - 'Uttrekk, ikke et spørre-API: filen er flere MB, hent hele filen.'
+      - Inneholder ikke eierinformasjon, kun eiendom og areal.
+    quick_start: |
+      curl -s "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/landbrukseiendommer/dataset.csv" | head -5

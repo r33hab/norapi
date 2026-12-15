@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Torghatten
+  sector: privat
+apis:
+  - id: torghatten-ruteinformasjon-sanity
+    title: Torghatten ruteinformasjon (Sanity)
+    title_en: Torghatten route information (Sanity)
+    description: >-
+      Rundt 100 rutesider (routepage) med pris, båttype og drift, og 50 tekniske ruter (technicalRouteData)
+      med linjenavn, linjenummer og Entur-stoppested-ID-er (NSR). Sanity-prosjektet er offentlig lesbart;
+      prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden. Nyttig til å koble ruter
+      mot Entur.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ufla9djl.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [torghatten, ferge, ruter, entur, nsr, ferry routes, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://ufla9djl.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="technicalRouteData"][0...5]{lineName,lineNumber,lineId,fromStopPlaceId,toStopPlaceId}'

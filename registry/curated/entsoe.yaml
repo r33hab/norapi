@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: ENTSO-E
+  sector: privat
+apis:
+  - id: entsoe-transparency-platform-api
+    title: ENTSO-E Transparency Platform API (kraftmarkedsdata for norske budområder)
+    title_en: ENTSO-E Transparency Platform API (power market data incl. Norwegian bidding zones)
+    description: >-
+      Europeisk RESTful API med XML-svar for day-ahead-priser, produksjon, last, flyt og kapasiteter,
+      inkludert de norske budområdene NO1-NO5 (EIC-koder som 10YNO-1--------2). Krever gratis registrering og
+      et securityToken sendt som query-parameter. Mye brukt av norske utviklere som kilde under Nord
+      Pool-priser og Statnett-data. Svaret er XML (IEC 62325), ikke JSON, og feil kommer som
+      Acknowledgement_MarketDocument.
+    category: natur-og-miljo
+    access: restricted
+    auth: api-key
+    formats: [XML]
+    endpoints: ["https://web-api.tp.entsoe.eu/api"]
+    docs_url: https://transparency.entsoe.eu/
+    keywords: [ENTSO-E, transparency, day-ahead, strømpris, NO1, NO2, NO3, NO4, NO5, budområde, produksjon, last, kraftflyt]
+    tags: [registration, api-key]
+    caveats:
+      - Utenlandsk leverandør, men dekker Norge
+      - Token fås ved å registrere konto og be om API-tilgang via support
+    quick_start: |
+      curl "https://web-api.tp.entsoe.eu/api?securityToken=DIN_TOKEN&documentType=A44&in_Domain=10YNO-1--------2&out_Domain=10YNO-1--------2&periodStart=202612100000&periodEnd=202612110000"

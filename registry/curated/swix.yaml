@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Swix
+  sector: privat
+apis:
+  - id: swix-guider-sanity
+    title: Swix guider og artikler (Sanity)
+    title_en: Swix guides and articles (Sanity)
+    description: >-
+      Rundt 470 artikler (editorial) om skismøring, utstyr og vedlikehold med tittel, ingress, språk og lenke,
+      pluss 420 kategorier og 33 størrelsesguider. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og
+      datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden. Filtrer på language, for eksempel
+      'no-nb'.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://mak2wjo7.apicdn.sanity.io/v2021-06-07/data/query/swix"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [swix, skismøring, ski, guider, ski waxing, guides, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://mak2wjo7.apicdn.sanity.io/v2021-06-07/data/query/swix" \
+        --data-urlencode 'query=*[_type=="editorial" && language=="no-nb"][0...3]{title,text,"slug":slug.current}'

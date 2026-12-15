@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Helgeland Kraft
+  sector: privat
+apis:
+  - id: helgeland-kraft-stromstans-arcgis
+    title: Helgeland Kraft strømstans og planlagte utkoblinger (ArcGIS MapServer)
+    title_en: Helgeland Kraft power outages and planned shutdowns (ArcGIS MapServer)
+    description: >-
+      StromstansPublic og PlanlagtUtkoblingPublic som ArcGIS MapServer med lag for punkt og flate. Felter som
+      EVENTID, STATE_TXT, MUNICIPAL_TXT, NUM_AB og CUSTOMER_WEB_TEXT. Åpent uten nøkkel, og Tensios nettside
+      refererer til samme host.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://arcgis.helgelandkraft.no/arcgis/rest/services/Ekstern/StromstansPublic/MapServer/0/query", "https://arcgis.helgelandkraft.no/arcgis/rest/services/Ekstern/PlanlagtUtkoblingPublic/MapServer/0/query"]
+    docs_url: https://www.tensio.no/
+    probe_url: https://arcgis.helgelandkraft.no/arcgis/rest/services/Ekstern/StromstansPublic/MapServer/0/query?where=1%3D1&outFields=EVENTID,STATE_TXT,MUNICIPAL_TXT,NUM_AB&f=json&returnGeometry=false
+    keywords: [strømstans, avbrudd, Helgeland, Vefsn, Mo i Rana, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - ArcGIS REST-tjeneste bak kartet, kan endres uten varsel.
+      - Eierskap og navn (Helgeland Kraft vs Tensio) er ikke avklart.
+    quick_start: |
+      curl "https://arcgis.helgelandkraft.no/arcgis/rest/services/Ekstern/StromstansPublic/MapServer/0/query?where=1%3D1&outFields=EVENTID,STATE_TXT,MUNICIPAL_TXT,NUM_AB&f=json&returnGeometry=false"

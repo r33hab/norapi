@@ -1,4 +1,4 @@
-updated: 2026-11-17
+updated: 2026-12-15
 provider:
   name: Stavanger kommune
   orgnr: "964965226"
@@ -259,3 +259,2388 @@ apis:
       - Ikke et API, bare filer til nedlasting; filen erstattes daglig.
     quick_start: |
       curl "https://opencom.no/dataset/8c10f9c2-d0f1-4ef6-91ac-9094acfe55f7/resource/482a4fdd-13c1-4289-9c69-2174f40d15c3/download/ren_nedgravde-containere.geojson"
+
+  - id: stavanger-kommune-kunstdatabasen
+    title: Kunst og skulpturer fra Stavanger kommunes kunstdatabase
+    title_en: Public art and sculptures from Stavanger municipality's art database
+    description: >-
+      Kunstverk i Stavanger med tittel, kunstner, sted og posisjon, som GeoJSON, TopoJSON, KML, CSV
+      (semikolon) og XLSX via Stavanger sin CKAN på opencom.no. Statiske nedlastingsfiler med stabil URL,
+      oppdatert jevnlig. CSV-en har også datastore-oppslag via CKAN-API-et. Kunstnernavn er kreditering av
+      verk, ikke kontaktdata.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [GeoJSON, CSV, KML, JSON]
+    endpoints: ["https://opencom.no/dataset/e6ef5f75-08a3-4a2b-857c-4a7ad1e3967e/resource/5c5d42f1-591f-4285-be74-5226812f3edf/download/kunststavanger.geojson", "https://opencom.no/api/3/action/package_show?id=kunst-og-skulpturer-fra-kunstdatabasen-i-stavanger-kommune"]
+    docs_url: https://opencom.no/dataset/kunst-og-skulpturer-fra-kunstdatabasen-i-stavanger-kommune
+    probe_url: https://opencom.no/dataset/e6ef5f75-08a3-4a2b-857c-4a7ad1e3967e/resource/5c5d42f1-591f-4285-be74-5226812f3edf/download/kunststavanger.geojson
+    license: NLOD 2.0
+    keywords: [kunst, skulptur, offentlig kunst, Stavanger, kunstdatabase, public art, geojson]
+    tags: [no-auth, bulk-file]
+    caveats:
+      - Statisk fil, ikke et spørre-API (unntatt CSV via CKAN datastore).
+    quick_start: |
+      curl "https://opencom.no/dataset/e6ef5f75-08a3-4a2b-857c-4a7ad1e3967e/resource/5c5d42f1-591f-4285-be74-5226812f3edf/download/kunststavanger.geojson"
+
+  - id: stavanger-kommune-friluftsliv-innfallsporter
+    title: Innfallsporter til friluftsliv i Stavanger
+    title_en: Outdoor recreation access points in Stavanger
+    description: >-
+      Kartlagte innfallsporter (stier, veier, brygger og parkering) til større friluftsområder i Stavanger som
+      GeoJSON, KML, GPX og TopoJSON. Statisk fil fra opencom.no, oppdatert jevnlig (sist endret 2026-12).
+      Hører sammen med datasettene Turnett og 52 hverdagsturer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GeoJSON, KML, GPX]
+    endpoints: ["https://opencom.no/dataset/0847deaa-df53-4187-82c4-7b7e25f74d7a/resource/706482eb-3d2a-4def-8917-a76f541ec19a/download/innfallsporter.json"]
+    docs_url: https://opencom.no/dataset/innfallsporter-stavanger
+    probe_url: https://opencom.no/dataset/0847deaa-df53-4187-82c4-7b7e25f74d7a/resource/706482eb-3d2a-4def-8917-a76f541ec19a/download/innfallsporter.json
+    license: NLOD 2.0
+    keywords: [friluftsliv, innfallsport, tur, Stavanger, utgangspunkt, outdoor, trailhead]
+    tags: [no-auth, bulk-file]
+    quick_start: |
+      curl "https://opencom.no/dataset/0847deaa-df53-4187-82c4-7b7e25f74d7a/resource/706482eb-3d2a-4def-8917-a76f541ec19a/download/innfallsporter.json"
+
+  - id: stavanger-kommune-turnett
+    title: Turnett Stavanger (turstier som linjer)
+    title_en: Stavanger trail network (hiking paths as lines)
+    description: >-
+      Kommunens turstier som LineString-geometrier i én GeoJSON-fil (ca. 5,7 MB) fra opencom.no. Sist endret
+      2026-12. Ingen spørre-API, last ned hele filen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints: ["https://opencom.no/dataset/ccd746ef-37e5-48b4-b078-49e3e1e21404/resource/53cfe892-5374-4f5c-8aaf-ccc197b2439c/download/turnett.json"]
+    docs_url: https://opencom.no/dataset/turnett-stavanger
+    probe_url: https://opencom.no/dataset/ccd746ef-37e5-48b4-b078-49e3e1e21404/resource/53cfe892-5374-4f5c-8aaf-ccc197b2439c/download/turnett.json
+    license: NLOD 2.0
+    keywords: [turstier, tursti, turnett, Stavanger, friluftsliv, hiking trails]
+    tags: [no-auth, bulk-file]
+    quick_start: |
+      curl -O "https://opencom.no/dataset/ccd746ef-37e5-48b4-b078-49e3e1e21404/resource/53cfe892-5374-4f5c-8aaf-ccc197b2439c/download/turnett.json"
+
+  - id: stavanger-kommune-52-hverdagsturer
+    title: 52 hverdagsturer i Stavanger (ruter og tekster)
+    title_en: 52 everyday walks in Stavanger (routes and descriptions)
+    description: >-
+      De 52 hverdagsturene i Stavanger som GeoJSON-ruter, med egne filer som inneholder turbeskrivelser.
+      Statisk fil fra opencom.no. Tilgjengelighetsvurdering ligger i et eget datasett
+      (tilgjengelighets-hverdagsturer).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints: ["https://opencom.no/dataset/c1392a5e-675e-4e1a-9e79-ed4e0c17328a/resource/88676bc9-da56-4644-803b-f413b45eb144/download/52hverdagsturer.json"]
+    docs_url: https://opencom.no/dataset/52-hverdagsturer
+    probe_url: https://opencom.no/dataset/c1392a5e-675e-4e1a-9e79-ed4e0c17328a/resource/88676bc9-da56-4644-803b-f413b45eb144/download/52hverdagsturer.json
+    license: NLOD 2.0
+    keywords: [hverdagsturer, tur, Stavanger, rute, friluftsliv, walks]
+    tags: [no-auth, bulk-file]
+    quick_start: |
+      curl -O "https://opencom.no/dataset/c1392a5e-675e-4e1a-9e79-ed4e0c17328a/resource/88676bc9-da56-4644-803b-f413b45eb144/download/52hverdagsturer.json"
+
+  - id: datahotellet-stavanger-lokaliseringer
+    title: 'Stavanger kommune: lokaliseringer og budsjett (arkiv)'
+    title_en: 'Stavanger municipality: locations and budget (archive)'
+    description: >-
+      Koordinater og adresser for badeplasser, barnehager, gravlunder, helsebygg, helsestasjoner, kirker,
+      lekeplasser, miljøstasjoner, offentlige toaletter og utsiktspunkt, samt skoleruter og budsjettforslag
+      2016. Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/stavanger/badeplasser/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/barnehager/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/gravlunder/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/helsebygg/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/helsestasjoner/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/kirkerkapellermoskeer/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/lekeplasser/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/miljostasjoner/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/offentligetoalett/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/utsiktspunkt/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/skoleruter/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/stavanger/budsjettforslag2016/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/07ad6b7a-4f69-3b9a-84b9-d15c3913432e
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/stavanger/badeplasser/dataset.csv
+    license: NLOD 1.0
+    keywords: [Stavanger, lokalisering, badeplasser, gravlunder, budsjett, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/stavanger/badeplasser/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/stavanger/barnehager/dataset.csv" | head -5
+
+  - id: opencom-solvberget-publikumstrafikk
+    title: Publikumstrafikk ved Sølvberget bibliotek
+    title_en: Visitor counts at Sølvberget library, Stavanger
+    description: >-
+      Besøkstall (tellerdata per femminutt) for Sølvberget, Stavangers bibliotek og kulturhus. Leses uten
+      nøkkel via CKAN- APIets datastore_search (resource_id), med filter, sortering og limit/offset; enkelte
+      delressurser er i stedet ferdige filer. Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/dataset/0540a846-b287-4689-9aef-3dad0ec8eca0/resource/1191ecd5-cd2a-4316-aa41-683215870ba8/download/inn_breitorget.csv", "https://opencom.no/api/3/action/datastore_search?resource_id=90bab7c6-84d9-4572-8431-24489d795456"]
+    docs_url: https://opencom.no/dataset/publikumstrafikk-solvberget
+    probe_url: https://opencom.no/dataset/0540a846-b287-4689-9aef-3dad0ec8eca0/resource/1191ecd5-cd2a-4316-aa41-683215870ba8/download/inn_breitorget.csv
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [Sølvberget, besøkstall, bibliotek, Stavanger, visitors, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/0540a846-b287-4689-9aef-3dad0ec8eca0/resource/1191ecd5-cd2a-4316-aa41-683215870ba8/download/inn_breitorget.csv" | head -c 400
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=90bab7c6-84d9-4572-8431-24489d795456&limit=3"
+
+  - id: opencom-stavanger-innbyggere-bydel
+    title: Innbyggere og befolkningstetthet per bydel i Stavanger
+    title_en: Residents and population density per district, Stavanger
+    description: >-
+      Folketall per bydel i Stavanger over tid, og befolkningstetthet per bydel. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; enkelte delressurser
+      er i stedet ferdige filer. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=d59980b7-f803-401c-ad65-6751f4bcd050", "https://opencom.no/dataset/4338079e-2a15-4d45-bda1-56005b60ba9d/resource/1c764c7f-cae0-48c5-98d6-3b392074ed1c/download/befolkningstetthetstavangersbydeler.csv"]
+    docs_url: https://opencom.no/dataset/innbyggere-per-bydel-i-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=d59980b7-f803-401c-ad65-6751f4bcd050
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [bydel, innbyggere, befolkning, Stavanger, population, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=d59980b7-f803-401c-ad65-6751f4bcd050&limit=3"
+      curl "https://opencom.no/dataset/4338079e-2a15-4d45-bda1-56005b60ba9d/resource/1c764c7f-cae0-48c5-98d6-3b392074ed1c/download/befolkningstetthetstavangersbydeler.csv" | head -c 400
+
+  - id: opencom-stavanger-nedgravde-containere-status
+    title: 'Nedgravde containere i Stavanger: teknisk status'
+    title_en: 'Underground waste containers in Stavanger: technical status'
+    description: >-
+      Teknisk status (spenning, signalstyrke, antall bruk) for nedgravde avfallscontainere, som JSON per
+      container. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på
+      Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/0973d549-e3f3-4044-88c0-c863bd1abf59/download/ren_fehlersucher_2021.json"]
+    docs_url: https://opencom.no/dataset/nedgravde-containere-teknisk-status
+    probe_url: https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/0973d549-e3f3-4044-88c0-c863bd1abf59/download/ren_fehlersucher_2021.json
+    license: NLOD 2.0
+    keywords: [nedgravde containere, avfall, IoT, Stavanger, waste, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/0973d549-e3f3-4044-88c0-c863bd1abf59/download/ren_fehlersucher_2021.json" | head -c 400
+
+  - id: opencom-stavanger-fotgjengertellinger
+    title: Fotgjengertellinger i Stavanger
+    title_en: Pedestrian counts in Stavanger
+    description: >-
+      Daglige fotgjengertellinger i Stavanger sentrum, fordelt på år. Leses uten nøkkel via CKAN-APIets
+      datastore_search (resource_id), med filter, sortering og limit/offset; enkelte delressurser er i stedet
+      ferdige filer. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=2ba2f82d-791f-43d6-84ed-d7078d8ba42d", "https://opencom.no/dataset/027b3371-5d84-4ac4-8dda-bba833189db7/resource/b0e917da-3fc0-4b7a-b59b-4303a4aff923/download/brevigfotgjengere2016.csv"]
+    docs_url: https://opencom.no/dataset/fotgjengerdata
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=2ba2f82d-791f-43d6-84ed-d7078d8ba42d
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [fotgjengere, telling, Stavanger, pedestrian counts, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=2ba2f82d-791f-43d6-84ed-d7078d8ba42d&limit=3"
+      curl "https://opencom.no/dataset/027b3371-5d84-4ac4-8dda-bba833189db7/resource/b0e917da-3fc0-4b7a-b59b-4303a4aff923/download/brevigfotgjengere2016.csv" | head -c 400
+
+  - id: opencom-kirker-i-kommuner
+    title: Kirker i kommuner i Rogaland og andre (Opencom)
+    title_en: Churches in municipalities (Opencom)
+    description: >-
+      Kirker med adresse og koordinater i Stavanger, Gjesdal, Ålesund, Trondheim, Time og Bærum (ett datasett
+      per kommune). Leses uten nøkkel via CKAN-APIets datastore_search (resource_id), med filter, sortering og
+      limit/offset; enkelte delressurser er i stedet ferdige filer. Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=63f59ee9-85f9-401d-8366-f2f911d5d51d", "https://opencom.no/dataset/6adb0d93-6cb3-4e4b-861f-489f3b9bd9b2/resource/ced27296-d4ef-47b9-8210-5c84180c4fa0/download/kirker-i-gjesdal-kommune.csv", "https://opencom.no/dataset/db6a1612-9c31-4c3c-921f-45fb0c474412/resource/ea5e7882-932e-4e48-9819-902d9a9bd153/download/alesund.json", "https://opencom.no/dataset/8139e294-6a81-48d6-b9f3-23d824f46768/resource/ab0a112f-912b-496e-8533-a79db58fd833/download/trondheim.json"]
+    docs_url: https://opencom.no/dataset/kirker-i-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=63f59ee9-85f9-401d-8366-f2f911d5d51d
+    license: NLOD 2.0
+    keywords: [kirker, kommune, koordinater, churches, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=63f59ee9-85f9-401d-8366-f2f911d5d51d&limit=3"
+      curl "https://opencom.no/dataset/6adb0d93-6cb3-4e4b-861f-489f3b9bd9b2/resource/ced27296-d4ef-47b9-8210-5c84180c4fa0/download/kirker-i-gjesdal-kommune.csv" | head -c 400
+
+  - id: opencom-stavanger-tilfluktsrom
+    title: Tilfluktsrom i Stavanger
+    title_en: Public shelters in Stavanger
+    description: >-
+      Offentlige tilfluktsrom i Stavanger med adresse, koordinater og kapasitet. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; alle ressurser tilbys
+      også som filnedlasting. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=f9607c8f-8545-4ab7-86aa-d2b026270af1"]
+    docs_url: https://opencom.no/dataset/tilfluktsrom-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=f9607c8f-8545-4ab7-86aa-d2b026270af1
+    license: NLOD 2.0
+    keywords: [tilfluktsrom, beredskap, Stavanger, shelters, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=f9607c8f-8545-4ab7-86aa-d2b026270af1&limit=3"
+
+  - id: opencom-stavanger-helligdagskalender
+    title: Helligdagskalender (Opencom)
+    title_en: Public holiday calendar (Opencom)
+    description: >-
+      Helligdager og bevegelige høytider per år som JSON. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/49cb0ec9-e139-4f79-bc5e-309c4faf8396/resource/f8f57a81-a22b-4c4a-b06d-2b25ee53732f/download/helligdagskalender.json"]
+    docs_url: https://opencom.no/dataset/helligdagskalender
+    probe_url: https://opencom.no/dataset/49cb0ec9-e139-4f79-bc5e-309c4faf8396/resource/f8f57a81-a22b-4c4a-b06d-2b25ee53732f/download/helligdagskalender.json
+    license: NLOD 2.0
+    keywords: [helligdager, kalender, holidays, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/49cb0ec9-e139-4f79-bc5e-309c4faf8396/resource/f8f57a81-a22b-4c4a-b06d-2b25ee53732f/download/helligdagskalender.json" | head -c 400
+
+  - id: opencom-stavanger-luftkvalitet
+    title: Luftmåling og luftkvalitetsprognose i Stavanger
+    title_en: Air quality measurements and forecast in Stavanger
+    description: >-
+      Målt luftkvalitet i Stavanger (historikk) og prognoser for luftkvalitet, hentet fra Meteorologisk
+      institutt. Leses uten nøkkel via CKAN-APIets datastore_search (resource_id), med filter, sortering og
+      limit/offset; enkelte delressurser er i stedet ferdige filer. Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/cd84d7bd-f72c-4154-9175-cdfe4b5e8846/download/luftkvalitet_historikk.json", "https://opencom.no/api/3/action/datastore_search?resource_id=90fc2f17-cdda-44e2-b9b4-b54fdc572366", "https://opencom.no/api/3/action/datastore_search?resource_id=08e325ba-7117-46e7-a2b7-4d693a190980"]
+    docs_url: https://opencom.no/dataset/luftmaling-stavanger-historikk
+    probe_url: https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/cd84d7bd-f72c-4154-9175-cdfe4b5e8846/download/luftkvalitet_historikk.json
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [luftkvalitet, prognose, Stavanger, air quality, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/cd84d7bd-f72c-4154-9175-cdfe4b5e8846/download/luftkvalitet_historikk.json" | head -c 400
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=90fc2f17-cdda-44e2-b9b4-b54fdc572366&limit=3"
+
+  - id: opencom-kostra-behovsprofil
+    title: KOSTRA behovsprofil, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA needs profile base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04682, KOSTRA-grunnlag) om befolkning etter alder,
+      arbeidsledige, fødte, døde og flytting, for kommunene i Stavangerregionen. Tallene er historiske; sjekk
+      periode i datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/5f7ec8a6-f727-44c8-aa8c-3cc4171c9d5c/resource/0bb3e65b-3074-4d9e-ba83-5ff50b428cb6/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04682-behovsprofil-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5f7ec8a6-f727-44c8-aa8c-3cc4171c9d5c/resource/0bb3e65b-3074-4d9e-ba83-5ff50b428cb6/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/5f7ec8a6-f727-44c8-aa8c-3cc4171c9d5c/resource/0bb3e65b-3074-4d9e-ba83-5ff50b428cb6/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-barnehager
+    title: KOSTRA barnehager, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA kindergartens base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04683, KOSTRA-grunnlag) om barnehagedekning,
+      ressursbruk og kvalitet, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/a2f25723-7abc-4d9a-b1e4-1691e1f85839/resource/648cc410-eee5-43c1-ba48-80b2af431a22/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04683-barnehager-grunnlagsdata
+    probe_url: https://opencom.no/dataset/a2f25723-7abc-4d9a-b1e4-1691e1f85839/resource/648cc410-eee5-43c1-ba48-80b2af431a22/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/a2f25723-7abc-4d9a-b1e4-1691e1f85839/resource/648cc410-eee5-43c1-ba48-80b2af431a22/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-kommunehelse
+    title: KOSTRA kommunehelse, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA municipal health base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04685, KOSTRA-grunnlag) om kommunehelse:
+      legetjenester, helsestasjon og forebygging, for kommunene i Stavangerregionen. Tallene er historiske;
+      sjekk periode i datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/627b13f4-5f4b-4e44-b53e-e37dc6a70ac2/resource/e9adedcb-407d-4e7f-9fe4-3544c59c94be/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04685-kommunehelse-grunnlagsdata
+    probe_url: https://opencom.no/dataset/627b13f4-5f4b-4e44-b53e-e37dc6a70ac2/resource/e9adedcb-407d-4e7f-9fe4-3544c59c94be/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/627b13f4-5f4b-4e44-b53e-e37dc6a70ac2/resource/e9adedcb-407d-4e7f-9fe4-3544c59c94be/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-barnevern
+    title: KOSTRA barnevern, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA child welfare base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04688, KOSTRA-grunnlag) om barnevern: meldinger,
+      undersøkelser og tiltak, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/3b34a308-d168-4522-9959-24856f03bba2/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04688-barnevern-grunnlagsdata
+    probe_url: https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/3b34a308-d168-4522-9959-24856f03bba2/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/3b34a308-d168-4522-9959-24856f03bba2/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-vann
+    title: KOSTRA vann, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA water supply base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04689, KOSTRA-grunnlag) om vann og avløp:
+      tilknytning, ledningsnett og gebyrer, for kommunene i Stavangerregionen. Tallene er historiske; sjekk
+      periode i datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/8a382a05-0de4-49d2-a73f-44eb723b75b8/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04689-vann-grunnlagsdata
+    probe_url: https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/8a382a05-0de4-49d2-a73f-44eb723b75b8/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/8a382a05-0de4-49d2-a73f-44eb723b75b8/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-kultur
+    title: KOSTRA kultur, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA culture base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04692, KOSTRA-grunnlag) om kultur: bibliotek, kino,
+      kulturskole og kulturbygg, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/199029c1-53b5-4ec3-9aa7-532f2a82ea19/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04692-kultur-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/199029c1-53b5-4ec3-9aa7-532f2a82ea19/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/199029c1-53b5-4ec3-9aa7-532f2a82ea19/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-samferdsel
+    title: KOSTRA samferdsel, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA transport base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04694, KOSTRA-grunnlag) om samferdsel: veilengder
+      og driftsutgifter, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/6ff3e6b5-c826-42a5-bc07-0ace93acd4e4/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04694-samferdsel-grunnlagsdata
+    probe_url: https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/6ff3e6b5-c826-42a5-bc07-0ace93acd4e4/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/6ff3e6b5-c826-42a5-bc07-0ace93acd4e4/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-brann-ulykkesvern
+    title: KOSTRA brann- og ulykkesvern, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA fire and accident prevention base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 04697, KOSTRA-grunnlag) om brann- og ulykkesvern:
+      utrykninger og ressursbruk, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/cc64276b-1423-42cf-ae4f-a41d8801314b/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04697-brann-og-ulykkesvern-grunnlagsdata
+    probe_url: https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/cc64276b-1423-42cf-ae4f-a41d8801314b/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/cc64276b-1423-42cf-ae4f-a41d8801314b/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-avfall-renovasjon
+    title: KOSTRA avfall og renovasjon, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA waste and recycling base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 05458, KOSTRA-grunnlag) om avfall og renovasjon:
+      mengder, sortering og gebyrer, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data- portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/baa21b11-e7e1-4724-9410-f13992e9d30a/resource/5b1b74ed-a257-49c9-8041-ca4251ec4fd5/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/05458-avfall-og-renovasjon-grunnlagsdata
+    probe_url: https://opencom.no/dataset/baa21b11-e7e1-4724-9410-f13992e9d30a/resource/5b1b74ed-a257-49c9-8041-ca4251ec4fd5/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/baa21b11-e7e1-4724-9410-f13992e9d30a/resource/5b1b74ed-a257-49c9-8041-ca4251ec4fd5/download/ssbdata.csv" | head -c 400
+
+  - id: opencom-kostra-eiendomsskatt
+    title: KOSTRA eiendomsskatt, grunnlagsdata (Stavangerregionen)
+    title_en: KOSTRA property tax base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 06811, KOSTRA-grunnlag) om eiendomsskatt: grunnlag
+      og satser, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/6d9e9011-2b34-4a32-b355-ab28745e28d5/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/06811-eiendomsskatt-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/6d9e9011-2b34-4a32-b355-ab28745e28d5/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/6d9e9011-2b34-4a32-b355-ab28745e28d5/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-gebyrer
+    title: KOSTRA kommunale gebyrer (Stavangerregionen)
+    title_en: KOSTRA municipal fees
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 08122, KOSTRA-grunnlag) om kommunale gebyrer og
+      brukerbetaling, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/f5e66778-0ce1-4a07-9493-9acfb1dc55fe/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/08122-gebyrer
+    probe_url: https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/f5e66778-0ce1-4a07-9493-9acfb1dc55fe/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/f5e66778-0ce1-4a07-9493-9acfb1dc55fe/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-sysselsetting
+    title: Sysselsetting i kommunene, grunnlagsdata (Stavangerregionen)
+    title_en: Employment in municipalities base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 06419, KOSTRA-grunnlag) om sysselsetting etter
+      bosted og arbeidssted, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/2de05728-5cc1-47f8-b3f2-51f04c1ebf5f/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/06419-sysselsetting-i-kommunene-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/2de05728-5cc1-47f8-b3f2-51f04c1ebf5f/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/2de05728-5cc1-47f8-b3f2-51f04c1ebf5f/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-nokkeltall
+    title: Utvalgte nøkkeltall for kommuner (Stavangerregionen)
+    title_en: Selected municipal key figures
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 09397, KOSTRA-grunnlag) om utvalgte nøkkeltall på
+      kommunenivå, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/767baf63-e43a-4cab-ba6e-db3d30363ce2/resource/d3e6aeb1-3def-411b-9043-f2e92ac31d6f/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/09397-utvalgte-nokkeltall-kommuner-niva-1
+    probe_url: https://opencom.no/dataset/767baf63-e43a-4cab-ba6e-db3d30363ce2/resource/d3e6aeb1-3def-411b-9043-f2e92ac31d6f/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/767baf63-e43a-4cab-ba6e-db3d30363ce2/resource/d3e6aeb1-3def-411b-9043-f2e92ac31d6f/download/ssbdata.json" | head -c 400
+
+  - id: opencom-kostra-introduksjonsordning
+    title: Introduksjonsordningen, grunnlagsdata (Stavangerregionen)
+    title_en: Introduction programme base data
+    description: >-
+      Kommunale nøkkeltall fra SSBs statistikkbank (tabell 06027, KOSTRA-grunnlag) om introduksjonsordningen
+      for flyktninger, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
+      datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/14d06cbf-e21c-4d44-b940-43cee0aac2ba/resource/d6265ccc-2e5b-49ef-80c3-9510596e51d5/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/06027-introduksjonsordningen-grunnlagsdata
+    probe_url: https://opencom.no/dataset/14d06cbf-e21c-4d44-b940-43cee0aac2ba/resource/d6265ccc-2e5b-49ef-80c3-9510596e51d5/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [KOSTRA, SSB, kommunetall, nøkkeltall, Stavangerregionen, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/14d06cbf-e21c-4d44-b940-43cee0aac2ba/resource/d6265ccc-2e5b-49ef-80c3-9510596e51d5/download/ssbdata.json" | head -c 400
+
+  - id: opencom-stavanger-levekar
+    title: Levekårsindikatorer for Stavanger (per levekårssone)
+    title_en: Living-conditions indicators for Stavanger
+    description: >-
+      Indikatorer for levekår per levekårssone i Stavanger (inntekt, utdanning, lavinntekt, helse, bolig), ett
+      datasett per indikator med felles struktur (År, Ident, Navn, Indikator, verdi). Hentes uten nøkkel som
+      fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/07442f8f-a9bb-472b-91d8-db984ff35dd7/resource/4e2fbf40-4f5b-47c1-9a44-235b32d6b51b/download/gjeld_over_3_ganger_samlet_inntekt.json", "https://opencom.no/dataset/70e2642d-5a55-42c8-b87b-802e58ffe664/resource/467b3f64-b4fd-40c1-9f4b-624bf0aafb4b/download/barn_med_enslige_foreldre.json", "https://opencom.no/dataset/32760005-98cf-48f4-adb7-767ad0c8df13/resource/74ae80d3-1f82-462d-9abc-b71f62759254/download/personer-i-lavinnteksthusholdninger-eu-60.json", "https://opencom.no/dataset/f8dcfb9d-98e7-4cb3-a6cc-ffdadf677c22/resource/4b1b34ba-d196-4cb8-b58b-7830c982d8ce/download/personer-i-lavinnteksthusholdninger-eu-50.json"]
+    docs_url: https://opencom.no/dataset/levekar-stavanger-gjeld-over-3-ganger-samlet-inntekt
+    probe_url: https://opencom.no/dataset/07442f8f-a9bb-472b-91d8-db984ff35dd7/resource/4e2fbf40-4f5b-47c1-9a44-235b32d6b51b/download/gjeld_over_3_ganger_samlet_inntekt.json
+    license: NLOD 1.0
+    keywords: [levekår, indikatorer, levekårssoner, Stavanger, living conditions, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/07442f8f-a9bb-472b-91d8-db984ff35dd7/resource/4e2fbf40-4f5b-47c1-9a44-235b32d6b51b/download/gjeld_over_3_ganger_samlet_inntekt.json" | head -c 400
+      curl "https://opencom.no/dataset/70e2642d-5a55-42c8-b87b-802e58ffe664/resource/467b3f64-b4fd-40c1-9f4b-624bf0aafb4b/download/barn_med_enslige_foreldre.json" | head -c 400
+
+  - id: opencom-stavanger-regnskap-budsjett
+    title: Regnskap og budsjett for Stavanger kommune
+    title_en: Accounts and budgets for Stavanger municipality
+    description: >-
+      Driftsregnskap, investeringsregnskap og budsjetter for Stavanger kommune på art, ansvar, tjeneste og
+      prosjekt, som CSV-filer. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/9edb59e3-55b6-4a3f-95da-f4999ea7cec8/resource/75b8a15e-bb91-4796-a8d2-8527edea633e/download/driftsregnskapandretertial2016.csv", "https://opencom.no/dataset/936edf52-1db0-4613-bd31-6f98290a6b11/resource/5483b8be-9d47-4311-b3cb-7692a9607506/download/investeringsregnskapandretertial2016.csv", "https://opencom.no/dataset/a6a80058-27a9-4ba7-a32d-987597ac962b/resource/c5f159e4-7bfa-47fd-b6fa-e2b9af8f650c/download/wdatasettdriftsbudsjett2016vedtatt.csv", "https://opencom.no/dataset/222d1710-03aa-4a46-9ed6-2abea03c734d/resource/e38918c6-bf03-4d30-ba6d-d58b02617428/download/radata-driftsbudsjett-2017-2020-med-hovedpost-art-og-kostra-tjeneste.csv"]
+    docs_url: https://opencom.no/dataset/driftsregnskap
+    probe_url: https://opencom.no/dataset/9edb59e3-55b6-4a3f-95da-f4999ea7cec8/resource/75b8a15e-bb91-4796-a8d2-8527edea633e/download/driftsregnskapandretertial2016.csv
+    license: NLOD 1.0
+    keywords: [regnskap, budsjett, kommuneøkonomi, Stavanger, municipal budget, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/9edb59e3-55b6-4a3f-95da-f4999ea7cec8/resource/75b8a15e-bb91-4796-a8d2-8527edea633e/download/driftsregnskapandretertial2016.csv" | head -c 400
+      curl "https://opencom.no/dataset/936edf52-1db0-4613-bd31-6f98290a6b11/resource/5483b8be-9d47-4311-b3cb-7692a9607506/download/investeringsregnskapandretertial2016.csv" | head -c 400
+
+  - id: opencom-stavanger-kontoplan
+    title: Kontoplaner for Stavanger kommune (2017 og 2018)
+    title_en: Chart of accounts for Stavanger municipality
+    description: >-
+      Kontoplaner (art, ansvar, prosjekt og fri dimensjon) for 2017 og 2018, nyttig som oppslagstabeller til
+      regnskap og budsjett. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/14950d9d-ea65-41f7-82b6-3f87ef59c7a3/resource/8392d02e-e232-4e15-bc38-e9db881d26d6/download/artskontoplan-2018.csv", "https://opencom.no/dataset/5c79a93e-3798-4918-8abc-0126f67cb96f/resource/8605ad64-0aa4-4e35-b686-6894fb422d07/download/ansvarskontoplan-2018.csv", "https://opencom.no/dataset/cec8c872-a21b-4db6-ae6d-43d5aa9e266c/resource/cc89d3c3-1810-4575-b8ff-2782a6b06e19/download/prosjektkontoplan-2018.csv", "https://opencom.no/dataset/8d9fdc69-efba-4611-81e0-4cf17187129f/resource/0e0ac3c2-95cb-4446-86cd-01b45587c132/download/fri-dimensjon-kontoplan-2018.csv"]
+    docs_url: https://opencom.no/dataset/artskontoplan-2018-stavanger
+    probe_url: https://opencom.no/dataset/14950d9d-ea65-41f7-82b6-3f87ef59c7a3/resource/8392d02e-e232-4e15-bc38-e9db881d26d6/download/artskontoplan-2018.csv
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [kontoplan, art, ansvar, regnskap, chart of accounts, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/14950d9d-ea65-41f7-82b6-3f87ef59c7a3/resource/8392d02e-e232-4e15-bc38-e9db881d26d6/download/artskontoplan-2018.csv" | head -c 400
+      curl "https://opencom.no/dataset/5c79a93e-3798-4918-8abc-0126f67cb96f/resource/8605ad64-0aa4-4e35-b686-6894fb422d07/download/ansvarskontoplan-2018.csv" | head -c 400
+
+  - id: opencom-stavanger-parkeringsdata
+    title: Parkeringsdata for Stavanger 2016-2018
+    title_en: Parking data for Stavanger 2016-2018
+    description: >-
+      Belegg per time i parkeringsanleggene i Stavanger sentrum for 2016, 2017 og 2018. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; alle ressurser tilbys
+      også som filnedlasting. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=f1107ccd-136e-4af3-b31f-83eeb72d14b1", "https://opencom.no/api/3/action/datastore_search?resource_id=2b7cb482-b1d9-493d-b5a7-5bdc245ce207", "https://opencom.no/api/3/action/datastore_search?resource_id=0ef2c270-455e-4ebe-9109-593a3dd5f2dc"]
+    docs_url: https://opencom.no/dataset/parkeringsdata-2018-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=f1107ccd-136e-4af3-b31f-83eeb72d14b1
+    license: NLOD 1.0
+    keywords: [parkering, belegg, Stavanger, parking occupancy, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=f1107ccd-136e-4af3-b31f-83eeb72d14b1&limit=3"
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=2b7cb482-b1d9-493d-b5a7-5bdc245ce207&limit=3"
+
+  - id: opencom-stavanger-valgresultater
+    title: Valgresultater for Stavanger (storting og kommunestyre)
+    title_en: Election results for Stavanger
+    description: >-
+      Valgresultater i Stavanger etter parti og krets (stortingsvalg 2001-2013, kommunevalg og skolevalg).
+      Leses uten nøkkel via CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset;
+      enkelte delressurser er i stedet ferdige filer. Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/dataset/50f95336-3be4-4994-837d-a1f098bcf105/resource/7af9184d-0db0-4c14-86d6-f45575c33e1a/download/ssbdata.csv", "https://opencom.no/dataset/3dd759f0-781e-46e6-9ac6-845214242488/resource/69cf2db3-fc74-4eb4-bd3b-b896e61808b0/download/stemmerstavanger2023.json", "https://opencom.no/dataset/d93c7128-2e18-4513-9724-7a60d49b206c/resource/cfdc22de-4ed5-4c80-bb1a-6ac40efab0df/download/ssbdata.csv", "https://opencom.no/api/3/action/datastore_search?resource_id=542969a7-fca5-4604-b270-97a260823a3e"]
+    docs_url: https://opencom.no/dataset/stortingvalg-stavanger
+    probe_url: https://opencom.no/dataset/50f95336-3be4-4994-837d-a1f098bcf105/resource/7af9184d-0db0-4c14-86d6-f45575c33e1a/download/ssbdata.csv
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [valg, resultater, parti, Stavanger, election results, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/50f95336-3be4-4994-837d-a1f098bcf105/resource/7af9184d-0db0-4c14-86d6-f45575c33e1a/download/ssbdata.csv" | head -c 400
+      curl "https://opencom.no/dataset/3dd759f0-781e-46e6-9ac6-845214242488/resource/69cf2db3-fc74-4eb4-bd3b-b896e61808b0/download/stemmerstavanger2023.json" | head -c 400
+
+  - id: opencom-stavanger-valglokaler
+    title: Valglokaler i Stavanger (kommunevalget 2019)
+    title_en: Polling places in Stavanger 2019
+    description: >-
+      Valglokaler for kommunevalget 2019 i Stavanger med åpningstider og koordinater. Hentes uten nøkkel som
+      fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/662389e8-ed56-4858-bbb3-3914af2e1922/resource/86a507b2-292f-40ff-b9f7-757bee85fdc6/download/valg-2019-valglokaler-apningstider-og-lokalisering-1-1.csv"]
+    docs_url: https://opencom.no/dataset/valglokaler-kommunevalg-2019-stavanger
+    probe_url: https://opencom.no/dataset/662389e8-ed56-4858-bbb3-3914af2e1922/resource/86a507b2-292f-40ff-b9f7-757bee85fdc6/download/valg-2019-valglokaler-apningstider-og-lokalisering-1-1.csv
+    license: NLOD 1.0
+    keywords: [valglokaler, kommunevalg, Stavanger, polling places, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/662389e8-ed56-4858-bbb3-3914af2e1922/resource/86a507b2-292f-40ff-b9f7-757bee85fdc6/download/valg-2019-valglokaler-apningstider-og-lokalisering-1-1.csv" | head -c 400
+
+  - id: opencom-koronasmitte-rogaland
+    title: Koronasmitte i Rogaland og kommuner (historisk)
+    title_en: COVID-19 cases in Rogaland and municipalities (historical)
+    description: >-
+      Daglig antall påviste koronatilfeller per kommune i Rogaland (historisk, avsluttet serie). Hentes uten
+      nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne
+      data-portalen for Stavangerregionen.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/878816dd-dc02-4d53-92da-ac4f2c2cc229/resource/0eae90e6-9575-4969-8e14-a9b05b7b8075/download/koronasmitte-i-rogaland_csv_14-03-2020.csv", "https://opencom.no/dataset/467d4c24-362c-47a9-9eda-fbd82ac90548/resource/3d99b918-9417-4bdb-89a2-76299b1490b3/download/bekreftet-koronasmitte-per-kommune-i-rogaland-12-05-2021-0900.csv", "https://opencom.no/dataset/d3bb7b22-f91c-4444-98df-8b9598056ae4/resource/aeeb73cd-879a-44cc-b897-842f0a17b7d0/download/bekreftet-koronasmitte-norge-per-fylke_v1_12-05-2021_0900.csv"]
+    docs_url: https://opencom.no/dataset/koronasmitte-i-rogaland
+    probe_url: https://opencom.no/dataset/878816dd-dc02-4d53-92da-ac4f2c2cc229/resource/0eae90e6-9575-4969-8e14-a9b05b7b8075/download/koronasmitte-i-rogaland_csv_14-03-2020.csv
+    license: NLOD 1.0
+    keywords: [korona, covid-19, Rogaland, smitte, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/878816dd-dc02-4d53-92da-ac4f2c2cc229/resource/0eae90e6-9575-4969-8e14-a9b05b7b8075/download/koronasmitte-i-rogaland_csv_14-03-2020.csv" | head -c 400
+      curl "https://opencom.no/dataset/467d4c24-362c-47a9-9eda-fbd82ac90548/resource/3d99b918-9417-4bdb-89a2-76299b1490b3/download/bekreftet-koronasmitte-per-kommune-i-rogaland-12-05-2021-0900.csv" | head -c 400
+
+  - id: opencom-stavanger-kartlag-geojson
+    title: 'Stavanger kommune: kartlag som GeoJSON (kretser, planer, ruter)'
+    title_en: 'Stavanger municipality: map layers as GeoJSON'
+    description: >-
+      Kartlag som GeoJSON-filer fra Stavanger kommune: skolekretser, stemmekretser, bydeler, levekårssoner,
+      kommunedelplaner, sykkelruter og fartsgrenser. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/1d0442c1-4521-41b8-bcce-f08d7930b9e5/resource/c30990ab-ca85-40c5-beff-a1cfe6273033/download/skolekretserbarn.json", "https://opencom.no/dataset/958eec6d-0871-4daa-888f-2ed15216cb2c/resource/37a1a345-47e3-41ef-b0cd-b8ae3c09939b/download/stemmekretser.json", "https://opencom.no/dataset/ba3f79c0-8a08-42ef-91c7-79418724a163/resource/e179ae60-b217-4514-b5d2-fd4940be3284/download/bydeler.json", "https://opencom.no/dataset/23fef01e-c729-43b2-8fb3-8e127f04b286/resource/cd32c3c2-4db8-4b38-a42e-9d944a1ae40d/download/bydeler.json"]
+    docs_url: https://opencom.no/dataset/skolekretser-stavanger
+    probe_url: https://opencom.no/dataset/1d0442c1-4521-41b8-bcce-f08d7930b9e5/resource/c30990ab-ca85-40c5-beff-a1cfe6273033/download/skolekretserbarn.json
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [GeoJSON, skolekretser, bydeler, fartsgrenser, Stavanger, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/1d0442c1-4521-41b8-bcce-f08d7930b9e5/resource/c30990ab-ca85-40c5-beff-a1cfe6273033/download/skolekretserbarn.json" | head -c 400
+      curl "https://opencom.no/dataset/958eec6d-0871-4daa-888f-2ed15216cb2c/resource/37a1a345-47e3-41ef-b0cd-b8ae3c09939b/download/stemmekretser.json" | head -c 400
+
+  - id: opencom-ssb-folkedata-stavanger
+    title: SSB-folkedata for Stavanger (flytting, fødsler, folkevekst)
+    title_en: SSB population data for Stavanger
+    description: >-
+      Kvartalsvise folketallsdata for Stavanger fra SSB (fødte, utvandring, innvandring, flytting, folkevekst)
+      som JSON. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på
+      Opencom.no, åpne data- portalen for Stavangerregionen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/75364be1-2a08-40ce-a2cc-4c2a4f7d4508/resource/332ce49d-8c8e-4586-a347-77bc902fbe80/download/2023-01-04no_ssbkvartutvandring.json", "https://opencom.no/dataset/96ed6a92-826e-4f91-855b-eaa609bb8ab0/resource/9a5728a9-16d7-49ed-b81a-3012a0f0479c/download/2022-12-13ssbkvartfodsler.json", "https://opencom.no/dataset/3b1efb07-e539-42c1-aeb0-74e1117f2f73/resource/dec135cf-7b00-499e-9033-7c1c78da6f32/download/2022-12-13ssbkvartfolkevekst.json", "https://opencom.no/dataset/a51c9b97-0e84-4436-9dd1-063fd722ecbc/resource/e61978b8-aa3e-4474-9b66-c5b165923ae7/download/2022-11-29no_ssbkvartinvandring.json"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-utvandring-per-kvartal
+    probe_url: https://opencom.no/dataset/75364be1-2a08-40ce-a2cc-4c2a4f7d4508/resource/332ce49d-8c8e-4586-a347-77bc902fbe80/download/2023-01-04no_ssbkvartutvandring.json
+    license: NLOD 2.0
+    keywords: [folketall, flytting, fødte, SSB, Stavanger, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/dataset/75364be1-2a08-40ce-a2cc-4c2a4f7d4508/resource/332ce49d-8c8e-4586-a347-77bc902fbe80/download/2023-01-04no_ssbkvartutvandring.json" | head -c 400
+      curl "https://opencom.no/dataset/96ed6a92-826e-4f91-855b-eaa609bb8ab0/resource/9a5728a9-16d7-49ed-b81a-3012a0f0479c/download/2022-12-13ssbkvartfodsler.json" | head -c 400
+
+  - id: opencom-stavanger-lokalisering-offentlig
+    title: 'Stavanger kommune: lokaliseringer (badeplasser, toaletter, utsiktspunkt, miljøstasjoner)'
+    title_en: 'Stavanger municipality: locations'
+    description: >-
+      Stedfestede offentlige tilbud i Stavanger: badeplasser, offentlige toaletter, utsiktspunkt,
+      miljøstasjoner, helsestasjoner, lekeplasser, minibanker og skjenkesteder. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; enkelte delressurser
+      er i stedet ferdige filer. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=bb08bed6-d9e4-4b4d-8368-16a6fdc1e112", "https://opencom.no/api/3/action/datastore_search?resource_id=20adf19c-c9ce-4ef7-a908-3414d16931ee", "https://opencom.no/dataset/b6feae31-74cd-4ada-bc44-0a372f518380/resource/9eef5fd1-7cb1-4f7e-a102-5e101b5c80aa/download/wdatasettutsiktspunkt.csv", "https://opencom.no/dataset/a8669394-1dc6-4258-be23-09f671d7c513/resource/c70278e3-5d20-42fa-95ac-bed0309dae00/download/miljostasjoner.csv"]
+    docs_url: https://opencom.no/dataset/lokalisering-badeplasser-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=bb08bed6-d9e4-4b4d-8368-16a6fdc1e112
+    license: NLOD 1.0 / NLOD 2.0
+    keywords: [lokalisering, toaletter, badeplasser, miljøstasjoner, Stavanger, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Hver ressurs/delserie har egen URL (resource_id eller filnavn); endpoints viser et utvalg.
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=bb08bed6-d9e4-4b4d-8368-16a6fdc1e112&limit=3"
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=20adf19c-c9ce-4ef7-a908-3414d16931ee&limit=3"
+
+  - id: opencom-ladestasjoner-vestland
+    title: 'Ladestasjoner for elbil: Vestland'
+    title_en: 'EV charging stations: Vestland'
+    description: >-
+      Ladestasjoner for elbil (Vestland) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/4a6c750b-7966-49a4-8839-0d69f231de95/resource/0ae1e942-3492-4cd4-becf-bbceec178ac4/download/vestland-oygarden.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-vestland
+    probe_url: https://opencom.no/dataset/4a6c750b-7966-49a4-8839-0d69f231de95/resource/0ae1e942-3492-4cd4-becf-bbceec178ac4/download/vestland-oygarden.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/4a6c750b-7966-49a4-8839-0d69f231de95/resource/0ae1e942-3492-4cd4-becf-bbceec178ac4/download/vestland-oygarden.json" | head -c 400
+
+  - id: opencom-ladestasjoner-agder
+    title: 'Ladestasjoner for elbil: Agder'
+    title_en: 'EV charging stations: Agder'
+    description: >-
+      Ladestasjoner for elbil (Agder) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/d5f410a7-b940-46f8-965d-8c47a28b9bd8/resource/161d762f-f050-46bb-be62-72be1f800b3c/download/agder-grimstad.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-agder
+    probe_url: https://opencom.no/dataset/d5f410a7-b940-46f8-965d-8c47a28b9bd8/resource/161d762f-f050-46bb-be62-72be1f800b3c/download/agder-grimstad.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/d5f410a7-b940-46f8-965d-8c47a28b9bd8/resource/161d762f-f050-46bb-be62-72be1f800b3c/download/agder-grimstad.json" | head -c 400
+
+  - id: opencom-ladestasjoner-rogaland
+    title: 'Ladestasjoner for elbil: Rogaland'
+    title_en: 'EV charging stations: Rogaland'
+    description: >-
+      Ladestasjoner for elbil (Rogaland) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/6a916473-a85e-48f1-8e96-924175507e88/resource/928f16bd-2b92-4fc7-a820-783c3fc2aa59/download/rogaland-sandnes.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-rogaland
+    probe_url: https://opencom.no/dataset/6a916473-a85e-48f1-8e96-924175507e88/resource/928f16bd-2b92-4fc7-a820-783c3fc2aa59/download/rogaland-sandnes.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/6a916473-a85e-48f1-8e96-924175507e88/resource/928f16bd-2b92-4fc7-a820-783c3fc2aa59/download/rogaland-sandnes.json" | head -c 400
+
+  - id: opencom-ladestasjoner-innlandet
+    title: 'Ladestasjoner for elbil: Innlandet'
+    title_en: 'EV charging stations: Innlandet'
+    description: >-
+      Ladestasjoner for elbil (Innlandet) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/e52e3edf-3026-479c-9781-6908bcbb3c06/resource/efbc18b8-5ca8-4742-bdfb-0985b9ad878f/download/innlandet-sor-fron.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-innlandet
+    probe_url: https://opencom.no/dataset/e52e3edf-3026-479c-9781-6908bcbb3c06/resource/efbc18b8-5ca8-4742-bdfb-0985b9ad878f/download/innlandet-sor-fron.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/e52e3edf-3026-479c-9781-6908bcbb3c06/resource/efbc18b8-5ca8-4742-bdfb-0985b9ad878f/download/innlandet-sor-fron.json" | head -c 400
+
+  - id: opencom-ladestasjoner-nordland
+    title: 'Ladestasjoner for elbil: Nordland'
+    title_en: 'EV charging stations: Nordland'
+    description: >-
+      Ladestasjoner for elbil (Nordland) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/8c6b07c8-a019-4bdc-8730-f17b299d2375/resource/41c720a0-54df-43af-91bf-21eaf9586e00/download/nordland-saltdal.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-nordland
+    probe_url: https://opencom.no/dataset/8c6b07c8-a019-4bdc-8730-f17b299d2375/resource/41c720a0-54df-43af-91bf-21eaf9586e00/download/nordland-saltdal.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/8c6b07c8-a019-4bdc-8730-f17b299d2375/resource/41c720a0-54df-43af-91bf-21eaf9586e00/download/nordland-saltdal.json" | head -c 400
+
+  - id: opencom-ladestasjoner-trondelag
+    title: 'Ladestasjoner for elbil: Trøndelag'
+    title_en: 'EV charging stations: Trøndelag'
+    description: >-
+      Ladestasjoner for elbil (Trøndelag) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/1a904a07-38f9-4653-8c0f-d7a775319da9/resource/fbab3d79-0a89-4708-ad15-686fb09fe8fe/download/trondelag-inderoy.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-trondelag
+    probe_url: https://opencom.no/dataset/1a904a07-38f9-4653-8c0f-d7a775319da9/resource/fbab3d79-0a89-4708-ad15-686fb09fe8fe/download/trondelag-inderoy.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/1a904a07-38f9-4653-8c0f-d7a775319da9/resource/fbab3d79-0a89-4708-ad15-686fb09fe8fe/download/trondelag-inderoy.json" | head -c 400
+
+  - id: opencom-ladestasjoner-oslo
+    title: 'Ladestasjoner for elbil: Oslo'
+    title_en: 'EV charging stations: Oslo'
+    description: >-
+      Ladestasjoner for elbil (Oslo) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Leses uten nøkkel via CKAN-APIets datastore_search (resource_id), med
+      filter, sortering og limit/offset; alle ressurser tilbys også som filnedlasting. Publisert på
+      Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=8bbed1be-a98f-4a90-863c-5f20547fb7e5"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-oslo
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=8bbed1be-a98f-4a90-863c-5f20547fb7e5
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=8bbed1be-a98f-4a90-863c-5f20547fb7e5&limit=3"
+
+  - id: opencom-ladestasjoner-more-og-romsdal
+    title: 'Ladestasjoner for elbil: Møre og Romsdal'
+    title_en: 'EV charging stations: Møre og Romsdal'
+    description: >-
+      Ladestasjoner for elbil (Møre og Romsdal) fra NOBIL: lokasjon, operatør, antall ladepunkter og
+      ladekapasitet. Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/709b4ae1-7e00-4265-907a-7d773afa7647/resource/68bf8c2d-b34a-454b-acc4-433f470171b1/download/more-og-romsdal-tingvoll.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-more-og-romsdal
+    probe_url: https://opencom.no/dataset/709b4ae1-7e00-4265-907a-7d773afa7647/resource/68bf8c2d-b34a-454b-acc4-433f470171b1/download/more-og-romsdal-tingvoll.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/709b4ae1-7e00-4265-907a-7d773afa7647/resource/68bf8c2d-b34a-454b-acc4-433f470171b1/download/more-og-romsdal-tingvoll.json" | head -c 400
+
+  - id: opencom-ladestasjoner-troms-og-finnmark
+    title: 'Ladestasjoner for elbil: Troms og Finnmark'
+    title_en: 'EV charging stations: Troms og Finnmark'
+    description: >-
+      Ladestasjoner for elbil (Troms og Finnmark) fra NOBIL: lokasjon, operatør, antall ladepunkter og
+      ladekapasitet. Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/4ab8327f-02b9-4ba5-bff9-68c8f697be9f/resource/454d72d8-f2a6-41ff-9ebd-cdadd62f52ce/download/troms-og-finnmark-sor-varanger.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-troms-og-finnmark
+    probe_url: https://opencom.no/dataset/4ab8327f-02b9-4ba5-bff9-68c8f697be9f/resource/454d72d8-f2a6-41ff-9ebd-cdadd62f52ce/download/troms-og-finnmark-sor-varanger.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/4ab8327f-02b9-4ba5-bff9-68c8f697be9f/resource/454d72d8-f2a6-41ff-9ebd-cdadd62f52ce/download/troms-og-finnmark-sor-varanger.json" | head -c 400
+
+  - id: opencom-ladestasjoner-vestfold-og-telemark
+    title: 'Ladestasjoner for elbil: Vestfold og Telemark'
+    title_en: 'EV charging stations: Vestfold og Telemark'
+    description: >-
+      Ladestasjoner for elbil (Vestfold og Telemark) fra NOBIL: lokasjon, operatør, antall ladepunkter og
+      ladekapasitet. Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/e1b30421-13bb-4b0e-806e-fd9488040821/resource/f0ff71e4-eb2f-498a-b20b-db19da67d7ff/download/vestfold-og-telemark-porsgrunn.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-vestfold-og-telemark
+    probe_url: https://opencom.no/dataset/e1b30421-13bb-4b0e-806e-fd9488040821/resource/f0ff71e4-eb2f-498a-b20b-db19da67d7ff/download/vestfold-og-telemark-porsgrunn.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/e1b30421-13bb-4b0e-806e-fd9488040821/resource/f0ff71e4-eb2f-498a-b20b-db19da67d7ff/download/vestfold-og-telemark-porsgrunn.json" | head -c 400
+
+  - id: opencom-ladestasjoner-viken
+    title: 'Ladestasjoner for elbil: Viken'
+    title_en: 'EV charging stations: Viken'
+    description: >-
+      Ladestasjoner for elbil (Viken) fra NOBIL: lokasjon, operatør, antall ladepunkter og ladekapasitet.
+      Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per
+      ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/7cbbcbce-f327-4aaa-85ef-3646869495b7/resource/403b6bc1-86e1-43fb-80a6-ffea7f229c93/download/viken-asker.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-viken
+    probe_url: https://opencom.no/dataset/7cbbcbce-f327-4aaa-85ef-3646869495b7/resource/403b6bc1-86e1-43fb-80a6-ffea7f229c93/download/viken-asker.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/7cbbcbce-f327-4aaa-85ef-3646869495b7/resource/403b6bc1-86e1-43fb-80a6-ffea7f229c93/download/viken-asker.json" | head -c 400
+
+  - id: opencom-ladestasjoner-hele-landet
+    title: 'Ladestasjoner for elbil: hele landet'
+    title_en: 'EV charging stations: whole Norway'
+    description: >-
+      Ladestasjoner for elbil (whole Norway) fra NOBIL: lokasjon, operatør, antall ladepunkter og
+      ladekapasitet. Privatladere er filtrert bort. Hentes uten nøkkel som fil fra Opencom (stabil
+      nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/83a007ef-bce4-4790-8f78-dcef908837cd/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.json"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-ladestasjoner-hele-landet
+    probe_url: https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/83a007ef-bce4-4790-8f78-dcef908837cd/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.json
+    license: NLOD 2.0
+    keywords: [ladestasjoner, elbil, NOBIL, EV charging, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Filen er UTF-16-kodet JSON (med BOM); dekod som utf-16 før parsing.
+    quick_start: |
+      curl "https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/83a007ef-bce4-4790-8f78-dcef908837cd/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.json" | head -c 400
+
+  - id: opencom-skolerute-stavanger
+    title: Skolerute for Stavanger
+    title_en: School calendar for Stavanger
+    description: >-
+      Skoleruten for kommunen: dato, skole og om det er elev-, lærer- eller SFO-dag. Leses uten nøkkel via
+      CKAN-APIets datastore_search (resource_id), med filter, sortering og limit/offset; alle ressurser tilbys
+      også som filnedlasting. Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=0332c8f5-7d3a-4dcb-a4c4-b199e58cd4f1"]
+    docs_url: https://opencom.no/dataset/skolerute-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=0332c8f5-7d3a-4dcb-a4c4-b199e58cd4f1
+    license: NLOD 2.0
+    keywords: [skolerute, skoleferie, skolekalender, school calendar, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=0332c8f5-7d3a-4dcb-a4c4-b199e58cd4f1&limit=3"
+
+  - id: stavanger-lokalisering-barnehager-stavanger
+    title: Barnehager i Stavanger (lokalisering)
+    title_en: Kindergartens in Stavanger (locations)
+    description: >-
+      Barnehager med navn, adresse og koordinater (UTM og WGS84) i Stavanger. Åpent CKAN-datastore-API på
+      opencom.no, uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=b16b87f7-607b-45d6-b712-6a9639a89595"]
+    docs_url: https://opencom.no/dataset/lokalisering-barnehager-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=b16b87f7-607b-45d6-b712-6a9639a89595&limit=3
+    license: NLOD 2.0
+    keywords: [barnehager, stavanger, lokalisering, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=b16b87f7-607b-45d6-b712-6a9639a89595&limit=3"
+
+  - id: stavanger-skolerute-stavanger
+    title: Skolerute Stavanger (elev-, lærer- og SFO-dager)
+    title_en: School calendar Stavanger
+    description: >-
+      Dag-for-dag skolerute per skole med elevdag, lærerdag, SFO-dag og kommentar. Over 16 000 rader, støtter
+      filter og søk i datastore. Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=0a92b1a2-838c-4664-9836-647975b450c6"]
+    docs_url: https://opencom.no/dataset/skolerute-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=0a92b1a2-838c-4664-9836-647975b450c6&limit=3
+    license: NLOD 2.0
+    keywords: [skolerute, stavanger, elev-, lærer-, sfo-dager, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=0a92b1a2-838c-4664-9836-647975b450c6&limit=3"
+
+  - id: stavanger-ladetasjoner-ladestasjoner-hele-landet
+    title: Ladestasjoner i hele landet (CSV)
+    title_en: EV charging stations nationwide (CSV)
+    description: >-
+      Landsdekkende uttrekk av ladestasjoner med adresse, kommune, fylke, antall ladepunkter og kontakttyper.
+      Uttrekk fra NOBIL, ikke sanntid. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/812c1df8-e6c3-449f-ba0d-13ba7b9a55c7/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.csv"]
+    docs_url: https://opencom.no/dataset/ladetasjoner-ladestasjoner-hele-landet
+    probe_url: https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/812c1df8-e6c3-449f-ba0d-13ba7b9a55c7/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.csv
+    license: NLOD 2.0
+    keywords: [ladestasjoner, hele, landet, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/21ef9001-d790-4b7c-959f-b3aed52ac1ca/resource/812c1df8-e6c3-449f-ba0d-13ba7b9a55c7/download/ladestasjoner-hele-landet-ladestasjoner-hele-landet.csv"
+
+  - id: stavanger-offentlige-toalett-stavanger
+    title: Offentlige toalett i Stavanger
+    title_en: Public toilets in Stavanger
+    description: >-
+      Plassering, pris, åpningstider (hverdag, lørdag, søndag) og tilgjengelighet (rullestol, stellerom) for
+      offentlige toalett. Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=abcc50e4-33a3-4cdc-8f56-5e2be8224c53"]
+    docs_url: https://opencom.no/dataset/offentlige-toalett-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=abcc50e4-33a3-4cdc-8f56-5e2be8224c53&limit=3
+    license: NLOD 2.0
+    keywords: [offentlige, toalett, stavanger, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=abcc50e4-33a3-4cdc-8f56-5e2be8224c53&limit=3"
+
+  - id: stavanger-minibanker-i-stavanger
+    title: Minibanker i Stavanger
+    title_en: ATMs in Stavanger
+    description: >-
+      Minibanker med bank, adresse, koordinater og hvilke valutaer som kan tas ut. Åpent CKAN-datastore-API på
+      opencom.no, uten nøkkel.
+    category: finans
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=8213e8c3-c6aa-4ae2-850f-f5541643cd13"]
+    docs_url: https://opencom.no/dataset/minibanker-i-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=8213e8c3-c6aa-4ae2-850f-f5541643cd13&limit=3
+    license: NLOD 2.0
+    keywords: [minibanker, stavanger, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=8213e8c3-c6aa-4ae2-850f-f5541643cd13&limit=3"
+
+  - id: stavanger-lokalisering-sykkeltellere-stavanger
+    title: Sykkeltellere i Stavanger (stasjonsregister)
+    title_en: Bicycle counters in Stavanger (station register)
+    description: >-
+      Stasjons-id, navn og koordinater for sykkeltellerne. Brukes sammen med tellerdataene for å plassere
+      målingene. Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=95d70356-d855-4430-9e04-c8d741e5761a"]
+    docs_url: https://opencom.no/dataset/lokalisering-sykkeltellere-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=95d70356-d855-4430-9e04-c8d741e5761a&limit=3
+    license: NLOD 1.0
+    keywords: [sykkeltellere, stavanger, stasjonsregister, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=95d70356-d855-4430-9e04-c8d741e5761a&limit=3"
+
+  - id: stavanger-lokalisering-luftmalere-stavanger
+    title: Luftmålestasjoner i Stavanger (register)
+    title_en: Air quality stations in Stavanger (register)
+    description: >-
+      Tre målestasjoner med EOI-kode og koordinater, til bruk sammen med målingene fra luftmåling-datasettet.
+      Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=29d4af51-0073-4b96-971f-fbb0998078a5"]
+    docs_url: https://opencom.no/dataset/lokalisering-luftmalere-stavanger
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=29d4af51-0073-4b96-971f-fbb0998078a5&limit=3
+    license: NLOD 1.0
+    keywords: [luftmålestasjoner, stavanger, register, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=29d4af51-0073-4b96-971f-fbb0998078a5&limit=3"
+
+  - id: stavanger-sykkeldata
+    title: Sykkeltellinger Stavanger (CSV, per time og felt)
+    title_en: Bicycle counts Stavanger (CSV)
+    description: >-
+      Timesvise tellinger per stasjon og felt med antall, gjennomsnittsfart og temperatur. Flere filer (en per
+      periode); første fil er vist. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/90cef5d5-601e-4412-87e4-3e9e8dc59245/resource/7472d940-285f-457c-baf2-b92565a6947d/download/sykkeldata2017-1.csv"]
+    docs_url: https://opencom.no/dataset/sykkeldata
+    probe_url: https://opencom.no/dataset/90cef5d5-601e-4412-87e4-3e9e8dc59245/resource/7472d940-285f-457c-baf2-b92565a6947d/download/sykkeldata2017-1.csv
+    license: NLOD 2.0
+    keywords: [sykkeltellinger, stavanger, time, felt, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/90cef5d5-601e-4412-87e4-3e9e8dc59245/resource/7472d940-285f-457c-baf2-b92565a6947d/download/sykkeldata2017-1.csv"
+
+  - id: stavanger-fotgjengerdata
+    title: Fotgjengertellinger Stavanger (CSV)
+    title_en: Pedestrian counts Stavanger (CSV)
+    description: >-
+      Timesvise tellinger av fotgjengere per stasjon og felt. Samme format som sykkeldata, flere filer per
+      periode. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/42fb5664-7801-4787-9d93-7b0c87fad360/resource/61804351-12b9-4171-8608-d535ad2f17fd/download/fotgjengerdata2017.csv"]
+    docs_url: https://opencom.no/dataset/fotgjengerdata
+    probe_url: https://opencom.no/dataset/42fb5664-7801-4787-9d93-7b0c87fad360/resource/61804351-12b9-4171-8608-d535ad2f17fd/download/fotgjengerdata2017.csv
+    license: NLOD 2.0
+    keywords: [fotgjengertellinger, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/42fb5664-7801-4787-9d93-7b0c87fad360/resource/61804351-12b9-4171-8608-d535ad2f17fd/download/fotgjengerdata2017.csv"
+
+  - id: opencom-solstraling-rogaland-fra-met-norway
+    title: Solstråling Rogaland (MET Norway)
+    title_en: Solar radiation Rogaland (MET Norway)
+    description: >-
+      Målt solstråling fra MET-stasjoner i Rogaland i Frost-format (sourceId, referenceTime, observations).
+      Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/87c21edb-4fbe-44e9-9f65-b2c532bb21ac/resource/7afa2198-ff3b-4a97-99c0-eb236425ec3b/download/last_24_hours_data.json"]
+    docs_url: https://opencom.no/dataset/solstraling-rogaland-fra-met-norway
+    probe_url: https://opencom.no/dataset/87c21edb-4fbe-44e9-9f65-b2c532bb21ac/resource/7afa2198-ff3b-4a97-99c0-eb236425ec3b/download/last_24_hours_data.json
+    license: NLOD 2.0
+    keywords: [solstråling, rogaland, norway, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/87c21edb-4fbe-44e9-9f65-b2c532bb21ac/resource/7afa2198-ff3b-4a97-99c0-eb236425ec3b/download/last_24_hours_data.json"
+
+  - id: stavanger-daglig-oppdaterte-datasett-fra-opencom
+    title: Daglig oppdaterte datasett på Opencom
+    title_en: Daily-updated datasets on Opencom
+    description: >-
+      JSON-liste over datasett som oppdateres hver dag, med datasett-id og navn. Nyttig for å finne ferske
+      data. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/603b387b-b1ce-4518-8777-915f13bed4f9/resource/ef1c183d-e868-4456-bacd-59808af1c6f2/download/daglig-oppdaterte-datasett.json"]
+    docs_url: https://opencom.no/dataset/daglig-oppdaterte-datasett-fra-opencom
+    probe_url: https://opencom.no/dataset/603b387b-b1ce-4518-8777-915f13bed4f9/resource/ef1c183d-e868-4456-bacd-59808af1c6f2/download/daglig-oppdaterte-datasett.json
+    license: NLOD 2.0
+    keywords: [daglig, oppdaterte, datasett, opencom, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/603b387b-b1ce-4518-8777-915f13bed4f9/resource/ef1c183d-e868-4456-bacd-59808af1c6f2/download/daglig-oppdaterte-datasett.json"
+
+  - id: stavanger-nedgravde-containere-teknisk-status
+    title: 'Nedgravde containere: teknisk status (CSV)'
+    title_en: 'Underground containers: technical status (CSV)'
+    description: >-
+      Driftsdata per container (spenning, signalstyrke, antall bruk, feilkoder) som CSV. For teknikere og
+      analyse, ikke selve plasseringene. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/c0ccb089-c0c4-494e-b62f-a470c855c8ed/download/renfehlersucher2016.csv"]
+    docs_url: https://opencom.no/dataset/nedgravde-containere-teknisk-status
+    probe_url: https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/c0ccb089-c0c4-494e-b62f-a470c855c8ed/download/renfehlersucher2016.csv
+    license: NLOD 2.0
+    keywords: [nedgravde, containere, teknisk, status, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/ca83464f-d8e3-4833-9d11-3d6a4e6b5bf6/resource/c0ccb089-c0c4-494e-b62f-a470c855c8ed/download/renfehlersucher2016.csv"
+
+  - id: stavanger-gratis-kollektivreiser-stavanger-billett-statistikk
+    title: 'Gratis kollektivreiser Nord-Jæren: billettstatistikk'
+    title_en: 'Free public transport Nord-Jæren: ticket statistics'
+    description: >-
+      Antall gratisbilletter per periode (fromDate/toDate). Aggregert statistikk fra forsøket med gratis
+      kollektivtransport. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/fc436c6a-5961-434b-a3ef-1319a3bb7267/resource/54883e32-40bb-47cc-ac48-043b9cf13e0e/download/historiskbussbillettsalgdata.json"]
+    docs_url: https://opencom.no/dataset/gratis-kollektivreiser-stavanger-billett-statistikk
+    probe_url: https://opencom.no/dataset/fc436c6a-5961-434b-a3ef-1319a3bb7267/resource/54883e32-40bb-47cc-ac48-043b9cf13e0e/download/historiskbussbillettsalgdata.json
+    license: NLOD 2.0
+    keywords: [gratis, kollektivreiser, nord-jæren, billettstatistikk, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/fc436c6a-5961-434b-a3ef-1319a3bb7267/resource/54883e32-40bb-47cc-ac48-043b9cf13e0e/download/historiskbussbillettsalgdata.json"
+
+  - id: stavanger-skjenkesteder-i-stavanger-kommune
+    title: Skjenkesteder i Stavanger (JSON)
+    title_en: Licensed venues in Stavanger (JSON)
+    description: >-
+      Serveringssteder med skjenkebevilling, virksomhetsnavn og adresse. Fil-URL fra Opencom (CKAN), uten
+      nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/8966a9f8-c4aa-4c83-ae1c-b9de223a728d/resource/e6cf3156-ea7a-415a-be18-db2828f78d69/download/sjenkestederstavanger2023.json"]
+    docs_url: https://opencom.no/dataset/skjenkesteder-i-stavanger-kommune
+    probe_url: https://opencom.no/dataset/8966a9f8-c4aa-4c83-ae1c-b9de223a728d/resource/e6cf3156-ea7a-415a-be18-db2828f78d69/download/sjenkestederstavanger2023.json
+    license: NLOD 2.0
+    keywords: [skjenkesteder, stavanger, json, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/8966a9f8-c4aa-4c83-ae1c-b9de223a728d/resource/e6cf3156-ea7a-415a-be18-db2828f78d69/download/sjenkestederstavanger2023.json"
+
+  - id: opencom-vannstand-modeller-stavanger-2008-2095-kartverket
+    title: Vannstandsmodeller Stavanger 2008-2095 (Kartverket)
+    title_en: Water level projections Stavanger 2008-2095
+    description: >-
+      Årlige verdier med forventet, min og maks vannstand for fremtidige år. Brukes i klimatilpasning og
+      planlegging. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/dab42972-fad5-4831-8ca0-43f2b0a652aa/resource/819fe9ce-306e-4759-9106-42c81f907f16/download/stavanger-vannstand-modell-kartverket-rcp2.6.json"]
+    docs_url: https://opencom.no/dataset/vannstand-modeller-stavanger-2008-2095-kartverket
+    probe_url: https://opencom.no/dataset/dab42972-fad5-4831-8ca0-43f2b0a652aa/resource/819fe9ce-306e-4759-9106-42c81f907f16/download/stavanger-vannstand-modell-kartverket-rcp2.6.json
+    license: CC BY 4.0
+    keywords: [vannstandsmodeller, stavanger, 2008-2095, kartverket, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/dab42972-fad5-4831-8ca0-43f2b0a652aa/resource/819fe9ce-306e-4759-9106-42c81f907f16/download/stavanger-vannstand-modell-kartverket-rcp2.6.json"
+
+  - id: stavanger-ssb-folkedata-stavanger
+    title: Befolkning per kvartal Stavanger (fra SSB, CSV)
+    title_en: Population per quarter Stavanger (from SSB, CSV)
+    description: >-
+      Befolkning ved inngangen av kvartalet fra 1998, kopiert fra SSB. Hent heller SSB-API-et for oppdaterte
+      tall. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/6f2c5f45-1da6-49e3-80de-7a09f811f1a4/resource/15e63a36-7996-47b3-bcf3-e32ad74492ce/download/2023-02-27ssbkvartfolkedata.csv"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger
+    probe_url: https://opencom.no/dataset/6f2c5f45-1da6-49e3-80de-7a09f811f1a4/resource/15e63a36-7996-47b3-bcf3-e32ad74492ce/download/2023-02-27ssbkvartfolkedata.csv
+    license: NLOD 2.0
+    keywords: [befolkning, kvartal, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/6f2c5f45-1da6-49e3-80de-7a09f811f1a4/resource/15e63a36-7996-47b3-bcf3-e32ad74492ce/download/2023-02-27ssbkvartfolkedata.csv"
+
+  - id: stavanger-ssb-folkedata-stavanger-fodsler
+    title: Fødte per kvartal Stavanger (fra SSB, CSV)
+    title_en: Births per quarter Stavanger (from SSB, CSV)
+    description: >-
+      Antall fødte per kvartal siden 1997 for Stavanger; aggregert fra SSB. Fil-URL fra Opencom (CKAN), uten
+      nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/96ed6a92-826e-4f91-855b-eaa609bb8ab0/resource/5bac9e12-24ca-41ef-b936-c9b2a64e6f1f/download/2022-12-13ssbkvartfodsler.csv"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-fodsler
+    probe_url: https://opencom.no/dataset/96ed6a92-826e-4f91-855b-eaa609bb8ab0/resource/5bac9e12-24ca-41ef-b936-c9b2a64e6f1f/download/2022-12-13ssbkvartfodsler.csv
+    license: NLOD 2.0
+    keywords: [fødte, kvartal, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/96ed6a92-826e-4f91-855b-eaa609bb8ab0/resource/5bac9e12-24ca-41ef-b936-c9b2a64e6f1f/download/2022-12-13ssbkvartfodsler.csv"
+
+  - id: stavanger-ssb-folkedata-stavanger-folkevekst-per-kvartal
+    title: Folkevekst per kvartal Stavanger (fra SSB, CSV)
+    title_en: Population growth per quarter Stavanger
+    description: >-
+      Folkevekst per kvartal siden 1997 for Stavanger, fra SSB. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/3b1efb07-e539-42c1-aeb0-74e1117f2f73/resource/5932f563-98b9-4a12-8439-b5172499a108/download/2022-12-13ssbkvartfolkevekst.csv"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-folkevekst-per-kvartal
+    probe_url: https://opencom.no/dataset/3b1efb07-e539-42c1-aeb0-74e1117f2f73/resource/5932f563-98b9-4a12-8439-b5172499a108/download/2022-12-13ssbkvartfolkevekst.csv
+    license: NLOD 2.0
+    keywords: [folkevekst, kvartal, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/3b1efb07-e539-42c1-aeb0-74e1117f2f73/resource/5932f563-98b9-4a12-8439-b5172499a108/download/2022-12-13ssbkvartfolkevekst.csv"
+
+  - id: stavanger-ssb-innbyggere-per-km2-landareal-1103-stavanger
+    title: Innbyggere per km2 landareal i Stavanger (SSB)
+    title_en: Residents per km2 land area, Stavanger (SSB)
+    description: >-
+      Befolkningstetthet per år 2007 og utover, én rad i CSV. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/79731ead-489c-4221-8a71-b8ecb24a84d8/resource/55bd38ca-4586-4d56-be1c-150714dc7d86/download/2022-11-29no_ssbssbbefolkningstetthetperaar.csv"]
+    docs_url: https://opencom.no/dataset/ssb-innbyggere-per-km2-landareal-1103-stavanger
+    probe_url: https://opencom.no/dataset/79731ead-489c-4221-8a71-b8ecb24a84d8/resource/55bd38ca-4586-4d56-be1c-150714dc7d86/download/2022-11-29no_ssbssbbefolkningstetthetperaar.csv
+    license: NLOD 2.0
+    keywords: [innbyggere, landareal, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/79731ead-489c-4221-8a71-b8ecb24a84d8/resource/55bd38ca-4586-4d56-be1c-150714dc7d86/download/2022-11-29no_ssbssbbefolkningstetthetperaar.csv"
+
+  - id: stavanger-apningstider-kommunale-bygg-med-publikumstjenester-stavanger
+    title: Åpningstider kommunale bygg i Stavanger
+    title_en: Opening hours of municipal public-service buildings, Stavanger
+    description: >-
+      Åpningstider hverdag og helg per kommunalt bygg som har publikumstjenester. Fil-URL fra Opencom (CKAN),
+      uten nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/b95cade0-fe88-4729-a80c-b57fd3b71299/resource/1f1dd4af-5d25-43e7-88b6-1411976a6329/download/aapningstider.csv"]
+    docs_url: https://opencom.no/dataset/apningstider-kommunale-bygg-med-publikumstjenester-stavanger
+    probe_url: https://opencom.no/dataset/b95cade0-fe88-4729-a80c-b57fd3b71299/resource/1f1dd4af-5d25-43e7-88b6-1411976a6329/download/aapningstider.csv
+    license: NLOD 1.0
+    keywords: [åpningstider, kommunale, bygg, stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/b95cade0-fe88-4729-a80c-b57fd3b71299/resource/1f1dd4af-5d25-43e7-88b6-1411976a6329/download/aapningstider.csv"
+
+  - id: stavanger-regnskap-og-budsjett-drift-2018-stavanger
+    title: Driftsregnskap og budsjett 2018 Stavanger (CSV)
+    title_en: Operating accounts and budget 2018, Stavanger
+    description: >-
+      Månedlig regnskap og budsjett per art, ansvar, funksjon og prosjekt. Linjer på konto-nivå; bruk
+      kontoplanene for navn. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/8964188e-a871-4dbb-8585-6907d5821fc5/resource/d09e0115-8a34-433f-b7fa-516b5aaa59bd/download/copenitregnskapbudsjett_drift.csv"]
+    docs_url: https://opencom.no/dataset/regnskap-og-budsjett-drift-2018-stavanger
+    probe_url: https://opencom.no/dataset/8964188e-a871-4dbb-8585-6907d5821fc5/resource/d09e0115-8a34-433f-b7fa-516b5aaa59bd/download/copenitregnskapbudsjett_drift.csv
+    license: NLOD 1.0
+    keywords: [driftsregnskap, budsjett, "2018", stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/8964188e-a871-4dbb-8585-6907d5821fc5/resource/d09e0115-8a34-433f-b7fa-516b5aaa59bd/download/copenitregnskapbudsjett_drift.csv"
+
+  - id: stavanger-regnskap-og-budsjett-drift-2017-stavanger
+    title: Driftsregnskap og budsjett 2017 Stavanger (CSV)
+    title_en: Operating accounts and budget 2017, Stavanger
+    description: >-
+      Månedlig regnskap og budsjett per art, ansvar, funksjon og prosjekt for 2017. Fil-URL fra Opencom
+      (CKAN), uten nøkkel.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/3e177961-0e83-4ca2-ae87-efb7efceecb1/resource/30ebe087-4221-4cd3-8a0c-81b36f87ae3a/download/copenitregnskapbudsjettdrift.csv"]
+    docs_url: https://opencom.no/dataset/regnskap-og-budsjett-drift-2017-stavanger
+    probe_url: https://opencom.no/dataset/3e177961-0e83-4ca2-ae87-efb7efceecb1/resource/30ebe087-4221-4cd3-8a0c-81b36f87ae3a/download/copenitregnskapbudsjettdrift.csv
+    license: NLOD 1.0
+    keywords: [driftsregnskap, budsjett, "2017", stavanger, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/3e177961-0e83-4ca2-ae87-efb7efceecb1/resource/30ebe087-4221-4cd3-8a0c-81b36f87ae3a/download/copenitregnskapbudsjettdrift.csv"
+
+  - id: stavanger-luftmaling-stavanger
+    title: Luftmåling Stavanger (CSV, siste verdier)
+    title_en: Air quality measurements Stavanger (CSV)
+    description: >-
+      Målinger per stasjon og komponent (NO2, PM) med tidsrom, verdi og enhet. Fil-URL fra Opencom (CKAN),
+      uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/d473bc01-8d6e-4771-a946-e19d3fff3691/resource/97c4b945-6bb9-477e-a394-fae534dff195/download/luftkvalitet_naa.csv"]
+    docs_url: https://opencom.no/dataset/luftmaling-stavanger
+    probe_url: https://opencom.no/dataset/d473bc01-8d6e-4771-a946-e19d3fff3691/resource/97c4b945-6bb9-477e-a394-fae534dff195/download/luftkvalitet_naa.csv
+    license: NLOD 1.0
+    keywords: [luftmåling, stavanger, siste, verdier, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/d473bc01-8d6e-4771-a946-e19d3fff3691/resource/97c4b945-6bb9-477e-a394-fae534dff195/download/luftkvalitet_naa.csv"
+
+  - id: stavanger-luftmaling-stavanger-historikk
+    title: Luftmåling Stavanger, historikk (CSV)
+    title_en: Air quality history Stavanger (CSV)
+    description: >-
+      Historiske luftmålinger med stasjon, indeks, sone og koordinater. Fil-URL fra Opencom (CKAN), uten
+      nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/c413de69-3fb7-44b1-b66c-8661b8bad49a/download/luftkvalitet_historikk.csv"]
+    docs_url: https://opencom.no/dataset/luftmaling-stavanger-historikk
+    probe_url: https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/c413de69-3fb7-44b1-b66c-8661b8bad49a/download/luftkvalitet_historikk.csv
+    license: NLOD 1.0
+    keywords: [luftmåling, stavanger, historikk, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/c3709057-8f8b-4826-a14d-dac6f61fa296/resource/c413de69-3fb7-44b1-b66c-8661b8bad49a/download/luftkvalitet_historikk.csv"
+
+  - id: stavanger-lokalisering-helsestasjoner-stavanger
+    title: Helsestasjoner i Stavanger (lokalisering)
+    title_en: Health clinics in Stavanger (locations)
+    description: >-
+      Helsestasjoner med navn, adresse og koordinater (UTM og WGS84). Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/a68c8302-5192-4a34-9134-98500dd44f74/resource/60f93db3-8ece-4454-aa4e-25494f6cad58/download/wdatasetthelsestasjoner.csv"]
+    docs_url: https://opencom.no/dataset/lokalisering-helsestasjoner-stavanger
+    probe_url: https://opencom.no/dataset/a68c8302-5192-4a34-9134-98500dd44f74/resource/60f93db3-8ece-4454-aa4e-25494f6cad58/download/wdatasetthelsestasjoner.csv
+    license: NLOD 2.0
+    keywords: [helsestasjoner, stavanger, lokalisering, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/a68c8302-5192-4a34-9134-98500dd44f74/resource/60f93db3-8ece-4454-aa4e-25494f6cad58/download/wdatasetthelsestasjoner.csv"
+
+  - id: stavanger-lokalisering-helsebygg-stavanger
+    title: Helsebygg i Stavanger (lokalisering)
+    title_en: Health buildings in Stavanger (locations)
+    description: >-
+      Helsebygg med navn og koordinater som JSON. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/de82c50b-52c2-4266-9765-386a32c5302d/resource/2fa4a956-ae9c-4db8-8411-2e24e50d25af/download/datasetthelsebygg.json"]
+    docs_url: https://opencom.no/dataset/lokalisering-helsebygg-stavanger
+    probe_url: https://opencom.no/dataset/de82c50b-52c2-4266-9765-386a32c5302d/resource/2fa4a956-ae9c-4db8-8411-2e24e50d25af/download/datasetthelsebygg.json
+    license: NLOD 2.0
+    keywords: [helsebygg, stavanger, lokalisering, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/de82c50b-52c2-4266-9765-386a32c5302d/resource/2fa4a956-ae9c-4db8-8411-2e24e50d25af/download/datasetthelsebygg.json"
+
+  - id: stavangerregionen-kostra-04689-vann-grunnlagsdata
+    title: KOSTRA vann, grunnlagsdata for kommuner (Stavangerregionen)
+    title_en: KOSTRA water, municipal base data
+    description: >-
+      KOSTRA-grunnlagstall for vann (driftsutgifter, folkemengde) for kommuner i regionen, CSV. Eldre år
+      (2010+). Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/514a708b-1923-4efe-bf3b-7b402c2eb0c2/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/04689-vann-grunnlagsdata
+    probe_url: https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/514a708b-1923-4efe-bf3b-7b402c2eb0c2/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, vann, grunnlagsdata, kommuner, stavangerregionen, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/efd73feb-7e7b-43fc-91b7-b9600579dbb6/resource/514a708b-1923-4efe-bf3b-7b402c2eb0c2/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-04684-grunnskoleopplaering-grunnlagsdata
+    title: KOSTRA grunnskole, grunnlagsdata (JSON)
+    title_en: KOSTRA primary school, base data (JSON)
+    description: >-
+      KOSTRA-grunnlagstall for grunnskole per kommune i JSON-stat-lignende form (dataset/status/...). Eldre
+      år. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/d38ec913-559c-4eeb-8ee7-59fef63db90d/resource/a4d9681a-043e-45c9-aeb0-f634b9bf116b/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04684-grunnskoleopplaering-grunnlagsdata
+    probe_url: https://opencom.no/dataset/d38ec913-559c-4eeb-8ee7-59fef63db90d/resource/a4d9681a-043e-45c9-aeb0-f634b9bf116b/download/ssbdata.json
+    license: NLOD 1.0
+    keywords: [kostra, grunnskole, grunnlagsdata, json, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/d38ec913-559c-4eeb-8ee7-59fef63db90d/resource/a4d9681a-043e-45c9-aeb0-f634b9bf116b/download/ssbdata.json"
+
+  - id: stavangerregionen-kostra-04688-barnevern-grunnlagsdata
+    title: KOSTRA barnevern, grunnlagsdata
+    title_en: KOSTRA child welfare, base data
+    description: >-
+      Aggregerte KOSTRA-utgifter til barnevern per kommune. Ingen enkeltsaker. Fil-URL fra Opencom (CKAN),
+      uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/8f663c6c-83f4-4d3b-b062-defab966aaf5/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/04688-barnevern-grunnlagsdata
+    probe_url: https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/8f663c6c-83f4-4d3b-b062-defab966aaf5/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, barnevern, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/d46c7ad6-b2b1-4723-a31f-174070ab6401/resource/8f663c6c-83f4-4d3b-b062-defab966aaf5/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-06811-eiendomsskatt-grunnlagsdata
+    title: KOSTRA eiendomsskatt, grunnlagsdata
+    title_en: KOSTRA property tax, base data
+    description: >-
+      Om kommunen har innført eiendomsskatt og dekningsgrad, per kommune. Eldre år. Fil-URL fra Opencom
+      (CKAN), uten nøkkel.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/96d5dcea-364c-42c3-afb2-1bb79069e88d/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/06811-eiendomsskatt-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/96d5dcea-364c-42c3-afb2-1bb79069e88d/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, eiendomsskatt, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/5b7efc02-5864-4020-96e6-c3d81b13a06a/resource/96d5dcea-364c-42c3-afb2-1bb79069e88d/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-08122-gebyrer
+    title: KOSTRA kommunale gebyrer (avfall, septik m.m.)
+    title_en: KOSTRA municipal fees
+    description: >-
+      Årsgebyr for avfallstjenester, septiktømming mm. per kommune. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/5bd82e5f-2eab-421c-bd1e-c3987852bae6/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/08122-gebyrer
+    probe_url: https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/5bd82e5f-2eab-421c-bd1e-c3987852bae6/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, kommunale, gebyrer, avfall, septik, m.m., opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/b6dd64eb-4857-4063-8b87-bba122776824/resource/5bd82e5f-2eab-421c-bd1e-c3987852bae6/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-04694-samferdsel-grunnlagsdata
+    title: KOSTRA samferdsel, grunnlagsdata
+    title_en: KOSTRA transport, base data
+    description: >-
+      Folkemengde og driftsutgifter til samferdsel per kommune. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/70df2fd0-d60c-4cb5-9a4d-b73d8412b77b/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/04694-samferdsel-grunnlagsdata
+    probe_url: https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/70df2fd0-d60c-4cb5-9a4d-b73d8412b77b/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, samferdsel, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/e97fd128-4db5-4b0a-ab36-658c489b76eb/resource/70df2fd0-d60c-4cb5-9a4d-b73d8412b77b/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-04697-brann-og-ulykkesvern-grunnlagsdata
+    title: KOSTRA brann og ulykkesvern, grunnlagsdata
+    title_en: KOSTRA fire and accident prevention, base data
+    description: >-
+      Utgifter til brann- og ulykkesvern per kommune. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/d36bd4c3-89cb-4ea6-b9be-3d56e45722c5/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/04697-brann-og-ulykkesvern-grunnlagsdata
+    probe_url: https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/d36bd4c3-89cb-4ea6-b9be-3d56e45722c5/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, brann, ulykkesvern, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/125f0f86-8cf5-4630-ae7e-c0fee28c0dac/resource/d36bd4c3-89cb-4ea6-b9be-3d56e45722c5/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-04692-kultur-grunnlagsdata
+    title: KOSTRA kultur, grunnlagsdata
+    title_en: KOSTRA culture, base data
+    description: >-
+      Investerings- og driftsutgifter til kultursektoren per kommune. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/0747e65d-793a-447d-8817-3b5f61d9bd8d/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/04692-kultur-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/0747e65d-793a-447d-8817-3b5f61d9bd8d/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, kultur, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/5992974c-62b0-499b-9303-f54bf1f38b03/resource/0747e65d-793a-447d-8817-3b5f61d9bd8d/download/ssbdata.csv"
+
+  - id: stavangerregionen-kostra-06419-sysselsetting-i-kommunene-grunnlagsdata
+    title: KOSTRA sysselsetting i kommunene, grunnlagsdata
+    title_en: KOSTRA municipal employment, base data
+    description: >-
+      Avtalte årsverk i kommunene, aggregert. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/1f96cf48-aadf-4d4d-9465-6add25f279b2/download/ssbdata.csv"]
+    docs_url: https://opencom.no/dataset/06419-sysselsetting-i-kommunene-grunnlagsdata
+    probe_url: https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/1f96cf48-aadf-4d4d-9465-6add25f279b2/download/ssbdata.csv
+    license: NLOD 1.0
+    keywords: [kostra, sysselsetting, kommunene, grunnlagsdata, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/5a482f2a-332b-470a-a846-44fa14a88530/resource/1f96cf48-aadf-4d4d-9465-6add25f279b2/download/ssbdata.csv"
+
+  - id: stavanger-kommune-arslonn-og-ansiennitet-per-stillingskode-i-stavanger
+    title: Årslønn og ansiennitet per stillingskode i Stavanger kommune (åpne data)
+    description: >-
+      Datasettet viser gjennomsnittlig og median årslønn og ansiennitet per stillingskode og kjønn. Grupper på
+      mindre enn 10 personer er ekskludert fra resultatet. Data fra Stavanger kommune på opencom.no i
+      formatene CSV, JSON, XLSX, XML, YAML, ZIP. Spørres via CKAN-API-et (datastore_search, filtrering og
+      paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=8812f280-1ea0-4465-b383-4d03b582d7e1"]
+    docs_url: https://opencom.no/dataset/arslonn-og-ansiennitet-per-stillingskode-i-stavanger-kommune
+    license: NLOD
+    keywords: [stavanger kommune, annual, ansettelsesprosent, ansiennitet, average, average annual salary, employment, employment percentage, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=8812f280-1ea0-4465-b383-4d03b582d7e1&limit=5"
+
+  - id: stavanger-kommune-arslonn-og-ansiennitet-per-organisasjonsenhet-i-stav
+    title: Årslønn og ansiennitet per organisasjonsenhet i Stavanger kommune (åpne data)
+    description: >-
+      Datasettet viser gjennomsnittlig og median årslønn og ansiennitet per organisasjonsenhet. Enheter med
+      færre enn 10 personer er ekskludert fra resultatet. Data fra Stavanger kommune på opencom.no i formatene
+      CSV, JSON, XLSX, XML, YAML, ZIP. Spørres via CKAN-API-et (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=5e14d586-3767-4604-8cae-ff7a0b7b7cf3"]
+    docs_url: https://opencom.no/dataset/arslonn-og-ansiennitet-per-organisasjonsenhet-i-stavanger-kommune
+    license: NLOD
+    keywords: [ansiennitet, lønn, organisasjonsenhet, wage, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=5e14d586-3767-4604-8cae-ff7a0b7b7cf3&limit=5"
+
+  - id: stavanger-kommune-kommunegrense-stavanger
+    title: Kommunegrense Stavanger (åpne data)
+    description: >-
+      Offisiell kommunegrense Stavanger. Data fra Stavanger kommune på opencom.no i formatene GEOJSON, GPX,
+      JSON, KML. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON, GPX, JSON, KML]
+    endpoints: ["https://opencom.no/dataset/5959d00e-bdd0-410d-be20-b165f0bf574b/resource/d2d46fe2-3fba-4896-8f43-a4a8e5586206/download/kommunegrensestavangerdata.topojson"]
+    docs_url: https://opencom.no/dataset/kommunegrense-stavanger
+    license: NLOD
+    keywords: [stavanger, grense, kart, kommunegrense, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/5959d00e-bdd0-410d-be20-b165f0bf574b/resource/d2d46fe2-3fba-4896-8f43-a4a8e5586206/download/kommunegrensestavangerdata.topojson"
+
+  - id: stavanger-kommune-postnummeromrader-stavanger
+    title: Postnummerområder Stavanger (åpne data)
+    description: >-
+      Datasettet består av kartlag som viser de forskjellige postnummerområdene i Stavanger kommune.
+      Oppdateres kl:06:10. Data fra Stavanger kommune på opencom.no i formatene GEOJSON, KML. Statisk fil med
+      stabil URL fra opencom.no; last ned hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON, KML]
+    endpoints: ["https://opencom.no/dataset/c3e37611-19b2-4507-b537-654365ab15b8/resource/c9f29b38-d24d-4eeb-8e07-ea26b7d47a3f/download/postnummeromrade.geojson"]
+    docs_url: https://opencom.no/dataset/postnummeromrader-stavanger
+    license: NLOD
+    keywords: [stavanger, kart, kartdata, kartlag, location data, map, map layer, mapdata, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/c3e37611-19b2-4507-b537-654365ab15b8/resource/c9f29b38-d24d-4eeb-8e07-ea26b7d47a3f/download/postnummeromrade.geojson"
+
+  - id: stavanger-kommune-strosandkasser-stavanger
+    title: Strøsandkasser Stavanger (åpne data)
+    description: >-
+      Datasettet inneholder lokasjon av strøsandkasser som står rundt om i Stavanger i Lat, Long. Data fra
+      Stavanger kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned
+      hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/7944590f-5dc6-44e5-9263-1c8f39ecd1b3/resource/9812b713-ba68-4698-ad7b-70687f4c3010/download/strosandkasser.geojson"]
+    docs_url: https://opencom.no/dataset/strosandkasser-stavanger
+    license: NLOD
+    keywords: [kart, kartdata, kasse, kasser, loaksjon, location, map, mapdata, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/7944590f-5dc6-44e5-9263-1c8f39ecd1b3/resource/9812b713-ba68-4698-ad7b-70687f4c3010/download/strosandkasser.geojson"
+
+  - id: stavanger-kommune-innbyggere-i-stavanger
+    title: Innbyggere i Stavanger (åpne data)
+    description: >-
+      Datasettet inneholder folkedata om innbyggerne / befolkningen i Stavanger. Her telles alle innbyggere i
+      Stavanger. Data fra Stavanger kommune på opencom.no i formatene CSV, JSON, PNG. Spørres via CKAN-API-et
+      (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=6a559604-edbe-4c93-8faf-591533597a74"]
+    docs_url: https://opencom.no/dataset/folkeregisterdata-stavanger-total-antall-innbyggere
+    license: NLOD
+    keywords: [norge, stavanger, stavanger kommune, antall, antall innbyggere, befolkning, citizens, daglig, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=6a559604-edbe-4c93-8faf-591533597a74&limit=5"
+
+  - id: stavanger-kommune-folkeregisterdata-stavanger-sivilstand
+    title: Folkeregisterdata Stavanger Sivilstand (åpne data)
+    description: >-
+      Datasettet inneholder folkedata om innbyggerne i Stavanger. Sivilstand er delt opp i gruppene "singel",
+      "gift eller partner" og "ukjent". Data fra Stavanger kommune på opencom.no i formatene CSV, JSON, PNG,
+      TEXT, XLSX, XML, YAML, ZIP. Spørres via CKAN-API-et (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=d7636f26-6a8c-42cd-9e12-ef42b3f6794a"]
+    docs_url: https://opencom.no/dataset/folkeregisterdata-stavanger-sivilstand
+    license: NLOD
+    keywords: [stavanger kommune, befolkning, folk, folke, folkedata, folkeregister, folkeregisteret, marital, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=d7636f26-6a8c-42cd-9e12-ef42b3f6794a&limit=5"
+
+  - id: stavanger-kommune-folkeregisterdata-stavanger-nasjonalitet
+    title: Folkeregisterdata Stavanger Nasjonalitet (åpne data)
+    description: >-
+      Datasettet inneholder folkedata om innbyggerne i Stavanger. Nasjonaliteter er delt opp i gruppene
+      "NOR=Norge" og "andre". Data fra Stavanger kommune på opencom.no i formatene CSV, JSON, PNG, TXT, XLSX,
+      XML, YAML, ZIP. Spørres via CKAN-API-et (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=693ade6c-4d00-4ec5-b52f-549b1aa11586"]
+    docs_url: https://opencom.no/dataset/folkeregisterdata-stavanger-nasjonalitet
+    license: NLOD
+    keywords: [stavanger kommune, befolkning, daglig, folk, folke, folkedata, folkeregister, folkeregisteret, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=693ade6c-4d00-4ec5-b52f-549b1aa11586&limit=5"
+
+  - id: stavanger-kommune-folkeregisterdata-stavanger-kjonnsfordeling
+    title: Folkeregisterdata Stavanger Kjønnsfordeling (åpne data)
+    description: >-
+      Datasettet inneholder folkedata om innbyggerne i Stavanger. Kjønnsfordelingen er delt opp i gruppene
+      "Mann" og "Kvinne", da det er disse som er oppgitt i folkeregisteret. Data fra Stavanger kommune på
+      opencom.no i formatene CSV, JSON, PNG, TXT, XLSX, XML, YAML, ZIP. Spørres via CKAN-API-et
+      (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=1fccce13-7f45-44f8-b014-a479b0e7f897"]
+    docs_url: https://opencom.no/dataset/folkeregisterdata-stavanger-kjonnsfordeling
+    license: NLOD
+    keywords: [stavanger kommune, befolkning, daglig, female, folk, folke, folkedata, folkeregister, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=1fccce13-7f45-44f8-b014-a479b0e7f897&limit=5"
+
+  - id: stavanger-kommune-folkeregisterdata-stavanger-aldersfordeling
+    title: Folkeregisterdata Stavanger Aldersfordeling (åpne data)
+    description: >-
+      Datasettet inneholder folkedata om innbyggerne i Stavanger. Aldersfordelingen er delt opp i grupper fra
+      0,1,2,3… til og med 100+. Data fra Stavanger kommune på opencom.no i formatene CSV, JSON, PNG, TEXT,
+      XLSX, XML, YAML, ZIP. Spørres via CKAN-API-et (datastore_search, filtrering og paginering).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=0045d1e1-7931-4588-974f-8237c6d900e1"]
+    docs_url: https://opencom.no/dataset/folkeregisterdata-stavanger-aldersfordeling
+    license: NLOD
+    keywords: [stavanger kommune, age, alder, aldersfordeling, aldersgrupper, befolkning, folk, folke, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=0045d1e1-7931-4588-974f-8237c6d900e1&limit=5"
+
+  - id: stavanger-kommune-midlertidig-forbud-mot-tiltak
+    title: Midlertidig forbud mot tiltak (åpne data)
+    description: >-
+      Beskrivelse Bygge- og deleforbud benyttes for å gi planmyndighetene nødvendig pusterom til å utarbeide
+      og vedta nye reguleringsplaner eller foreta revisjon av gjeldende planer, herunder arealdelen av
+      kommuneplan. I de tilfeller kommunen/staten savner hjemmel til å kunne fatte "riktig" vedtak vil Bygge-
+      og deleforbu Data fra Stavanger kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL
+      fra opencom.no; last ned hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/709f5ce5-9b63-4c53-8b57-04c8db255397/resource/65c94c8f-c6bf-45ab-afc0-5aea79cdd14f/download/midlforbmottiltak.json"]
+    docs_url: https://opencom.no/dataset/midlertidig-forbud-mot-tiltak
+    license: NLOD
+    keywords: [opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/709f5ce5-9b63-4c53-8b57-04c8db255397/resource/65c94c8f-c6bf-45ab-afc0-5aea79cdd14f/download/midlforbmottiltak.json"
+
+  - id: stavanger-kommune-reguleringsplan-over-bakkeniva
+    title: Reguleringsplan over bakkenivå (åpne data)
+    description: >-
+      Datasettet viser et kartlag over vedtatt reguleringsplan for over bakkenivå i Stavanger. Eks. Data fra
+      Stavanger kommune på opencom.no i formatene GEOJSON, TXT. Statisk fil med stabil URL fra opencom.no;
+      last ned hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/58125694-4195-4954-a81e-24698d3e5817/resource/c032a0c5-0a91-4c4a-99c0-24051f722285/download/regplanovergrunnen.json"]
+    docs_url: https://opencom.no/dataset/reguleringsplan-over-bakkeniva
+    license: NLOD
+    keywords: [plan, planer, regulering, reguleringsplan, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/58125694-4195-4954-a81e-24698d3e5817/resource/c032a0c5-0a91-4c4a-99c0-24051f722285/download/regplanovergrunnen.json"
+
+  - id: stavanger-kommune-levekarssoner-stavanger
+    title: Levekårssoner Stavanger (åpne data)
+    description: >-
+      Living condition zones Stavanger Inndeling av levekårssoner. En levekårssone består av en eller flere
+      grunnkretser. Data fra Stavanger kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL
+      fra opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/b2d56845-f78e-4c45-ac33-3f0cebda3e63/resource/b0ed941f-d928-40f3-8f1b-a30c11040dae/download/levekarssoner.json"]
+    docs_url: https://opencom.no/dataset/levekarssoner-stavanger
+    license: NLOD
+    keywords: [stavanger, stavanger kommune, kart, kartdata, levekår, living conditions, living conditions zones, living standards, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/b2d56845-f78e-4c45-ac33-3f0cebda3e63/resource/b0ed941f-d928-40f3-8f1b-a30c11040dae/download/levekarssoner.json"
+
+  - id: stavanger-kommune-kolonihager-stavanger
+    title: Kolonihager Stavanger (åpne data)
+    description: >-
+      Kolonihagene i Stavanger. Parsellene har stort sett en nøyaktighet bedre en 2 meter. Data fra Stavanger
+      kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned hele
+      filen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/89cf5416-caf8-46d7-9d2d-7bf57ea9d1ac/resource/16867398-c40a-4916-b9a4-0bc3b3819b6e/download/kolonihager.json"]
+    docs_url: https://opencom.no/dataset/kolonihager-stavanger
+    license: NLOD
+    keywords: [stavanger, stavanger kommune, colony, colony garden, garden, hage, kart, kartdata, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/89cf5416-caf8-46d7-9d2d-7bf57ea9d1ac/resource/16867398-c40a-4916-b9a4-0bc3b3819b6e/download/kolonihager.json"
+
+  - id: stavanger-kommune-anleggsregister
+    title: Anleggsregister (åpne data)
+    description: >-
+      Kartdata for Stavanger som illustrerer: Tema Objekttype Naturvernområde Naturverngrense Arealbrukgrense
+      Park Lekeplass SportIdrettPlass Friluftslivsområde FriluftslivsområdeAvgrensing Bebygd Veg Vegdekkekant.
+      Data fra Stavanger kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no;
+      last ned hele filen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/f5b758cf-9a21-419a-a311-e6eceeb7f29c/resource/6edbb299-19c9-4fbf-add3-daae80addead/download/anleggsregister.json"]
+    docs_url: https://opencom.no/dataset/anleggsregister
+    license: NLOD
+    keywords: [stavanger, friluft, kart, kartdata, lekeplass, map, mapdata, nature conservation, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/f5b758cf-9a21-419a-a311-e6eceeb7f29c/resource/6edbb299-19c9-4fbf-add3-daae80addead/download/anleggsregister.json"
+
+  - id: stavanger-kommune-17-mai-tog-i-stavanger
+    title: 17. mai tog i Stavanger (åpne data)
+    description: >-
+      Datasettet inneholder Folketoget, Barnetoget, Russetoget og Toget til Bjergsted, om tilgjengelig, i
+      formatene GEOJSON og KML. Mer info finnes på Stavanger kommune sine nettsider: Lenke:
+      https://www.stavanger.kommune.no/17.-mai-i-stavanger/. Data fra Stavanger kommune på opencom.no i
+      formatene GEOJSON, KML. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [GEOJSON, KML]
+    endpoints: ["https://opencom.no/dataset/859d87ca-1c56-46bc-8343-11b238b392c7/resource/f7ab05e1-0853-4b63-ac66-91d84ccc0762/download/geojson_folketoget-i-stavanger-2025.geojson"]
+    docs_url: https://opencom.no/dataset/17-mai-2022
+    license: NLOD
+    keywords: ["17", 17.mai, "2022", "2023", barnetog, folketog, folkevandring, grunnlovsdag, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/859d87ca-1c56-46bc-8343-11b238b392c7/resource/f7ab05e1-0853-4b63-ac66-91d84ccc0762/download/geojson_folketoget-i-stavanger-2025.geojson"
+
+  - id: stavanger-kommune-gatenavn-stavanger
+    title: Gatenavn Stavanger (åpne data)
+    description: >-
+      Datasett for gatenavn i Stavanger kommune. Data fra Stavanger kommune på opencom.no i formatene GEOJSON.
+      Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/f8a068b3-df7c-4293-8ff5-40ca9148b07f/resource/6e497636-241f-42c4-adff-ef2f95b7fb56/download/gatenavn.json"]
+    docs_url: https://opencom.no/dataset/gatenavn-stavanger
+    license: NLOD
+    keywords: [stavanger, gate, gatenavn, kart, navn, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/f8a068b3-df7c-4293-8ff5-40ca9148b07f/resource/6e497636-241f-42c4-adff-ef2f95b7fb56/download/gatenavn.json"
+
+  - id: stavanger-kommune-fartsgrenser-stavanger
+    title: Fartsgrenser Stavanger (åpne data)
+    description: >-
+      Fartsgrenser på alle offentlige veier som er registrert i NVDB. Speed limits on public roads Data fra
+      Stavanger kommune på opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned
+      hele filen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/8f3b2912-a296-42f9-bd3c-afeea8c678ab/resource/740f376b-5f79-467b-aba2-9d38dcff525c/download/fartsgrenser.json"]
+    docs_url: https://opencom.no/dataset/fartsgrenser-stavanger
+    license: NLOD-1.0
+    keywords: [stavanger, fart, fartsgrense, kart, vei, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/8f3b2912-a296-42f9-bd3c-afeea8c678ab/resource/740f376b-5f79-467b-aba2-9d38dcff525c/download/fartsgrenser.json"
+
+  - id: stavanger-kommune-kommuner-i-norge
+    title: Kommuner i Norge (åpne data)
+    description: >-
+      Kartdata som illustrerer alle kommuner i Norge i geojson format. Kilde:
+      https://kartkatalog.geonorge.no/. Data fra Andre på opencom.no i formatene GEOJSON. Statisk fil med
+      stabil URL fra opencom.no; last ned hele filen.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://api.kartverket.no/kommuneinfo/v1/kommuner/illustrasjonskart"]
+    docs_url: https://opencom.no/dataset/kommuner-i-norge-geojson
+    license: CC BY 4.0
+    keywords: [border, borders, grense, grenser, kart, kartdata, kommune, kommunegrense, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://api.kartverket.no/kommuneinfo/v1/kommuner/illustrasjonskart"
+
+  - id: stavanger-kommune-forhandsstemming-valglokaler-og-apningstider-stavang
+    title: Forhåndsstemming valglokaler og åpningstider Stavanger (åpne data)
+    description: >-
+      Datasettet inneholder data om valglokaler og åpningstider på hvor man kan gå å forhåndsstemme, i
+      Stavanger kommune. Det gjennomføres forhåndsstemming ved følgende steder i tidsrommet 11. Data fra
+      Stavanger kommune på opencom.no i formatene CSV, GEOJSON, GPX, JSON, TEXT, XLSX, XML, YAML. Spørres via
+      CKAN-API-et (datastore_search, filtrering og paginering).
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV, GEOJSON, GPX, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=b70983c5-82b1-41c0-ad92-f4ebcfd2b45a"]
+    docs_url: https://opencom.no/dataset/forhandsstemming-valglokaler-og-apningstider-stavanger
+    license: NLOD
+    keywords: [stavange, election, election days, kart, kartdata, location, lokasjon, map, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=b70983c5-82b1-41c0-ad92-f4ebcfd2b45a&limit=5"
+
+  - id: stavanger-kommune-parker-lekeplasser-og-friarealer-i-stavanger
+    title: Parker, lekeplasser og friarealer i Stavanger (åpne data)
+    description: >-
+      Parker, lekeplasser og friarealer i Stavanger Kartdata som illustrerer parker, lekeplasser og friarealer
+      i Stavanger kommune. Slik at man lett kan finne sitt nærmeste område. Data fra Stavanger kommune på
+      opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/8cf2d50f-e982-432d-87dd-76739c4f638e/resource/adb81b19-f8af-4ceb-b534-237caa6082a5/download/parker_lekeplasser_friarealer_stavanger.geojson"]
+    docs_url: https://opencom.no/dataset/parker-lekeplasser-og-friarealer-i-stavanger
+    license: NLOD
+    keywords: [stavanger, friareal, friarealer, kart, kartdata, kartlag, lekeplass, lekeplasser, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/8cf2d50f-e982-432d-87dd-76739c4f638e/resource/adb81b19-f8af-4ceb-b534-237caa6082a5/download/parker_lekeplasser_friarealer_stavanger.geojson"
+
+  - id: stavanger-kommune-broken-column-jernmennene-i-stavanger
+    title: Broken Column/jernmennene i Stavanger (åpne data)
+    description: >-
+      Broken Column/jernmennene i Stavanger Datasettet inneholder alle Broken Column/jernmennene statuer i
+      Stavanger området som kartlag. Slik at man kan få en enkel oversikt over lokasjon, navn, årstall og en
+      beskrivelse om tilgjengelig. Data fra Stavanger kommune på opencom.no i formatene GEOJSON, TOPOJSON.
+      Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/f4c9b443-ad95-46a0-88b2-101a88806117/resource/ef444286-fe11-4ac6-9251-6dc041fc1378/download/jernmenn_i_stavanger.geojson"]
+    docs_url: https://opencom.no/dataset/broken-column-jernmennene-i-stavanger
+    license: NLOD
+    keywords: [broken column, jernmenn, kart, kartdata, kartlag, kunst, map, map layer, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/f4c9b443-ad95-46a0-88b2-101a88806117/resource/ef444286-fe11-4ac6-9251-6dc041fc1378/download/jernmenn_i_stavanger.geojson"
+
+  - id: stavanger-kommune-ladestasjoner-svalbard
+    title: Ladestasjoner Svalbard (åpne data)
+    description: >-
+      Ladestasjoner for elbil på Svalbard med posisjon. Data fra Stavanger kommune på opencom.no i formatene
+      CSV og JSON. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/f579fa9b-520e-437f-9faa-f82fa845cca1/resource/ebbdfd29-af1c-428b-abf5-671fac7d5550/download/svalbard-svalbard.json"]
+    docs_url: https://opencom.no/dataset/ladestasjoner-svalbard
+    license: NLOD
+    keywords: [opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2023.
+    quick_start: |
+      curl "https://opencom.no/dataset/f579fa9b-520e-437f-9faa-f82fa845cca1/resource/ebbdfd29-af1c-428b-abf5-671fac7d5550/download/svalbard-svalbard.json"
+
+  - id: stavanger-kommune-valglokaler-og-apningstider-stavanger
+    title: Valglokaler og åpningstider Stavanger (åpne data)
+    description: >-
+      Datasettet inneholder data om valglokaler og åpningstider på valgdagene, i Stavanger kommune. Data fra
+      Stavanger kommune på opencom.no i formatene CSV, GEOJSON, GPX, JSON, TEXT, XLSX, XML, YAML. Statisk fil
+      med stabil URL fra opencom.no; last ned hele filen.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV, GEOJSON, GPX, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/dataset/7524d20f-5171-4fdf-958d-92162e47ed1a/resource/dba674d9-f516-43b7-a47a-83fae01140d9/download/valglokalerstavanger2023.topojson"]
+    docs_url: https://opencom.no/dataset/valglokaler-og-apningstider-stavanger
+    license: NLOD
+    keywords: [stavanger, election, election days, kart, kartdata, location, lokasjon, map, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2023.
+    quick_start: |
+      curl "https://opencom.no/dataset/7524d20f-5171-4fdf-958d-92162e47ed1a/resource/dba674d9-f516-43b7-a47a-83fae01140d9/download/valglokalerstavanger2023.topojson"
+
+  - id: stavanger-kommune-samling-av-sykkelmalinger-stavanger
+    title: Samling av sykkelmålinger Stavanger (åpne data)
+    description: >-
+      Dette datasettet fungerer som en samling av diverse datasett som omhandler Sykkel og Sykkelmålinger som
+      ligger ute på portalen. Sykkelmålinger uke 34-43 Se også Første by i Norge med avstandsmåling mellom bil
+      og sykkel.doc nedenfor for en nærmere analyse og forklaring. Data fra Stavanger kommune på opencom.no i
+      formatene CSV, DOCX, GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, GEOJSON]
+    endpoints: ["https://opencom.no/dataset/308dabae-cf18-4b44-970f-eb4b3e2e4ffb/resource/520f9afb-6db4-473f-8f81-cb2eab4f8664/download/all_run_coordinates.geo.json"]
+    docs_url: https://opencom.no/dataset/samling-av-sykkelmalinger-stavanger
+    license: NLOD
+    keywords: ["34", 34-43, "43", gps, avstand, avstandsmåling, bicycle, bil, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2023.
+    quick_start: |
+      curl "https://opencom.no/dataset/308dabae-cf18-4b44-970f-eb4b3e2e4ffb/resource/520f9afb-6db4-473f-8f81-cb2eab4f8664/download/all_run_coordinates.geo.json"
+
+  - id: stavanger-kommune-ssb-folkedata-stavanger-utflyttinger-innenlands-per
+    title: SSB Folkedata Stavanger Utflyttinger innenlands per kvartal (åpne data)
+    description: >-
+      Datasettet inneholder data som omtaler Utflyttinger innenlands i Stavanger kommune per kvartal (3
+      måneder). Felter: region : K-1103 Stavanger kvartal : 2022K1 Utflytting, innalandsk : 73 EN: The dataset
+      contains data referring to the domestic emigration of Stavanger municipality per quarter (3 months).
+      Data fra Stavanger kommune på opencom.no i formatene CSV, JSON. Statisk fil med stabil URL fra
+      opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/e44079fa-aade-4de6-b3ae-372a32591fa1/resource/37ee765c-8981-4ec2-9cef-266892389fcc/download/2022-11-29no_ssbkvartutflyttinginnalandsk.json"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-utflyttinger-innenlands-per-kvartal
+    license: NLOD
+    keywords: [ssb, stavanger kommune, befolkning, domestic, domestic emigration, emigration, folkedata, innenlands, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/e44079fa-aade-4de6-b3ae-372a32591fa1/resource/37ee765c-8981-4ec2-9cef-266892389fcc/download/2022-11-29no_ssbkvartutflyttinginnalandsk.json"
+
+  - id: stavanger-kommune-ssb-folkedata-stavanger-innflyttinger-netto-per-kvar
+    title: SSB Folkedata Stavanger Innflyttinger netto per kvartal (åpne data)
+    description: >-
+      Datasettet inneholder data som omtaler Nettoinnflytting, inkl. inn- og utvandring: i Stavanger kommune
+      per kvartal (3 måneder). Data fra Stavanger kommune på opencom.no i formatene CSV, JSON. Statisk fil med
+      stabil URL fra opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/8f73830d-aef1-466f-940b-8778c088bcbc/resource/0148fd44-58dd-462d-877c-c44da4c78e4c/download/2022-11-29no_ssbkvartnettoinflyttning.json"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-innflyttinger-netto-per-kvartal
+    license: NLOD
+    keywords: [befolkning, folkedata, innflyttninger, migration, population, populationdata, statistics, statistikk, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/8f73830d-aef1-466f-940b-8778c088bcbc/resource/0148fd44-58dd-462d-877c-c44da4c78e4c/download/2022-11-29no_ssbkvartnettoinflyttning.json"
+
+  - id: stavanger-kommune-ssb-folkedata-stavanger-innflyttinger-innenlands-per
+    title: SSB Folkedata Stavanger Innflyttinger innenlands per kvartal (åpne data)
+    description: >-
+      Datasettet inneholder data som omtaler Innflyttinger innenlands, til Stavanger kommune per kvartal (3
+      måneder). Felter: region : K-1103 Stavanger kvartal : 2022K1 Innflytting, innalandsk : 73 EN: The
+      dataset contains data referring to the immigration, domestic to Stavanger municipality per quarter (3
+      months). Data fra Stavanger kommune på opencom.no i formatene CSV, JSON. Statisk fil med stabil URL fra
+      opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/cbae8f7b-7592-4567-8257-592ee67e0f43/resource/30f4c50e-443d-4545-a590-8683dd652ab7/download/2022-11-29no_ssbkvartinnflyttinginnalandsk.json"]
+    docs_url: https://opencom.no/dataset/ssb-folkedata-stavanger-innflyttinger-innalandsk-per-kvartal
+    license: NLOD
+    keywords: [innflyttinger, innflyttinger innenlands, befolkning, domestic, folkedata, in-migration, innenlands, migration, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/cbae8f7b-7592-4567-8257-592ee67e0f43/resource/30f4c50e-443d-4545-a590-8683dd652ab7/download/2022-11-29no_ssbkvartinnflyttinginnalandsk.json"
+
+  - id: stavanger-kommune-lokalisering-gravlunder-stavanger
+    title: Lokalisering gravlunder Stavanger (åpne data)
+    description: >-
+      Dette datasettet viser plassering av gravlunder i Stavanger kommune Data fra Stavanger kommune på
+      opencom.no i formatene GEOJSON. Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [GEOJSON]
+    endpoints: ["https://opencom.no/dataset/1a7f9e36-0e6f-41e6-9608-4f184e27c5ed/resource/0de5238e-b76d-46d4-8d2b-f23b9e61e744/download/gravlunder.json"]
+    docs_url: https://opencom.no/dataset/lokalisering-gravlunder-stavanger
+    license: NLOD-1.0
+    keywords: [stavanger, grav, gravlund, gravsted, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/1a7f9e36-0e6f-41e6-9608-4f184e27c5ed/resource/0de5238e-b76d-46d4-8d2b-f23b9e61e744/download/gravlunder.json"
+
+  - id: stavanger-kommune-fylkestingvalg-stavangerregionen-fra-1999-til-i-dag
+    title: Fylkestingvalg Stavangerregionen fra 1999 til i dag (åpne data)
+    description: >-
+      Inneholder resultatene fra hver enkelt kommune fra 1999 til i dag i json-stat-format. Kilde: SSB Data
+      fra Stavangerregionen på opencom.no i formatene JSON. Statisk fil med stabil URL fra opencom.no; last
+      ned hele filen.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/dataset/6ae63c70-a463-46d2-ace3-c9f7f59b133e/resource/f416fc72-669c-4a69-ac1d-6d9272b6e046/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/fylkestingvalg-stavangerregionen-fra-1999-til-i-dag
+    license: NLOD-1.0
+    keywords: [fylkesting, valg, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/6ae63c70-a463-46d2-ace3-c9f7f59b133e/resource/f416fc72-669c-4a69-ac1d-6d9272b6e046/download/ssbdata.json"
+
+  - id: stavanger-kommune-04687-sosialtjenesten-grunnlagsdata
+    title: 04687 Sosialtjenesten grunnlagsdata (åpne data)
+    description: >-
+      Data om sosialhjelp, stønadsmottakere, rusmiddeltiltak o.s.v. Utvalget er hentet fra SSBs
+      statistikkbank, tabell 04687. Data fra Stavangerregionen på opencom.no i formatene CSV, JSON, TXT.
+      Statisk fil med stabil URL fra opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/f8bf6b37-c303-48b4-b7bd-61ebf94f9822/resource/7a22a0ce-58b6-437e-aa17-ec9346376074/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04687-sosialtjenesten-grunnlagsdata
+    license: NLOD-1.0
+    keywords: [ssb, kommune, sosialhjelp, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/f8bf6b37-c303-48b4-b7bd-61ebf94f9822/resource/7a22a0ce-58b6-437e-aa17-ec9346376074/download/ssbdata.json"
+
+  - id: stavanger-kommune-04686-pleie-og-omsorg-grunnlagsdata
+    title: 04686 Pleie og omsorg grunnlagsdata (åpne data)
+    description: >-
+      Inneholder hva kommunene bruker på pleie- og omsorgtjenester. Hvor mange som mottar støtte til ulike
+      omsorgtjenester. Data fra Stavangerregionen på opencom.no i formatene CSV, JSON, TXT. Statisk fil med
+      stabil URL fra opencom.no; last ned hele filen.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV, JSON]
+    endpoints: ["https://opencom.no/dataset/b618029c-3f30-4ea1-a2be-44387de5cb9d/resource/620a50d5-0567-4b35-a572-3a1ffc6444b3/download/ssbdata.json"]
+    docs_url: https://opencom.no/dataset/04686-pleie-og-omsorg-grunnlagsdata
+    license: NLOD-1.0
+    keywords: [ssb, kommune, omsorg, pleie, opencom, åpne data]
+    tags: [no-auth, opencom]
+    caveats:
+      - Datasettet er ikke oppdatert siden 2022.
+    quick_start: |
+      curl "https://opencom.no/dataset/b618029c-3f30-4ea1-a2be-44387de5cb9d/resource/620a50d5-0567-4b35-a572-3a1ffc6444b3/download/ssbdata.json"

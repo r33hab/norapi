@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Sognekraft
+  sector: privat
+apis:
+  - id: sognekraft-stromstans-arcgis
+    title: Sognekraft strømstans og planlagte utkoblinger (ArcGIS MapServer)
+    title_en: Sognekraft power outages and planned shutdowns (ArcGIS MapServer)
+    description: >-
+      ADMS_ekstern/StromstansPublic og PlanlagtUtkoblingPublic som ArcGIS MapServer med EVENTID, STATE_TXT,
+      NUM_AB, LAST_UPDATED og CUSTOMER_WEB_TEXT. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://arcgis.sognekraft.no/arcgis/rest/services/ADMS_ekstern/StromstansPublic/MapServer/0/query", "https://arcgis.sognekraft.no/arcgis/rest/services/ADMS_ekstern/PlanlagtUtkoblingPublic/MapServer/0/query"]
+    docs_url: https://www.sognekraft.no/
+    probe_url: https://arcgis.sognekraft.no/arcgis/rest/services/ADMS_ekstern/StromstansPublic/MapServer/0/query?where=1%3D1&outFields=EVENTID,STATE_TXT,MUNICIPAL_TXT,NUM_AB&f=json&returnGeometry=false
+    keywords: [strømstans, avbrudd, Sogn, Sognekraft, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - ArcGIS REST-tjeneste bak kartet, kan endres uten varsel.
+      - Hvem som eier nettvirksomheten bak hosten er ikke bekreftet.
+    quick_start: |
+      curl "https://arcgis.sognekraft.no/arcgis/rest/services/ADMS_ekstern/StromstansPublic/MapServer/0/query?where=1%3D1&outFields=EVENTID,STATE_TXT,MUNICIPAL_TXT,NUM_AB&f=json&returnGeometry=false"

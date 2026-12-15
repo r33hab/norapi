@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Jernia
+  sector: privat
+apis:
+  - id: jernia-merker-og-kategorier-sanity
+    title: Jernia merker og produktkategorier (Sanity)
+    title_en: Jernia brands and product categories (Sanity)
+    description: >-
+      Rundt 660 merker og 2 300 produktkategorier (hierarki med overordnet kategori) fra Jernia sin
+      nettbutikk, pluss artikler og kampanjer. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og
+      datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://lwhf2b7m.apicdn.sanity.io/v2021-06-07/data/query/prod"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [jernia, jernvare, kategorier, merker, categories, brands, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://lwhf2b7m.apicdn.sanity.io/v2021-06-07/data/query/prod" \
+        --data-urlencode 'query=*[_type=="productCategory"][0...3]{id,title,"slug":slug.current}'

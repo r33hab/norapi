@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Horten kommune
+  sector: kommune
+apis:
+
+  - id: horten-badevannstemperatur-geojson
+    title: Badevannstemperatur i Horten (sensorer, GeoJSON)
+    title_en: Bathing water temperature in Horten (sensors, GeoJSON)
+    description: >-
+      Siste målte vanntemperatur fra badesensorer i Horten som GeoJSON FeatureCollection: sensornavn,
+      tidspunkt og siste verdi i °C. Åpent uten nøkkel, oppdateres fortløpende fra kommunens Node-RED.
+      Udokumentert utenfor datakatalogen og kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints: ["https://nodered.horten.kommune.no/badevannstemp_last.geojson"]
+    docs_url: https://data.norge.no/datasets/fcb01aa9-3a94-3ca3-ad5f-6260a8e6a6cf
+    probe_url: https://nodered.horten.kommune.no/badevannstemp_last.geojson
+    license: NLOD 2.0
+    keywords: [badevann, vanntemperatur, Horten, sensor, water temperature]
+    tags: [no-auth, undocumented, sanntid]
+    caveats:
+      - Udokumentert endepunkt; kan endres uten varsel.
+    quick_start: |
+      curl -s "https://nodered.horten.kommune.no/badevannstemp_last.geojson"

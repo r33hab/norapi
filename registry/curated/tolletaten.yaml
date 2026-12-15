@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Tolletaten
   orgnr: "974761343"
@@ -77,3 +77,144 @@ apis:
       curl -X POST -H "Authorization: Bearer $TOKEN" \
         -F "metadata=@metadata.json" -F "document=@dokument.pdf" \
         "https://api.toll.no/api/goodsdeclaration/document/v2/declaration-id/{DeklarasjonsID}/document"
+
+  - id: tolletaten-valutakurs
+    title: Tolletatens valutakurser (gjeldende og historiske)
+    title_en: Norwegian Customs exchange rates (current and historical)
+    description: >-
+      Tolletatens omregningskurser for toll og avgift som JSON- eller XML-fil: gjeldende kurser og historisk
+      arkiv per valuta. Åpent uten nøkkel via faste nedlastings-URL-er fra Tolletatens CKAN-portal. Filene er
+      komplette uttrekk, ikke et spørre-API.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://data.toll.no/dataset/340b660f-acdd-4155-9909-dde72144d093/resource/4677ff8a-5fa7-47b8-be58-65418dd10fce/download/valutakurs.json", "https://data.toll.no/dataset/1df78917-1f59-488a-a27c-afb86fb23df2/resource/ad39fb3b-4266-46c0-bac6-6431542d33d2/download/valutakurs_historisk.json"]
+    docs_url: https://data.toll.no/dataset/valutakurs
+    probe_url: https://data.toll.no/dataset/340b660f-acdd-4155-9909-dde72144d093/resource/4677ff8a-5fa7-47b8-be58-65418dd10fce/download/valutakurs.json
+    license: CC BY 4.0
+    keywords: [valutakurs, omregningskurs, toll, exchange rates, customs]
+    tags: [no-auth, ckan, bulk-fil]
+    caveats:
+      - Filene er hele uttrekk (ikke spørring); hent og filtrer selv. Hver ressurs finnes også som XML og XSD.
+      - 'Brukes ikke som sanntidstjeneste: sjekk feltet versjon og oppdateringsdato i innholdet.'
+    quick_start: |
+      curl "https://data.toll.no/dataset/340b660f-acdd-4155-9909-dde72144d093/resource/4677ff8a-5fa7-47b8-be58-65418dd10fce/download/valutakurs.json" | head -c 400
+      curl "https://data.toll.no/dataset/1df78917-1f59-488a-a27c-afb86fb23df2/resource/ad39fb3b-4266-46c0-bac6-6431542d33d2/download/valutakurs_historisk.json" | head -c 400
+
+  - id: tolletaten-tolltariff-varenummer
+    title: Tolltariffens struktur og varenummer
+    title_en: Customs tariff structure and commodity codes
+    description: >-
+      Hele tolltariffen som JSON/XML: kapitler, avsnitt og varenummer med enhet og beskrivelse, også på
+      engelsk (customstariffstructure). Åpent uten nøkkel via faste nedlastings-URL-er. Passer for
+      klassifisering av varer i tolldeklarasjoner.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/68f78255-cbb0-4e75-86b1-3d5928816903/download/tolltariffstruktur.json", "https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/b8595e94-71d8-41fc-9c83-9ce5980685ad/download/customstariffstructure.json", "https://data.toll.no/dataset/7357dcb0-f566-4acc-becd-32aec45ef58e/resource/cd7e4d1e-044f-4c7b-9fea-b87b0773d2de/download/varenummer.json"]
+    docs_url: https://data.toll.no/dataset/tolltariffstruktur
+    probe_url: https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/68f78255-cbb0-4e75-86b1-3d5928816903/download/tolltariffstruktur.json
+    license: CC BY 4.0
+    keywords: [tolltariff, varenummer, HS-kode, commodity codes, customs tariff]
+    tags: [no-auth, ckan, bulk-fil]
+    caveats:
+      - Filene er hele uttrekk (ikke spørring); hent og filtrer selv. Hver ressurs finnes også som XML og XSD.
+      - 'Brukes ikke som sanntidstjeneste: sjekk feltet versjon og oppdateringsdato i innholdet.'
+    quick_start: |
+      curl "https://data.toll.no/dataset/6350e783-b989-4c7c-9ec0-de2dcb97363c/resource/68f78255-cbb0-4e75-86b1-3d5928816903/download/tolltariffstruktur.json" | head -c 400
+      curl "https://data.toll.no/dataset/4e6ec703-ca3c-4aad-b7f2-d9e45da21e0a/resource/b8595e94-71d8-41fc-9c83-9ce5980685ad/download/customstariffstructure.json" | head -c 400
+
+  - id: tolletaten-tollavgiftssatser
+    title: Tollavgiftssatser og handelsavtaler
+    title_en: Customs duty rates and trade agreements
+    description: >-
+      Nåværende og fremtidige tollsatser per varenummer (ordinære, råvare- og tilleggssatser), bundne
+      tollrettigheter, frihandelsavtaler og tollkvoter som JSON/XML. Åpent uten nøkkel, faste
+      nedlastings-URL-er. Filene er store; hent med komprimering.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/876e3a41-7a9c-438a-8592-137547a9263c/download/tollavgiftssats.json", "https://data.toll.no/dataset/defd63af-4f5a-4d81-8501-ea454762b0ce/resource/a25dda2b-2cad-41dd-9558-bcab68020cc1/download/raavaretollavgiftssats.json", "https://data.toll.no/dataset/21e512d4-e8b6-4bf8-825e-1fb29156ae21/resource/fa782e8d-7575-469d-b7a9-8555e9759a52/download/tilleggstollavgiftssats.json", "https://data.toll.no/dataset/35879701-da1e-40ed-90a1-30ef2f0c395c/resource/fb5fed00-30b4-47c6-b8eb-46ebbb283541/download/ratetradeagreements.json", "https://data.toll.no/dataset/4db0022e-cf52-4c88-94f0-4d8593d16682/resource/64b0402c-6606-4d19-b04f-76dadb9f2581/download/boundtariffconcessions.json", "https://data.toll.no/dataset/c78ae30b-230f-4680-9e31-4a76a37f6c51/resource/fab81ea1-7f2f-4110-8700-cf203edfc3fe/download/tollkvote.json"]
+    docs_url: https://data.toll.no/dataset/tollavgiftssats
+    probe_url: https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/876e3a41-7a9c-438a-8592-137547a9263c/download/tollavgiftssats.json
+    license: CC BY 4.0
+    keywords: [tollsats, tollavgift, frihandelsavtale, tollkvote, duty rates]
+    tags: [no-auth, ckan, bulk-fil]
+    caveats:
+      - Filene er hele uttrekk (ikke spørring); hent og filtrer selv. Hver ressurs finnes også som XML og XSD.
+      - 'Brukes ikke som sanntidstjeneste: sjekk feltet versjon og oppdateringsdato i innholdet.'
+    quick_start: |
+      curl "https://data.toll.no/dataset/6243277c-891e-4088-be79-0456d589d033/resource/876e3a41-7a9c-438a-8592-137547a9263c/download/tollavgiftssats.json" | head -c 400
+      curl "https://data.toll.no/dataset/defd63af-4f5a-4d81-8501-ea454762b0ce/resource/a25dda2b-2cad-41dd-9558-bcab68020cc1/download/raavaretollavgiftssats.json" | head -c 400
+
+  - id: tolletaten-innforsel-utforsel
+    title: Restriksjoner, avgifter og referansekoder ved inn- og utførsel
+    title_en: Import and export restrictions, fees and reference codes
+    description: >-
+      Varespesifikke restriksjoner, avgifter, lettelser og referansekoder for innførsel og utførsel som
+      JSON/XML. Åpent uten nøkkel, faste nedlastings-URL-er. Gjelder både restriksjoner per land eller
+      landgruppe og tilhørende referanser.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://data.toll.no/dataset/245bce63-acaf-466c-bae7-044ad6f229c3/resource/a0b17429-540e-49b9-ad87-e5e51e986310/download/innfoerselsrestriksjon.json", "https://data.toll.no/dataset/df428f2b-53e9-4ef4-9774-dd38cf388e9e/resource/0ca5ccca-1a2e-4db0-ae5b-2f94ad7b0f0d/download/innfoerselsavgift.json", "https://data.toll.no/dataset/fb25449c-4917-4d75-b27e-a362f6d7125a/resource/d127b075-3904-493d-bd53-d1d25d53b0cd/download/utfoerselsrestriksjon.json", "https://data.toll.no/dataset/b758f4af-6eb9-4a2e-96b9-a0a477a6969c/resource/61b764a5-43c7-4022-8fd0-b91009113f61/download/utfoerselsavgift.json", "https://data.toll.no/dataset/ae187156-d34a-4400-a845-dde85c30662a/resource/6fcd3b12-2c20-4782-81df-0fd1f72520c2/download/lettelse.json", "https://data.toll.no/dataset/91d341ae-806b-46e8-82b8-943c4a11c65f/resource/db23756a-4438-4a1f-b173-678d4d466dbe/download/innfoerselsreferanse.json", "https://data.toll.no/dataset/a9c23a9d-a4c3-4091-9c6b-a59b53c940fe/resource/ac1b9f6d-ab0f-43e2-928e-2cfa06413234/download/utfoerselsreferanse.json"]
+    docs_url: https://data.toll.no/dataset/innfoerselsrestriksjon
+    probe_url: https://data.toll.no/dataset/245bce63-acaf-466c-bae7-044ad6f229c3/resource/a0b17429-540e-49b9-ad87-e5e51e986310/download/innfoerselsrestriksjon.json
+    license: CC BY 4.0
+    keywords: [innførsel, utførsel, restriksjoner, import, export, toll]
+    tags: [no-auth, ckan, bulk-fil]
+    caveats:
+      - Filene er hele uttrekk (ikke spørring); hent og filtrer selv. Hver ressurs finnes også som XML og XSD.
+      - 'Brukes ikke som sanntidstjeneste: sjekk feltet versjon og oppdateringsdato i innholdet.'
+    quick_start: |
+      curl "https://data.toll.no/dataset/245bce63-acaf-466c-bae7-044ad6f229c3/resource/a0b17429-540e-49b9-ad87-e5e51e986310/download/innfoerselsrestriksjon.json" | head -c 400
+      curl "https://data.toll.no/dataset/df428f2b-53e9-4ef4-9774-dd38cf388e9e/resource/0ca5ccca-1a2e-4db0-ae5b-2f94ad7b0f0d/download/innfoerselsavgift.json" | head -c 400
+
+  - id: tolletaten-kodelister-tvinn
+    title: 'Kodelister for Tvinn: land, ekspedisjonsenheter og prosedyrekoder'
+    title_en: 'Reference code lists for Tvinn: countries, customs offices, procedure codes'
+    description: >-
+      Kodelister som brukes ved tolldeklarasjon i Tvinn: landkoder og landgrupper, ekspedisjonsenheter,
+      prosedyrekoder, typetilfeller, henvisninger og feilmeldinger, som JSON/XML. Åpent uten nøkkel, faste
+      nedlastings-URL-er.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://data.toll.no/dataset/08fea877-30ee-4efd-b4df-3d404b3dfda0/resource/8e09e0f0-3728-40ce-bd3f-b87c3ca694cd/download/medlemsland.json", "https://data.toll.no/dataset/39c34027-4359-4617-9cab-c1732694236b/resource/5382af82-0fbd-4ddf-ac06-37d98c393a31/download/landgruppe.json", "https://data.toll.no/dataset/9610b2d0-7b08-40af-888d-f0d8ef95d00c/resource/632af5c2-3240-434e-8205-cb607184cf55/download/ekspedisjonsenhet.json", "https://data.toll.no/dataset/45f4e26b-bdfe-4bbb-9301-17d5a0ea7988/resource/1df361ce-4bb5-4db9-add2-ca5abfe74df0/download/prosedyrekode.json", "https://data.toll.no/dataset/fadc5304-5394-4f68-9b75-e1821276732c/resource/724f2547-a360-4942-b23f-d7ae7dee8bbd/download/typetilfelle.json", "https://data.toll.no/dataset/b86612f9-477f-4a40-87fa-2e0750418415/resource/cbbe012b-42b9-46f5-aeee-49bc2242d814/download/henvisning.json", "https://data.toll.no/dataset/5d0e7a8f-1362-446b-8d1c-0ed720e284f7/resource/23a62248-82f5-428b-8d90-6139c9fd5b7d/download/feilmelding.json"]
+    docs_url: https://data.toll.no/dataset/medlemsland
+    probe_url: https://data.toll.no/dataset/08fea877-30ee-4efd-b4df-3d404b3dfda0/resource/8e09e0f0-3728-40ce-bd3f-b87c3ca694cd/download/medlemsland.json
+    license: CC BY 4.0
+    keywords: [Tvinn, kodeliste, landkoder, ekspedisjonsenhet, prosedyrekode, code lists]
+    tags: [no-auth, ckan, bulk-fil]
+    caveats:
+      - Filene er hele uttrekk (ikke spørring); hent og filtrer selv. Hver ressurs finnes også som XML og XSD.
+      - 'Brukes ikke som sanntidstjeneste: sjekk feltet versjon og oppdateringsdato i innholdet.'
+    quick_start: |
+      curl "https://data.toll.no/dataset/08fea877-30ee-4efd-b4df-3d404b3dfda0/resource/8e09e0f0-3728-40ce-bd3f-b87c3ca694cd/download/medlemsland.json" | head -c 400
+      curl "https://data.toll.no/dataset/39c34027-4359-4617-9cab-c1732694236b/resource/5382af82-0fbd-4ddf-ac06-37d98c393a31/download/landgruppe.json" | head -c 400
+
+  - id: tolletaten-datadeling-deklarasjonsdata
+    title: Tolletaten datadeling av deklarasjonsdata (varelinje-hendelser, Maskinporten)
+    title_en: Norwegian Customs declaration data sharing stream (Maskinporten)
+    description: >-
+      Hendelsesstrøm (feed) med deklarasjonsdata per varelinje, uten aggregering, for sektormyndigheter og
+      samarbeidspartnere som har avtale med Tolletaten. Krever Maskinporten-token med scope
+      toll:goodsdeclaration/goodsitem.stream. Hendelser publiseres når behandlingen er ferdig, ikke i sanntid.
+      Testmiljø api-test.toll.no.
+    category: skatt-og-avgift
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.toll.no/api/goodsdeclaration/goodsitem/v1/stream", "https://api-test.toll.no/api/goodsdeclaration/goodsitem/v1/stream"]
+    docs_url: https://toll.github.io/api/goodsdeclaration/datadeling.html
+    keywords: [tolldeklarasjon, varelinje, deklarasjonsdata, "toll:goodsdeclaration/goodsitem.stream", datadeling, customs declaration, feed, maskinporten]
+    tags: [maskinporten, feed]
+    caveats:
+      - Kun for myndigheter/partnere med avtale
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api-test.toll.no/api/goodsdeclaration/goodsitem/v1/stream"

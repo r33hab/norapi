@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Fiskeridirektoratet
   orgnr: "971203420"
@@ -93,3 +93,124 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.fiskeridir.no/rss/nyheter"
+
+  - id: fiskeridirektoratet-statistikkbanken-pxweb
+    title: Fiskeridirektoratets statistikkbank (PxWeb-API v1)
+    title_en: Directorate of Fisheries statistics bank (PxWeb API v1)
+    description: >-
+      Fiskeridirektoratets egen statistikkbank for fiskeri og akvakultur (fiskefartøy, fiskere,
+      fisketillatelser, akvakultur m.m.), tilgjengelig som PxWeb API v1 uten registrering. Tabeller hentes med
+      GET på metadata og POST med spørring for data. Merk at dette er en egen instans, ikke SSBs
+      Statistikkbank, og kun v1-stien støttes (ikke v2).
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON, JSON-stat, CSV]
+    endpoints: ["https://statistikkbanken.fiskeridir.no/PxWeb/api/v1/no/Fiskeridirektoratet/"]
+    docs_url: https://www.fiskeridir.no/statistikk-tall-og-analyse/statistikkbanken
+    probe_url: https://statistikkbanken.fiskeridir.no/PxWeb/api/v1/no/Fiskeridirektoratet/
+    license: NLOD 2.0
+    keywords: [fiskeri, akvakultur, fiskefartøy, statistikk, PxWeb, fisheries, aquaculture, statistics]
+    tags: [no-auth, pxweb]
+    caveats:
+      - Kun PxWeb v1; dataspørringer krever POST med JSON-spørring (metadata kan hentes med GET)
+      - Lisens ikke bekreftet i svaret; Fiskeridirektoratet bruker NLOD for sine data
+    quick_start: |
+      curl "https://statistikkbanken.fiskeridir.no/PxWeb/api/v1/no/Fiskeridirektoratet/F_Fiskeri/F_01_Fiskefartøy"
+
+  - id: fiskeridir-vms-api
+    title: Fiskeridirektoratet VMS-API (posisjonsdata for fiskefartøy, Maskinporten)
+    title_en: Directorate of Fisheries VMS API (vessel monitoring positions, Maskinporten)
+    description: >-
+      VMS-posisjoner for fartøy, sporingsstatus per radiokallesignal og egen rute for seismikkfartøy.
+      OpenAPI-spesifikasjonen er åpen. Dataene krever Maskinporten-token med scope fdir:vms.read (eller
+      fdir:vms.public.read, fdir:vms.trackingstatus.read, fdir:vms.seismic.read for delvis tilgang).
+    category: transport-og-samferdsel
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiskeridir.no/vms-api/api/v1/vms", "https://api.fiskeridir.no/vms-api/api/v1/trackingstatus/rc/{rc}", "https://api.fiskeridir.no/vms-api/api/v1/seismic/vms"]
+    docs_url: https://api.fiskeridir.no/vms-api/swagger-ui/index.html
+    spec_url: https://api.fiskeridir.no/vms-api/v3/api-docs
+    keywords: [VMS, fartøy, posisjon, sporing, fiskeri, "fdir:vms.read", maskinporten, vessel monitoring]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api.fiskeridir.no/vms-api/api/v1/vms"
+
+  - id: fiskeridir-dispensasjonsregisteret-api
+    title: Fiskeridirektoratet dispensasjonsregister-API (Maskinporten)
+    title_en: Directorate of Fisheries exemption register API (Maskinporten)
+    description: >-
+      Søk i dispensasjoner, hent en enkelt dispensasjon og dens revisjoner. OpenAPI-spesifikasjonen er åpen,
+      dataene krever Maskinporten-token med scope fdir:exemption.read.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiskeridir.no/exemption-api/api/v1/exemptions"]
+    docs_url: https://api.fiskeridir.no/exemption-api/swagger-ui/index.html
+    spec_url: https://api.fiskeridir.no/exemption-api/openapi.json
+    keywords: [dispensasjon, fiskeri, "fdir:exemption.read", maskinporten, exemption]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api.fiskeridir.no/exemption-api/api/v1/exemptions"
+
+  - id: fiskeridir-biomasserapportering-api
+    title: Fiskeridirektoratet biomasserapportering-API (innsending, Maskinporten)
+    title_en: Directorate of Fisheries biomass reporting API (Maskinporten)
+    description: >-
+      API for innsending av biomasserapporter fra akvakulturnæringen, med kodelister for arter og
+      tapskategorier. OpenAPI-spesifikasjonen er åpen, innsending krever Maskinporten-token med scope
+      fdir:biomassreportingapi. Tjenesteleverandør kan rapportere på vegne av kunde etter Altinn-delegering.
+      Eget testmiljø på testapi.fiskeridir.no.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiskeridir.no/biomass-reporting-api-protected/api/v1/reports", "https://api.fiskeridir.no/biomass-reporting-api-protected/api/v1/whoami"]
+    docs_url: https://github.com/Fiskeridirektoratet/biomass-reporting-api-docs
+    spec_url: https://api.fiskeridir.no/biomass-reporting-api-protected/v3/api-docs
+    keywords: [biomasse, akvakultur, rapportering, "fdir:biomassreportingapi", maskinporten, biomass reporting]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api.fiskeridir.no/biomass-reporting-api-protected/api/v1/whoami"
+
+  - id: fiskeridir-veiedata-mottak-api
+    title: Fiskeridirektoratet mottak av automatisk veiedata (Maskinporten)
+    title_en: Directorate of Fisheries automatic weighing data receiver (Maskinporten)
+    description: >-
+      Lukket API for mottak av data fra automatiske veiesystemer (start/stopp av veiing og landing, ulike
+      vekttyper). Bare POST-innsending. Spesifikasjonen er åpen, bruk krever Maskinporten-token med scope
+      fdir:weightdata.write og Altinn-delegering ved bruk via leverandør.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiskeridir.no/weight-receiver/api/v1/weighing/start", "https://api.fiskeridir.no/weight-receiver/api/v1/landing/start"]
+    docs_url: https://github.com/Fiskeridirektoratet/weight-receiver-docs
+    spec_url: https://api.fiskeridir.no/weight-receiver/v3/api-docs
+    keywords: [veiing, vekt, landing, fiskeri, "fdir:weightdata.write", maskinporten, weighing]
+    tags: [maskinporten]
+    caveats:
+      - Kun skriv (POST), ingen lesing
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Content-Type: application/json" -d @weighing-start.json "https://api.fiskeridir.no/weight-receiver/api/v1/weighing/start"
+
+  - id: fiskeridir-prisoppgave-api
+    title: Fiskeridirektoratet prisoppgave-API for oppdrett (Maskinporten)
+    title_en: Directorate of Fisheries price board reporting API (Maskinporten)
+    description: >-
+      Innsending og henting av prisoppgaveskjema for salg (v1 og v2), med kodelister for produkttyper,
+      incoterms og slaktekvalitet. Spesifikasjonen er åpen, bruk krever Maskinporten-token med scope
+      fdir:priceboardreportingapi. Hvert salg sendes inn separat.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.fiskeridir.no/price-board-reporting-api-protected/api/v2/pricestatements", "https://api.fiskeridir.no/price-board-reporting-api-protected/api/v1/whoami"]
+    docs_url: https://github.com/Fiskeridirektoratet/price-board-reporting-api-docs
+    spec_url: https://api.fiskeridir.no/price-board-reporting-api-protected/v3/api-docs
+    keywords: [prisoppgave, laks, akvakultur, "fdir:priceboardreportingapi", maskinporten, price reporting]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api.fiskeridir.no/price-board-reporting-api-protected/api/v2/pricestatements"

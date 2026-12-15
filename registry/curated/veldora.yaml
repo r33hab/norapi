@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Veldora
+  sector: privat
+apis:
+  - id: veldora-norske-offentlige-data-api
+    title: Veldora (norske offentlige data betalt per kall, x402)
+    title_en: Veldora Norwegian public data API (pay per request, x402)
+    description: >-
+      REST-API som samler Enhetsregisteret, Doffin/TED-anbud, Kartverket-adresser, Lovdata-lover, Norges Banks
+      valutakurser og SSB-statistikk for AI-agenter. Ingen konto eller nøkkel: hvert kall betales med x402
+      (USDC på Base) og svarer ellers HTTP 402. Kun /v1/health, /openapi.json og varslingsstatus er gratis.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://veldora.no/v1/companies/{orgnr}", "https://veldora.no/v1/tenders", "https://veldora.no/v1/addresses", "https://veldora.no/v1/laws", "https://veldora.no/v1/exchange-rates"]
+    docs_url: https://veldora.no/
+    spec_url: https://veldora.no/openapi.json
+    probe_url: https://veldora.no/v1/health
+    keywords: [x402, AI agents, enhetsregisteret, doffin, anbud, lover, adresser, valutakurser]
+    tags: [openapi, paid, x402]
+    caveats:
+      - Betaling i krypto (x402/USDC) kreves for dataendepunktene
+      - Videreformidler av offentlige data, ikke en offentlig kilde
+    quick_start: |
+      curl -s https://veldora.no/v1/health
+      # Betalte kall svarer 402 Payment Required uten betalingssignatur
+      curl -i https://veldora.no/v1/companies/923609016

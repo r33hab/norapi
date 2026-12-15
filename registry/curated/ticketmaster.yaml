@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Ticketmaster
+  sector: privat
+apis:
+  - id: ticketmaster-discovery-api-norge
+    title: Ticketmaster Discovery API (arrangementer, kan filtreres på Norge)
+    title_en: Ticketmaster Discovery API (Norway events via countryCode=NO)
+    description: >-
+      REST-API for arrangementer, arenaer og artister der du kan filtrere på countryCode=NO for norske
+      konserter og idrettsarrangement. Gratis API-nøkkel via utviklerkonto; uten nøkkel svarer API-et 401.
+      Amerikansk leverandør, tatt med fordi norsk arrangementsdata hentes herfra.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://app.ticketmaster.com/discovery/v2/events.json"]
+    docs_url: https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/
+    keywords: [Ticketmaster, billetter, konserter, arrangementer, events, Norge]
+    tags: [api-key, registration]
+    caveats:
+      - Utenlandsk leverandør
+      - Dekning av norske arrangement varierer
+    quick_start: |
+      curl "https://app.ticketmaster.com/discovery/v2/events.json?countryCode=NO&apikey=$KEY"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Skatteetaten
   orgnr: "974761076"
@@ -1949,3 +1949,25 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.skatteetaten.no/rss/presse/pressemeldinger/"
+
+  - id: skatteetaten-tenor-testdatasok-api
+    title: Tenor testdatasøk, søke-API for syntetiske testdata (Maskinporten)
+    title_en: Tenor test data search API (Maskinporten)
+    description: >-
+      REST-API for å søke i syntetiske testdata fra Test-Norge (testpersoner og testvirksomheter, kilder som
+      Folkeregisteret), brukt i automatiske integrasjonstester mot Skatteetatens testmiljø. Søk formuleres i
+      KQL. Dokumentasjonen oppgir Maskinporten med scope skatteetaten:testnorge/testdata.read. Eget
+      publiserings-API krever testdata.write.
+    category: skatt-og-avgift
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://testdata.skatteetaten.no/"]
+    docs_url: https://skatteetaten.github.io/testnorge-tenor-dokumentasjon/api/teknisk/soek/soke-api
+    keywords: [Tenor, testdata, testpersoner, Test-Norge, syntetiske data, "skatteetaten:testnorge/testdata.read", maskinporten, test data]
+    tags: [maskinporten]
+    caveats:
+      - Basis-URL for maskin-API er ikke bekreftet fra åpne kilder, se dokumentasjonen. testdata.skatteetaten.no svarte 403 uten token.
+    quick_start: |
+      # Hent token med scope skatteetaten:testnorge/testdata.read, se dokumentasjonen for eksakt søkesti
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://testdata.skatteetaten.no/"

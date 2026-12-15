@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: GBIF
+  sector: privat
+apis:
+  - id: gbif-norway-occurrences
+    title: 'GBIF: forekomster i Norge'
+    title_en: 'GBIF: occurrences in Norway'
+    description: >-
+      GBIF-forekomstsøk filtrert på land=NO: ca. 99 millioner poster fra Artsdatabanken, Miljødirektoratet,
+      museer og forskningsinstitusjoner. Åpent uten nøkkel; bruk datasetKey/taxonKey/geometri for å begrense
+      og facet for oppsummeringer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.gbif.org/v1/occurrence/search?country=NO"]
+    docs_url: https://techdocs.gbif.org/en/openapi/
+    probe_url: https://api.gbif.org/v1/occurrence/search?country=NO&limit=1
+    license: Varierer per datasett (CC0 / CC BY / CC BY-NC)
+    keywords: [GBIF, Norge, forekomster, biodiversitet]
+    tags: [no-auth]
+    caveats:
+      - Utenlandsk tjeneste; maks 100 000 treff i paginering, bruk nedlasting for mer
+    quick_start: |
+      curl "https://api.gbif.org/v1/occurrence/search?country=NO&limit=5"

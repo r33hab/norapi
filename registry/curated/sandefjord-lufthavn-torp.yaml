@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Sandefjord lufthavn Torp
+  sector: privat
+apis:
+  - id: torp-lufthavn-ruter-innhold
+    title: 'Torp: direkteruter, flyselskaper, servering og shopping (WordPress REST)'
+    title_en: 'Torp airport: direct routes, airlines, dining and shopping (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST for Sandefjord lufthavn Torp: direkteruter (direkteruter), flyselskaper, servering,
+      shopping og aktuelt. Ingen nøkkel. Brukes for destinasjonslister, ikke sanntids flytider (bruk Avinor
+      flydata til det).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://torp.no/wp-json/wp/v2/direkteruter", "https://torp.no/wp-json/wp/v2/flyselskaper", "https://torp.no/wp-json/wp/v2/servering", "https://torp.no/wp-json/wp/v2/shopping"]
+    docs_url: https://torp.no/wp-json/wp/v2/direkteruter
+    probe_url: https://torp.no/wp-json/wp/v2/direkteruter
+    keywords: [Torp, lufthavn, direkteruter, flyselskaper, airport]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon fra leverandør; kan endres uten varsel.
+    quick_start: |
+      curl "https://torp.no/wp-json/wp/v2/direkteruter?per_page=1"

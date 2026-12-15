@@ -1,0 +1,50 @@
+updated: 2026-12-15
+provider:
+  name: Strømpriser i dag
+  sector: privat
+apis:
+  - id: strompriseridag-spotpriser
+    title: Strømpriser i dag, spotpriser per prisområde
+    title_en: Strømpriser i dag, spot prices per price area
+    description: >-
+      Gratis JSON-API med timespriser for NO1-NO5 inkludert mva, pris etter strømstøtte og
+      Norgespris-referanse, med timeoppløsning. Fungerer uten nøkkel (120 kall per time), med gratis nøkkel
+      via POST /keys gir 2000 kall per time. Kommersiell bruk er tillatt mot attribusjon ifølge tjenesten
+      selv.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.strompriseridag.no/v1/NO1", "https://api.strompriseridag.no/v1/"]
+    docs_url: https://strompriseridag.no/api/
+    probe_url: https://api.strompriseridag.no/v1/NO1
+    keywords: [strømpris, spotpris, norgespris, strømstøtte, prisområde, electricity price, NO1]
+    tags: [no-auth, registration]
+    caveats:
+      - Anonym grense 120 kall per time
+      - Kildedata er markedsdata; pris etter strømstøtte kan ikke ta hensyn til månedlig tak
+    quick_start: |
+      curl "https://api.strompriseridag.no/v1/NO1"
+
+  - id: strompriseridag-nettleie
+    title: Strømpriser i dag, nettleie per nettselskap
+    title_en: Strømpriser i dag, grid tariffs per network company
+    description: >-
+      Gratis JSON-API med nettleie time for time for rundt 51 av 73 nettselskaper, beregnet fra
+      fri-nettleie-dataene med effektivt energiledd vektet mot en norsk forbruksprofil fra Elhub. Gir også
+      årskostnad og døgnplan per selskap via /nettleie/{id}. Samme nøkkel- og ratebegrensning som
+      spotpris-API-et; dekker ikke alle nettselskaper.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.strompriseridag.no/v1/nettleie", "https://api.strompriseridag.no/v1/nettleie/{id}"]
+    docs_url: https://strompriseridag.no/api/
+    probe_url: https://api.strompriseridag.no/v1/nettleie
+    keywords: [nettleie, nettselskap, tariff, energiledd, grid tariff, strøm]
+    tags: [no-auth, registration]
+    caveats:
+      - Dekker ikke alle nettselskaper
+      - Beregnede tall, ikke nettselskapenes egne priser
+    quick_start: |
+      curl "https://api.strompriseridag.no/v1/nettleie"

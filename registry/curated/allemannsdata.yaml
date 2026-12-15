@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Allemannsdata
+  sector: privat
+apis:
+  - id: allemannsdata-wiki-json-api
+    title: Allemannsdata (åpen JSON-API over 110 norske offentlige kilder)
+    title_en: Allemannsdata open JSON API over 110 Norwegian public data sources
+    description: >-
+      Read-only JSON-API og wiki som pakker inn over hundre norske offentlige kilder (vær, tidevann,
+      strømpris, Enhetsregisteret, kart og steder, transport, skipstrafikk m.m.) i ett konsistent skjema med
+      kilde, lenker og hentetidspunkt per svar. Ingen nøkkel for åpne data; en Pro-tilgang med autentisering
+      finnes i tillegg. Støtter også MCP (Streamable HTTP). llms.txt og JSON-indeks beskriver operasjoner og
+      parametere maskinlesbart.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON, MCP]
+    endpoints: ["https://allemannsdata.com/wiki/api/v1/", "https://allemannsdata.com/wiki/api/v1/kilder/{kilde}/{operasjon}", "https://allemannsdata.com/allemannsdata/mcp"]
+    docs_url: https://allemannsdata.com/wiki/for-agenter/
+    probe_url: https://allemannsdata.com/wiki/api/v1/?detail=compact
+    keywords: [aggregator, MCP, AI agents, vær, strømpris, tidevann, enhetsregisteret, åpne data]
+    tags: [no-auth, mcp, aggregator]
+    caveats:
+      - Videreformidler av andres åpne data; sjekk opprinnelig utgivers lisens (oppgitt i _meta.sources)
+      - Uoffisiell tjeneste uten SLA
+    quick_start: |
+      curl "https://allemannsdata.com/wiki/api/v1/kilder/weather/get_forecast?lat=60.39&lon=5.32&hours=2&detail=compact"
+      curl "https://allemannsdata.com/wiki/api/v1/?detail=compact"

@@ -1,0 +1,47 @@
+updated: 2026-12-15
+provider:
+  name: Fraunhofer ISE (Energy-Charts)
+  sector: privat
+apis:
+  - id: energy-charts-spotpris-norge
+    title: Energy-Charts spotpriser for norske prisområder (NO1-NO5)
+    title_en: Energy-Charts day-ahead prices for Norwegian bidding zones
+    description: >-
+      Day-ahead-priser i EUR/MWh i 15-minutters oppløsning for NO1-NO5 via parameteren bzn. Åpent uten nøkkel.
+      Tyskt forskningsinstitutt, men brukes mye for norske priser. Lisensteksten i svaret begrenser bruk til
+      privat og internt bruk, så kommersiell bruk krever avtale med dataeierne.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.energy-charts.info/price"]
+    docs_url: https://api.energy-charts.info/
+    probe_url: https://api.energy-charts.info/price?bzn=NO1&start=2026-12-14&end=2026-12-15
+    keywords: [spotpris, strømpris, NO1, day-ahead, Energy-Charts, EUR/MWh]
+    tags: [no-auth]
+    caveats:
+      - Utenlandsk leverandør.
+      - Lisensfeltet i svaret forbyr ekstern/kommersiell bruk uten avtale.
+    quick_start: |
+      curl "https://api.energy-charts.info/price?bzn=NO1&start=2026-12-14&end=2026-12-15"
+
+  - id: energy-charts-kraftproduksjon-norge
+    title: Energy-Charts kraftproduksjon og installert effekt for Norge
+    title_en: Energy-Charts public power production and installed capacity for Norway
+    description: >-
+      Produksjon per kilde (vann, vind og så videre) for Norge via public_power, og installert effekt per år
+      via installed_power, med country=no. Åpent uten nøkkel. Mange serier har null-verdier der kilden ikke
+      rapporterer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.energy-charts.info/public_power", "https://api.energy-charts.info/installed_power"]
+    docs_url: https://api.energy-charts.info/
+    probe_url: https://api.energy-charts.info/installed_power?country=no&time_step=yearly
+    keywords: [kraftproduksjon, installert effekt, vannkraft, vindkraft, Energy-Charts, Norway]
+    tags: [no-auth]
+    caveats:
+      - Utenlandsk leverandør; sjekk lisens i svaret før bruk.
+    quick_start: |
+      curl "https://api.energy-charts.info/public_power?country=no&start=2026-12-14&end=2026-12-14"

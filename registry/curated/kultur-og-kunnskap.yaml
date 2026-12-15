@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Nasjonalbiblioteket
   orgnr: "976029100"
@@ -189,3 +189,90 @@ apis:
       curl -H "Authorization: Bearer $TOKEN" \
         "https://api.nb.no/dps-submission/v1/contracts/{contractId}/submissions"
 
+  - id: nasjonalbiblioteket-referanse-api
+    title: Nasjonalbibliotekets referanse-API (sitering i Wikipedia, RIS og EndNote)
+    title_en: National Library of Norway Reference API (citations as wiki, RIS, EndNote)
+    description: >-
+      Gir ferdig formatert bibliografisk referanse for en post i nb.no, enten som Wikipedia-kildemal
+      (bokmål/nynorsk), RIS eller EndNote (enw). Id er sesam-id eller URN fra items-API-et. Åpent uten
+      innlogging. Dokumentert som eget OpenAPI-dokument i api.nb.no sin Swagger-oversikt.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, RIS, EndNote]
+    endpoints: ["https://api.nb.no/catalog/v1/reference/{id}/wiki", "https://api.nb.no/catalog/v1/reference/{id}/ris", "https://api.nb.no/catalog/v1/reference/{id}/enw"]
+    docs_url: https://api.nb.no/
+    spec_url: https://api.nb.no/catalog/v1/reference/api-docs
+    probe_url: https://api.nb.no/catalog/v1/reference/e100a408f711665c1f94afa9cd102b8d/ris
+    keywords: [referanse, sitering, RIS, EndNote, Wikipedia, kildemal, nb.no, citation, reference]
+    tags: [no-auth]
+    caveats:
+      - Id hentes fra items-API-et (api.nb.no/catalog/v1/items); poster uten full metadata gir tynne referanser.
+    quick_start: |
+      curl "https://api.nb.no/catalog/v1/reference/e100a408f711665c1f94afa9cd102b8d/ris"
+
+  - id: nasjonalbiblioteket-sprakbanken-norsk-ordbank
+    title: Norsk ordbank (bokmål og nynorsk, bulknedlasting fra Språkbanken)
+    title_en: Norsk Ordbank, Bokmål and Nynorsk (bulk download from Språkbanken)
+    description: >-
+      Fullstendig bøyningsleksikon for bokmål og nynorsk som ZIP-filer med stabil URL, utgitt av Språkbanken i
+      Nasjonalbiblioteket. Passer for rettskriving, lemmatisering og språkteknologi. Ingen API og ingen
+      innlogging, men filene er datert (versjonen i URL-en endres ved ny utgave), så sjekk ressurskatalogen
+      for nyeste fil.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, TXT]
+    endpoints: ["https://www.nb.no/sbfil/norsk_ordbank/20260915_norsk_ordbank_nob.zip", "https://www.nb.no/sbfil/norsk_ordbank/20260915_norsk_ordbank_nno.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-110/
+    probe_url: https://www.nb.no/sbfil/norsk_ordbank/20260915_norsk_ordbank_nob.zip
+    license: CC BY 4.0
+    keywords: [ordbank, bøyning, lemma, ordliste, språkbanken, språkteknologi, bokmål, nynorsk, NLP, morphology]
+    tags: [no-auth, bulk-file]
+    caveats:
+      - Filnavnet inneholder utgivelsesdato og endres ved ny versjon.
+      - Lisens lest fra ressurskatalogen (CC BY); sjekk per ressurs.
+    quick_start: |
+      curl -O "https://www.nb.no/sbfil/norsk_ordbank/20260915_norsk_ordbank_nob.zip"
+
+  - id: nb-sprakbanken-oai-ressurskatalog
+    title: Språkbanken ressurskatalog (OAI-PMH, CLARINO-leverandør)
+    title_en: Språkbanken language resource catalogue (OAI-PMH, CLARINO provider)
+    description: >-
+      OAI-PMH-endepunkt for metadata om norske språkressurser (korpus, leksikon, taledata, verktøy) i
+      Nasjonalbibliotekets Språkbank, levert til CLARIN-infrastrukturen. Åpent uten nøkkel, metadataPrefix
+      cmdi, ett sett (sbr). Selve ressursene lastes ned fra nb.no/sbfil via lenker i postene.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://www.nb.no/sprakbanken/oai"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/
+    probe_url: https://www.nb.no/sprakbanken/oai?verb=Identify
+    keywords: [Språkbanken, språkressurser, korpus, CLARINO, CMDI, OAI-PMH, NLP, language resources]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://www.nb.no/sprakbanken/oai?verb=Identify"
+      curl "https://www.nb.no/sprakbanken/oai?verb=GetRecord&identifier=oai:nb.no:sbr-5&metadataPrefix=cmdi"
+
+  - id: nb-ailab-huggingface-hub
+    title: NB AI-Lab på Hugging Face (norske språkmodeller og datasett)
+    title_en: NB AI-Lab on Hugging Face (Norwegian language models and datasets)
+    description: >-
+      Hugging Face Hub-API filtrert på organisasjonen NbAiLab gir norske modeller (tale til tekst, BERT, T5)
+      og datasett fra Nasjonalbibliotekets AI-lab. Åpent uten nøkkel for lesing av metadata; enkelte modeller
+      og datasett kan være gated. Tjenesten er Hugging Faces, ikke Nasjonalbibliotekets.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://huggingface.co/api/models?author=NbAiLab", "https://huggingface.co/api/datasets?author=NbAiLab"]
+    docs_url: https://huggingface.co/docs/hub/api
+    probe_url: https://huggingface.co/api/models?author=NbAiLab&limit=1
+    keywords: [norsk språkmodell, NB-Whisper, NB-BERT, tale til tekst, NLP, Nasjonalbiblioteket, Norwegian ASR]
+    tags: [no-auth, foreign-platform]
+    caveats:
+      - Plattformen er utenlandsk (Hugging Face); Norge-tilknytningen er avsenderorganisasjonen
+      - Rate limits for anonyme kall
+    quick_start: |
+      curl "https://huggingface.co/api/models?author=NbAiLab&limit=5"

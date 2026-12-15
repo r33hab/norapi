@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Norsk helsenett (helsenorge.no)
   orgnr: "994598759"
@@ -280,3 +280,175 @@ apis:
       - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
     quick_start: |
       curl -s "https://status.nhn.no/api/v2/status.json"
+
+  - id: nhn-pjd-stottetjenester-auditevent
+    title: Støttetjenester for journaldokumenter (PJD, FHIR AuditEvent)
+    title_en: Supporting services for patient record documents (PJD, FHIR AuditEvent)
+    description: >-
+      FHIR R4-fasade for NHNs dokumentdeling (Pasientens journaldokumenter) med AuditEvent-sok etter IHE ATNA.
+      Krever OAuth2 med DPoP via HelseID og medlemskap i Helsenettet. CapabilityStatement på /R4/fhir/metadata
+      svarer åpent i testmiljøet.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.service.pjd.test.nhn.no/R4/fhir/"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/stoettetjenester-for-journaldokumenter
+    probe_url: https://api.service.pjd.test.nhn.no/R4/fhir/metadata
+    keywords: [journaldokumenter, FHIR, AuditEvent, ATNA, HelseID, DPoP]
+    tags: [registration, helseid, fhir, test-environment]
+    caveats:
+      - Bare testmiljø verifisert; produksjon krever Helsenett-tilgang
+    quick_start: |
+      curl "https://api.service.pjd.test.nhn.no/R4/fhir/metadata"
+
+  - id: nhn-deling-av-journaldokumenter-dokumentlager
+    title: Deling av journaldokumenter (NHN Dokumentlager, IHE ITI-65/FHIR)
+    title_en: Document sharing (NHN Document Repository, IHE ITI-65/FHIR)
+    description: >-
+      Dokumentasjon og OpenAPI for EPJ-leverandører som skal dele journaldokumenter via NHN Dokumentlager
+      (XDS-metadata, DocumentReference, ITI-65 bundle). Kun for medlemmer i Helsenettet, med HelseID-sikring.
+      Docs er åpne, selve API-et er det ikke.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.service.pjd.test.nhn.no"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/deling-av-journaldokumenter
+    keywords: [journaldokumenter, XDS, DocumentReference, EPJ, dokumentlager]
+    tags: [registration, fhir, helseid]
+    caveats:
+      - Auth antatt HelseID ut fra PJD-tjenesten på samme vert; sjekk dokumentasjonen
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/deling-av-journaldokumenter
+
+  - id: nhn-deft-filtransport
+    title: DEFT, Direkte og Enkel Filtransportør (filoverføring i helsenettet)
+    title_en: DEFT file transfer for the Norwegian health network
+    description: >-
+      Tjeneste for å sende store filer mellom aktører i Helsenettet, lagret i S3-kompatibel backend. Upload,
+      download, object-info og delete via REST. Maskin-til-maskin HelseID for autentisering, autorisasjon via
+      Adresseregisteret. Swagger for test finnes pa utviklerportalen.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/filtransport"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/filtransport
+    keywords: [filoverføring, DEFT, S3, helsenett, HelseID]
+    tags: [registration, helseid]
+    caveats:
+      - Krever Helsenett-medlemskap
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/filtransport
+
+  - id: nhn-edi-meldingsutveksling-v3
+    title: Meldingsutveksling EDI 2.0 (meldingstjener API v3)
+    title_en: Message exchange EDI 2.0 (message server API v3)
+    description: >-
+      REST-API for elektronisk meldingsutveksling i helse- og omsorgssektoren (EDI 2.0, ebXML- standarder):
+      send og motta meldinger, applikasjonskvittering og status. Krever medlemskap i Helsenettet, oppsett i
+      Adresseregisteret og HelseID-klient. v2 er under avvikling.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/meldingsutveksling"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/meldingsutveksling
+    keywords: [EDI, meldingsutveksling, ebXML, Adresseregisteret, HelseID]
+    tags: [registration, helseid]
+    caveats:
+      - v2 under avvikling, bruk v3
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/meldingsutveksling
+
+  - id: nhn-sentral-forskrivningsmodul-sfm
+    title: Sentral forskrivningsmodul (SFM, FHIR)
+    title_en: Central prescribing module (SFM, FHIR)
+    description: >-
+      FHIR-basert API for EPJ-leverandører som integrerer e-resept via Sentral forskrivningsmodul:
+      forskriving, legemiddelsøk (FEST-cache), journalnotater og oppgaver. Autentisering med HelseID (single
+      eller multi tenant). Omfattende dokumentasjon pa utviklerportalen.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/sentral-forskrivningsmodul"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/sentral-forskrivningsmodul
+    keywords: [e-resept, forskrivning, FHIR, SFM, FEST]
+    tags: [registration, helseid, fhir]
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/sentral-forskrivningsmodul
+
+  - id: nhn-reseptformidleren-rekvirent-api
+    title: 'Reseptformidleren og e-resept: Rekvirent-API'
+    title_en: 'Reseptformidleren and e-prescription: Rekvirent API'
+    description: >-
+      API-dokumentasjon for Reseptformidleren (RF), den sentrale formidleren av e-resepter mellom rekvirent,
+      apotek, Helsenorge og kjernejournal. Rekvirent- og Rekvirent3-API, HelseID-vedlegg og statistikk.
+      Tilgang krever avtale med NHN.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/reseptformidleren-og-e-resept"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/reseptformidleren-og-e-resept
+    keywords: [e-resept, reseptformidleren, rekvirent, HelseID]
+    tags: [registration, helseid]
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/reseptformidleren-og-e-resept
+
+  - id: nhn-parek-pasientens-rekvisisjoner
+    title: Pasientens rekvisisjoner (PaRek, FHIR LaboratoryOrder)
+    title_en: Patient requisitions (PaRek, FHIR LaboratoryOrder)
+    description: >-
+      API for planlagt prøvetaking: rekvirent, prøvetaker og innbygger utveksler rekvisisjoner (FHIR, EHDS
+      LaboratoryOrder), med AMQP-stotte. Beskyttet av HelseID. Dokumentasjon og Swagger på utviklerportalen,
+      tilgang bestilles.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/pasientens-rekvisisjoner"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/pasientens-rekvisisjoner
+    keywords: [rekvisisjon, provetaking, FHIR, laboratorium, AMQP]
+    tags: [registration, helseid, fhir]
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/pasientens-rekvisisjoner
+
+  - id: nhn-digitalt-helsekort-for-gravide
+    title: Digitalt helsekort for gravide (Maternity Record API)
+    title_en: Digital maternity record API
+    description: >-
+      API for deling av digitalt helsekort for gravide på tvers av helseinstitusjoner, til EPJ og Helsenorge.
+      Dokumentasjon, Swagger, testdata og referansedata for symfyse-fundus-mål. Krever HelseID.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/digitalt-helsekort-for-gravide"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/digitalt-helsekort-for-gravide
+    keywords: [helsekort for gravide, svangerskap, FHIR, maternity]
+    tags: [registration, helseid]
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/digitalt-helsekort-for-gravide
+
+  - id: nhn-kommunale-samhandlingstjenester-jft-ikj
+    title: Kommunale samhandlingstjenester (JFT og IKJ)
+    title_en: Municipal collaboration services (JFT and IKJ)
+    description: >-
+      Journalføringstjenesten (JFT, Read/Write API) og Informasjon fra kommunal journal (IKJ) som ny
+      implementasjon av VKP. FHIR-baserte API-er med OpenAPI og eksempler (Composition, MedicationDispense).
+      Tilgang via NHN.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://utviklerportal.nhn.no/informasjonstjenester/kommunale-samhandlingstjenester"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/kommunale-samhandlingstjenester
+    keywords: [kommunal journal, JFT, IKJ, VKP, FHIR]
+    tags: [registration, fhir]
+    caveats:
+      - Autentiseringsmetode er ikke bekreftet
+    quick_start: |
+      # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/kommunale-samhandlingstjenester

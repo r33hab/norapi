@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Quinyx
+  sector: privat
+apis:
+  - id: quinyx-public-api
+    title: Quinyx Public API (vaktplan og arbeidsstyrke)
+    title_en: Quinyx Public API
+    description: >-
+      Åpen OpenAPI-spesifikasjon for Quinyx WFM (v2 og v3) for fravær, grupper, ansatte og vakter. Krever
+      OAuth 2.0 og kundeavtale; produksjon går mot api.quinyx.com og test mot api-rc.quinyx.com. Svensk
+      leverandør som er utbredt i norsk retail og logistikk.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.quinyx.com/v2"]
+    docs_url: https://developer.quinyx.com
+    spec_url: https://developer.quinyx.com/_spec/api/v2/specs/quinyx-public-api-v2.json
+    keywords: [Quinyx, WFM, vaktplan, bemanning, workforce management]
+    tags: [oauth2, registration]
+    caveats:
+      - Svensk leverandør, ikke norsk-spesifikt
+    quick_start: |
+      curl "https://developer.quinyx.com/_spec/api/v2/specs/quinyx-public-api-v2.json"

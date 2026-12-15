@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-15
 provider:
   name: Konkurransetilsynet
   orgnr: "974761246"
@@ -24,3 +24,25 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://konkurransetilsynet.no/feed/"
+
+  - id: konkurransetilsynet-wp-api
+    title: Konkurransetilsynet.no (innholds-API for nyheter, vedtak og fusjonssaker)
+    title_en: Norwegian Competition Authority website content API
+    description: >-
+      WordPress REST-API bak konkurransetilsynet.no, åpent uten nøkkel. Gir JSON med innlegg (nyheter, vedtak,
+      høringer) med tittel, dato og lenke; kategorier og tagger kan brukes til å filtrere. Dekker ikke egne
+      fusjonsregistre, bare det som publiseres som innlegg.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://konkurransetilsynet.no/wp-json/wp/v2"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://konkurransetilsynet.no/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title
+    keywords: [konkurransetilsynet, fusjoner, vedtak, konkurranse, competition, merger]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Standard WordPress-API uten dokumentasjon fra tilbyderen; kan endres uten varsel
+      - Bruk _fields og per_page (maks 100) for å begrense svar
+    quick_start: |
+      curl "https://konkurransetilsynet.no/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title"

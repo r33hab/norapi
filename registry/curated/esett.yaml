@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: eSett Oy
+  sector: privat
+apis:
+  - id: esett-open-data-api
+    title: eSett Open Data API (balanseavregning i Norden)
+    title_en: eSett Open Data API (Nordic imbalance settlement)
+    description: >-
+      Åpent REST-API fra eSett, som gjør opp ubalanser i det nordiske kraftmarkedet. Gir ubalansepriser,
+      ubalansevolum, forbruk og volumer per budområde (NO1-NO5 og de andre nordiske områdene) i 15-minutters
+      oppløsning, samt referanselister over nettselskaper, balanseansvarlige og kraftleverandører. Ingen
+      nøkkel. MBA-kodene i spørringene skrives med underscore (for eksempel 10YNO_1________2), ikke
+      bindestrek, og hent gyldige koder fra /EXP14/MBAOptions. Selskapet er finsk, men dataene dekker Norge.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.opendata.esett.com/"]
+    docs_url: https://www.esett.com/esett-api/
+    spec_url: https://api.opendata.esett.com/openapi.json
+    probe_url: https://api.opendata.esett.com/EXP14/MBAOptions
+    keywords: [eSett, ubalansepris, imbalance, balansemarked, budområde, NO1, NO2, NO3, NO4, NO5, nettselskap, balanseansvarlig, kraftmarked]
+    tags: [no-auth, openapi]
+    caveats:
+      - Utenlandsk leverandør (Finland), men dekker norske budområder
+      - Spesifikasjonen ligger på /openapi.json; Swagger-UI på rotsiden
+    quick_start: |
+      curl "https://api.opendata.esett.com/EXP14/Prices?start=2026-12-10T00:00:00.000Z&end=2026-12-11T00:00:00.000Z&mba=10YNO_1________2"

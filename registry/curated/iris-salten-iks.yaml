@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: IRIS Salten IKS
+  sector: kommune
+apis:
+  - id: iris-salten-adressesok-tommeplan
+    title: IRIS Salten adressesøk og tømmeplan
+    title_en: IRIS Salten address search and waste plan
+    description: >-
+      Adressesøk (JSON) på iris-salten.no som gir en id per eiendom i Salten-kommunene (Bodø, Fauske, Saltdal
+      m.fl.). Id-en brukes mot siden /privat/tommeplan/, som svarer med HTML-liste over tømmedatoer og må
+      skrapes. Uoffisielt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, HTML]
+    endpoints: ["https://iris-salten.no/wp-content/themes/iris/data/location-search.php", "https://iris-salten.no/privat/tommeplan/"]
+    docs_url: https://iris-salten.no/privat/tommeplan/
+    probe_url: https://iris-salten.no/wp-content/themes/iris/data/location-search.php?query=Storgata
+    keywords: [iris salten, bodø, fauske, renovasjon, tømmeplan, avfall, hentedager]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Tømmeplanen leveres som HTML
+      - Svaret har et eier-felt (tomt ved test); ikke lagre eiendomsdata
+      - Endepunktet ligger i WordPress-temaet og kan flyttes uten varsel
+    quick_start: |
+      curl "https://iris-salten.no/wp-content/themes/iris/data/location-search.php?query=Storgata"
+      curl "https://iris-salten.no/privat/tommeplan/?lookup={id}&address=Storgata%203%20B&municipality=Bod%C3%B8"

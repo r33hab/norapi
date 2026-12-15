@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Fjord Line
+  sector: privat
+apis:
+  - id: fjord-line-overnatting-og-havner-sanity
+    title: Fjord Line overnatting, havner og ruter (Sanity)
+    title_en: Fjord Line accommodation, ports and routes (Sanity)
+    description: >-
+      Innhold fra Fjord Lines bestillingsløsning: omtrent 190 overnattingssteder (accommodation_v2), havner
+      (port) med havnekoder, reiseruter (travelRoute), hytter/lugarer og restauranter. Sanity-prosjektet er
+      offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://90kslno9.apicdn.sanity.io/v2021-06-07/data/query/homeport"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [fjord line, ferge, havner, ruter, overnatting, ferry, ports, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://90kslno9.apicdn.sanity.io/v2021-06-07/data/query/homeport" \
+        --data-urlencode 'query=*[_type=="port"][0...5]{name,portCode,internationalPortCode}'
