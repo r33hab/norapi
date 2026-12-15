@@ -1,6 +1,6 @@
 # Norske offentlige API-er (norapi)
 
-> norapi (https://norapi.no/) is a searchable overview of Norwegian APIs: 2729 APIs from government agencies, municipalities and companies, 1705 of them curated with a call that works. One line per API below: title, provider, access, auth, formats, then docs and endpoint. 'Caveats:' marks restrictions to respect before relying on an API (terms, undocumented or unstable interfaces, required login).
+> norapi (https://norapi.no/) is a searchable overview of Norwegian APIs: 3552 APIs from government agencies, municipalities and companies, 2529 of them curated with a call that works. One line per API below: title, provider, access, auth, formats, then docs and endpoint. 'Caveats:' marks restrictions to respect before relying on an API (terms, undocumented or unstable interfaces, required login).
 
 norapi combines Felles datakatalog (data.norge.no, the national catalogue run by Digdir) with hand-curated entries, and refreshes every week. It is an independent open-source project, not a government service; each API's own terms and licence apply.
 
