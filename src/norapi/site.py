@@ -23,6 +23,8 @@ from norapi.model import CATEGORIES, slugify
 
 ASSETS = Path(__file__).resolve().parents[2] / "site" / "assets"
 REPO = "https://github.com/r33hab/norapi"
+# The Norwegian front page and the English landing page are one page in two languages.
+LANDING_ALTERNATES = {"nb": "", "en": "en/", "x-default": ""}
 ISSUES = f"{REPO}/issues/new"
 
 ACCESS_LABEL = {
@@ -122,8 +124,12 @@ class Site:
         operations: list[dict[str, Any]],
         base_url: str,
         samples: list[dict[str, Any]] | None = None,
+        canonical_url: str | None = None,
     ):
         self.base = base_url if base_url.endswith("/") else base_url + "/"
+        # Where search engines should index the page; differs from base on a mirror.
+        canonical_url = canonical_url or self.base
+        self.canonical = canonical_url if canonical_url.endswith("/") else canonical_url + "/"
         self.registry = registry
         self.apis: list[dict[str, Any]] = registry["apis"]
         self.by_id = {a["id"]: a for a in self.apis}
@@ -168,6 +174,10 @@ class Site:
     def url(self, path: str = "") -> str:
         return self.base + path.lstrip("/")
 
+    def curl(self, path: str = "") -> str:
+        """Canonical URL: for <link rel=canonical>, og:url, structured data and the sitemap."""
+        return self.canonical + path.lstrip("/")
+
     def layout(
         self,
         *,
@@ -179,8 +189,14 @@ class Site:
         current: str | None = None,
         og_type: str = "website",
         lang: str = "nb",
+        alternates: dict[str, str] | None = None,
     ) -> str:
-        canonical = self.url(path)
+        canonical = self.curl(path)
+        # Language versions of the same page (hreflang code -> path), named in both directions.
+        hreflang = "".join(
+            f'<link rel="alternate" hreflang="{code}" href="{e(self.curl(alt))}">'
+            for code, alt in (alternates or {}).items()
+        )
         full_title = (
             f"{title} · norapi"
             if title != "norapi"
@@ -202,13 +218,13 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{e(canonical)}">
+<link rel="canonical" href="{e(canonical)}">{hreflang}
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="norapi">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{self.url("assets/og.png")}">
+<meta property="og:image" content="{self.curl("assets/og.png")}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="norapi: søkbart register over norske offentlige API-er">
 <meta property="og:locale" content="{"en_GB" if lang == "en" else "nb_NO"}">
@@ -348,7 +364,7 @@ class Site:
                 items.append(f'<li><a href="{self.url(href)}">{e(label)}</a></li>')
             entry: dict[str, Any] = {"@type": "ListItem", "position": position, "name": label}
             if href is not None:
-                entry["item"] = self.url(href)
+                entry["item"] = self.curl(href)
             ld_items.append(entry)
         nav = f'<nav class="crumbs" aria-label="Brødsmuler"><ol>{"".join(items)}</ol></nav>'
         return nav, {
@@ -507,7 +523,7 @@ class Site:
 <main>
 <section class="wrap hero{" hero--console" if console else ""}" id="hero" aria-labelledby="hero-h">
   <div class="hero__lead">
-    <p class="eyebrow"><span class="eyebrow__n">01</span><span>Register over norske offentlige API-er</span></p>
+    <p class="eyebrow"><span class="eyebrow__n">01</span><span>API-oversikt: norske offentlige API-er</span></p>
     <h1 id="hero-h">Norske offentlige API-er, samlet og søkbare.</h1>
     <p class="lede">{nb_int(len(self.apis))} API-er fra Felles datakatalog og {
             len(self.curated)
@@ -640,14 +656,14 @@ class Site:
                 "@context": "https://schema.org",
                 "@type": "WebSite",
                 "name": "norapi",
-                "url": self.base,
+                "url": self.canonical,
                 "description": "Søkbart register over norske offentlige API-er, for utviklere og KI-agenter.",
                 "inLanguage": "nb",
                 "potentialAction": {
                     "@type": "SearchAction",
                     "target": {
                         "@type": "EntryPoint",
-                        "urlTemplate": f"{self.base}?q={{search_term_string}}",
+                        "urlTemplate": f"{self.canonical}?q={{search_term_string}}",
                     },
                     "query-input": "required name=search_term_string",
                 },
@@ -657,7 +673,7 @@ class Site:
                 "@type": "Dataset",
                 "name": "norapi registry",
                 "description": "Metadata om norske offentlige API-er: tilgang, autentisering, formater, dokumentasjon og endepunkter.",
-                "url": self.base,
+                "url": self.canonical,
                 "license": "https://opensource.org/licenses/MIT",
                 "isAccessibleForFree": True,
                 "keywords": [
@@ -672,23 +688,24 @@ class Site:
                     {
                         "@type": "DataDownload",
                         "encodingFormat": "application/json",
-                        "contentUrl": self.url("registry.json"),
+                        "contentUrl": self.curl("registry.json"),
                     },
                     {
                         "@type": "DataDownload",
                         "encodingFormat": "text/markdown",
-                        "contentUrl": self.url("llms.txt"),
+                        "contentUrl": self.curl("llms.txt"),
                     },
                 ],
             },
         ]
         return self.layout(
             title="norapi",
-            description=f"Søkbart register over {nb_int(len(self.apis))} norske API-er (apier) fra stat, kommune og privat sektor: åpne API-er uten nøkkel, Maskinporten-API-er, dokumentasjon og kall som virker. For utviklere og KI-agenter.",
+            description=f"Søkbar oversikt over {nb_int(len(self.apis))} norske API-er (apier) fra stat, kommune og privat sektor: åpne API-er uten nøkkel, Maskinporten-API-er, dokumentasjon og kall som virker. For utviklere og KI-agenter.",
             path="",
             body=body,
             jsonld=jsonld,
             current="index",
+            alternates=LANDING_ALTERNATES,
         )
 
     def api_page_title(self, api: dict[str, Any]) -> str:
@@ -929,7 +946,7 @@ class Site:
             "@type": "WebAPI",
             "name": api["title"],
             "description": api.get("summary") or api["title"],
-            "url": self.url(f"api/{api['id']}/"),
+            "url": self.curl(f"api/{api['id']}/"),
             "provider": {"@type": "Organization", "name": provider["name"]},
             "isAccessibleForFree": api["access"] == "open",
             "inLanguage": "nb",
@@ -996,7 +1013,7 @@ class Site:
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": provider["name"],
-            "url": self.url(f"leverandor/{provider['slug']}/"),
+            "url": self.curl(f"leverandor/{provider['slug']}/"),
         }
         if provider.get("orgnr"):
             ld["identifier"] = provider["orgnr"]
@@ -1239,7 +1256,7 @@ class Site:
                 {
                     "@type": "ListItem",
                     "position": i,
-                    "url": self.url(f"api/{a['id']}/"),
+                    "url": self.curl(f"api/{a['id']}/"),
                     "name": a["title"],
                 }
                 for i, a in enumerate(g["apis"][:100], start=1)
@@ -1347,6 +1364,7 @@ plus hand-written entries. Every API has its own terms.</p>
             body=body,
             jsonld=[crumbs_ld],
             lang="en",
+            alternates=LANDING_ALTERNATES,
         )
 
     def page_bidra(self) -> str:
@@ -1505,7 +1523,7 @@ Bidrag via GitHub følger GitHubs regler, og navnet ditt vises der du selv har v
 
     def sitemap(self, paths: list[tuple[str, str | None]]) -> str:
         entries = "".join(
-            f"<url><loc>{e(self.url(p))}</loc>"
+            f"<url><loc>{e(self.curl(p))}</loc>"
             + (f"<lastmod>{e(m)}</lastmod>" if m else "")
             + "</url>"
             for p, m in paths
@@ -1586,7 +1604,11 @@ def _short_url(url: str) -> str:
     return text if len(text) <= 48 else text[:45] + "…"
 
 
-def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
+def generate_site(
+    registry_dir: Path, out_dir: Path, base_url: str, canonical_url: str | None = None
+) -> int:
+    """Write the site for base_url. canonical_url, when it differs, makes this a mirror: links
+    stay on base_url, but every page names its twin under canonical_url as the one to index."""
     registry = json.loads((registry_dir / "registry.json").read_text(encoding="utf-8"))
     operations_file = registry_dir / "operations.json"
     operations = (
@@ -1600,7 +1622,7 @@ def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
         if samples_file.exists()
         else []
     )
-    site = Site(registry, operations, base_url, samples)
+    site = Site(registry, operations, base_url, samples, canonical_url=canonical_url)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1642,7 +1664,7 @@ def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
     paths.append(("personvern/", site.generated))
     put("404.html", site.page_404())
     put("sitemap.xml", site.sitemap(paths))
-    put("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site.url('sitemap.xml')}\n")
+    put("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site.curl('sitemap.xml')}\n")
     put(
         "search-index.json",
         json.dumps(site.search_index(), ensure_ascii=False, separators=(",", ":")),
@@ -1666,41 +1688,3 @@ def generate_site(registry_dir: Path, out_dir: Path, base_url: str) -> int:
     )
     return written
 
-
-def write_redirect_stubs(out_dir: Path, target_base: str, old_prefix: str) -> int:
-    """Turn a generated site into a forwarding address: every page becomes a stub to its twin.
-
-    For a static host that cannot send a 301 (GitHub Pages): each page gets a canonical link
-    and an instant meta refresh to the same path under target_base, which search engines treat
-    as a permanent move. 404.html maps any other path by script, dropping old_prefix (the
-    project path, for example /norapi/). Data files (registry.json, llms.txt) stay as they are,
-    so a script that still fetches them from the old address keeps working.
-    """
-    target_base = target_base if target_base.endswith("/") else target_base + "/"
-    prefix = "/" + old_prefix.strip("/") + "/" if old_prefix.strip("/") else "/"
-    count = 0
-    for page in out_dir.rglob("*.html"):
-        rel = page.relative_to(out_dir).as_posix()
-        if rel == "404.html":
-            continue
-        path = rel[: -len("index.html")] if rel.endswith("index.html") else rel
-        page.write_text(_redirect_stub(target_base + path), encoding="utf-8")
-        count += 1
-    script = (
-        "<script>var p=location.pathname;"
-        f"if(p.indexOf({json.dumps(prefix)})===0)p=p.slice({len(prefix)});else p=p.replace(/^\\//,'');"
-        f"location.replace({json.dumps(target_base)}+p+location.search+location.hash);</script>"
-    )
-    (out_dir / "404.html").write_text(_redirect_stub(target_base, script), encoding="utf-8")
-    return count + 1
-
-
-def _redirect_stub(url: str, script: str = "") -> str:
-    u = html.escape(url, quote=True)
-    return (
-        '<!doctype html>\n<html lang="nb"><meta charset="utf-8">'
-        "<title>norapi har flyttet</title>"
-        f'<link rel="canonical" href="{u}">'
-        f'<meta http-equiv="refresh" content="0; url={u}">{script}'
-        f'<p>norapi har flyttet til <a href="{u}">{u}</a>.</p></html>\n'
-    )

@@ -22,9 +22,10 @@ running process, which Pages cannot provide.
 - The service runs in Railway's EU region: the server logs IP addresses, and the visitors are
   mostly in Norway.
 - www.norapi.no answers with a 308 to norapi.no; the canonical URL in every page is norapi.no.
-- GitHub Pages becomes a forwarding site once norapi.no answers (repository variable
-  `NORAPI_MOVED`), so old links and search results lead to the new address. Pages cannot send
-  a 301, so each page carries a canonical link and an instant refresh instead.
+- GitHub Pages stays as a full mirror for those who use r33hab.github.io/norapi. Its links stay
+  on github.io, but canonical links, structured data and the sitemap name norapi.no, so search
+  engines index one site and the mirror does not compete with it. (Amended the same day: the
+  first version turned Pages into a forwarding site.)
 
 ## Consequences
 
