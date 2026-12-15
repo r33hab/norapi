@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## 2026-12-15
 ### Added
+- Hosting at norapi.no on Railway: `norapi serve` serves the generated site and the MCP server over streamable HTTP at `https://norapi.no/mcp` from one process (`Dockerfile`, health check at `/healthz`, results capped at 50 APIs or 100 operations per call, gzip, CORS on static files as Pages sent, www sent on to the apex). An assistant can now use norapi without cloning the repository: `claude mcp add --transport http norapi https://norapi.no/mcp`. See ADR-0004 and `docs/hosting.md`.
+- `norapi site --redirect-from OLD_URL`: generates a forwarding site where every page points to its twin under `--base-url` (canonical link and instant refresh) and the data files stay. The Pages workflow publishes it once the repository variable `NORAPI_MOVED` is `true`.
 - 523 curated entries from sectors and kinds of service the earlier rounds left thin, each verified with a live anonymous call (open ones answered with their own data; restricted ones with a docs page and a path that refuses without credentials) and screened for personal data in the open response. No map catalogues, library catalogues, news feeds or status pages.
 - Health: Helsedirektoratet's terminology API (FAT: code systems, diagnoses, medicines and SNOMED CT, with OpenAPI) and Norsk helsenett APIs behind HelseID (Reseptformidleren, Sentral forskrivningsmodul, EDI 2.0, DEFT, PaRek, document sharing, the pregnancy health card, municipal journal services).
 - Restricted public-sector APIs: Nav (AAP, nærmeste leder, inntektsmelding, yrkesskade, oppgjørsrapporter, pension earning and AFP), Altinn 3 (system users, authorized parties, consent, register, profile, authorization), data.altinn.no, Sjøfartsdirektoratet, Fiskeridirektoratet (VMS, biomass, weighing), DSB facility registers, Tolletaten, Løsøreregisteret, eFormidling and 31 KS Fiks APIs with their published OpenAPI documents.
@@ -14,7 +16,12 @@ All notable changes to this project are documented here. The format follows
 - Private: NOBB, Tradesolution EPD, DNV Veracity, RecMan, Planday, Quinyx, Teamtailor, Budbee, EQ Timing, Ticketmaster Discovery for Norway, eSett and ENTSO-E for the Norwegian bidding zones, Energy-Charts, grid tariff and price datasets, and content APIs for theatres, festivals, airports and destinations.
 - Website content and search APIs: 40 entries for the public Sanity datasets and Algolia search indexes that Norwegian retail, food, travel and culture sites query from the browser, tagged `embedded-key` and `undocumented`. The key value is never stored; the entry says where the site keeps it.
 ### Changed
+- Default base URL is `https://norapi.no/`; README, issue links, the front page's MCP example and the privacy page (now hosted by Railway in the EU, with what the MCP endpoint logs) follow.
 - Registry total 2 215 to 2 729: the 523 above (five of them merged with harvested entries) and the weekly catalogue churn.
+
+### Fixed
+- The MCP server did not start: the locked `mcp` 2.x renamed `FastMCP` to `MCPServer`, so `norapi-mcp` failed on import. Ported to `MCPServer`.
+- The front page linked to a README section on MCP setup that did not exist; README now has "For AI assistants".
 
 ## 2026-12-09
 ### Added

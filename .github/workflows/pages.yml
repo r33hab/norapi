@@ -1,5 +1,9 @@
 name: pages
 
+# The site lives at norapi.no (Railway, see docs/hosting.md). Until the repository variable
+# NORAPI_MOVED is set to "true", this keeps publishing the full site here as before; once it
+# is set, every page here forwards to its twin at norapi.no and the data files stay in place.
+
 on:
   push:
     branches: [main]
@@ -26,7 +30,13 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - name: Generate the site
+        if: vars.NORAPI_MOVED != 'true'
         run: uv run norapi site --out _site --base-url https://r33hab.github.io/norapi/
+      - name: Generate the forwarding site
+        if: vars.NORAPI_MOVED == 'true'
+        run: >-
+          uv run norapi site --out _site --base-url https://norapi.no/
+          --redirect-from https://r33hab.github.io/norapi/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

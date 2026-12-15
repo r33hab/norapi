@@ -1,10 +1,11 @@
-"""norapi: harvest, enrich, build, check, search, site."""
+"""norapi: harvest, enrich, build, check, search, site, serve."""
 
 from __future__ import annotations
 
 import argparse
 import json
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -96,7 +97,22 @@ def build_parser() -> argparse.ArgumentParser:
 
     site = commands.add_parser("site", help="generate the static site")
     site.add_argument("--out", type=Path, default=Path("_site"))
-    site.add_argument("--base-url", default="https://r33hab.github.io/norapi/")
+    site.add_argument("--base-url", default="https://norapi.no/")
+    site.add_argument(
+        "--redirect-from",
+        metavar="OLD_URL",
+        help="publish a forwarding site for OLD_URL instead: every page sends to --base-url",
+    )
+
+    serve = commands.add_parser("serve", help="serve the generated site and the MCP server (HTTP)")
+    serve.add_argument("--site", type=Path, default=Path("_site"))
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    serve.add_argument(
+        "--canonical-host",
+        default=os.environ.get("NORAPI_CANONICAL_HOST"),
+        help="redirect www.<host> here, for example norapi.no",
+    )
 
     commands.add_parser("providers", help="providers with API counts")
     commands.add_parser("categories", help="categories with API counts")
@@ -305,10 +321,24 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def cmd_site(args: argparse.Namespace) -> int:
-    from norapi.site import generate_site
+    from urllib.parse import urlparse
+
+    from norapi.site import generate_site, write_redirect_stubs
 
     written = generate_site(REGISTRY_DIR, args.out, base_url=args.base_url)
     print(f"site: {written} files -> {args.out}")
+    if args.redirect_from:
+        stubs = write_redirect_stubs(
+            args.out, args.base_url, old_prefix=urlparse(args.redirect_from).path
+        )
+        print(f"site: {stubs} pages now forward from {args.redirect_from} to {args.base_url}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    from norapi.serve import run
+
+    run(args.site, args.host, args.port, args.canonical_host)
     return 0
 
 
@@ -349,6 +379,7 @@ def main(argv: list[str] | None = None) -> int:
         "ops": cmd_ops,
         "show": cmd_show,
         "site": cmd_site,
+        "serve": cmd_serve,
         "providers": cmd_providers,
         "categories": cmd_categories,
         "stats": cmd_stats,

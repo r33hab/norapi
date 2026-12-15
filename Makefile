@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: setup lint test harvest build enrich check probe-auth samples refresh search site serve mcp clean
+.PHONY: setup lint test harvest build enrich check probe-auth samples refresh search site serve serve-app mcp clean
 
 setup:
 	$(UV) sync
@@ -40,6 +40,10 @@ site:             ## generate the static site into _site/
 serve: site       ## generate with a local base URL and serve on :8000
 	$(UV) run norapi site --out _site --base-url http://127.0.0.1:8000/
 	cd _site && python3 -m http.server 8000
+
+serve-app: site   ## the hosted setup: site + MCP over HTTP (/mcp) on :8000
+	$(UV) run norapi site --out _site --base-url http://127.0.0.1:8000/
+	$(UV) run norapi serve --site _site
 
 mcp:              ## run the MCP server over stdio (for a client to attach)
 	$(UV) run norapi-mcp

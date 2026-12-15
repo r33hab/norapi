@@ -188,3 +188,23 @@ def test_api_page_title_says_api_and_description_carries_the_facts(tmp_path, fix
     assert "Åpen tilgang, ingen autentisering" in page.split('name="description"')[1].split(">")[0]
     guide = "https://example.invalid/norapi/guide/apier-uten-nokkel/"
     assert f'href="{guide}">Ingen autentisering</a>' in page
+
+
+def test_redirect_stubs_forward_every_page_and_keep_data(tmp_path):
+    from norapi.site import write_redirect_stubs
+
+    out = tmp_path / "_site"
+    (out / "api" / "brreg").mkdir(parents=True)
+    (out / "index.html").write_text("<h1>home</h1>")
+    (out / "api" / "brreg" / "index.html").write_text("<h1>brreg</h1>")
+    (out / "404.html").write_text("<h1>404</h1>")
+    (out / "registry.json").write_text('{"count": 1}')
+
+    assert write_redirect_stubs(out, "https://norapi.no", old_prefix="/norapi/") == 3
+    page = (out / "api" / "brreg" / "index.html").read_text()
+    assert '<link rel="canonical" href="https://norapi.no/api/brreg/">' in page
+    assert 'content="0; url=https://norapi.no/api/brreg/"' in page
+    assert 'href="https://norapi.no/"' in (out / "index.html").read_text()
+    fallback = (out / "404.html").read_text()
+    assert '"/norapi/"' in fallback and "location.replace" in fallback
+    assert (out / "registry.json").read_text() == '{"count": 1}'
