@@ -32,6 +32,7 @@ All notable changes to this project are documented here. The format follows
 - SSB's ready-made datasets service (`api/v0/dataset`), which SSB has phased out (HTTP 410), added to `retired.yaml` so the weekly harvest does not bring it back.
 
 ### Fixed
+- The Pages deploy failed with "Found 0 artifact(s)" although the upload had succeeded: building and deploying in one job let deploy-pages look the artifact up before it was listed. Build and deploy are now separate jobs, the deploy job needing the build.
 - The MCP server did not start: the locked `mcp` 2.x renamed `FastMCP` to `MCPServer`, so `norapi-mcp` failed on import. Ported to `MCPServer`.
 - The front page linked to a README section on MCP setup that did not exist; README now has "For AI assistants".
 
