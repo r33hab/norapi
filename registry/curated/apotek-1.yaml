@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Apotek 1
+  sector: privat
+apis:
+  - id: apotek-1-katalog-wcs
+    title: 'Apotek 1: nettbutikkens katalog (HCL Commerce REST)'
+    title_en: 'Apotek 1: web shop catalogue (HCL Commerce REST)'
+    description: >-
+      Katalog- og søke-API (search/resources/store/10151) bak apotek1.no: produktsøk med bySearchTerm,
+      produktvisning byId og kategoritre (categoryview). Gir navn, pris, beskrivelse, produsent og kategori;
+      rundt 750 kategorier i toppnivået. Ingen nøkkel for lesing av katalogen; handlekurv og kunde er i samme
+      API og krever innlogging.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.apotek1.no/search/resources/store/10151/productview/bySearchTerm/{term}", "https://api.apotek1.no/search/resources/store/10151/categoryview/@top"]
+    docs_url: https://help.hcltechsw.com/commerce/9.1.0/restapi/refs/rrestapi_commercesearch.html
+    probe_url: https://api.apotek1.no/search/resources/store/10151/categoryview/@top?depthAndLimit=-1,-1,-1,-1,-1
+    keywords: [apotek 1, apotek, legemidler, katalog, pharmacy, catalogue, hcl commerce, websphere]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Standard HCL Commerce Search REST; nettstedet bruker det selv. Ikke et dokumentert utviklertilbud fra Apotek 1; kan endres uten varsel.
+      - Kun katalogkall er testet, ikke kunde-, handlekurv- eller resept-endepunktene.
+    quick_start: |
+      curl "https://api.apotek1.no/search/resources/store/10151/productview/bySearchTerm/ibux?pageSize=2"

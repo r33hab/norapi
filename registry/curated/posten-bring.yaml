@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Posten Bring
   orgnr: "984661185"
@@ -354,3 +354,108 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.bring.systems/api/v2/status.json"
+
+  - id: bring-bulksplit
+    title: Bring Bulksplit API (partisendinger og rutelapper)
+    title_en: Bring Bulksplit API (bulk shipments and routing labels)
+    description: >-
+      API for å reservere bulk-sendings-ID, registrere partisendinger på paller, produsere rutelapper og liste
+      terminaler. Spesifikasjonen er en åpen OpenAPI 3-fil, men selve kallene krever Mybring API-nøkkel.
+      Relevant for store avsendere med palleforsendelser.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.bring.com/bulksplit/v1"]
+    docs_url: https://developer.bring.com/api/bulksplit/
+    spec_url: https://api.bring.com/bulksplit/v1/openapi
+    keywords: [Bring, Posten, bulk, pallet, palle, rutelapp, terminal, frakt]
+    tags: [registration, mybring-api-key, restricted]
+    caveats:
+      - Krever Mybring-bruker med API-nøkkel (X-MyBring-API-Uid og X-MyBring-API-Key).
+    quick_start: |
+      # Spesifikasjon (åpen)
+      curl "https://api.bring.com/bulksplit/v1/openapi"
+      # Kall (krever Mybring-nøkkel)
+      curl -H "X-MyBring-API-Uid: <EPOST>" -H "X-MyBring-API-Key: <API_NOEKKEL>" "https://api.bring.com/bulksplit/v1/terminals"
+
+  - id: bring-customer-info
+    title: Bring Customer Info API (kundenumre og tjenester)
+    title_en: Bring Customer Info API (customer numbers and services)
+    description: >-
+      Lister kundenumre og tjenester en Mybring-bruker har tilgang til, for å sjekke grunnleggende tilgang før
+      booking og frakt. OpenAPI 3.1-spesifikasjonen er åpen, selve oppslaget krever innlogging.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.bring.com/customer-info"]
+    docs_url: https://developer.bring.com/api/customerinfo/
+    spec_url: https://api.bring.com/customer-info/api-docs
+    keywords: [Bring, Posten, kundenummer, customer number, Mybring]
+    tags: [registration, mybring-api-key, restricted]
+    caveats:
+      - Krever Mybring-bruker med API-nøkkel (X-MyBring-API-Uid og X-MyBring-API-Key).
+    quick_start: |
+      curl -H "X-MyBring-API-Uid: <EPOST>" -H "X-MyBring-API-Key: <API_NOEKKEL>" "https://api.bring.com/customer-info/customers"
+
+  - id: bring-documents
+    title: Bring Documents API (dokumentsøk og henting)
+    title_en: Bring Documents API (document search and fetch)
+    description: >-
+      Søk i og hent dokumenter fra Mybring, som fakturaer og fraktdokumenter, per kundenummer. Åpen OpenAPI
+      3.1-spesifikasjon på mybring.com, kallene krever Mybring-innlogging.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://www.mybring.com/document-search/api/v1/search/{customerNumber}"]
+    docs_url: https://developer.bring.com/api/documents/
+    spec_url: https://www.mybring.com/document-search/api-docs
+    keywords: [Bring, Posten, dokument, faktura, document search, Mybring]
+    tags: [registration, mybring-api-key, restricted]
+    caveats:
+      - Selve API-kallene returnerer innloggingsside uten gyldige Mybring-headere; docs oppgir autentisering.
+      - Spesifikasjonens servers-felt peker på http, bruk https.
+    quick_start: |
+      curl "https://www.mybring.com/document-search/api-docs"
+
+  - id: bring-modify-delivery
+    title: Bring Modify Delivery API (endre levering)
+    title_en: Bring Modify Delivery API (change delivery)
+    description: >-
+      Endrer sendinger som er under transport: ny mottakeradresse, kontaktinformasjon, postoppkrav eller stopp
+      av sending, med pris for adresseendring og historikk. OpenAPI 3.1-spesifikasjonen er åpen. Kall krever
+      Mybring-autentisering.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://www.mybring.com/modify-delivery/modifications"]
+    docs_url: https://developer.bring.com/api/modify-delivery/
+    spec_url: https://www.mybring.com/modify-delivery/api-docs
+    keywords: [Bring, Posten, endre adresse, stopp sending, modify delivery, kontaktinformasjon]
+    tags: [registration, mybring-api-key, restricted]
+    caveats:
+      - Utviklerportalen krever Mybring-API-nøkkel for kall; produksjonsstier ligger under /modify-delivery/modifications.
+    quick_start: |
+      curl "https://www.mybring.com/modify-delivery/api-docs"
+
+  - id: bring-warehousing-pull
+    title: Bring Warehousing API (hent ordre, varer og saldo)
+    title_en: Bring Warehousing API (pull orders, items and balance)
+    description: >-
+      Henter ordre, artikler og lagersaldo fra Brings lagerløsning (Shelfless) via REST. Del av Brings
+      Warehousing-API-er sammen med innsending av ordre og artikler. Krever kundeavtale og Mybring-nøkkel.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.bring.com/warehousing/api/v1"]
+    docs_url: https://developer.bring.com/api/warehousing4/
+    keywords: [Bring, Posten, lager, warehousing, Shelfless, saldo, fulfillment]
+    tags: [registration, mybring-api-key, restricted]
+    caveats:
+      - Krever Mybring-bruker med API-nøkkel (X-MyBring-API-Uid og X-MyBring-API-Key).
+    quick_start: |
+      curl -H "X-MyBring-API-Uid: <EPOST>" -H "X-MyBring-API-Key: <API_NOEKKEL>" "https://api.bring.com/warehousing/api/v1/items/"

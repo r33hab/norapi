@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: RadioPlayer (radio.no)
+  sector: privat
+apis:
+  - id: radioplayer-norge-live-stasjoner
+    title: 'Radioplayer Norge: live-radiostasjoner og strømmer'
+    title_en: 'Radioplayer Norway: live radio stations and streams'
+    description: >-
+      Stasjonsliste for norske radiokanaler fra radio.no (Radioplayer, landkode 578): ca. 144 stasjoner med
+      ID, navn, beskrivelse, gruppe og lydstrømmer (URL, mimetype, bitrate). Spørr med countryCode=578. Ingen
+      nøkkel. Radioplayer er en britisk tjeneste som driver norske radio.no.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://play.radioplayer.org/api/live-stations"]
+    docs_url: https://www.radio.no/
+    probe_url: https://play.radioplayer.org/api/live-stations?countryCode=578
+    keywords: [radio, radio.no, radioplayer, stasjoner, strømmer, live, streams, p4, nrk]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Strømlenker tilhører kanalene; avklar gjenbruk.
+    quick_start: |
+      curl "https://play.radioplayer.org/api/live-stations?countryCode=578"

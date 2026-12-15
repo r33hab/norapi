@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Fosen Helse IKS
+  orgnr: "994109685"
+  sector: kommune
+apis:
+  - id: fosen-helse-iks-rss
+    title: 'Fosen Helse IKS: nyheter (RSS)'
+    title_en: 'Fosen Helse IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Fosen Helse IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://fosen-helse.no/feed/"]
+    docs_url: https://fosen-helse.no/
+    probe_url: https://fosen-helse.no/feed/
+    keywords: [rss, nyheter, fosen helse iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://fosen-helse.no/feed/"

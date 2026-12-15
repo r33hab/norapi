@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Yara International
+  sector: privat
+apis:
+  - id: yara-nyheter-rss
+    title: 'Yara International: nyheter (RSS)'
+    title_en: 'Yara International: RSS feed'
+    description: >-
+      Nyheter fra gjødselprodusenten Yara (engelsk): RSS-strøm som nettstedet annonserer på forsiden. Åpen og
+      uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.yara.com/rss-news/"]
+    docs_url: https://www.yara.com
+    probe_url: https://www.yara.com/rss-news/
+    keywords: [yara international, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.yara.com/rss-news/"

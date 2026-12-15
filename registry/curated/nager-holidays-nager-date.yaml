@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Nager.Holidays (Nager.Date)
+  sector: privat
+apis:
+  - id: nager-date-public-holidays
+    title: Nager.Date, offentlige helligdager (inkl. Norge)
+    title_en: Nager.Date public holidays API (includes Norway)
+    description: >-
+      Åpent, nøkkelfritt JSON-API for offentlige fridager per land og år, brukt mye av norske utviklere for
+      helligdager (landskode NO, med lokalnavn som «Første juledag»). Endepunkt for PublicHolidays/{år}/NO,
+      NextPublicHolidays/NO, IsTodayPublicHoliday og CountryInfo/NO. Tjenesten er utenlandsk og drevet av en
+      liten leverandør, og dataene er ikke offisielle fra norske myndigheter. OpenAPI-spesifikasjonen vises
+      via Scalar-grensesnittet.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://date.nager.at/api/v3/PublicHolidays/2026/NO", "https://date.nager.at/api/v3/NextPublicHolidays/NO", "https://date.nager.at/api/v3/CountryInfo/NO"]
+    docs_url: https://nagerholidays.com/api
+    probe_url: https://date.nager.at/api/v3/NextPublicHolidays/NO
+    keywords: [helligdager, fridager, kalender, holidays, public holidays, bankdager, Norge]
+    tags: [no-auth, community, foreign-provider]
+    caveats:
+      - Utenlandsk leverandør, ikke en offisiell norsk kilde
+      - Verifiser mot norsk lov for lokale fridager
+    quick_start: |
+      curl "https://date.nager.at/api/v3/PublicHolidays/2026/NO"

@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Mediehuset Nyss AS
+  orgnr: "933640434"
+  sector: privat
+apis:
+  - id: nyss-rss
+    title: 'Nyss: nyheter (RSS)'
+    title_en: 'Nyss: news RSS feed'
+    description: >-
+      RSS-strøm fra Nyss, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir de
+      siste 82 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.nyss.no/rss"]
+    docs_url: https://www.nyss.no/
+    probe_url: https://www.nyss.no/rss
+    keywords: [nyss, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.nyss.no/rss"

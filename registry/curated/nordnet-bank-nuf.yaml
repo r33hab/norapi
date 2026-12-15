@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Nordnet Bank NUF
+  sector: privat
+apis:
+  - id: nordnet-external-api
+    title: Nordnet External API v2 (handel og kontodata)
+    title_en: Nordnet External API v2
+    description: >-
+      REST-API (prefiks /api/2) for innlogging, kontoer, beholdning, ordrer og instrumentdata hos Nordnet, med
+      egne feeds for sanntidsdata. Nordnet har tidvis stengt for nye API-kunder. Dokumentasjonen på
+      nordnet.no/externalapi er åpen; kall uten gyldig sesjon avvises.
+    category: finans
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://www.nordnet.no/api/2"]
+    docs_url: https://www.nordnet.no/externalapi/docs/getting_started
+    keywords: [nordnet, aksjer, megler, handel, trading]
+    tags: [registration]
+    caveats:
+      - Nordnet kan være stengt for nye API-abonnenter
+      - Innlogging med signert utfordring (SSH-nøkkel) eller sesjon
+    quick_start: |
+      curl -i "https://www.nordnet.no/api/2/accounts"

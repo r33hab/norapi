@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Europris
+  sector: privat
+apis:
+  - id: europris-magento-graphql
+    title: 'Europris: produkter og priser (Magento GraphQL)'
+    title_en: 'Europris: products and prices (Magento GraphQL)'
+    description: >-
+      Standard Magento 2-GraphQL på europris.no/graphql: produktsøk (products(search: ...)) med navn, SKU og
+      prisintervall i NOK, samt storeConfig. GET med query-parameter fungerer, ingen nøkkel. Handlekurv og
+      kundeoppslag i samme skjema krever innlogging og er ikke testet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.europris.no/graphql"]
+    docs_url: https://developer.adobe.com/commerce/webapi/graphql/
+    probe_url: https://www.europris.no/graphql?query=%7BstoreConfig%7Bstore_name%20base_currency_code%7D%7D
+    keywords: [europris, magento, graphql, produkter, priser, varehus, discount retail]
+    tags: [undocumented, no-auth, graphql]
+    caveats:
+      - Nettstedets eget API; ikke et dokumentert utviklertilbud fra Europris. Skjema og tilgang kan endres uten varsel.
+    quick_start: |
+      curl -G "https://www.europris.no/graphql" --data-urlencode 'query={products(search:"hammer",pageSize:2){total_count items{name sku price_range{minimum_price{final_price{value currency}}}}}}'

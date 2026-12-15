@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: EOS-utvalget
+  sector: stat
+apis:
+  - id: eos-utvalget-rss
+    title: 'EOS-utvalget: nyheter (RSS)'
+    title_en: 'EOS-utvalget: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra EOS-utvalget, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://eos-utvalget.no/feed/"]
+    docs_url: https://eos-utvalget.no/
+    probe_url: https://eos-utvalget.no/feed/
+    keywords: [rss, nyheter, eos-utvalget, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://eos-utvalget.no/feed/"

@@ -452,3 +452,245 @@ apis:
       - Autentiseringsmetode er ikke bekreftet
     quick_start: |
       # Krever HelseID-token, se dokumentasjonen: https://utviklerportal.nhn.no/informasjonstjenester/kommunale-samhandlingstjenester
+
+  - id: nhn-adresseregisteret-soap-ar
+    title: Adresseregisteret, SOAP (AR / CommunicationParty, Grunndata)
+    title_en: Address Register SOAP API (Grunndata AR)
+    description: >-
+      Det eldre SOAP-grensesnittet mot Adresseregisteret i helsesektoren (kommunikasjonsparter, HER-id,
+      sertifikater for kryptering og signering). WSDL-en er åpen, men selve tjenestene (/Basic) krever
+      innlogging, og produksjonsmiljøet nås fra Helsenettet. Norsk helsenett skriver at det vil bli erstattet
+      av det nye REST-API-et CommunicationParty API.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v1/AR", "https://ws.nhn.no/v1/AR"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/ar.html
+    probe_url: https://ws-web.test.nhn.no/v1/AR?wsdl
+    license: unknown
+    keywords: [adresseregisteret, HER-id, kommunikasjonspart, helse, SOAP, WSDL, sertifikat, communication party]
+    tags: [registration, soap, legacy]
+    caveats:
+      - Test-miljø (ws-web.test.nhn.no) svarer med WSDL; produksjon er ws.nhn.no og er ikke testet herfra
+      - Krever avtale med Norsk helsenett og Helsenett-tilgang for kall mot /Basic
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v1/AR?wsdl"   # WSDL, åpen
+      curl -i "https://ws-web.test.nhn.no/v1/AR/Basic"   # 401 uten innlogging
+
+  - id: nhn-helsepersonellregisteret-soap-hpr
+    title: Helsepersonellregisteret, SOAP (HPR v1, Grunndata)
+    title_en: Health Personnel Register SOAP API (Grunndata HPR)
+    description: >-
+      SOAP-grensesnittet (Search, FreeTextSearch, GetPerson, GetAuthorizations) mot Helsepersonellregisteret
+      på Grunndata-plattformen. WSDL-en er åpen, men kallene krever innlogging og avtale. Det finnes også et
+      nyere REST-API (listet separat) som bruker Maskinporten; dette er det eldre SOAP-sporet som mange
+      eksisterende integrasjoner fortsatt bruker.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v1/HPR", "https://ws.nhn.no/v1/HPR"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/hpr/index.html
+    probe_url: https://ws-web.test.nhn.no/v1/HPR?wsdl
+    keywords: [HPR, helsepersonell, autorisasjon, SOAP, WSDL, grunndata]
+    tags: [registration, soap, legacy]
+    caveats:
+      - Personnivå-data bak innlogging; ingenting hentet herfra
+      - Test-miljø verifisert, produksjon ikke testet
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v1/HPR?wsdl"
+      curl -i "https://ws-web.test.nhn.no/v1/HPR/Basic"
+
+  - id: nhn-htk-tjenestekatalog-soap
+    title: Helsetjenestekatalogen HTK, SOAP (Grunndata)
+    title_en: Health Service Catalogue (HTK) SOAP API
+    description: >-
+      SOAP-tjeneste for å slå opp og vedlikeholde helsetjenester knyttet til virksomheter (GetBusiness,
+      GetBusinessesHavingServiceOfType, kontrakter og tjenestevarianter). WSDL-en er åpen; selve tjenesten
+      krever innlogging og avtale med Norsk helsenett.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v1/HTK", "https://ws.nhn.no/v1/HTK"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/htk.html
+    probe_url: https://ws-web.test.nhn.no/v1/HTK?wsdl
+    keywords: [HTK, helsetjenestekatalog, tjenestekatalog, helsetjenester, SOAP, grunndata]
+    tags: [registration, soap]
+    caveats:
+      - Forkortelsen HTK og tjenestens offisielle norske navn er hentet fra Grunndata-dokumentasjonen; sjekk gjeldende navn hos Norsk helsenett
+      - Test-miljø verifisert
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v1/HTK?wsdl"
+
+  - id: nhn-resh-register-spesialisthelsetjenesten-soap
+    title: RESH, register over enheter i spesialisthelsetjenesten (SOAP)
+    title_en: RESH register of specialist health service units (SOAP)
+    description: >-
+      SOAP-tjeneste mot RESH, registeret over enheter i spesialisthelsetjenesten, på Grunndata-plattformen.
+      WSDL-en er åpen; kall krever innlogging og avtale med Norsk helsenett.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v1/RESH", "https://ws.nhn.no/v1/RESH"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/resh.html
+    probe_url: https://ws-web.test.nhn.no/v1/RESH?wsdl
+    keywords: [RESH, spesialisthelsetjenesten, enhetsregister, helse, SOAP]
+    tags: [registration, soap]
+    caveats:
+      - Test-miljø verifisert, produksjon ikke testet
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v1/RESH?wsdl"
+
+  - id: nhn-kodeverk-codes-soap
+    title: Kodeverksregisteret (Codes), SOAP i Grunndata
+    title_en: Code register (Codes) SOAP API in Grunndata
+    description: >-
+      SOAP-grensesnitt mot kodeverksregisteret som del av Helseadministrative registre hos Norsk helsenett.
+      WSDL-en er åpen; tjenesten krever innlogging. For åpne kodeverk finnes også Helsedirektoratets FAT-API
+      (listet separat).
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v1/Codes", "https://ws.nhn.no/v1/Codes"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/codes.html
+    probe_url: https://ws-web.test.nhn.no/v1/Codes?wsdl
+    keywords: [kodeverk, codes, helse, SOAP, grunndata]
+    tags: [registration, soap]
+    caveats:
+      - Test-miljø verifisert
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v1/Codes?wsdl"
+
+  - id: nhn-fastlegeregisteret-flr-soap-v2
+    title: Fastlegeregisteret FLR, SOAP v2 (Grunndata)
+    title_en: GP Register (FLR) SOAP v2
+    description: >-
+      SOAP-grensesnitt (FlrReadOperations, eksport og skrivetjenester) mot fastlegeregisteret. WSDL-en er
+      åpen; kallene krever innlogging og er i hovedsak for fagsystemer, Helfo og NAV. Det offentlige
+      REST-API-et med Maskinporten er listet separat.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: unknown
+    formats: [XML, SOAP]
+    endpoints: ["https://ws-web.test.nhn.no/v2/FLR", "https://ws.nhn.no/v2/flr"]
+    docs_url: https://register-web.test.nhn.no/docs/arkitektur/register/flr.html
+    probe_url: https://ws-web.test.nhn.no/v2/FLR?wsdl
+    keywords: [fastlege, FLR, fastlegeregisteret, SOAP, grunndata]
+    tags: [registration, soap]
+    caveats:
+      - Personnivå-data bak innlogging; ingenting hentet herfra
+    quick_start: |
+      curl "https://ws-web.test.nhn.no/v2/FLR?wsdl"
+      curl -i "https://ws-web.test.nhn.no/v2/FLR/Basic"
+
+  - id: nhn-communicationparty-api-adresseregisteret-rest
+    title: CommunicationParty API (Adresseregisteret, REST med HelseID)
+    title_en: CommunicationParty API (Address Register REST)
+    description: >-
+      Nytt REST-API for Adresseregisteret: oppslag på kommunikasjonspart via HER-id, søk, full eksport,
+      hendelser og sertifikathistorikk for signering og kryptering. Krever HelseID-token med DPoP og scope
+      nhn:communicationparty/read. Test: cpapi.test.grunndata.nhn.no, produksjon: cpapi.grunndata.nhn.no.
+      OpenAPI-spesifikasjonen er åpen i test.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://cpapi.grunndata.nhn.no/api/v1/communicationparty", "https://cpapi.test.grunndata.nhn.no/api/v1/communicationparty/{herId}"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/virksomhetstjenester/adresseregisteret/communicationparty-api/docs/apimd
+    spec_url: https://cpapi.test.grunndata.nhn.no/openapi/v1.json
+    probe_url: https://cpapi.test.grunndata.nhn.no/swagger/index.html
+    keywords: [adresseregisteret, HER-id, kommunikasjonspart, sertifikat, helseid, dpop, communication party]
+    tags: [helseid, dpop, registration, openapi]
+    caveats:
+      - Erstatter etter hvert det eldre SOAP-API-et i Grunndata
+      - Produksjonsvert ikke testet herfra
+    quick_start: |
+      curl "https://cpapi.test.grunndata.nhn.no/openapi/v1.json"
+      curl -i "https://cpapi.test.grunndata.nhn.no/api/v1/communicationparty/59"   # 401 uten HelseID-token
+
+  - id: nhn-cppa-api-samhandlingsprofiler
+    title: CPPA API (samhandlingsprofiler og -avtaler, HelseID)
+    title_en: CPPA API (collaboration protocol profiles and agreements)
+    description: >-
+      REST-API for å hente og administrere CollaborationProtocolProfile (hvilke meldingstyper en
+      kommunikasjonspart støtter) og CollaborationProtocolAgreement (hvilke meldingstyper to parter kan
+      utveksle). Krever HelseID. Swagger i test er åpen. v1 er merket deprecated i spesifikasjonen.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://cppa.grunndata.nhn.no/Profiles/{herId}", "https://cppa.test.grunndata.nhn.no/Profiles/{herId}"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/virksomhetstjenester/cppa/certificateservice/docs/apimd
+    spec_url: https://cppa.test.grunndata.nhn.no/swagger/v1/swagger.json
+    probe_url: https://cppa.test.grunndata.nhn.no/swagger/index.html
+    keywords: [CPPA, CPP, CPA, samhandling, meldingsutveksling, helseid, adresseregisteret]
+    tags: [helseid, registration, openapi]
+    caveats:
+      - Spesifikasjonen i test beskriver v1 som deprecated; sjekk gjeldende versjon i utviklerportalen
+    quick_start: |
+      curl "https://cppa.test.grunndata.nhn.no/swagger/v1/swagger.json"
+      curl -i "https://cppa.test.grunndata.nhn.no/Profiles/123"   # 401
+
+  - id: nhn-melde-reporting-api
+    title: Melde, Reporting API (innmelding av uønskede hendelser)
+    title_en: Melde Reporting API
+    description: >-
+      API for å sende inn uønskede pasientrelaterte hendelser (og kombinerte meldinger, f.eks. bivirkning ved
+      vaksine) til Melde.no fra fagsystem. Krever HelseID-klient med scopes som nhn:melde/report/send.
+      Multipart-POST med JSON-nyttelast og vedlegg. QA-miljø: api.melde.qa.nhn.no.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.melde.qa.nhn.no/api/v2/report/adverse-incident"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/melde/melde-apier/docs/reporting-api/endpoints/adverse-incidentmd
+    keywords: [melde, uønsket hendelse, pasientsikkerhet, avvik, helseid, innmelding]
+    tags: [helseid, registration]
+    caveats:
+      - Kun innsending (POST); personnivå-data i nyttelasten, ingenting sendt herfra
+    quick_start: |
+      curl -i "https://api.melde.qa.nhn.no/api/v2/report/adverse-incident"   # 401 invalid_token uten HelseID-token
+
+  - id: nhn-melde-delivery-api
+    title: Melde, Delivery API (hent innmeldte hendelser for meldeordninger)
+    title_en: Melde Delivery API
+    description: >-
+      API for meldeordninger som skal hente innmeldte uønskede hendelser med vedlegg og PDF, markere som lest
+      og motta server-sent events når nye meldinger kommer. Krever HelseID-klient og tilgang til
+      rapporteringsområde. QA-miljø: api.melde.qa.nhn.no.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON, PDF]
+    endpoints: ["https://api.melde.qa.nhn.no/api/v2/delivery/list"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/melde/melde-apier/docs/delivery-api/readme-toplevelmd
+    keywords: [melde, uønsket hendelse, saksbehandling, meldeordning, helseid, SSE]
+    tags: [helseid, registration]
+    caveats:
+      - Innholdet er pasientrelaterte meldinger; krever avtale
+    quick_start: |
+      curl -i "https://api.melde.qa.nhn.no/api/v2/delivery/list"   # 401 uten HelseID-token
+
+  - id: nhn-melde-dialog-api
+    title: Melde, Dialog API (toveis dialog mellom innmelder og saksbehandler)
+    title_en: Melde Dialog API
+    description: >-
+      API for toveis meldingsdialog i Melde, brukt både av helsepersonell og saksbehandlere ved
+      meldeordningen: opprett dialog, send og hent meldinger, uleste og hendelsesstrøm. Krever HelseID med
+      DPoP. QA-miljø: api.melde.qa.nhn.no.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.melde.qa.nhn.no/api/v2/dialog"]
+    docs_url: https://utviklerportal.nhn.no/informasjonstjenester/melde/melde-apier/docs/dialog-api/readme-toplevelmd
+    keywords: [melde, dialog, meldinger, saksbehandling, helseid]
+    tags: [helseid, registration]
+    caveats:
+      - Stien under /api/v2/dialog er avledet fra dokumentasjonens endepunktsider; gatewayen svarer 401 på alle stier uten token, så eksakt sti må sjekkes i docs
+    quick_start: |
+      curl -i "https://api.melde.qa.nhn.no/api/v2/dialog/unreads"   # 401 uten token

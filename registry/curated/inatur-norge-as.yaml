@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Inatur Norge AS
+  sector: privat
+apis:
+  - id: inatur-api
+    title: Inatur API (jakt, fiske og hytter, OAuth2)
+    title_en: Inatur API (hunting, fishing and cabins, OAuth2)
+    description: >-
+      Utviklerportal for Inatur, markedsplassen for jakt, fiske og hytter på utmark (eid av blant andre
+      Statskog, Fjellstyresambandet og NJFF). API-et bruker OAuth2/OpenID Connect, og klient-ID og hemmelighet
+      utstedes av Inatur, med separate test- og produksjonsmiljøer. Tekster leveres på norsk og engelsk.
+      Dokumentasjonen nås ikke uten innlogging fra vår side, og hvilke ressurser som finnes er ikke bekreftet.
+    category: natur-og-miljo
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://dev.inatur.no/"]
+    docs_url: https://dev.inatur.no/authentication
+    keywords: [inatur, jakt, fiske, fiskekort, jaktkort, hytter, utmark, oauth2]
+    tags: [registration, oauth2]
+    caveats:
+      - dev.inatur.no svarer 401 uten innlogging, så ressurslisten er ikke verifisert
+      - Tilgang krever avtale med Inatur
+    quick_start: |
+      # Hent klient-ID og hemmelighet fra Inatur, se https://dev.inatur.no/authentication
+      curl -i "https://dev.inatur.no/"   # 401 uten gyldig token

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Møre og Romsdal 110-sentral Ålesund KF
+  orgnr: "988380504"
+  sector: kommune
+apis:
+  - id: more-og-romsdal-110-sentral-alesund-kf-rss
+    title: 'Møre og Romsdal 110-sentral Ålesund KF: nyheter (RSS)'
+    title_en: 'Møre og Romsdal 110-sentral Ålesund KF: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Møre og Romsdal 110-sentral Ålesund KF, uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://110-sentralen.no/feed/"]
+    docs_url: https://www.110-sentralen.no/
+    probe_url: https://110-sentralen.no/feed/
+    keywords: [rss, nyheter, møre og romsdal 110-sentral ålesund kf, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://110-sentralen.no/feed/"

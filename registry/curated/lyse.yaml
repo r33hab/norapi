@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Lyse
+  sector: privat
+apis:
+  - id: lyse-produkter-og-priser-sanity
+    title: Lyse produkter og priser (Sanity, lyseProduct)
+    title_en: Lyse products and prices (Sanity, lyseProduct)
+    description: >-
+      Sanity-datasettet prod i prosjekt za6ku0ko, som lyse.no henter bilder og innhold fra (prosjekt-ID og
+      datasett står i bilde-URL-ene). Dokumenttypen lyseProduct har 25 produkter, blant annet ladere for
+      elbil, med productName, category, monthlyPrice, fullPrice, primaryPrice/secondaryPrice og
+      delbetalingsperioder. Datasettet har også sidetyper for strøm og bredbånd. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://za6ku0ko.apicdn.sanity.io/v2023-05-03/data/query/prod"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [lyse, elbillader, strøm, bredbånd, priser, sanity, groq]
+    tags: [undocumented, no-auth, sanity]
+    caveats:
+      - Ikke dokumentert; prosjekt og datasett lest fra bilde-URL-er på lyse.no. Kan endres uten varsel.
+      - Prosjektet wr43zjge (dev/test) hører til samme skjema, men er utviklingsdata og er ikke oppført.
+    quick_start: |
+      curl -G "https://za6ku0ko.apicdn.sanity.io/v2023-05-03/data/query/prod" \
+        --data-urlencode 'query=*[_type=="lyseProduct"]{productName,category,monthlyPrice,fullPrice,primaryPrice}'

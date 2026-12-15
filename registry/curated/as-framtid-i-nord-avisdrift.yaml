@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: AS Framtid I Nord Avisdrift
+  orgnr: "960927559"
+  sector: privat
+apis:
+  - id: framtid-i-nord-rss
+    title: 'Framtid i Nord: nyheter (RSS)'
+    title_en: 'Framtid i Nord: news RSS feed'
+    description: >-
+      RSS-strøm fra Framtid i Nord, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel;
+      gir de siste 81 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.framtidinord.no/rss"]
+    docs_url: https://www.framtidinord.no/
+    probe_url: https://www.framtidinord.no/rss
+    keywords: [framtid i nord, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.framtidinord.no/rss"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Veterinærinstituttet
   sector: stat
@@ -23,3 +23,29 @@ apis:
       - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
     quick_start: |
       curl "https://www.vetinst.no/rss-nyheter"
+
+  - id: veterinaerinstituttet-laksetap-api
+    title: Salmonid Mortality Public API (tap og dødelighet av laksefisk)
+    title_en: Salmonid Mortality Public API (losses and mortality in farmed salmonids)
+    description: >-
+      REST/JSON-API for tap og dødelighet hos oppdrettslaks og regnbueørret per område, fylke og land,
+      månedlig, årlig og per produksjonssyklus. Endepunkter: /monthly_mortality, /cumulative_yearly_mortality,
+      /cohort_mortality, /monthly_losses, /yearly_losses og /health, med filtre species, year, geo_group og
+      month_min/month_max. Data fra 2020, oppdatert kvartalsvis, basert på Fiskeridirektoratets månedlige
+      innrapportering og aggregert (ingen lokalitetsdata). OpenAPI ligger på /openapi.json og Swagger UI på
+      /docs, og dashbordet er apps.vetinst.no/laksetap.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://apps.vetinst.no/salmonid-mortality-public-api/yearly_losses", "https://apps.vetinst.no/salmonid-mortality-public-api/monthly_mortality", "https://apps.vetinst.no/salmonid-mortality-public-api/cohort_mortality"]
+    docs_url: https://apps.vetinst.no/salmonid-mortality-public-api/
+    spec_url: https://apps.vetinst.no/salmonid-mortality-public-api/openapi.json
+    probe_url: https://apps.vetinst.no/salmonid-mortality-public-api/health
+    license: NLOD 2.0
+    keywords: [laksetap, dødelighet, oppdrettslaks, regnbueørret, akvakultur, fiskehelse, produksjonsområde, salmon mortality, aquaculture]
+    tags: [dataset, no-auth]
+    caveats:
+      - Bare aggregerte tall per område, fylke og land.
+    quick_start: |
+      curl "https://apps.vetinst.no/salmonid-mortality-public-api/yearly_losses?year=2024&species=salmon"

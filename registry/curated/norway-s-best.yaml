@@ -26,3 +26,24 @@ apis:
     quick_start: |
       curl -G "https://ycnqsi1u.apicdn.sanity.io/v2021-06-07/data/query/production" \
         --data-urlencode 'query=*[_type=="productData"][0...3]{name,coordinates,categoryIds,citybreakId}'
+  - id: norwaysbest-mynewsdesk-rss
+    title: 'Norway''s best AS: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Norway''s best AS: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/68852"]
+    docs_url: https://www.mynewsdesk.com/no/norwaysbest
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/68852
+    keywords: ["norway's best as", pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/68852"

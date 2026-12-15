@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Wolt Enterprises Norway
+  sector: privat
+apis:
+  - id: wolt-consumer-api-restaurants
+    title: 'Wolt: restauranter og butikker som leverer til en posisjon'
+    title_en: 'Wolt: venues delivering to a location'
+    description: >-
+      Wolts nettside henter forsiden for en posisjon fra consumer-api.wolt.com: liste over restauranter og
+      butikker som leverer dit, med navn, kategorier, prisnivå, estimert leveringstid og filtre. Gjelder alle
+      Wolt-byer, også norske; oppgi lat og lon. Ingen innlogging.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://consumer-api.wolt.com/v1/pages/restaurants"]
+    docs_url: https://wolt.com/nb/nor
+    probe_url: https://consumer-api.wolt.com/v1/pages/restaurants?lat=59.9139&lon=10.7522
+    keywords: [wolt, restaurant, matlevering, food delivery, oslo, bergen]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert og ikke ment som utviklertilbud; svaret er stort og skjemaet endres uten varsel.
+      - Wolt er et finsk selskap; relevant her fordi det dekker norske byer.
+    quick_start: |
+      curl "https://consumer-api.wolt.com/v1/pages/restaurants?lat=59.9139&lon=10.7522"

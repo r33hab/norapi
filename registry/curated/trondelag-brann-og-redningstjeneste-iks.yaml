@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Trøndelag Brann- og Redningstjeneste IKS
+  orgnr: "992047364"
+  sector: kommune
+apis:
+  - id: trondelag-brann-og-redningstjeneste-iks-rss
+    title: 'Trøndelag Brann- og Redningstjeneste IKS: nyheter (RSS)'
+    title_en: 'Trøndelag Brann- og Redningstjeneste IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Trøndelag Brann- og Redningstjeneste IKS, uten nøkkel. Strømmen har 7
+      poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://tbrt.no/feed/"]
+    docs_url: https://www.tbrt.no/
+    probe_url: https://tbrt.no/feed/
+    keywords: [rss, nyheter, trøndelag brann- og redningstjeneste iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://tbrt.no/feed/"

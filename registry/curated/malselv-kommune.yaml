@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Målselv kommune
+  sector: kommune
+apis:
+  - id: malselv-bibliotek-quria-oai
+    title: Målselv bibliotek (Quria OAI-PMH)
+    title_en: Målselv bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Målselv bibliotek i Quria (Axiell). Identify og ListMetadataFormats
+      svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste hele eller deler av
+      katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://malselv.quria.axiell.com/integrations/oai-repository/cdeac1ff-bc24-4246-9153-58ab0f9f0268/NO-2192400"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://malselv.quria.axiell.com/integrations/oai-repository/cdeac1ff-bc24-4246-9153-58ab0f9f0268/NO-2192400?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://malselv.quria.axiell.com/integrations/oai-repository/cdeac1ff-bc24-4246-9153-58ab0f9f0268/NO-2192400?verb=Identify"

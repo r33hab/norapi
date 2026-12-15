@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Norges høyskole for helsefag
+  sector: privat
+apis:
+  - id: norges-hoyskole-for-helsefag-rss
+    title: 'Norges høyskole for helsefag: nyheter (RSS)'
+    title_en: 'Norges høyskole for helsefag: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Norges høyskole for helsefag, uten nøkkel. Strømmen har 10 poster om
+      gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://nhfh.no/feed/"]
+    docs_url: https://www.nhfh.no/
+    probe_url: https://nhfh.no/feed/
+    keywords: [rss, nyheter, norges høyskole for helsefag, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://nhfh.no/feed/"

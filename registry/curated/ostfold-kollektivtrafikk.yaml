@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: Østfold kollektivtrafikk
+  sector: fylke
+apis:
+  - id: ostfold-kollektivtrafikk-rss
+    title: 'Østfold kollektivtrafikk: nyheter (RSS)'
+    title_en: 'Østfold kollektivtrafikk: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Østfold kollektivtrafikk, uten nøkkel. Strømmen har 40 poster om gangen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.ostfold-kollektiv.no/rss/artikler"]
+    docs_url: https://www.ostfold-kollektiv.no/
+    probe_url: https://www.ostfold-kollektiv.no/rss/artikler
+    keywords: [rss, nyheter, østfold kollektivtrafikk, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.ostfold-kollektiv.no/rss/artikler"

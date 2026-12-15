@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Vardø kommune
+  sector: kommune
+apis:
+  - id: vardo-bibliotek-quria-oai
+    title: Vardø folkebibliotek (Quria OAI-PMH)
+    title_en: Vardø folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Vardø folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://vardo.quria.axiell.com/integrations/oai-repository/6a6d265a-443c-47bc-9652-5c4e19927e7e/NO-2200200"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://vardo.quria.axiell.com/integrations/oai-repository/6a6d265a-443c-47bc-9652-5c4e19927e7e/NO-2200200?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://vardo.quria.axiell.com/integrations/oai-repository/6a6d265a-443c-47bc-9652-5c4e19927e7e/NO-2200200?verb=Identify"

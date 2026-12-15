@@ -1,4 +1,4 @@
-updated: 2026-10-15
+updated: 2026-12-15
 provider:
   name: Vinmonopolet
   orgnr: "817209882"
@@ -20,3 +20,25 @@ apis:
     license: Vilkår på https://api.vinmonopolet.no/terms-of-service
     keywords: [vin, øl, brennevin, produkter, butikker, polet, alkohol, varekatalog]
     tags: [registration]
+
+  - id: vinmonopolet-nettbutikk-vmpws
+    title: Vinmonopolet nettbutikk-API (produktsøk og butikker, vmpws)
+    title_en: Vinmonopolet web shop API (product search and stores, vmpws)
+    description: >-
+      SAP Commerce-endepunktene bak vinmonopolet.no: produktsøk med fasetter (varegruppe, land, pris) og fullt
+      produktobjekt, samt butikkliste med adresse og åpningstider. Ingen nøkkel. Skiller seg fra det
+      offisielle utviklerportal-API-et (api.vinmonopolet.no) ved at det er nettsidens egne kall.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.vinmonopolet.no/vmpws/v2/vmp/products/search", "https://www.vinmonopolet.no/vmpws/v2/vmp/stores"]
+    docs_url: https://www.vinmonopolet.no/
+    probe_url: https://www.vinmonopolet.no/vmpws/v2/vmp/stores?fields=BASIC&pageSize=1
+    keywords: [vin, alkohol, produkter, butikker, vinmonopolet, wine, stores, products]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Bruk det offisielle API-et ved produksjonsbruk der det dekker behovet.
+    quick_start: |
+      curl "https://www.vinmonopolet.no/vmpws/v2/vmp/products/search?q=:relevance&searchType=product&pageSize=2&fields=FULL"
+      curl "https://www.vinmonopolet.no/vmpws/v2/vmp/stores?fields=BASIC&pageSize=2"

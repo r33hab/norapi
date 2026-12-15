@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Fellesforbundet
+  sector: privat
+apis:
+  - id: fellesforbundet-nyheter-rss
+    title: 'Fellesforbundet: nyheter (RSS/iCalendar)'
+    title_en: 'Fellesforbundet: RSS/iCalendar feed'
+    description: >-
+      Nyheter og arrangementer fra fagforbundet Fellesforbundet: RSS-strøm og iCalendar-kalender som
+      nettstedet annonserer på forsiden. Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og
+      publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS, iCalendar]
+    endpoints: ["https://www.fellesforbundet.no/feed/", "https://www.fellesforbundet.no/events/?ical=1"]
+    docs_url: https://www.fellesforbundet.no
+    probe_url: https://www.fellesforbundet.no/feed/
+    keywords: [fellesforbundet, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, ical]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.fellesforbundet.no/feed/"
+      curl -s "https://www.fellesforbundet.no/events/?ical=1"

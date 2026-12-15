@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Film & Kino
+  sector: privat
+apis:
+  - id: filmkino-arrangementer-tribe-events
+    title: 'Film & Kino: bransjearrangementer (The Events Calendar REST)'
+    title_en: 'Film & Kino: industry events (The Events Calendar REST)'
+    description: >-
+      Arrangementskalenderen til kinobransjens organisasjon Film & Kino på kino.no, eksponert via
+      WordPress-tillegget The Events Calendar (tribe/events/v1): tittel, beskrivelse, start og slutt, sted og
+      kategorier. Åpent, ingen nøkkel. Gjelder bransjearrangementer som kurs og treff, ikke kinoprogram.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://kino.no/wp-json/tribe/events/v1/events"]
+    docs_url: https://theeventscalendar.com/knowledgebase/introduction-to-the-events-calendar-rest-api/
+    probe_url: https://kino.no/wp-json/tribe/events/v1/events?per_page=1
+    keywords: [kino, film, arrangementer, events, filmtreff, bransje]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Standard WordPress-tilleggs-API; ikke et eget utviklertilbud fra Film & Kino.
+    quick_start: |
+      curl "https://kino.no/wp-json/tribe/events/v1/events?per_page=2"

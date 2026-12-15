@@ -73,3 +73,25 @@ apis:
     quick_start: |
       curl -G "https://1teetjp9.apicdn.sanity.io/v2021-06-07/data/query/production" \
         --data-urlencode 'query=*[_type=="product"][0...3]{_id,"id":product.id,"metadata":product.metadata}'
+
+  - id: oda-oppskrifter-rest
+    title: 'Oda: oppskrifter og oppskriftstagger (REST)'
+    title_en: 'Oda: recipes and recipe tags (REST)'
+    description: >-
+      Oda-nettsidens oppskrifts-API: /api/v1/recipes/{id}/ gir hele oppskriften (tittel, porsjoner,
+      vanskelighetsgrad, tid, tagger, bilde), /basic/ en kortversjon, og /api/v1/recipe-tags/groups/
+      tagggrupper (måltid, kjøkken, sesong) med antall. Ingen nøkkel. Skiller seg fra Oda-produktsøket
+      (/api/v1/search/) og Sanity-oppskriftene.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://oda.com/api/v1/recipes/{id}/", "https://oda.com/api/v1/recipe-tags/groups/"]
+    docs_url: https://oda.com/no/recipes/
+    probe_url: https://oda.com/api/v1/recipe-tags/groups/
+    keywords: [oda, oppskrifter, mat, tagger, recipes, kolonial]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Oppskriftene tilhører Oda; avklar gjenbruk.
+    quick_start: |
+      curl "https://oda.com/api/v1/recipes/4271/basic/"

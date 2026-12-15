@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Fredrikstad kommune
   orgnr: "940039541"
@@ -27,3 +27,22 @@ apis:
       - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
     quick_start: |
       curl "https://hub-frstadkomm.opendata.arcgis.com/api/feed/dcat-us/1.1.json"
+
+  - id: fredrikstad-kommune-rss
+    title: 'Fredrikstad kommune: nyheter (RSS)'
+    title_en: 'Fredrikstad kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Fredrikstad kommune, uten nøkkel. Strømmen har 222 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.fredrikstad.kommune.no/rss-feed/"]
+    docs_url: https://www.fredrikstad.kommune.no/
+    probe_url: https://www.fredrikstad.kommune.no/rss-feed/
+    keywords: [rss, nyheter, fredrikstad kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.fredrikstad.kommune.no/rss-feed/"

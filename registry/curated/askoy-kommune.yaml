@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Askøy kommune
   orgnr: "964338442"
@@ -27,3 +27,22 @@ apis:
       curl "https://services7.arcgis.com/3GtbOB1aBnkz0CUj/arcgis/rest/services?f=json"
       # antall planområder i ett lag
       curl "https://services7.arcgis.com/3GtbOB1aBnkz0CUj/arcgis/rest/services/BebyggelseKPAh%C3%B8ring_og_regplan_WFL1/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+
+  - id: askoy-kommune-rss
+    title: 'Askøy kommune: nyheter (RSS)'
+    title_en: 'Askøy kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Askøy kommune, uten nøkkel. Strømmen har 25 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.askoy.kommune.no/aktuelt?format=feed&type=rss"]
+    docs_url: https://www.askoy.kommune.no/
+    probe_url: https://www.askoy.kommune.no/aktuelt?format=feed&type=rss
+    keywords: [rss, nyheter, askøy kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.askoy.kommune.no/aktuelt?format=feed&type=rss"

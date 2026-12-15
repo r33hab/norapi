@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Noroff University College
+  sector: privat
+apis:
+  - id: noroff-university-college-rss
+    title: 'Noroff University College: nyheter (RSS)'
+    title_en: 'Noroff University College: news feed'
+    description: >-
+      Åpne strømmer fra Noroff University College, uten nøkkel: RSS (Noroff School of Technology and Digital
+      Media | Utdanning på campus og på nettstudier, 6 poster, siste 2026-12-04); Atom (Noroff School of
+      Technology and Digital Media | Utdanning på campus og på nettstudier, 6 poster, siste 2026-12-04).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, RSS, XML]
+    endpoints: ["https://www.noroff.no/?format=feed&type=rss", "https://www.noroff.no/?format=feed&type=atom"]
+    docs_url: https://www.noroff.no/
+    probe_url: https://www.noroff.no/?format=feed&type=rss
+    keywords: [rss, nyheter, noroff university college, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.noroff.no/?format=feed&type=rss"

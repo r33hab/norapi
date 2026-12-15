@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Setesdal Brannvesen IKS
+  orgnr: "887932492"
+  sector: kommune
+apis:
+  - id: setesdal-brannvesen-iks-rss
+    title: 'Setesdal Brannvesen IKS: nyheter (RSS)'
+    title_en: 'Setesdal Brannvesen IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Setesdal Brannvesen IKS, uten nøkkel. Strømmen har 3 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://sb-iks.no/rss.php/cat/480921"]
+    docs_url: https://sb-iks.no/
+    probe_url: https://sb-iks.no/rss.php/cat/480921
+    keywords: [rss, nyheter, setesdal brannvesen iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://sb-iks.no/rss.php/cat/480921"

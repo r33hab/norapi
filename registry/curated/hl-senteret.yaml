@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: HL-senteret
+  sector: privat
+apis:
+  - id: hl-senteret-mynewsdesk-rss
+    title: 'HL-senteret: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'HL-senteret: press releases (Mynewsdesk RSS)'
+    description: >-
+      Senter for studier av Holocaust og livssynsminoriteter. Pressemeldinger fra nyhetsrommet på Mynewsdesk
+      som RSS-strøm (nettsiden annonserer den med link rel=alternate). Åpen og uten nøkkel; 20 siste poster
+      med tittel, lenke, utdrag og dato. Kontaktpersonfeeden er bevisst utelatt. Strømmen er en
+      plattformfunksjon, ikke et dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/90314"]
+    docs_url: https://www.mynewsdesk.com/no/hl-senteret
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/90314
+    keywords: [hl-senteret, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/90314"

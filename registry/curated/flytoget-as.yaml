@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Flytoget AS
+  orgnr: "985689070"
+  sector: statlig-selskap
+apis:
+  - id: flytoget-reiseplanlegger
+    title: 'Flytoget: reiseplanlegger og driftsmeldinger'
+    title_en: 'Flytoget: trip planner and warnings'
+    description: >-
+      Flytogets egen reiseplanlegger: /api/travelplanner/trip gir avganger mellom to stopp-ID-er (originId,
+      destId, date, time) med stopp, spor og tider, /warning gir driftsmeldinger og /max-date siste dato det
+      kan planlegges til. Stopp-ID-ene er Entur-lignende (7699220 Oslo lufthavn, 7600100 Oslo S). Ingen
+      nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://flytoget.no/api/travelplanner/trip", "https://flytoget.no/api/travelplanner/warning", "https://flytoget.no/api/travelplanner/max-date"]
+    docs_url: https://www.flytoget.no/
+    probe_url: https://flytoget.no/api/travelplanner/max-date
+    keywords: [flytoget, flytog, avganger, reiseplanlegger, airport express, trip planner]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Entur Journey Planner er det dokumenterte alternativet for generell reiseplanlegging.
+    quick_start: |
+      curl "https://flytoget.no/api/travelplanner/trip?originId=7699220&destId=7600100&date=2026-12-16&time=13:28&lang=no"

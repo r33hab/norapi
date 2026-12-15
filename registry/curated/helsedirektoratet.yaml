@@ -199,3 +199,76 @@ apis:
     tags: [no-auth, openapi]
     quick_start: |
       curl "https://fat.kote.helsedirektoratet.no/api/snomed/22298006"
+
+  - id: helsedirektoratet-hapi-innhold-api
+    title: Helsedirektoratets innholds-API (retningslinjer, pakkeforløp, rundskriv m.m.)
+    title_en: Norwegian Directorate of Health content API (guidelines, care pathways, circulars)
+    description: >-
+      Innholds-API-et i HAPI som gir tilgang til alt innhold fra helsedirektoratet.no: nasjonale faglige
+      retningslinjer og råd, pakkeforløp, rundskriv, tilskudd og rapporter, som JSON med semantisk HTML,
+      Markdown eller HTML. Krever abonnementsnøkkel (Ocp-Apim-Subscription-Key) fra utviklerportalen. Lisens
+      NLOD; Helsedirektoratet må oppgis som kilde.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON, HTML, Markdown]
+    endpoints: ["https://api.helsedirektoratet.no/innhold/innhold"]
+    docs_url: https://www.helsedirektoratet.no/om-oss/apne-data-api/om-api-tjenesten
+    probe_url: https://utvikler.helsedirektoratet.no/
+    license: NLOD 2.0
+    keywords: [helsedirektoratet, retningslinjer, pakkeforløp, rundskriv, innhold, HAPI, faglige råd]
+    tags: [api-key, registration]
+    caveats:
+      - Registrer deg i utviklerportalen (utvikler.helsedirektoratet.no) for nøkkel
+      - Det finnes også QA-miljø
+    quick_start: |
+      curl -H "Ocp-Apim-Subscription-Key: <KEY>" "https://api.helsedirektoratet.no/innhold/innhold"
+
+  - id: helsedirektoratet-reguleringsplan-e-helse-krav-og-anbefalinger
+    title: Reguleringsplan for e-helse, krav og anbefalinger (CSV)
+    title_en: E-health regulation plan, requirements and recommendations (CSV)
+    description: >-
+      CSV-uttrekk fra Helsedirektoratets reguleringsplan for e-helse: krav, anbefalinger og referanser for
+      nasjonale samhandlingstjenester (informasjonstype, navn, beskrivelse, normeringsnivå, EIF-nivå, status,
+      samhandlingstjenester, ansvarlig, dokumenttype og lenker). Filen genereres av nettsiden på forespørsel
+      og følger dermed planens siste tilstand. Lisens er ikke oppgitt i datakatalogen.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://www.helsedirektoratet.no/digitalisering-og-e-helse/reguleringsplanen/krav-og-anbefalinger/_/service/helsedirektoratet/zoho-download-regulation-reports"]
+    docs_url: https://www.helsedirektoratet.no/digitalisering-og-e-helse/reguleringsplanen
+    probe_url: https://www.helsedirektoratet.no/digitalisering-og-e-helse/reguleringsplanen/krav-og-anbefalinger/_/service/helsedirektoratet/zoho-download-regulation-reports
+    keywords: [e-helse, reguleringsplan, samhandling, krav, anbefalinger, helse, EHDS, eHealth requirements]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Tjenestestien er ikke dokumentert som API og kan endres uten varsel.
+      - Lisens oppgis ikke i datakatalogen.
+    quick_start: |
+      curl -L "https://www.helsedirektoratet.no/digitalisering-og-e-helse/reguleringsplanen/krav-og-anbefalinger/_/service/helsedirektoratet/zoho-download-regulation-reports"
+
+  - id: lottstift-apne-datasett-xlsx
+    title: Åpne datasett fra Lotteri- og stiftelsestilsynet (tilskudd og bingo, XLSX)
+    title_en: Open datasets from the Norwegian Gaming and Foundation Authority (grants and bingo, XLSX)
+    description: >-
+      Samlesiden lottstift.no/opne-data lenker til XLSX-filer med tildelinger av momskompensasjon til
+      frivillige organisasjoner, tilskudd til idrettsanlegg, overskudd fra Norsk Tipping og statistikk for
+      bingo med medhjelper. Mottakerne er organisasjoner med organisasjonsnummer. Filene ligger under
+      lottstift.no/app/uploads/<år>/<måned>/ med ulike filnavn, så det finnes ikke et fast mønster; hent
+      lenkene fra samlesiden. Siden er oppdatert 6. november 2026, nyeste fil er fra november 2026.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [XLSX]
+    endpoints: ["https://lottstift.no/opne-data/", "https://lottstift.no/app/uploads/2026/06/Oversikt-over-tildelinger-momskompensasjon-2024.xlsx"]
+    docs_url: https://lottstift.no/opne-data/
+    probe_url: https://lottstift.no/app/uploads/2026/06/Oversikt-over-tildelinger-momskompensasjon-2024.xlsx
+    license: NLOD 2.0
+    keywords: [momskompensasjon, frivillige organisasjoner, idrettsanlegg, bingo, Norsk Tipping, spilleoverskudd, tilskudd, grants]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Ingen fast URL-mønster; nye filer legges til på samlesiden og må oppdages der.
+      - Kolonnenavn og struktur varierer mellom filene.
+    quick_start: |
+      curl -L -o momskomp2024.xlsx "https://lottstift.no/app/uploads/2026/06/Oversikt-over-tildelinger-momskompensasjon-2024.xlsx"
+      unzip -p momskomp2024.xlsx xl/sharedStrings.xml | head -c 400

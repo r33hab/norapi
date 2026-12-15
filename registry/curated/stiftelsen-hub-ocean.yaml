@@ -1,0 +1,49 @@
+updated: 2026-12-15
+provider:
+  name: Stiftelsen Hub Ocean
+  orgnr: "925365297"
+  sector: privat
+apis:
+  - id: hubocean-ocean-data-platform-stac
+    title: Ocean Data Platform, STAC-katalog (havdata)
+    title_en: Ocean Data Platform STAC catalogue
+    description: >-
+      Åpen STAC API (v1.0.0 med item-search og collections) for havdatasett i Ocean Data Platform fra Hub
+      Ocean, for eksempel ekkolodddata og miljødata. Ingen nøkkel for å lese den offentlige katalogen.
+      Dokumentasjon ligger på docs.hubocean.earth. Noen samlinger har filer som krever innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.hubocean.earth/api/stac", "https://api.hubocean.earth/api/stac/collections"]
+    docs_url: https://docs.hubocean.earth/
+    probe_url: https://api.hubocean.earth/api/stac/collections?limit=1
+    keywords: [hav, havdata, stac, ocean data platform, hubocean, ekkolodd, forskningsdata]
+    tags: [no-auth, stac, research-data]
+    caveats:
+      - Katalogen er internasjonal, ikke bare norske data
+      - Samlinger kan endres uten varsel
+    quick_start: |
+      curl "https://api.hubocean.earth/api/stac/collections?limit=1"
+
+  - id: hubocean-ocean-data-platform-ogc-features
+    title: Ocean Data Platform, OGC API Features (havdata)
+    title_en: Ocean Data Platform OGC API Features
+    description: >-
+      OGC API Features over vektordatasett i Ocean Data Platform (for eksempel strandrydding og andre
+      havrelaterte punkter og flater). Åpen lesing uten nøkkel, OpenAPI-beskrivelse på /api. Tilhører samme
+      plattform som STAC-tjenesten, men har egen base og samlinger.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://api.hubocean.earth/api/features", "https://api.hubocean.earth/api/features/collections"]
+    docs_url: https://docs.hubocean.earth/
+    spec_url: https://api.hubocean.earth/api/features/api
+    probe_url: https://api.hubocean.earth/api/features/collections?limit=1
+    keywords: [hav, ogc api features, geojson, ocean data platform, hubocean]
+    tags: [no-auth, ogc-api, research-data]
+    caveats:
+      - Samlingene vokser og endres, id-ene er UUID-er
+    quick_start: |
+      curl "https://api.hubocean.earth/api/features/collections?limit=1"

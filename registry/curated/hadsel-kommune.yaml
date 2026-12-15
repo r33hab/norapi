@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Hadsel kommune
+  orgnr: "958501420"
+  sector: kommune
+apis:
+  - id: hadsel-kommune-rss
+    title: 'Hadsel kommune: nyheter (RSS)'
+    title_en: 'Hadsel kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Hadsel kommune, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.hadsel.kommune.no/feed/"]
+    docs_url: https://www.hadsel.kommune.no/
+    probe_url: https://www.hadsel.kommune.no/feed/
+    keywords: [rss, nyheter, hadsel kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.hadsel.kommune.no/feed/"

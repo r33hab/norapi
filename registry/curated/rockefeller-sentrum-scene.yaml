@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Rockefeller / Sentrum Scene
+  sector: privat
+apis:
+  - id: rockefeller-sentrum-scene-arrangementer
+    title: 'Rockefeller og Sentrum Scene: arrangementer (eventsEdge)'
+    title_en: 'Rockefeller and Sentrum Scene: events'
+    description: >-
+      Kommende konserter og show på Rockefeller og Sentrum Scene i Oslo: arrangement-ID, navn, starttid (UTC),
+      tagger, beskrivelse og prisinfo i teksten. Brukes av rockefeller.no og Bergen Live-sidene. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.rockefeller.no/api/eventsEdge"]
+    docs_url: https://www.rockefeller.no/
+    probe_url: https://www.rockefeller.no/api/eventsEdge?
+    keywords: [rockefeller, sentrum scene, konserter, arrangementer, events, oslo, live]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.rockefeller.no/api/eventsEdge?"

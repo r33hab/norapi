@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Midt-Hedmark Brann- og Redningsvesen IKS
+  orgnr: "988353299"
+  sector: kommune
+apis:
+  - id: midt-hedmark-brann-og-redningsvesen-iks-rss
+    title: 'Midt-Hedmark Brann- og Redningsvesen IKS: nyheter (RSS)'
+    title_en: 'Midt-Hedmark Brann- og Redningsvesen IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Midt-Hedmark Brann- og Redningsvesen IKS, uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://mhbr.no/feed/"]
+    docs_url: https://www.mhbr.no/
+    probe_url: https://mhbr.no/feed/
+    keywords: [rss, nyheter, midt-hedmark brann- og redningsvesen iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://mhbr.no/feed/"

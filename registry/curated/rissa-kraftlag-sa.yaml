@@ -1,0 +1,31 @@
+updated: 2026-12-15
+provider:
+  name: Rissa Kraftlag SA
+  orgnr: "915420400"
+  sector: privat
+apis:
+  - id: rissa-kraftlag-wp-rest-api
+    title: 'Rissa Kraftlag SA: driftsmeldinger (strøm og fiber), fiberstatus per område, tips og råd, nyheter (WordPress REST)'
+    title_en: 'Rissa Kraftlag SA: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Rissa Kraftlag SA er bygget på WordPress, og innholdet kan leses som JSON via REST-API-et
+      under /wp-json/wp/v2/. Åpne innholdstyper: driftsmeldinger (strøm og fiber) (driftsmeldinger),
+      fiberstatus per område (fiberstatus), tips og råd (tips_og_rad), nyheter (posts). Ingen nøkkel kreves;
+      bruk per_page (maks 100), _fields og page, og les antall treff fra headeren X-WP-Total. Dette er
+      CMS-innhold (HTML i feltet content.rendered), ikke et dokumentert fagdata-API, så felt og typer kan
+      endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.rissakraftlag.no/wp-json/wp/v2/driftsmeldinger", "https://www.rissakraftlag.no/wp-json/wp/v2/fiberstatus", "https://www.rissakraftlag.no/wp-json/wp/v2/tips_og_rad", "https://www.rissakraftlag.no/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.rissakraftlag.no/wp-json/wp/v2/driftsmeldinger?per_page=1&_fields=id,title,link,date
+    keywords: [rissa kraftlag sa, wordpress, rest, json, driftsmeldinger (strøm og fiber), fiberstatus per område, tips og råd, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.rissakraftlag.no/wp-json/wp/v2/driftsmeldinger?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.rissakraftlag.no/wp-json/wp/v2/fiberstatus?per_page=3&_fields=id,date,title,link"

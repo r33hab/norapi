@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Islamsk Råd Norge
+  sector: privat
+apis:
+  - id: islamsk-rad-norge-rss
+    title: 'Islamsk Råd Norge: nyheter (RSS)'
+    title_en: 'Islamsk Råd Norge: RSS feed'
+    description: >-
+      Nyheter fra Islamsk Råd Norge: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten nøkkel;
+      hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert
+      API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://irn.no/feed/"]
+    docs_url: https://irn.no
+    probe_url: https://irn.no/feed/
+    keywords: [islamsk råd norge, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://irn.no/feed/"

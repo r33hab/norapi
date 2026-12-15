@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Drammen kommune
   sector: kommune
@@ -53,3 +53,22 @@ apis:
       - Katalogen er portalens innhold, ikke et fullstendig register over kommunens data.
     quick_start: |
       curl "https://kartkatalog-drammen-kommune.hub.arcgis.com/api/feed/dcat-us/1.1.json"
+
+  - id: drammen-kommune-rss
+    title: 'Drammen kommune: nyheter (RSS)'
+    title_en: 'Drammen kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Drammen kommune, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.drammen.kommune.no/om-kommunen/aktuelt/?feed=rss"]
+    docs_url: https://www.drammen.kommune.no/
+    probe_url: https://www.drammen.kommune.no/om-kommunen/aktuelt/?feed=rss
+    keywords: [rss, nyheter, drammen kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.drammen.kommune.no/om-kommunen/aktuelt/?feed=rss"

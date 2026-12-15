@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Tesla Norway
+  sector: privat
+apis:
+  - id: tesla-priser-norge
+    title: 'Tesla: bilpriser i Norge (pricing gateway)'
+    title_en: 'Tesla: car prices in Norway (pricing gateway)'
+    description: >-
+      Pris-API som tesla.com/no_no henter: per modell (product=my for Model Y, m3 for Model 3) hver variant
+      med trimnavn, minimumspris, kontantpris og låneeksempler (rente, løpetid, egenandel) i NOK. Andre
+      produktkoder ga 400. Ingen nøkkel.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://apigateway-pricing-gateway.tesla.com/pricing/v2/NO"]
+    docs_url: https://www.tesla.com/no_no
+    probe_url: https://apigateway-pricing-gateway.tesla.com/pricing/v2/NO?region=NO&product=my
+    keywords: [tesla, elbil, bilpriser, model y, model 3, car prices, norway, ev]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert og ikke ment som utviklertilbud; kan endres uten varsel. Tesla er et utenlandsk selskap; relevant fordi det gir norske priser og finansiering.
+      - Priser og lånebetingelser er veiledende og kan avvike fra faktisk tilbud.
+    quick_start: |
+      curl "https://apigateway-pricing-gateway.tesla.com/pricing/v2/NO?region=NO&product=my"

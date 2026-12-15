@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Norsk Tipping
   orgnr: "925836613"
@@ -27,3 +27,46 @@ apis:
       - "Ingen lisens oppgitt."
     quick_start: |
       curl "https://api.norsk-tipping.no/LotteryGameInfo/v2/api/results/vikinglotto?fromDate=2026-11-01&toDate=2026-11-17"
+
+  - id: norsk-tipping-tipping-kamper
+    title: 'Norsk Tipping: Tipping-kuponger, kamper og ekspert-/folketips (PoolGamesSportInfo)'
+    title_en: 'Norsk Tipping: Tipping coupons, matches and tips (PoolGamesSportInfo)'
+    description: >-
+      Tipping-kupongen som norsk-tipping.no viser: spill-ID-er, kamper, tipsfordeling fra eksperter og
+      publikum (hjemme/uavgjort/borte i prosent), omsetning, premier og status. Kallet
+      /tipping/game/resulted-and-closest-before-date gir nærmeste avgjorte eller kommende kupong. Ingen
+      nøkkel. Kommer i tillegg til den listede LotteryGameInfo-tjenesten for Lotto og Vikinglotto.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.norsk-tipping.no/PoolGamesSportInfo/v1/api/tipping/game/resulted-and-closest-before-date"]
+    docs_url: https://www.norsk-tipping.no/sport/tipping/resultater
+    probe_url: https://api.norsk-tipping.no/PoolGamesSportInfo/v1/api/tipping/game/resulted-and-closest-before-date
+    keywords: [norsk tipping, tipping, fotball, kuponger, resultater, odds, pools, football]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert for eksterne; kan endres uten varsel.
+    quick_start: |
+      curl "https://api.norsk-tipping.no/PoolGamesSportInfo/v1/api/tipping/game/resulted-and-closest-before-date"
+
+  - id: norsk-tipping-apningstider-spill
+    title: 'Norsk Tipping: åpningstider per spill (Time API)'
+    title_en: 'Norsk Tipping: game opening hours (Time API)'
+    description: >-
+      Hvilke spill som er åpne akkurat nå (Lotto, Vikinglotto, Pausetipping m.fl.) via
+      /Time/v1/api/openinghours: spillnummer, navn og om det er stengt. Nyttig for å vite om
+      innleveringsfristen er passert. Ingen nøkkel.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.norsk-tipping.no/Time/v1/api/openinghours"]
+    docs_url: https://www.norsk-tipping.no/
+    probe_url: https://api.norsk-tipping.no/Time/v1/api/openinghours
+    keywords: [norsk tipping, åpningstider, lotto, vikinglotto, opening hours, lottery]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert for eksterne; kan endres uten varsel.
+    quick_start: |
+      curl "https://api.norsk-tipping.no/Time/v1/api/openinghours"

@@ -28,3 +28,30 @@ apis:
         -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
         -H "Content-Type: application/json" \
         -d '{"params": "query=rose&hitsPerPage=3&attributesToRetrieve=itemId,path,categoryPageId"}'
+
+  - id: hageland-crystallize-discovery
+    title: Hageland innholds- og produktsøk (Crystallize Discovery API)
+    title_en: Hageland content and product search (Crystallize Discovery API)
+    description: >-
+      GraphQL-endepunkt for Crystallize-tenanten hageland-prod, oppgitt i den offentlige
+      kjøretidskonfigurasjonen (Nuxt) på hageland.no sammen med catalogue- og search-endepunktene.
+      Discovery-API-et svarer anonymt med søk (term, paginering) over produkter, kategorier og artikler, med
+      navn og sti. Catalogue-API-et krever token. Skiller seg fra Algolia-oppføringen for Hageland ved at
+      dette er innholdsmodellen bak butikken.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GraphQL]
+    endpoints: ["https://api.crystallize.com/hageland-prod/discovery"]
+    docs_url: https://crystallize.com/learn/developer-guides/discovery-api
+    probe_url: https://api.crystallize.com/hageland-prod/discovery
+    keywords: [planter, hage, hageutstyr, produktsøk, crystallize, graphql, hageland]
+    tags: [undocumented, no-auth, graphql]
+    caveats:
+      - Hageland dokumenterer ikke endepunktet selv; tenant-navnet står i klientkonfigurasjonen på hageland.no. Kan endres uten varsel.
+      - Catalogue-endepunktet (/catalogue) svarer 400 Invalid static auth token uten token.
+      - Skjemaet er tenant-spesifikt (produktformer som produktHageland); bruk introspeksjon.
+    quick_start: |
+      curl -X POST "https://api.crystallize.com/hageland-prod/discovery" \
+        -H "Content-Type: application/json" \
+        -d '{"query":"{ search(term:\"rose\", pagination:{limit:2}) { summary { totalHits } hits { __typename name path } } }"}'

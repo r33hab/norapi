@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Tools
+  sector: privat
+apis:
+  - id: tools-produktsok-algolia
+    title: Tools produktsøk (Algolia, verktøy og byggevarer)
+    title_en: Tools product search (Algolia, tools and building supplies)
+    description: >-
+      Algolia-indeksen mcprod_tools_nok_no_products (cirka 65 000 produkter) i app IMDE5JWBQM, som tools.no
+      kaller fra nettleseren: navn, SKU, pris i NOK, merke, kategorier og URL. Appen, indeksnavnet og en
+      sikret søkenøkkel står i algoliaConfig i sidekilden på forsiden. Det finnes også en kategoriindeks
+      (mcprod_tools_nok_no_categories).
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://IMDE5JWBQM-dsn.algolia.net/1/indexes/mcprod_tools_nok_no_products/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/
+    keywords: [verktøy, byggevarer, produktsøk, priser, sku, algolia, tools]
+    tags: [embedded-key, undocumented]
+    caveats:
+      - Nøkkelen er en sikret (secured) Algolia-søkenøkkel som tools.no selv legger i forsiden; den har en utløpstid (validUntil) og filter, så hent en ny fra sidekilden og sett den inn i stedet for <SEARCH_KEY>. Verdien er ikke lagret her.
+      - Ikke dokumentert av Tools; kan endres eller stenges uten varsel.
+    quick_start: |
+      curl -X POST "https://IMDE5JWBQM-dsn.algolia.net/1/indexes/mcprod_tools_nok_no_products/query" \
+        -H "X-Algolia-Application-Id: IMDE5JWBQM" -H "X-Algolia-API-Key: <SEARCH_KEY>" \
+        -d '{"query":"hammer","hitsPerPage":2,"attributesToRetrieve":["name","sku","price","url"]}'

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Berlevåg kommune
+  sector: kommune
+apis:
+  - id: berlevag-bibliotek-quria-oai
+    title: Berlevåg folkebibliotek (Quria OAI-PMH)
+    title_en: Berlevåg folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Berlevåg folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://berlevag.quria.axiell.com/integrations/oai-repository/21e6e1a9-9232-42c6-8cec-e8875d0f2ed9/NO-2202400"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://berlevag.quria.axiell.com/integrations/oai-repository/21e6e1a9-9232-42c6-8cec-e8875d0f2ed9/NO-2202400?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://berlevag.quria.axiell.com/integrations/oai-repository/21e6e1a9-9232-42c6-8cec-e8875d0f2ed9/NO-2202400?verb=Identify"

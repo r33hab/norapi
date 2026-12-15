@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: HIAS IKS
+  orgnr: "947293265"
+  sector: kommune
+apis:
+  - id: hias-iks-rss
+    title: 'HIAS IKS: nyheter (RSS)'
+    title_en: 'HIAS IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra HIAS IKS, uten nøkkel. Strømmen har 5 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.hias.no/rss-1/nyheter/"]
+    docs_url: https://www.hias.no/
+    probe_url: https://www.hias.no/rss-1/nyheter/
+    keywords: [rss, nyheter, hias iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.hias.no/rss-1/nyheter/"

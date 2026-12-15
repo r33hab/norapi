@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: AtB
+  sector: fylke
+apis:
+  - id: atb-rss
+    title: 'AtB: nyheter (RSS)'
+    title_en: 'AtB: news feed'
+    description: >-
+      Åpne strømmer fra AtB, uten nøkkel: RSS (Nyheter fra AtB, 5 poster, siste 2026-12-01); RSS
+      (Driftsmeldinger, 5 poster, siste 2026-12-15).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.atb.no/nyheter-fra-atb-rss/", "https://www.atb.no/driftsmeldinger-rss/"]
+    docs_url: https://atb.no/
+    probe_url: https://www.atb.no/nyheter-fra-atb-rss/
+    keywords: [rss, nyheter, atb, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.atb.no/nyheter-fra-atb-rss/"

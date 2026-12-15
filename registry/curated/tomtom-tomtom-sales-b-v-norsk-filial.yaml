@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: TomTom (Tomtom Sales B.V., norsk filial)
+  orgnr: "992285621"
+  sector: privat
+apis:
+  - id: tomtom-kart-og-trafikk-api
+    title: TomTom API-er for kart, søk og trafikk (nøkkel kreves)
+    title_en: TomTom maps, search and traffic APIs
+    description: >-
+      Kommersiell API-plattform fra TomTom, registrert i Felles datakatalog av den norske filialen: kart, søk,
+      ruting, Traffic API (flyt og hendelser), Intermediate Traffic og Safety Related Traffic Information
+      (SRTI) med anonymiserte farehendelser fra sjåfører. Globale tjenester, ikke spesifikke for Norge. Krever
+      API-nøkkel fra developer-portalen; SRTI og Intermediate Traffic er avtalebasert.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON, XML]
+    endpoints: ["https://api.tomtom.com/search/2/geocode/{query}.json", "https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/{zoom}/json"]
+    docs_url: https://docs.tomtom.com/
+    license: kommersielle vilkår
+    keywords: [tomtom, trafikk, kart, geokoding, ruting, srti, traffic flow]
+    tags: [registration, api-key]
+    caveats:
+      - Global leverandør; med fordi den er registrert i norsk datakatalog og mye brukt av norske utviklere.
+      - Gratisnivå finnes, men vilkår og kvoter må leses i dokumentasjonen.
+    quick_start: |
+      curl "https://api.tomtom.com/search/2/geocode/Oslo.json?key=$TOMTOM_API_KEY"

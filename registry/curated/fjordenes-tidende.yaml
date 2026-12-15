@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Fjordenes Tidende
+  sector: privat
+apis:
+  - id: fjordenes-tidende-rss
+    title: 'Fjordenes Tidende: nyheter (RSS)'
+    title_en: 'Fjordenes Tidende: RSS feed'
+    description: >-
+      Lokalavis for Nordfjord (Fjordenes Tidende): RSS-strøm som nettstedet annonserer på forsiden. Åpen og
+      uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.fjt.no/rss"]
+    docs_url: https://www.fjt.no
+    probe_url: https://www.fjt.no/rss
+    keywords: [fjordenes tidende, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.fjt.no/rss"

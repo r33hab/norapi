@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Gamvik kommune
+  sector: kommune
+apis:
+  - id: gamvik-bibliotek-quria-oai
+    title: Gamvik folkebibliotek (Quria OAI-PMH)
+    title_en: Gamvik folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Gamvik folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://gamvik.quria.axiell.com/integrations/oai-repository/39239bec-1236-40c4-9a5e-a765523b02d8/NO-2202300"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://gamvik.quria.axiell.com/integrations/oai-repository/39239bec-1236-40c4-9a5e-a765523b02d8/NO-2202300?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://gamvik.quria.axiell.com/integrations/oai-repository/39239bec-1236-40c4-9a5e-a765523b02d8/NO-2202300?verb=Identify"

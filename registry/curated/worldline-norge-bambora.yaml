@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: Worldline Norge (Bambora)
+  sector: privat
+apis:
+  - id: bambora-subscription-api
+    title: Bambora Subscription API (abonnement og betalingsavtaler)
+    title_en: Bambora Subscription API
+    description: >-
+      API for abonnementsbetaling hos Bambora/Worldline (Europe): opprette og trekke fra betalingsavtaler.
+      Autentiseres med access key og secret fra Bambora Merchant Portal.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://subscription-v1.api-eu.bambora.com"]
+    docs_url: https://developer.bambora.com/europe/
+    keywords: [bambora, worldline, abonnement, subscription]
+    tags: [registration]
+    caveats:
+      - Docs-siden er JavaScript-rendret; sjekk endepunkter mot portalen
+    quick_start: |
+      curl -i "https://subscription-v1.api-eu.bambora.com/subscriptions"

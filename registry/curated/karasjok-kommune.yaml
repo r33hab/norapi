@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Karasjok kommune
+  sector: kommune
+apis:
+  - id: karasjok-bibliotek-quria-oai
+    title: Karasjok bibliotek (Quria OAI-PMH)
+    title_en: Karasjok bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Karasjok bibliotek i Quria (Axiell). Identify og ListMetadataFormats
+      svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste hele eller deler av
+      katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://karasjok.quria.axiell.com/integrations/oai-repository/ba1abb54-0cce-4a3b-90c7-249c6f7f63e6/NO-2202100"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://karasjok.quria.axiell.com/integrations/oai-repository/ba1abb54-0cce-4a3b-90c7-249c6f7f63e6/NO-2202100?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://karasjok.quria.axiell.com/integrations/oai-repository/ba1abb54-0cce-4a3b-90c7-249c6f7f63e6/NO-2202100?verb=Identify"

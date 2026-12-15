@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Fram Museum
+  sector: privat
+apis:
+  - id: fram-museum-rss
+    title: 'Fram Museum: nyheter (RSS)'
+    title_en: 'Fram Museum: RSS feed'
+    description: >-
+      Nyheter fra Frammuseet i Oslo: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten nøkkel;
+      hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert
+      API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://frammuseum.no/feed/"]
+    docs_url: https://frammuseum.no
+    probe_url: https://frammuseum.no/feed/
+    keywords: [fram museum, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://frammuseum.no/feed/"

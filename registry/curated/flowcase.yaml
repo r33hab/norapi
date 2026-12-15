@@ -1,0 +1,63 @@
+updated: 2026-12-15
+provider:
+  name: Flowcase
+  sector: privat
+apis:
+  - id: flowcase-integrations-api
+    title: Flowcase Integrations API (CV-er, brukere og referanseprosjekter)
+    title_en: Flowcase Integrations API
+    description: >-
+      REST-API (OpenAPI 3.0.3, 38 stier) mot Flowcase (tidl. CV Partner): synkronisere brukere, avdelinger,
+      CV-er, referanseprosjekter og kunder. Adressen er per tenant (https://<subdomene>.flowcase.com), og
+      autentisering er bearer API-nøkkel som du lager i Flowcase. Merk at CV-data er personopplysninger.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://{subdomain}.flowcase.com/api/v1/"]
+    docs_url: https://docs.flowcase.com/api/integrations
+    keywords: [cv, konsulenter, ressursstyring, flowcase, cv partner]
+    tags: [registration, openapi]
+    caveats:
+      - Tenant-spesifikk adresse; svar inneholder personopplysninger om ansatte.
+    quick_start: |
+      curl -H "Authorization: Bearer <API_KEY>" "https://<SUBDOMENE>.flowcase.com/api/v1/users"
+
+  - id: flowcase-scim-api
+    title: Flowcase SCIM API (brukerprovisjonering)
+    title_en: Flowcase SCIM API
+    description: >-
+      SCIM 2.0-grensesnitt for automatisk opprettelse og oppdatering av brukere i Flowcase fra Microsoft Entra
+      og andre identitetsleverandører. JWT-bearer-token, adresse per tenant. Eget API ved siden av
+      Integrations API.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://{subdomain}.flowcase.com/api/scim/v2/"]
+    docs_url: https://docs.flowcase.com/api/scim
+    keywords: [scim, provisjonering, entra, flowcase]
+    tags: [registration, openapi]
+    caveats:
+      - Tenant-spesifikk adresse.
+    quick_start: |
+      curl -H "Authorization: Bearer <SCIM_TOKEN>" "https://<SUBDOMENE>.flowcase.com/api/scim/v2/Users"
+
+  - id: flowcase-audit-log-api
+    title: Flowcase Audit Log API (revisjonslogg)
+    title_en: Flowcase Audit Log API
+    description: >-
+      API for å hente revisjonslogg fra Flowcase-tenanten (endepunkt /api/audit_log/v1). Krever API-nøkkel fra
+      tenanten.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://{subdomain}.flowcase.com/api/audit_log/v1"]
+    docs_url: https://docs.flowcase.com/api/audit-log
+    keywords: [audit, logg, flowcase]
+    tags: [registration, openapi]
+    caveats:
+      - Tenant-spesifikk adresse; autentiseringsdetaljer er kort beskrevet i docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <API_KEY>" "https://<SUBDOMENE>.flowcase.com/api/audit_log/v1"

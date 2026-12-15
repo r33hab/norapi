@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Olavshallen
+  sector: privat
+apis:
+  - id: olavshallen-arrangement-api
+    title: 'Olavshallen: arrangementer, åpningstider og notiser'
+    title_en: 'Olavshallen: events, opening hours and notices'
+    description: >-
+      Tre lesekall på olavshallen.no i Trondheim: /api/arrangement (ca. 70 forestillinger med kategori,
+      priser, datoer og billettlenke), /api/aapningstider (kafeer og servering) og /api/notiser
+      (driftsmeldinger). Svarene er pakket i {success, message, data}. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.olavshallen.no/api/arrangement", "https://www.olavshallen.no/api/aapningstider", "https://www.olavshallen.no/api/notiser"]
+    docs_url: https://www.olavshallen.no/program
+    probe_url: https://www.olavshallen.no/api/arrangement
+    keywords: [olavshallen, trondheim, konserthus, arrangementer, åpningstider, events]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.olavshallen.no/api/arrangement"

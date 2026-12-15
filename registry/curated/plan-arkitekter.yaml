@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: PLAN arkitekter
+  sector: privat
+apis:
+  - id: plan-arkitekter-rss
+    title: 'PLAN arkitekter: nyheter (RSS)'
+    title_en: 'PLAN arkitekter: RSS feed'
+    description: >-
+      Nyheter fra arkitektkontoret PLAN arkitekter, blant annet varsler om oppstart av reguleringsplaner:
+      RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten nøkkel; hver post har tittel, lenke,
+      utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert API, og kan endres uten
+      varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://plan.no/feed/"]
+    docs_url: https://plan.no
+    probe_url: https://plan.no/feed/
+    keywords: [plan arkitekter, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://plan.no/feed/"

@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: ReAvisa
+  sector: privat
+apis:
+  - id: reavisa-rss
+    title: 'ReAvisa: nyheter (RSS)'
+    title_en: 'ReAvisa: news RSS feed'
+    description: >-
+      RSS-strøm fra ReAvisa, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir de
+      siste 10 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.reavisa.no/feed/"]
+    docs_url: https://www.reavisa.no/
+    probe_url: https://www.reavisa.no/feed/
+    keywords: [reavisa, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg
+    quick_start: |
+      curl -s "https://www.reavisa.no/feed/"

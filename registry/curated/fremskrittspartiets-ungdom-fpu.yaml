@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Fremskrittspartiets Ungdom (FpU)
+  sector: privat
+apis:
+  - id: fpu-nyheter-rss
+    title: 'Fremskrittspartiets Ungdom (FpU): nyheter (RSS)'
+    title_en: 'Fremskrittspartiets Ungdom (FpU): RSS feed'
+    description: >-
+      Nyheter fra ungdomspartiet FpU: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten nøkkel;
+      hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert
+      API, og kan endres uten varsel.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://fpu.no/feed/"]
+    docs_url: https://fpu.no
+    probe_url: https://fpu.no/feed/
+    keywords: [fremskrittspartiets ungdom (fpu), rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://fpu.no/feed/"

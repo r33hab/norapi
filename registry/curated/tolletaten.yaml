@@ -218,3 +218,28 @@ apis:
       - Kun for myndigheter/partnere med avtale
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://api-test.toll.no/api/goodsdeclaration/goodsitem/v1/stream"
+
+  - id: tolletaten-henvisninger-tolltariff-en
+    title: Tolltariffens henvisninger (References, engelsk, JSON/XML/CSV)
+    title_en: Customs tariff references (JSON, XML, CSV)
+    description: >-
+      Henvisningskoder i tolltariffen (for eksempel AGRI) med uttrykk og forklaring til tollkvoter,
+      tollreduksjoner og andre særregler, på engelsk. 113 koder i JSON, i tillegg XML, XSD og
+      CSV-feltbeskrivelse. Filene er statiske nedlastinger fra Tolletatens CKAN-portal og regenereres jevnlig
+      (sist 1. november 2026). Den norske tvillingen "Henvisninger" er allerede dekket under
+      Tvinn-kodelistene.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML, CSV]
+    endpoints: ["https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/a1d4c6e0-3202-4c43-8a16-644285f528c6/download/reference.json", "https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/e974a7b7-b355-4272-b474-3e4bcb84049d/download/reference.xml"]
+    docs_url: https://data.norge.no/datasets/c967bbc2-3407-36ea-8985-448be4d24bd1
+    spec_url: https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/466bc9ff-1a58-4442-ab1c-db422a0d2e2c/download/reference.xsd
+    probe_url: https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/a1d4c6e0-3202-4c43-8a16-644285f528c6/download/reference.json
+    license: CC BY 4.0
+    keywords: [tolltariff, henvisninger, tollkvoter, customs tariff, references, tolletaten]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Filene har resource-ID i URLen; hent gjeldende lenker via CKAN package_show hvis de bytter ID ved ny publisering.
+    quick_start: |
+      curl "https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/a1d4c6e0-3202-4c43-8a16-644285f528c6/download/reference.json"

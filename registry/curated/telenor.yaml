@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Telenor Norge
   sector: privat
@@ -25,3 +25,257 @@ apis:
     quick_start: |
       # bestill API-et i Min Bedrift, hent token som beskrevet på https://developer.telenor.no/
       curl -H "Authorization: Bearer $TELENOR_TOKEN" "<API-URL fra portalen>"
+
+  - id: telenor-mobile-order-api
+    title: Telenor Mobile Order API (mobilabonnement)
+    title_en: Telenor Mobile Order API
+    description: >-
+      API fra Telenors utviklerportal for å administrere mobilabonnement fra egne systemer (bedriftskunder).
+      Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/mobile-order-api/
+    keywords: [mobilabonnement, bestilling, bedrift, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-fixed-order-api
+    title: Telenor Fixed Order API (bestilling av faste tjenester)
+    title_en: Telenor Fixed Order API
+    description: >-
+      API fra Telenors utviklerportal for å bestille tjenester og følge status i bestillings- og
+      leveringsprosessen. Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/fixed-order-api/
+    keywords: [fasttelefoni, bestilling, levering, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-service-ticket-api
+    title: Telenor Service Ticket API (saker og feilmeldinger)
+    title_en: Telenor Service Ticket API
+    description: >-
+      API fra Telenors utviklerportal for å administrere servicesaker (tickets) fra egne systemer. Krever
+      kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/serviceticketapi/
+    keywords: [servicesak, ticket, feilmelding, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-esim-service-api
+    title: Telenor eSIM Service API
+    title_en: Telenor eSIM Service API
+    description: >-
+      API fra Telenors utviklerportal for å automatisk eSIM-aktivering via discovery service (DS). Krever
+      kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/esim-service-api/
+    keywords: [esim, aktivering, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-fakturakontroll-api
+    title: Telenor Fakturakontroll API
+    title_en: Telenor Fakturakontroll API
+    description: >-
+      API fra Telenors utviklerportal for å hente fakturagrunnlag for bedriftskunder som abonnerer på
+      produktet Fakturakontroll. Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er
+      OAuth2 via api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/fakturakontroll-api/
+    keywords: [faktura, kontroll, telenor, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-mport-api
+    title: Telenor mPort API (enhetsinformasjon og policyer)
+    title_en: Telenor mPort API
+    description: >-
+      API fra Telenors utviklerportal for å automatisere prosesser med enhetsinformasjon og bedriftspolicyer
+      fra mPort. Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/administration/mport-api/
+    keywords: [mport, enheter, policy, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-sms-alert-api
+    title: Telenor SMS Alert API (SMS til geografisk område)
+    title_en: Telenor SMS Alert API
+    description: >-
+      API fra Telenors utviklerportal for å sende SMS til alle eller utvalgte mobiler innenfor et geografisk
+      område i Telenors nett. Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2
+      via api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/communication/sms-alert/
+    keywords: [sms, varsling, cell broadcast, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-positioning-api
+    title: Telenor Positioning API (posisjonering av enheter)
+    title_en: Telenor Positioning API
+    description: >-
+      API fra Telenors utviklerportal for å lokalisere enheter og utstyr, for eksempel i sentralbord og
+      sikkerhetsløsninger. Krever kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2
+      via api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/identity/positioning/
+    keywords: [posisjon, lokalisering, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-iot-order-api
+    title: Telenor IoT Order API
+    title_en: Telenor IoT Order API
+    description: >-
+      API fra Telenors utviklerportal for å administrere IoT- og M2M-abonnement fra egne systemer. Krever
+      kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/iot/order/
+    keywords: [iot, m2m, abonnement, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-iot-positioning-api
+    title: Telenor IoT Positioning API
+    title_en: Telenor IoT Positioning API
+    description: >-
+      API fra Telenors utviklerportal for å hente siste kjente posisjon for IoT- og M2M-enheter. Krever
+      kundeforhold og app i portalen (kontakt Telenor); autentisering er OAuth2 via
+      api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift. Eget API-produkt med egen
+      dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/iot/positioning/
+    keywords: [iot, m2m, posisjon, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-strex-api
+    title: Strex betalings-API (Telenor)
+    title_en: Strex payment API
+    description: >-
+      API fra Telenors utviklerportal for å ta betalt via mobilregning med Strex, en bankuavhengig
+      betalingsløsning eid av Telenor, Telia og ice.net. Krever kundeforhold og app i portalen (kontakt
+      Telenor); autentisering er OAuth2 via api.telenor.no/oauth/v2/token med company-bruker fra Min Bedrift.
+      Eget API-produkt med egen dokumentasjonsside.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/"]
+    docs_url: https://developer.telenor.no/api/payment/strex/
+    keywords: [strex, mobilbetaling, betaling, telenor]
+    tags: [registration, oauth2]
+    caveats:
+      - Dokumentasjonen oppgir ikke base-sti for API-kall offentlig; Swagger krever innlogging i portalen.
+    quick_start: |
+      curl -d "grant_type=password&username=<USER>&password=<PASS>" -u <CLIENT_ID>:<CLIENT_SECRET> https://api.telenor.no/oauth/v2/token
+
+  - id: telenor-mobilt-bedriftsnett-api
+    title: Telenor Mobilt Bedriftsnett API (MBN)
+    title_en: Telenor Mobile Business Network API
+    description: >-
+      API-er for applikasjonspartnere, blant annet MBN Call Log for samtalelogg. Rettet mot partnere, ikke
+      sluttkunder. Krever bedriftskunde hos Telenor: bestill API-et i Min Bedrift, få client id/secret og en
+      systembruker, og hent OAuth-token fra api.telenor.no. Dokumentasjonen lenker til Swagger.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.telenor.no/oauth/v2/token", "https://developer.telenor.no/api/communication/mobiltbedriftsnett/index.html"]
+    docs_url: https://developer.telenor.no/api/communication/mobiltbedriftsnett/index.html
+    keywords: [telenor, mobilt-bedriftsnett-api, bedriftskunde, api]
+    tags: [registration, oauth2, swagger]
+    caveats:
+      - Krever Telenor-bedriftsavtale og bestilling i Min Bedrift
+      - Base-URL for selve API-et står i Swagger bak innlogging; bare docs og token-endepunkt er verifisert
+    quick_start: |
+      # 1. Hent token (company system user fra Min Bedrift + client id/secret)
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d "grant_type=password&username=<USER>&password=<PASS>" "https://api.telenor.no/oauth/v2/token"
+      # 2. Kall API-et med Authorization: Bearer <token>  (se docs for stier)

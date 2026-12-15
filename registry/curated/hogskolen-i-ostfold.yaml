@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Høgskolen i Østfold
+  orgnr: "971567376"
+  sector: stat
+apis:
+  - id: hogskolen-i-ostfold-rss
+    title: 'Høgskolen i Østfold: nyheter og arrangementer (Atom)'
+    title_en: 'Høgskolen i Østfold: news and events feed'
+    description: >-
+      Åpne strømmer fra Høgskolen i Østfold, uten nøkkel: Atom (Arrangementer – Høgskolen i Østfold, 7 poster,
+      siste 2026-12-09); iCal (7 hendelser); Atom (Aktuelt om HiØ – Høgskolen i Østfold, 10 poster, siste
+      2026-12-14).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, iCal, XML]
+    endpoints: ["https://www.hiof.no/om/aktuelt/arrangementer/?vrtx=feed", "https://www.hiof.no/om/aktuelt/arrangementer/?vrtx=ical", "https://www.hiof.no/om/aktuelt/aktuelle-saker/?vrtx=feed"]
+    docs_url: https://www.hiof.no/
+    probe_url: https://www.hiof.no/om/aktuelt/arrangementer/?vrtx=feed
+    keywords: [rss, nyheter, høgskolen i østfold, news feed]
+    tags: [no-auth, feed, rss, ical]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+      - iCal-filen viser kommende arrangementer, så siste dato ligger fram i tid.
+    quick_start: |
+      curl "https://www.hiof.no/om/aktuelt/arrangementer/?vrtx=feed"

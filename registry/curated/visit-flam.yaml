@@ -1,0 +1,50 @@
+updated: 2026-12-15
+provider:
+  name: Visit Flåm
+  sector: privat
+apis:
+  - id: visitflam-aktiviteter-og-overnatting-sanity
+    title: Visit Flåm aktiviteter, overnatting og tilbud (Sanity, Citybreak-produkter)
+    title_en: Visit Flåm activities, accommodation and offers (Sanity, Citybreak products)
+    description: >-
+      Sanity-datasettet production i prosjekt ycnqsi1u, som visitflam.com henter bilder og innhold fra
+      (prosjekt-ID og datasett står i bilde-URL-ene på forsiden). Dokumenttypen productData har rundt 1 060
+      produkter importert fra Citybreak med navn, koordinater, kategori-ID-er, bilder og attributter;
+      destination har 47 reisemål. Åpent og uten nøkkel via apicdn.sanity.io med GROQ.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ycnqsi1u.apicdn.sanity.io/v2023-05-03/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    probe_url: https://ycnqsi1u.apicdn.sanity.io/v2023-05-03/data/query/production?query=count(*%5B_type%3D%3D%22productData%22%5D)
+    keywords: [flåm, turisme, aktiviteter, overnatting, citybreak, sanity, groq, destinasjon]
+    tags: [undocumented, no-auth, sanity]
+    caveats:
+      - Ikke et dokumentert utviklertilbud; prosjekt og datasett er lest fra bilde-URL-er på visitflam.com. Skjema og innhold kan endres uten varsel.
+      - Navn og beskrivelser er internasjonaliserte arrays (language/value) i mange felt.
+    quick_start: |
+      curl -G "https://ycnqsi1u.apicdn.sanity.io/v2023-05-03/data/query/production" \
+        --data-urlencode 'query=*[_type=="productData"][0..2]{_id,name,coordinates}'
+
+  - id: visitflam-rutetabeller-sanity
+    title: Visit Flåm rutetabeller (buss, båt og tog, Sanity)
+    title_en: Visit Flåm timetables (bus, boat and train, Sanity)
+    description: >-
+      Dokumenttypen timetable i samme Sanity-datasett (ycnqsi1u/production) som visitflam.com bruker: 23
+      rutetabeller, blant annet Bergen - Flåm buss, med perioder (dateFrom/dateTo) og avganger. Åpent via
+      apicdn.sanity.io med GROQ, uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ycnqsi1u.apicdn.sanity.io/v2023-05-03/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [flåm, rutetabell, buss, båt, tog, timetable, sanity, groq]
+    tags: [undocumented, no-auth, sanity]
+    caveats:
+      - Ikke dokumentert; prosjekt og datasett lest fra bilde-URL-er på visitflam.com. Kan endres uten varsel.
+      - Avgangstider ligger nøstet i periods; sjekk strukturen med en enkel query først.
+    quick_start: |
+      curl -G "https://ycnqsi1u.apicdn.sanity.io/v2023-05-03/data/query/production" \
+        --data-urlencode 'query=*[_type=="timetable"]{_id,title,"perioder":count(periods)}'

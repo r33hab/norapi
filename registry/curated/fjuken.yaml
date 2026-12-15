@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Fjuken
+  sector: privat
+apis:
+  - id: fjuken-rss
+    title: 'Fjuken: nyheter (RSS)'
+    title_en: 'Fjuken: news RSS feed'
+    description: >-
+      RSS-strøm fra Fjuken, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir de
+      siste 82 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.fjuken.no/rss"]
+    docs_url: https://www.fjuken.no/
+    probe_url: https://www.fjuken.no/rss
+    keywords: [fjuken, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg
+    quick_start: |
+      curl -s "https://www.fjuken.no/rss"

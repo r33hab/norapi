@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Agder Renovasjon IKS
+  orgnr: "997765494"
+  sector: kommune
+apis:
+  - id: agder-renovasjon-iks-rss
+    title: 'Agder Renovasjon IKS: nyheter (RSS)'
+    title_en: 'Agder Renovasjon IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Agder Renovasjon IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://agderrenovasjon.no/feed/"]
+    docs_url: https://agderrenovasjon.no/
+    probe_url: https://agderrenovasjon.no/feed/
+    keywords: [rss, nyheter, agder renovasjon iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://agderrenovasjon.no/feed/"

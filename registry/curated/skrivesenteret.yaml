@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: Skrivesenteret
+  sector: stat
+apis:
+  - id: skrivesenteret-rss
+    title: 'Skrivesenteret: nyheter (RSS)'
+    title_en: 'Skrivesenteret: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Skrivesenteret, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://skrivesenteret.no/feed/"]
+    docs_url: https://skrivesenteret.no/
+    probe_url: https://skrivesenteret.no/feed/
+    keywords: [rss, nyheter, skrivesenteret, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://skrivesenteret.no/feed/"

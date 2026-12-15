@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Novari IKS
+  orgnr: "998283914"
+  sector: kommune
+apis:
+  - id: novari-iks-rss
+    title: 'Novari IKS: nyheter (RSS)'
+    title_en: 'Novari IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Novari IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://novari.no/feed/"]
+    docs_url: https://www.novari.no/
+    probe_url: https://novari.no/feed/
+    keywords: [rss, nyheter, novari iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://novari.no/feed/"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Matprat AS ny
+  sector: privat
+apis:
+  - id: matprat-as-ny-mynewsdesk-rss
+    title: 'Matprat AS ny: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Matprat AS ny: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/126776"]
+    docs_url: https://www.mynewsdesk.com/no/matprat-as-ny
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/126776
+    keywords: [matprat as ny, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/126776"

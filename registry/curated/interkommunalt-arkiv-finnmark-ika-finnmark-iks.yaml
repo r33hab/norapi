@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Interkommunalt arkiv Finnmark (IKA Finnmark) IKS
+  sector: kommune
+apis:
+  - id: interkommunalt-arkiv-finnmark-ika-finnmark-iks-rss
+    title: 'Interkommunalt arkiv Finnmark (IKA Finnmark) IKS: nyheter (RSS)'
+    title_en: 'Interkommunalt arkiv Finnmark (IKA Finnmark) IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Interkommunalt arkiv Finnmark (IKA Finnmark) IKS, uten nøkkel. Strømmen
+      har 10 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.arkivfinnmark.no/rss.php/cat/22597"]
+    docs_url: https://www.ikaf.no/
+    probe_url: https://www.arkivfinnmark.no/rss.php/cat/22597
+    keywords: [rss, nyheter, interkommunalt arkiv finnmark (ika finnmark) iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.arkivfinnmark.no/rss.php/cat/22597"

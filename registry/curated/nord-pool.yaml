@@ -1,4 +1,4 @@
-updated: 2026-11-10
+updated: 2026-12-15
 provider:
   name: Nord Pool
   orgnr: "919585099"
@@ -26,3 +26,27 @@ apis:
       - Vilkår for bruk av dataene er ikke oppgitt for dette endepunktet; sjekk Nord Pools vilkår før kommersiell bruk.
     quick_start: |
       curl "https://dataportal-api.nordpoolgroup.com/api/DayAheadPrices?date=2026-11-10&market=DayAhead&deliveryArea=NO1,NO2,NO3,NO4,NO5&currency=NOK"
+
+  - id: nordpool-umm-public-api
+    title: Nord Pool UMM Public API (markedsmeldinger om utilgjengelig kapasitet)
+    title_en: Nord Pool UMM Public API (urgent market messages)
+    description: >-
+      Åpent JSON-API for Urgent Market Messages, altså meldinger om planlagte og uplanlagte utkoblinger i
+      produksjon, forbruk og overføring, blant annet fra Statnett og norske kraftprodusenter. Filtrer på
+      budområde, meldingstype og tidsrom. Svarene bruker EIC-koder for områder og eiendeler. Spesifikasjonen
+      (OpenAPI 3) er åpen, mens enkelte kontoendepunkter krever innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ummapi.nordpoolgroup.com/messages"]
+    docs_url: https://ummapi.nordpoolgroup.com/swagger/index.html
+    spec_url: https://ummapi.nordpoolgroup.com/swagger/v1/swagger.json
+    probe_url: https://ummapi.nordpoolgroup.com/messages?limit=1
+    keywords: [umm, nord pool, utkobling, kapasitet, statnett, urgent market messages, transparens, produksjon, overføring]
+    tags: [no-auth]
+    caveats:
+      - Dekker hele Norden og Baltikum, ikke bare Norge
+      - Ingen lisens oppgitt i API-et
+    quick_start: |
+      curl "https://ummapi.nordpoolgroup.com/messages?limit=1"

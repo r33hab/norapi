@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: NILU
   orgnr: "941705561"
@@ -47,3 +47,71 @@ apis:
       - Datasettene er ikke bare fra Norge, EBAS dekker stasjoner i hele Europa og Arktis.
     quick_start: |
       curl "https://thredds.nilu.no/thredds/catalog/catalog.xml"
+
+  - id: nilu-actris-data-centre-metadata-api
+    title: ACTRIS Data Centre, metadata-API (atmosfæreobservasjoner)
+    title_en: ACTRIS Data Centre metadata API
+    description: >-
+      Metadata-katalog for ACTRIS Data Centre (aerosol, skyer og sporgasser), drevet av NILU. /metadata/cursor
+      gir sidevis JSON-metadata for datasett og filer med lenker til datakilder som EARLINET. Åpen lesing uten
+      nøkkel. Dokumentert kun gjennom forsiden til tjenesten og ACTRIS Data Centre-portalen, ikke med OpenAPI.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://prod-actris-md2.nilu.no/metadata/cursor"]
+    docs_url: https://dc.actris.nilu.no/
+    probe_url: https://prod-actris-md2.nilu.no/metadata/cursor
+    keywords: [actris, aerosol, atmosfære, nilu, earlinet, metadata, forskningsdata]
+    tags: [no-auth, research-data, metadata]
+    caveats:
+      - Svarene er pekere til data hos europeiske ACTRIS-noder
+      - Uklar stabilitet, ingen versjonert spesifikasjon
+    quick_start: |
+      curl "https://prod-actris-md2.nilu.no/metadata/cursor"
+
+  - id: nilu-mynewsdesk-rss
+    title: 'NILU: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'NILU: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/97468"]
+    docs_url: https://www.mynewsdesk.com/no/nilu
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/97468
+    keywords: [nilu, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/97468"
+
+  - id: nilu-bibliotek-alma-sru
+    title: NILU, biblioteket (Alma SRU)
+    title_en: NILU, biblioteket library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot NILU sin katalog i biblioteksystemet Alma, driftet av Sikt (institusjonskode
+      47BIBSYS_NILU). Søk med CQL (alma.title, alma.creator, alma.isbn m.fl.) og få MARCXML/Dublin Core
+      tilbake, uten innlogging. Katalogen inneholder kun det denne institusjonen eier, og den er en delmengde
+      av samkatalogen BIBSYS (se Sikt-oppføringen).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NILU"]
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NILU?version=1.2&operation=searchRetrieve&query=alma.title%3Dnorge&maximumRecords=1
+    keywords: [bibliotek, Alma, SRU, katalog, MARC, Sikt, library catalogue]
+    tags: [library, sru, alma, marcxml, no-auth]
+    caveats:
+      - Institusjonskoden i URL-en må være riktig; ukjent kode gir en SRU-diagnostikk (200810).
+      - Maks 50 poster per kall; bruk startRecord for å bla.
+      - Katalogen kan ha få poster for små institusjoner.
+    quick_start: |
+      curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NILU" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"

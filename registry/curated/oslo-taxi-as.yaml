@@ -1,0 +1,46 @@
+updated: 2026-12-15
+provider:
+  name: Oslo Taxi AS
+  sector: privat
+apis:
+  - id: oslotaxi-wordpress-rest
+    title: 'Oslo Taxi: drosjesentraler og nyheter (WordPress REST)'
+    title_en: 'Oslo Taxi: taxi dispatch centres and news (WordPress REST)'
+    description: >-
+      Wordpress REST-API på oslotaxi.no med egne innholdstyper for drosjesentraler (sentraler) og nyheter
+      (aktuelt). Åpent uten nøkkel. Dette er nettstedets innholds-API, ikke et bestillings-API, og kan endres
+      uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.oslotaxi.no/wp-json/wp/v2/sentraler", "https://www.oslotaxi.no/wp-json/wp/v2/aktuelt"]
+    docs_url: https://developer.wordpress.org/rest-api/
+    probe_url: https://www.oslotaxi.no/wp-json/wp/v2/sentraler?per_page=2&_fields=id,title,slug,link
+    keywords: [Oslo Taxi, drosje, taxi, sentral, WordPress]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert for Oslo Taxi; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.oslotaxi.no/wp-json/wp/v2/sentraler?per_page=2&_fields=id,title,slug,link"
+  - id: oslo-taxi-mynewsdesk-rss
+    title: 'Oslo Taxi: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Oslo Taxi: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/82399"]
+    docs_url: https://www.mynewsdesk.com/no/oslo-taxi
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/82399
+    keywords: [oslo taxi, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/82399"

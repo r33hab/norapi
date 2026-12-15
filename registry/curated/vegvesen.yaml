@@ -777,3 +777,22 @@ apis:
     tags: [no-auth, file-download]
     quick_start: |
       curl -LO "https://www.vegvesen.no/contentassets/0f444a6d347744ce8b5b13d29d3f4fbc/v.9.2-location-table-2024.zip"
+
+  - id: statens-vegvesen-rss
+    title: 'Statens vegvesen: nyheter (Atom)'
+    title_en: 'Statens vegvesen: news feed'
+    description: >-
+      Åpen Atom-strøm med nyheter fra Statens vegvesen, uten nøkkel. Strømmen har 50 poster om gangen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, XML]
+    endpoints: ["https://www.vegvesen.no/om-oss/presse/aktuelt/rss/"]
+    docs_url: https://www.vegvesen.no/
+    probe_url: https://www.vegvesen.no/om-oss/presse/aktuelt/rss/
+    keywords: [rss, nyheter, statens vegvesen, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.vegvesen.no/om-oss/presse/aktuelt/rss/"

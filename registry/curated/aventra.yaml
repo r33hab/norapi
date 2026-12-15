@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Aventra
+  sector: privat
+apis:
+  - id: aventra-crm-api
+    title: Aventra CRM API (selskaper, kontakter, oppgaver, tilbud)
+    title_en: Aventra CRM API
+    description: >-
+      REST-API v1 for det norske CRM-systemet Aventra: opprett eller finn selskap på organisasjonsnummer
+      (fylles ut fra Brønnøysund), kontakter, oppgaver, tilbud og skjemahenvendelser. API-nøkkel opprettes i
+      Innstillinger. OpenAPI 3.1 er publisert.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.aventra.no/api/v1"]
+    docs_url: https://www.aventra.no/docs
+    spec_url: https://www.aventra.no/docs/openapi.json
+    probe_url: https://api.aventra.no/api/v1/companies
+    keywords: [crm, aventra, selskap, kontakter, tilbud]
+    tags: [openapi, registration]
+    quick_start: |
+      curl -i "https://api.aventra.no/api/v1/companies"   # 401 uten Bearer-nøkkel
+      curl -H "Authorization: Bearer $AVENTRA_API_KEY" -H "Content-Type: application/json" -d '{"orgnr":"<ORGNR>","status":"prospect"}' "https://api.aventra.no/api/v1/companies"

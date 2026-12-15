@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Ruter
   orgnr: "991609407"
@@ -51,3 +51,24 @@ apis:
       - Dekker bare Ruters område (Oslo og Akershus); bruk Entur for hele landet.
     quick_start: |
       curl "https://ruter.no/api/journey.json?from=Jernbanetorget&to=Majorstuen&trips=1"
+  - id: ruter-mynewsdesk-rss
+    title: 'Ruter AS: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Ruter AS: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/87888"]
+    docs_url: https://www.mynewsdesk.com/no/ruter
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/87888
+    keywords: [ruter as, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/87888"

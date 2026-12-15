@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Interkommunalt arkiv Trøndelag IKS
+  orgnr: "971375965"
+  sector: kommune
+apis:
+  - id: interkommunalt-arkiv-trondelag-iks-rss
+    title: 'Interkommunalt arkiv Trøndelag IKS: nyheter (RSS)'
+    title_en: 'Interkommunalt arkiv Trøndelag IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Interkommunalt arkiv Trøndelag IKS, uten nøkkel. Strømmen har 10 poster
+      om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.ika-trondelag.no/category/nyheter/feed/"]
+    docs_url: https://www.ika-trondelag.no/
+    probe_url: https://www.ika-trondelag.no/category/nyheter/feed/
+    keywords: [rss, nyheter, interkommunalt arkiv trøndelag iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.ika-trondelag.no/category/nyheter/feed/"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Avinor
   orgnr: "985198292"
@@ -70,3 +70,23 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://asrv.avinor.no/airportNames/v1.0"
+
+  - id: avinor-ruteflydata-scheduled
+    title: Avinor rutedata (XmlFeedScheduled, planlagte flygninger)
+    title_en: Avinor scheduled flights feed (XmlFeedScheduled)
+    description: >-
+      XML-feed med planlagte flygninger (rutedata) per flyplass og periode, parameteren airport er påkrevd.
+      Skiller seg fra den åpne XmlFeed for sanntidsdata ved at tilgang må godkjennes av Avinor.
+      Dokumentasjonen ligger åpent på Avinors eksterne wiki.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: unknown
+    formats: [XML]
+    endpoints: ["https://asrv.avinor.no/XmlFeedScheduled/v1.0"]
+    docs_url: https://xwiki.avinor.no/display/AASRV/XmlFeedScheduled+-+Application+documentation
+    keywords: [Avinor, rutedata, flyplan, scheduled flights, flyplass, OSL, BGO]
+    tags: [restricted, approval]
+    caveats:
+      - Krever eksplisitt godkjenning fra Avinor-kontakt.
+    quick_start: |
+      curl "https://asrv.avinor.no/XmlFeedScheduled/v1.0?airport=OSL&PeriodFrom=2026-12-16Z&PeriodTo=2026-12-17Z"

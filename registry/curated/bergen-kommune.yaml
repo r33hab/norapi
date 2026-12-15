@@ -26,3 +26,24 @@ apis:
     quick_start: |
       curl -s "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/driftsbudsjett/dataset.csv" | head -5
       curl -s "https://datahotellet.github.io/dataset-archive/datasets/bergen/budsjett-2012/investeringsbudsjett/dataset.csv" | head -5
+
+  - id: bergen-bibliotek-oai
+    title: Bergen Offentlige Bibliotek (OAI-PMH)
+    title_en: Bergen Offentlige Bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for Bergen Offentlige Bibliotek i Bibliofil. Identify svarer uten innlogging;
+      formatene oai_dc, marcxchange og bibliofilmarc er tilgjengelige. Brukes til å høste katalogposter med
+      ListRecords og dato-avgrensning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["http://brgbib.bib.no/cgi-bin/oai"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: http://brgbib.bib.no/cgi-bin/oai?verb=Identify
+    keywords: [bibliotek, Bibliofil, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, bibliofil, no-auth]
+    caveats:
+      - Mange Bibliofil-installasjoner svarer 'Access denied' på OAI; dette endepunktet er åpent nå, men kan lukkes.
+    quick_start: |
+      curl "http://brgbib.bib.no/cgi-bin/oai?verb=Identify"

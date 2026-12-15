@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Askøyhallene KF
+  orgnr: "987161116"
+  sector: kommune
+apis:
+  - id: askoyhallene-wp-rest-api
+    title: 'Askøyhallene KF: åpningstider, vanlige spørsmål, nyheter (WordPress REST)'
+    title_en: 'Askøyhallene KF: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Askøyhallene KF er bygget på WordPress, og innholdet kan leses som JSON via REST-API-et
+      under /wp-json/wp/v2/. Åpne innholdstyper: åpningstider (opening_hours), vanlige spørsmål (faq), nyheter
+      (posts). Ingen nøkkel kreves; bruk per_page (maks 100), _fields og page, og les antall treff fra
+      headeren X-WP-Total. Dette er CMS-innhold (HTML i feltet content.rendered), ikke et dokumentert
+      fagdata-API, så felt og typer kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.askoyhallene.no/wp-json/wp/v2/opening_hours", "https://www.askoyhallene.no/wp-json/wp/v2/faq", "https://www.askoyhallene.no/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.askoyhallene.no/wp-json/wp/v2/opening_hours?per_page=1&_fields=id,title,link,date
+    keywords: [askøyhallene kf, wordpress, rest, json, åpningstider, vanlige spørsmål, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.askoyhallene.no/wp-json/wp/v2/opening_hours?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.askoyhallene.no/wp-json/wp/v2/faq?per_page=3&_fields=id,date,title,link"

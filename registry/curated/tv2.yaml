@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: TV 2
   orgnr: "979484534"
@@ -23,3 +23,44 @@ apis:
       - Ingen lisens oppgitt; sjekk utgiverens vilkår før videre bruk av innholdet.
     quick_start: |
       curl "https://www.tv2.no/rss/nyheter"
+
+  - id: tv2-epg-tv-guide
+    title: 'TV 2 EPG: TV-guide per dag og kanal'
+    title_en: 'TV 2 EPG: TV guide per day and channel'
+    description: >-
+      Programoversikt per dag (/epg/days/{år}/{måned}/{dag}) for TV 2-kanalene: kanal-ID, visningsnavn,
+      program-ID, tittel, synopsis, sjanger, bilder og sendetider. Brukes av vg.no/tv og tv2.no. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://tv2no-epg-api.public.tv2.no/epg/days/{year}/{month}/{day}"]
+    docs_url: https://www.tv2.no/tv-guide
+    probe_url: https://tv2no-epg-api.public.tv2.no/epg/days/2026/12/15
+    keywords: [tv-guide, tv guide, epg, tv 2, programoversikt, kanaler]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Programinformasjon og bilder kan ha rettighetsbegrensninger.
+    quick_start: |
+      curl "https://tv2no-epg-api.public.tv2.no/epg/days/2026/12/15"
+  - id: pent-no-langtidsvarsel
+    title: 'Pent.no: langtidsvarsel for en posisjon'
+    title_en: 'Pent.no: long-term forecast for a position'
+    description: >-
+      Værvarsel fra pent.no (TV 2) for lat/lon: tidstrinn med temperatur, nedbør, vind og symbol, pluss
+      dagssammendrag med min/maks, soloppgang og solnedgang. Svaret har et nøkkelobjekt (storm) per
+      leverandør. Parameteren resolution styrer trinnlengde i timer. Ingen nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://pent.no/api/v2/long-term-forecast/{lat}/{lon}"]
+    docs_url: https://pent.no/
+    probe_url: https://pent.no/api/v2/long-term-forecast/59.91273/10.74609?days=2&resolution=6
+    keywords: [pent.no, storm, vær, værvarsel, varsel, weather, forecast, tv2]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. For produksjonsbruk finnes MET Locationforecast som er dokumentert og åpent.
+      - Bruksvilkår er ikke oppgitt; avklar gjenbruk.
+    quick_start: |
+      curl "https://pent.no/api/v2/long-term-forecast/59.91273/10.74609?days=2&resolution=6"

@@ -1,0 +1,45 @@
+updated: 2026-12-15
+provider:
+  name: Vegtilsynet
+  sector: privat
+apis:
+  - id: vegtilsynet-mynewsdesk-rss
+    title: 'Vegtilsynet: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Vegtilsynet: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/119085"]
+    docs_url: https://www.mynewsdesk.com/no/vegtilsynet
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/119085
+    keywords: [vegtilsynet, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/119085"
+
+  - id: vegtilsynet-rss
+    title: 'Vegtilsynet: nyheter (RSS)'
+    title_en: 'Vegtilsynet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Vegtilsynet, uten nøkkel. Strømmen har 30 poster om gangen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://vt.no/feed/news"]
+    docs_url: https://vt.no/
+    probe_url: https://vt.no/feed/news
+    keywords: [rss, nyheter, vegtilsynet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://vt.no/feed/news"

@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: OpenPeppol AISBL (Peppol Directory)
+  sector: privat
+apis:
+  - id: openpeppol-directory-search-no
+    title: Peppol Directory, søk etter norske Peppol-deltakere
+    title_en: Peppol Directory search API (Norwegian participants)
+    description: >-
+      Åpent REST-søk i Peppol Directory, oversikten over virksomheter som er registrert i Peppol-nettverket.
+      Med country=NO får du norske deltakere (orgnr som iso6523-actorid-upis 0192:<orgnr>), navn og hvilke
+      dokumenttyper de kan motta, for eksempel EHF-faktura. Digdir peker på denne katalogen etter at
+      ELMA-datasettene på Datahotellet ble avviklet. Tilbyr også XML og CSV-eksport; tjenesten drives av
+      OpenPeppol, ikke av norsk myndighet.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [JSON, XML, CSV]
+    endpoints: ["https://directory.peppol.eu/search/1.0/json"]
+    docs_url: https://directory.peppol.eu/public/locale-en_US/menuitem-docs-rest-api
+    probe_url: https://directory.peppol.eu/search/1.0/json?country=NO&rpc=1
+    license: ikke oppgitt i datasettbeskrivelsen
+    keywords: [peppol, ehf, elma, faktura, e-faktura, mottaker, directory, participant, norge]
+    tags: [no-auth, rest]
+    caveats:
+      - Utenlandsk drift (OpenPeppol). Resultatet pagineres; bruk rpc for antall per side. Mangler norsk dokumentasjon.
+    quick_start: |
+      curl "https://directory.peppol.eu/search/1.0/json?country=NO&rpc=1"
