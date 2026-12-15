@@ -99,9 +99,9 @@ def build_parser() -> argparse.ArgumentParser:
     site.add_argument("--out", type=Path, default=Path("_site"))
     site.add_argument("--base-url", default="https://norapi.no/")
     site.add_argument(
-        "--redirect-from",
-        metavar="OLD_URL",
-        help="publish a forwarding site for OLD_URL instead: every page sends to --base-url",
+        "--canonical-url",
+        metavar="URL",
+        help="build a mirror: links stay on --base-url, canonical tags and sitemap point here",
     )
 
     serve = commands.add_parser("serve", help="serve the generated site and the MCP server (HTTP)")
@@ -321,17 +321,12 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def cmd_site(args: argparse.Namespace) -> int:
-    from urllib.parse import urlparse
+    from norapi.site import generate_site
 
-    from norapi.site import generate_site, write_redirect_stubs
-
-    written = generate_site(REGISTRY_DIR, args.out, base_url=args.base_url)
+    written = generate_site(
+        REGISTRY_DIR, args.out, base_url=args.base_url, canonical_url=args.canonical_url
+    )
     print(f"site: {written} files -> {args.out}")
-    if args.redirect_from:
-        stubs = write_redirect_stubs(
-            args.out, args.base_url, old_prefix=urlparse(args.redirect_from).path
-        )
-        print(f"site: {stubs} pages now forward from {args.redirect_from} to {args.base_url}")
     return 0
 
 

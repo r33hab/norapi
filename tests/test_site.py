@@ -190,21 +190,36 @@ def test_api_page_title_says_api_and_description_carries_the_facts(tmp_path, fix
     assert f'href="{guide}">Ingen autentisering</a>' in page
 
 
-def test_redirect_stubs_forward_every_page_and_keep_data(tmp_path):
-    from norapi.site import write_redirect_stubs
-
+def test_mirror_links_locally_but_names_the_canonical_site(tmp_path, fixtures, snapshot):
+    registry_dir = _registry_dir(tmp_path, fixtures, snapshot)
     out = tmp_path / "_site"
-    (out / "api" / "brreg").mkdir(parents=True)
-    (out / "index.html").write_text("<h1>home</h1>")
-    (out / "api" / "brreg" / "index.html").write_text("<h1>brreg</h1>")
-    (out / "404.html").write_text("<h1>404</h1>")
-    (out / "registry.json").write_text('{"count": 1}')
+    generate_site(
+        registry_dir,
+        out,
+        base_url="https://mirror.invalid/norapi/",
+        canonical_url="https://norapi.no",
+    )
+    page = (out / "api" / "geonorge-kommuneinfo" / "index.html").read_text()
 
-    assert write_redirect_stubs(out, "https://norapi.no", old_prefix="/norapi/") == 3
-    page = (out / "api" / "brreg" / "index.html").read_text()
-    assert '<link rel="canonical" href="https://norapi.no/api/brreg/">' in page
-    assert 'content="0; url=https://norapi.no/api/brreg/"' in page
-    assert 'href="https://norapi.no/"' in (out / "index.html").read_text()
-    fallback = (out / "404.html").read_text()
-    assert '"/norapi/"' in fallback and "location.replace" in fallback
-    assert (out / "registry.json").read_text() == '{"count": 1}'
+    assert '<link rel="canonical" href="https://norapi.no/api/geonorge-kommuneinfo/">' in page
+    assert '<meta property="og:url" content="https://norapi.no/api/geonorge-kommuneinfo/">' in page
+    assert 'href="https://mirror.invalid/norapi/leverandor/kartverket/"' in page, "links stay"
+    assert 'src="https://mirror.invalid/norapi/assets/app.js"' in page
+    assert '"item": "https://mirror.invalid' not in page, "breadcrumbs name the canonical site"
+    sitemap = (out / "sitemap.xml").read_text()
+    assert "<loc>https://norapi.no/" in sitemap and "mirror.invalid" not in sitemap
+    assert "Sitemap: https://norapi.no/sitemap.xml" in (out / "robots.txt").read_text()
+
+
+def test_landing_pages_name_each_other_as_language_versions(tmp_path, fixtures, snapshot):
+    registry_dir = _registry_dir(tmp_path, fixtures, snapshot)
+    out = tmp_path / "_site"
+    generate_site(
+        registry_dir, out, base_url="https://example.invalid/", canonical_url="https://norapi.no/"
+    )
+    for page in ("index.html", "en/index.html"):
+        html = (out / page).read_text()
+        assert '<link rel="alternate" hreflang="nb" href="https://norapi.no/">' in html
+        assert '<link rel="alternate" hreflang="en" href="https://norapi.no/en/">' in html
+        assert '<link rel="alternate" hreflang="x-default" href="https://norapi.no/">' in html
+    assert "oversikt" in (out / "index.html").read_text()

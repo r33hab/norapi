@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
 - Private: NOBB, Tradesolution EPD, DNV Veracity, RecMan, Planday, Quinyx, Teamtailor, Budbee, EQ Timing, Ticketmaster Discovery for Norway, eSett and ENTSO-E for the Norwegian bidding zones, Energy-Charts, grid tariff and price datasets, and content APIs for theatres, festivals, airports and destinations.
 - Website content and search APIs: 40 entries for the public Sanity datasets and Algolia search indexes that Norwegian retail, food, travel and culture sites query from the browser, tagged `embedded-key` and `undocumented`. The key value is never stored; the entry says where the site keeps it.
 ### Changed
+- The front page and `/en/` declare each other as language versions (`hreflang` nb, en and x-default), and the front page's description and eyebrow say "oversikt", for searches like "API-oversikt".
+- GitHub Pages stays a full mirror instead of becoming a forwarding site: `norapi site --canonical-url https://norapi.no/` keeps links on r33hab.github.io/norapi but points canonical links, `og:url`, structured data, the sitemap and robots.txt at norapi.no, so search engines rank one site. Replaces `--redirect-from` and the `NORAPI_MOVED` switch. `docs/hosting.md` has the Search Console and Bing steps.
 - Default base URL is `https://norapi.no/`; README, issue links, the front page's MCP example and the privacy page (now hosted by Railway in the EU, with what the MCP endpoint logs) follow.
 - Registry total 2 215 to 2 729: the 523 above (five of them merged with harvested entries) and the weekly catalogue churn.
 
