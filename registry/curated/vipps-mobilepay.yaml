@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Vipps MobilePay
   orgnr: "918713867"
@@ -267,3 +267,194 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.vippsmobilepay.com/api/v2/status.json"
+
+  - id: vipps-mobilepay-ecom
+    title: Vipps eCom API (v2, eldre betalings-API)
+    title_en: Vipps eCom API (v2, legacy payments)
+    description: >-
+      Eldre Vipps-betalings-API (v2) med initiering, capture, refund og betalingsdetaljer. Vipps anbefaler
+      ePayment for nye integrasjoner, men eCom brukes fortsatt av mange eksisterende nettbutikker. Krever
+      merchant-nøkler og Ocp-Apim-Subscription-Key.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/ecomm/v2"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/ecom-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/ecom-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, ecom, v2]
+    tags: [registration, vipps]
+    caveats:
+      - Krever avtale og merchant-nøkler; test-miljø på apitest.vipps.no
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/ecomm/v2/payments/x/details"
+
+  - id: vipps-mobilepay-order-management
+    title: Vipps Order Management API (ordrekvittering)
+    title_en: Vipps Order Management API
+    description: >-
+      Legger til ordrekategori, bilder og kvitteringsdata til betalinger slik at kunden får en rik kvittering
+      i Vipps-appen. Brukes sammen med ePayment eller Checkout. Krever merchant-nøkler.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/order-management"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/order-management-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/order_management-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, ordre, kvittering, receipt]
+    tags: [registration, vipps]
+    caveats:
+      - Krever avtale og merchant-nøkler; test-miljø på apitest.vipps.no
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/order-management/v1/orders/x"
+
+  - id: vipps-mobilepay-psp-merchant
+    title: Vipps PSP Merchant API (selgeradministrasjon for PSP-er)
+    title_en: Vipps PSP Merchant API
+    description: >-
+      API for betalingsformidlere (PSP-er) som onboarder og administrerer selgere mot Vipps MobilePay. Ikke
+      for vanlige nettbutikker, bare for PSP-partnere. Krever PSP-avtale og access token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/merchant-management/psp"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/psp-merchant-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/psp-merchant-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, psp, merchant, onboarding]
+    tags: [registration, vipps]
+    caveats:
+      - Kun for PSP-partnere
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/merchant-management/psp/v1/merchants"
+
+  - id: vipps-mobilepay-sales
+    title: Vipps Sales API (salgsrapport og ledger)
+    title_en: Vipps Sales API (sales report)
+    description: >-
+      Salgs- og oppgjørsrapporter per ledger og dato, til bruk i regnskaps- og avstemmingsløsninger. Krever
+      merchant- eller partnernøkler.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/sales"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/sales-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/sales-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, salg, oppgjør, avstemming, settlement]
+    tags: [registration, vipps]
+    caveats:
+      - Krever avtale og merchant-nøkler; test-miljø på apitest.vipps.no
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/sales/report/v1/ledgers/1"
+
+  - id: vipps-mobilepay-donations
+    title: Vipps Donations API (giveravtaler og gaver)
+    title_en: Vipps Donations API
+    description: >-
+      API for innsamlingsorganisasjoner til å opprette og administrere giveravtaler og enkeltgaver via Vipps
+      MobilePay. Krever organisasjonsavtale og access token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/donations/v1"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/donations-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/donations-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, donasjon, gave, innsamling, donation]
+    tags: [registration, vipps]
+    caveats:
+      - Krever avtale og merchant-nøkler; test-miljø på apitest.vipps.no
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/donations/v1/agreements/x"
+
+  - id: vipps-mobilepay-psp
+    title: Vipps PSP API v3 (betalinger via PSP)
+    title_en: Vipps PSP API v3
+    description: >-
+      Betalings-API for PSP-er som initierer og oppdaterer Vipps-betalinger på vegne av selgere
+      (psppayments/init, updatestatus). Kun for PSP-partnere med avtale; autentiseres med access token og
+      subscription key.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/psp", "https://apitest.vipps.no/psp"]
+    docs_url: https://developer.vippsmobilepay.com/docs/APIs/psp-api/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/psp-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, psp, payment service provider]
+    tags: [registration, vipps]
+    caveats:
+      - Kun for PSP-partnere
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/psp/v3/psppayments/init"
+
+  - id: vipps-mobilepay-loyalty
+    title: Vipps Loyalty API (lojalitetshendelser)
+    title_en: Vipps Loyalty API
+    description: >-
+      Sender lojalitetshendelser (events) fra selger til Vipps MobilePay slik at kunder kan få poeng og tilbud
+      i appen. Krever merchant-token med scope loyalty-api:write.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vipps.no/loyalty/v1"]
+    docs_url: https://developer.vippsmobilepay.com/api/loyalty/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/loyalty-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, lojalitet, poeng, loyalty]
+    tags: [registration, vipps]
+    caveats:
+      - Krever avtale og merchant-nøkler; test-miljø på apitest.vipps.no
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://api.vipps.no/loyalty/v1/events"
+
+  - id: vipps-mobilepay-terminal
+    title: Vipps Terminal Payment API (betaling på terminal)
+    title_en: Vipps Terminal Payment API
+    description: >-
+      API for PSP-er og kassesystemer som starter og styrer betalinger på Vipps MobilePay-terminaler i butikk
+      (payments, capture). Autentiseres med PSP access token pluss subscription key.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.vippsmobilepay.com/terminal", "https://apitest.vippsmobilepay.com/terminal"]
+    docs_url: https://developer.vippsmobilepay.com/api/terminal/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/terminal-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, terminal, kasse, pos, point of sale]
+    tags: [registration, vipps]
+    caveats:
+      - Produksjonsverten api.vippsmobilepay.com svarte ikke på DNS under test; bruk verten fra docs
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://apitest.vippsmobilepay.com/terminal/v1/payments"
+
+  - id: vipps-mobilepay-provisioning
+    title: Vipps Push Provisioning API (kort i lommebok)
+    title_en: Vipps Push Provisioning API
+    description: >-
+      API for å legge Vipps MobilePay-kort inn i Apple/Google-lommebok (push provisioning). Tilgang krever
+      avtale og mutual TLS-klientsertifikat.
+    category: finans
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://provisioning.vipps.no"]
+    docs_url: https://developer.vippsmobilepay.com/api/provisioning/
+    spec_url: https://developer.vippsmobilepay.com/redocusaurus/provisioning-swagger-id.yaml
+    keywords: [vipps, mobilepay, betaling, payment, provisioning, wallet, kort]
+    tags: [registration, vipps]
+    caveats:
+      - Krever mutual TLS med klientsertifikat
+    quick_start: |
+      # Krever access token og Ocp-Apim-Subscription-Key fra Vipps MobilePay-portalen
+      curl -i "https://provisioning.vipps.no/provisioning/push/card/v1"

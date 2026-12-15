@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-15
 provider:
   name: Miljødirektoratet
   orgnr: "999601391"
@@ -75,3 +75,29 @@ apis:
       curl "https://kart.miljodirektoratet.no/arcgis/rest/services?f=json"
       # Ramsar-områder, ett objekt
       curl "https://kart.miljodirektoratet.no/arcgis/rest/services/ramsar/FeatureServer/0/query?where=1%3D1&outFields=norskNavn&resultRecordCount=1&returnGeometry=false&f=json"
+
+  - id: miljodirektoratet-naturbase-dwca-gbif
+    title: Miljødirektoratets naturdata som Darwin Core Archive (Naturtyper DN-håndbok 13, Villreinområder)
+    title_en: Norwegian Environment Agency nature data as Darwin Core Archive
+    description: >-
+      Miljødirektoratet publiserer deler av Naturbase som Darwin Core Archive (ZIP med occurrence.txt,
+      meta.xml, eml.xml) via GBIF Norges IPT, og de speiles i GBIF. Her: naturtypelokaliteter etter DN-håndbok
+      13 (CC BY 4.0, ca. 5 MB) og nasjonale villreinområder (CC BY-NC 4.0, ca. 5,5 MB). Filene bygges på nytt
+      ved endringer; versjonen står i filnavnet. GBIFs åpne API
+      (api.gbif.org/v1/organization/c227aa75-e44d-42b3-89b5-3d2a6210c841/publishedDataset) lister alle
+      direktoratets datasett.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP, CSV]
+    endpoints: ["https://ipt.gbif.no/archive.do?r=hb13", "https://ipt.gbif.no/archive.do?r=mdir_villrein"]
+    docs_url: https://data.norge.no/datasets/bd3e1e4c-1d66-30a9-8150-25977dc58c00
+    probe_url: https://api.gbif.org/v1/dataset/8ce16e72-6216-4fe9-a468-670648d55b1e
+    license: CC BY 4.0 (HB13), CC BY-NC 4.0 (villrein)
+    keywords: [naturtyper, villrein, naturbase, darwin core, gbif, miljødirektoratet, dwc-a]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Villreindatasettet har ikke-kommersiell lisens.
+      - Andre Miljødirektoratet-arkiver på samme IPT (ANO, funksjonsområder for arter) har observatørfelt (recordedBy) og er ikke tatt med her.
+    quick_start: |
+      curl -L -o hb13.zip "https://ipt.gbif.no/archive.do?r=hb13" && unzip -l hb13.zip

@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Sunnhordland Interkommunale Miljøverk IKS
+  orgnr: "958284837"
+  sector: kommune
+apis:
+  - id: sim-wp-rest-api
+    title: 'Sunnhordland Interkommunale Miljøverk IKS: miljøsentraler, publikasjoner, nyheter (WordPress REST)'
+    title_en: 'Sunnhordland Interkommunale Miljøverk IKS: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Sunnhordland Interkommunale Miljøverk IKS er bygget på WordPress, og innholdet kan leses
+      som JSON via REST-API-et under /wp-json/wp/v2/. Åpne innholdstyper: miljøsentraler (sim_miljosentral),
+      publikasjoner (sim_publikasjon), nyheter (posts). Ingen nøkkel kreves; bruk per_page (maks 100), _fields
+      og page, og les antall treff fra headeren X-WP-Total. Dette er CMS-innhold (HTML i feltet
+      content.rendered), ikke et dokumentert fagdata-API, så felt og typer kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.sim.as/wp-json/wp/v2/sim_miljosentral", "https://www.sim.as/wp-json/wp/v2/sim_publikasjon", "https://www.sim.as/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.sim.as/wp-json/wp/v2/sim_miljosentral?per_page=1&_fields=id,title,link,date
+    keywords: [sunnhordland interkommunale miljøverk iks, wordpress, rest, json, miljøsentraler, publikasjoner, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.sim.as/wp-json/wp/v2/sim_miljosentral?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.sim.as/wp-json/wp/v2/sim_publikasjon?per_page=3&_fields=id,date,title,link"

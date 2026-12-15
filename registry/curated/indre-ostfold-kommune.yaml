@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Indre Østfold kommune
+  sector: kommune
+apis:
+  - id: indre-ostfold-bibliotek-sru
+    title: Indre Østfold bibliotekene (SRU)
+    title_en: Indre Østfold bibliotekene library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot katalogen til Indre Østfold bibliotekene i Bibliofil (Biblioteksystemet fra Axiell).
+      Anonymt søk med CQL, enkle søkeord fungerer (for eksempel query=norge) og dc.title=, dc.creator= m.fl.
+      Svar i Dublin Core eller MARCXML. Explain-operasjonen beskriver indekser og skjemaer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://iobib.bib.no/cgi-bin/sru"]
+    docs_url: https://www.loc.gov/standards/sru/
+    probe_url: https://iobib.bib.no/cgi-bin/sru?version=1.2&operation=explain
+    keywords: [bibliotek, Bibliofil, SRU, katalog, library catalogue]
+    tags: [library, sru, bibliofil, no-auth]
+    caveats:
+      - Bibliofil bruker egen CQL-profil; bath.*-indekser gir 'Error in CQL', bruk enkle søkeord eller dc.*.
+      - Katalogen kan være delt med andre bibliotek i samme Bibliofil-base.
+    quick_start: |
+      curl -G "https://iobib.bib.no/cgi-bin/sru" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=dc"

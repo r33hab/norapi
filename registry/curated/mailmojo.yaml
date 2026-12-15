@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Mailmojo
+  sector: privat
+apis:
+  - id: mailmojo-api
+    title: Mailmojo API (e-postmarkedsføring)
+    title_en: Mailmojo API
+    description: >-
+      Norsk tjeneste for nyhetsbrev og e-postmarkedsføring. OpenAPI-spesifikasjonen (Swagger 2) serveres åpent
+      på rot-URL-en, men kallene krever OAuth 2.0-klient som du må be Mailmojo om. Dekker lister, kontakter,
+      automasjoner, kontoer og embed av nyhetsbrev.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.mailmojo.no/v1/"]
+    docs_url: https://mailmojo.dev/
+    spec_url: https://api.mailmojo.no/
+    keywords: [nyhetsbrev, e-post, markedsføring, mailmojo]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Klient utstedes manuelt av Mailmojo; kontakt dem for tilgang.
+    quick_start: |
+      curl https://api.mailmojo.no/   # OpenAPI-dokumentet
+      curl -H "Authorization: Bearer <TOKEN>" https://api.mailmojo.no/v1/lists/

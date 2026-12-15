@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Sogn Brann og Redning IKS
+  orgnr: "996629880"
+  sector: kommune
+apis:
+  - id: sogn-brann-og-redning-iks-rss
+    title: 'Sogn Brann og Redning IKS: nyheter (RSS)'
+    title_en: 'Sogn Brann og Redning IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Sogn Brann og Redning IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.sognbrann.no/rss.php/cat/215014"]
+    docs_url: https://www.sognbrann.no/
+    probe_url: https://www.sognbrann.no/rss.php/cat/215014
+    keywords: [rss, nyheter, sogn brann og redning iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.sognbrann.no/rss.php/cat/215014"

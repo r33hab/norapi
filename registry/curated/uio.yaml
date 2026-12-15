@@ -144,3 +144,66 @@ apis:
       - Ikke alle modeller under ltg er norske
     quick_start: |
       curl "https://huggingface.co/api/models?author=ltg&limit=5"
+
+  - id: uio-nettskjema-api-v3
+    title: Nettskjema API v3 (skjema og svar)
+    title_en: Nettskjema API v3
+    description: >-
+      REST-API for UiOs skjematjeneste Nettskjema: hente skjemadefinisjoner, svar og kodebok, og opprette
+      innsendinger. Krever token for en dedikert API-bruker, som også må få tilgang til hvert skjema. OpenAPI
+      3.1-spesifikasjonen ligger innbakt i dokumentasjonssiden.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://nettskjema.no/api/v3/"]
+    docs_url: https://nettskjema.no/apidoc
+    keywords: [nettskjema, skjema, spørreskjema, uio, forskning]
+    tags: [registration, openapi]
+    caveats:
+      - Svar kan inneholde personopplysninger; behandle etter vilkårene til Nettskjema.
+    quick_start: |
+      curl -H "Authorization: Bearer <API_TOKEN>" "https://nettskjema.no/api/v3/form/<FORM_ID>"
+
+  - id: elixir-norge-jaspar-rest-api
+    title: JASPAR REST API (transkripsjonsfaktor-bindingsmotiver)
+    title_en: JASPAR REST API (transcription factor binding profiles)
+    description: >-
+      REST API til JASPAR-databasen (åpen database over transkripsjonsfaktorbindingsprofiler), driftet på
+      jaspar.elixir.no av ELIXIR Norge ved UiO. Åpen lesing uten nøkkel med paginerte lister av matriser,
+      arter, samlinger og faktorer, og full PFM per matrise. Støtter format=json og andre formater.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://jaspar.elixir.no/api/v1/"]
+    docs_url: https://jaspar.elixir.no/api/v1/docs/
+    probe_url: https://jaspar.elixir.no/api/v1/matrix/?format=json&page_size=1
+    keywords: [bioinformatikk, jaspar, transkripsjonsfaktor, elixir, genomikk]
+    tags: [no-auth, research-data, bioinformatics]
+    caveats:
+      - Nøkkelen format=json må settes for JSON, standard svar er nettleservisning
+    quick_start: |
+      curl "https://jaspar.elixir.no/api/v1/matrix/MA0265.1/?format=json"
+
+  - id: universitetet-i-oslo-rss
+    title: 'Universitetet i Oslo: nyheter og arrangementer (Atom)'
+    title_en: 'Universitetet i Oslo: news and events feed'
+    description: >-
+      Åpne strømmer fra Universitetet i Oslo, uten nøkkel: Atom (Arrangementer – Universitetet i Oslo, 15
+      poster, siste 2026-12-14); iCal (25 hendelser); Atom (Aktuelle saker – Universitetet i Oslo, 25 poster,
+      siste 2026-12-10).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, iCal, XML]
+    endpoints: ["https://www.uio.no/om/aktuelt/arrangementer/?vrtx=feed", "https://www.uio.no/om/aktuelt/arrangementer/?vrtx=ical", "https://www.uio.no/om/aktuelt/aktuelle-saker/?vrtx=feed"]
+    docs_url: https://www.uio.no/
+    probe_url: https://www.uio.no/om/aktuelt/arrangementer/?vrtx=feed
+    keywords: [rss, nyheter, universitetet i oslo, news feed]
+    tags: [no-auth, feed, rss, ical]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+      - iCal-filen viser kommende arrangementer, så siste dato ligger fram i tid.
+    quick_start: |
+      curl "https://www.uio.no/om/aktuelt/arrangementer/?vrtx=feed"

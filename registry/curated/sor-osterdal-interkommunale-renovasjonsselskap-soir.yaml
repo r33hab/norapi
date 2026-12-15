@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Sør-Østerdal interkommunale renovasjonsselskap (SØIR)
+  orgnr: "977041341"
+  sector: kommune
+apis:
+  - id: sor-osterdal-interkommunale-renovasjonsselskap-soir-rss
+    title: 'Sør-Østerdal interkommunale renovasjonsselskap (SØIR): nyheter (RSS)'
+    title_en: 'Sør-Østerdal interkommunale renovasjonsselskap (SØIR): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Sør-Østerdal interkommunale renovasjonsselskap (SØIR), uten nøkkel.
+      Strømmen har 5 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://soir.no/feed/"]
+    docs_url: https://www.soir.no/
+    probe_url: https://soir.no/feed/
+    keywords: [rss, nyheter, sør-østerdal interkommunale renovasjonsselskap (søir), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://soir.no/feed/"

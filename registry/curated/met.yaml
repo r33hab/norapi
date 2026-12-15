@@ -1239,3 +1239,26 @@ apis:
       - Respekter MET Norges vilkår og bruk OPeNDAP-utsnitt, ikke bulknedlasting
     quick_start: |
       curl "https://thredds.met.no/thredds/catalog/projects/digitalseaice.xml"
+
+  - id: met-arctic-data-centre-csw
+    title: Arctic Data Centre, metadatakatalog (OGC API Records og CSW)
+    title_en: Arctic Data Centre metadata catalogue (OGC API Records and CSW)
+    description: >-
+      pycsw-katalog for Arctic Data Centre (adc.met.no) med OGC API Records (/collections, /items, /openapi)
+      og CSW 2.0.2 (/csw). Omtrent 1,8 millioner metadataposter for arktiske og norske forskningsdata, blant
+      annet UNIS' hydrografiske data. Åpen uten nøkkel. Dokumentasjon på adc.met.no.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON, XML]
+    endpoints: ["https://adc.csw.met.no/", "https://adc.csw.met.no/csw"]
+    docs_url: https://adc.met.no/
+    spec_url: https://adc.csw.met.no/openapi?f=json
+    probe_url: https://adc.csw.met.no/collections/metadata:main/items?f=json&limit=1
+    keywords: [arktis, metadata, csw, ogc api records, pycsw, forskningsdata, met]
+    tags: [no-auth, ogc-api, csw, research-data]
+    caveats:
+      - Ikke samme tjeneste som MET NBS-katalogen (nbs.csw.met.no)
+      - NorDataNet bruker en nesten identisk katalog på egen adresse
+    quick_start: |
+      curl "https://adc.csw.met.no/collections/metadata:main/items?f=json&limit=1"

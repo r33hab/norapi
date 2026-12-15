@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Sarpsborg kommune
   sector: kommune
@@ -26,3 +26,22 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://sarpsborg.quria.axiell.com/integrations/oai-repository/75635327-464e-4cae-82c6-7df0f64a3c5e/NO-2010500?verb=ListRecords&metadataPrefix=marc21_marcxchange"
+
+  - id: sarpsborg-kommune-rss
+    title: 'Sarpsborg kommune: nyheter (Atom)'
+    title_en: 'Sarpsborg kommune: news feed'
+    description: >-
+      Åpen Atom-strøm med nyheter fra Sarpsborg kommune, uten nøkkel. Strømmen har 75 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, XML]
+    endpoints: ["https://www.sarpsborg.com/aktuelt?rss=0"]
+    docs_url: https://www.sarpsborg.com/
+    probe_url: https://www.sarpsborg.com/aktuelt?rss=0
+    keywords: [rss, nyheter, sarpsborg kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.sarpsborg.com/aktuelt?rss=0"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Våler kommune
   sector: kommune
@@ -26,3 +26,22 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://valer.quria.axiell.com/integrations/oai-repository/71634edd-1ae4-48d4-9e54-fc8e793f0a9c/NO-2013700?verb=ListRecords&metadataPrefix=marc21_marcxchange"
+
+  - id: valer-kommune-rss
+    title: 'Våler kommune: nyheter (RSS)'
+    title_en: 'Våler kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Våler kommune, uten nøkkel. Strømmen har 15 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.valer.kommune.no/aktuelt/rss"]
+    docs_url: https://www.valer.kommune.no/
+    probe_url: https://www.valer.kommune.no/aktuelt/rss
+    keywords: [rss, nyheter, våler kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.valer.kommune.no/aktuelt/rss"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Interkommunalt arkiv for Møre og Romsdal IKS
+  orgnr: "982330459"
+  sector: kommune
+apis:
+  - id: interkommunalt-arkiv-for-more-og-romsdal-iks-rss
+    title: 'Interkommunalt arkiv for Møre og Romsdal IKS: nyheter (RSS)'
+    title_en: 'Interkommunalt arkiv for Møre og Romsdal IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Interkommunalt arkiv for Møre og Romsdal IKS, uten nøkkel. Strømmen har
+      10 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://ikamr.no/feed/"]
+    docs_url: https://www.ikamr.no/
+    probe_url: https://ikamr.no/feed/
+    keywords: [rss, nyheter, interkommunalt arkiv for møre og romsdal iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://ikamr.no/feed/"

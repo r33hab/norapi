@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Porsanger kommune
+  sector: kommune
+apis:
+  - id: porsanger-bibliotek-quria-oai
+    title: Porsanger bibliotek (Quria OAI-PMH)
+    title_en: Porsanger bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Porsanger bibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://porsanger.quria.axiell.com/integrations/oai-repository/04fde2d7-8dfc-4fee-87f8-29502670cb70/NO-2202000"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://porsanger.quria.axiell.com/integrations/oai-repository/04fde2d7-8dfc-4fee-87f8-29502670cb70/NO-2202000?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://porsanger.quria.axiell.com/integrations/oai-repository/04fde2d7-8dfc-4fee-87f8-29502670cb70/NO-2202000?verb=Identify"

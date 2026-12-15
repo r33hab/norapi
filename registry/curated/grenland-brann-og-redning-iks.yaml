@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Grenland Brann og Redning IKS
+  orgnr: "925739251"
+  sector: kommune
+apis:
+  - id: grenland-brann-og-redning-iks-rss
+    title: 'Grenland Brann og Redning IKS: nyheter (RSS)'
+    title_en: 'Grenland Brann og Redning IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Grenland Brann og Redning IKS, uten nøkkel. Strømmen har 10 poster om
+      gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.gbr.no/feed/"]
+    docs_url: https://www.gbr.no/
+    probe_url: https://www.gbr.no/feed/
+    keywords: [rss, nyheter, grenland brann og redning iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.gbr.no/feed/"

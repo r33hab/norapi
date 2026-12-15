@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Oslo kommune
   orgnr: "958935420"
@@ -80,3 +80,27 @@ apis:
     quick_start: |
       curl "https://od2.pbe.oslo.kommune.no/noden/Planmetadata/planmetadata?plannavn=S-4500"
       curl "https://od2.pbe.oslo.kommune.no/noden/getAutocompleteData?term=grefsen"
+
+  - id: oslo-kommune-renovasjon-hentepunkt-og-tommedato
+    title: 'Oslo kommune: hentepunkter og tømmedatoer for renovasjon (adressesøk-JSON)'
+    title_en: 'City of Oslo: waste collection points and pickup dates (address lookup JSON)'
+    description: >-
+      Nettsiden til Oslo kommune har et JSON-endepunkt som returnerer hentepunkter, beholdere, fraksjon,
+      hyppighet og neste tømmedato for en adresse i Oslo. Du sender gatenavn, husnummer og gatekode
+      (adressekode, kan slås opp via Kartverkets adresse-API). Ingen nøkkel kreves. Endepunktet er ikke
+      dokumentert som et offentlig API og navnet (snap-lib-waste-complaint) tyder på at det er bygget for
+      nettsidens egen skjemabruk, så det kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.oslo.kommune.no/actions/snap-lib-waste-complaint/search-by-address"]
+    docs_url: https://www.oslo.kommune.no/avfall-og-gjenvinning/
+    probe_url: https://www.oslo.kommune.no/actions/snap-lib-waste-complaint/search-by-address?street=Olaf%20Ryes%20Plass&number=8&street_id=15331
+    keywords: [oslo, renovasjon, tømmekalender, hentepunkt, avfall, restavfall, papir, waste collection]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert endepunkt som kan endres eller stenges uten varsel
+      - Krever adressekode (gatekode) i tillegg til gatenavn og husnummer; feil kode gir tomt resultat, ikke feilmelding
+    quick_start: |
+      curl -s -H "Accept: application/json" "https://www.oslo.kommune.no/actions/snap-lib-waste-complaint/search-by-address?street=Olaf%20Ryes%20Plass&number=8&street_id=15331"

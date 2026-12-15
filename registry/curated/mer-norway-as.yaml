@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Mer Norway AS
+  sector: privat
+apis:
+  - id: mer-wordpress-rest-produkter
+    title: 'Mer: ladeprodukter og innhold (WordPress REST)'
+    title_en: 'Mer: charging products and content (WordPress REST)'
+    description: >-
+      WordPress REST-API på mer.eco med produktkatalog for ladeløsninger (product) og FAQ. Åpent uten nøkkel.
+      Dette er ikke et API for ladestasjoner eller ladeøkter, kun nettstedets produktinnhold, og kan endres
+      uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.mer.eco/wp-json/wp/v2/product"]
+    docs_url: https://developer.wordpress.org/rest-api/
+    probe_url: https://www.mer.eco/wp-json/wp/v2/product?per_page=1&_fields=id,title,slug,link
+    keywords: [Mer, lading, ladeboks, elbil, produkter, WordPress]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert for Mer; kan endres uten varsel.
+      - Posts og faq-typene var tomme ved test.
+    quick_start: |
+      curl "https://www.mer.eco/wp-json/wp/v2/product?per_page=1&_fields=id,title,slug,link"

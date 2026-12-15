@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Nord-Gudbrandsdal Renovasjonsselskap IKS
+  orgnr: "992549394"
+  sector: kommune
+apis:
+  - id: nord-gudbrandsdal-renovasjonsselskap-iks-rss
+    title: 'Nord-Gudbrandsdal Renovasjonsselskap IKS: nyheter (RSS)'
+    title_en: 'Nord-Gudbrandsdal Renovasjonsselskap IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Nord-Gudbrandsdal Renovasjonsselskap IKS, uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://ngr.no/feed/"]
+    docs_url: https://www.ngr.no/
+    probe_url: https://ngr.no/feed/
+    keywords: [rss, nyheter, nord-gudbrandsdal renovasjonsselskap iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://ngr.no/feed/"

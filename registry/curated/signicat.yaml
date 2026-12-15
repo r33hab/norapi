@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Signicat
   sector: privat
@@ -50,3 +50,555 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.signicat.com/api/v2/status.json"
+
+  - id: signicat-archive-api
+    title: Signicat Archiving API
+    title_en: Signicat Archiving API
+    description: >-
+      Signicat-API for å lagre og hente signerte dokumenter og bevis i Signicats arkiv. Spesifikasjonen er
+      åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/archive/"]
+    docs_url: https://developer.signicat.com/apis/archive/
+    spec_url: https://static.signicat.com/docs-apis/apis/archive-openapi.json
+    keywords: [arkiv, archive, dokumenter, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/archive/"
+
+  - id: signicat-audit-logs-api
+    title: Signicat Audit API (revisjonslogger)
+    title_en: Signicat Audit API
+    description: >-
+      Signicat-API for å søke i revisjonslogger for kontoen din hos Signicat. Spesifikasjonen er åpen, men
+      kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget API-produkt
+      med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/audit/"]
+    docs_url: https://developer.signicat.com/apis/audit-logs/
+    spec_url: https://static.signicat.com/docs-apis/apis/audit-logs-openapi.json
+    keywords: [audit, revisjonslogg, logger, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/audit/query/metadata"
+
+  - id: signicat-data-verification-api
+    title: Signicat Data Verification API (oppslag og svindelrisiko)
+    title_en: Signicat Data Verification API
+    description: >-
+      Signicat-API for å oppslag mot personregistre og svindelrisiko for KYC og onboarding. Spesifikasjonen er
+      åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/info/lookup/"]
+    docs_url: https://developer.signicat.com/apis/data-verification/
+    spec_url: https://static.signicat.com/docs-apis/apis/data-verification-openapi.json
+    keywords: [kyc, oppslag, svindel, verifisering, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/info/lookup/accountsAndAttributes/fraudRisk"
+
+  - id: signicat-eid-hub-api
+    title: Signicat Authentication REST API (eID Hub)
+    title_en: Signicat Authentication REST API
+    description: >-
+      Signicat-API for å autentisering med BankID, Buypass, Vipps, MitID og andre eID-er via en felles
+      sesjons-API. Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto
+      (Dashboard). Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/auth/rest/"]
+    docs_url: https://developer.signicat.com/apis/eid-hub/
+    spec_url: https://static.signicat.com/docs-apis/apis/eid-hub-openapi.json
+    keywords: [eid, bankid, autentisering, innlogging, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/auth/rest/sessions/{id}"
+
+  - id: signicat-sign-api-v2-api
+    title: Signicat Sign API v2 (elektronisk signering)
+    title_en: Signicat Sign API v2
+    description: >-
+      Signicat-API for å opprette signeringssesjoner for dokumenter med BankID og andre eID-er.
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/sign/"]
+    docs_url: https://developer.signicat.com/apis/electronic-signing/sign-api-v2/
+    spec_url: https://static.signicat.com/docs-apis/apis/sign-openapi.json
+    keywords: [signering, esignatur, bankid, sign, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/sign/signing-sessions"
+
+  - id: signicat-events-api
+    title: Signicat Events Management API (webhooks)
+    title_en: Signicat Events Management API
+    description: >-
+      Signicat-API for å abonnere på hendelser og se leveringslogg for webhooks fra Signicat. Spesifikasjonen
+      er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et
+      eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/events-management/"]
+    docs_url: https://developer.signicat.com/apis/events/
+    spec_url: https://static.signicat.com/docs-apis/apis/events-openapi.json
+    keywords: [events, webhooks, hendelser, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/events-management/delivery-logs"
+
+  - id: signicat-flow-api
+    title: Signicat Flow API (identitets- og onboardingflyter)
+    title_en: Signicat Flow API
+    description: >-
+      Signicat-API for å bygge og kjøre arbeidsflyter for identitetsverifisering og onboarding.
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/mint/"]
+    docs_url: https://developer.signicat.com/apis/flow/
+    spec_url: https://static.signicat.com/docs-apis/apis/flow-openapi.json
+    keywords: [flow, workflow, onboarding, identitet, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/mint/workflows"
+
+  - id: signicat-id-proofing-api
+    title: Signicat Verify API (ID-kontroll)
+    title_en: Signicat Verify API
+    description: >-
+      Signicat-API for å verifisere identitet via dokumentkontroll og biometri i sesjoner. Spesifikasjonen er
+      åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/id-proofing/verify/"]
+    docs_url: https://developer.signicat.com/apis/id-proofing/
+    spec_url: https://static.signicat.com/docs-apis/apis/id-proofing-openapi.json
+    keywords: [verifisering, id-kontroll, biometri, kyc, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/id-proofing/verify/sessions/{sessionId}"
+
+  - id: signicat-mobileid-api
+    title: Signicat MobileID API
+    title_en: Signicat MobileID API
+    description: >-
+      Signicat-API for å mobil-ID og push-basert autentisering og enhetsregistrering. Spesifikasjonen er åpen,
+      men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/mobileid/core/"]
+    docs_url: https://developer.signicat.com/apis/mobileid/
+    spec_url: https://static.signicat.com/docs-apis/apis/mobileid-openapi.json
+    keywords: [mobileid, mobil, autentisering, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/mobileid/core/devices"
+
+  - id: signicat-oidc-config-api
+    title: Signicat OIDC Config API
+    title_en: Signicat OIDC Config API
+    description: >-
+      Signicat-API for å administrere OIDC-klienter og konfigurasjon for Signicat-innlogging. Spesifikasjonen
+      er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et
+      eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/auth/open/config/"]
+    docs_url: https://developer.signicat.com/apis/oidc-config/
+    spec_url: https://static.signicat.com/docs-apis/apis/oidc-config-openapi.json
+    keywords: [oidc, klienter, konfigurasjon, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/auth/open/config/clients"
+
+  - id: signicat-reuseid-api
+    title: Signicat ReuseID API
+    title_en: Signicat ReuseID API
+    description: >-
+      Signicat-API for å gjenbruk av verifisert identitet mellom tjenester (ReuseID). Spesifikasjonen er åpen,
+      men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/reuseid/core/"]
+    docs_url: https://developer.signicat.com/apis/reuseid/
+    spec_url: https://static.signicat.com/docs-apis/apis/reuseid-openapi.json
+    keywords: [reuseid, identitet, gjenbruk, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/reuseid/core/credentials/devices/device-hashes/allowlist"
+
+  - id: signicat-secure-share-api
+    title: Signicat Secure Share API
+    title_en: Signicat Secure Share API
+    description: >-
+      Signicat-API for å dele dokumenter sikkert med mottakere som autentiserer seg med eID. Spesifikasjonen
+      er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et
+      eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/secure-share/"]
+    docs_url: https://developer.signicat.com/apis/secure-share/
+    spec_url: https://static.signicat.com/docs-apis/apis/secure-share-openapi.json
+    keywords: [sikker deling, dokumenter, eid, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/secure-share/shares"
+
+  - id: signicat-siam-api
+    title: Signicat IAM SCIM API (CIAM)
+    title_en: Signicat IAM SCIM API
+    description: >-
+      Signicat-API for å brukeradministrasjon via SCIM 2.0 i Signicats kundeidentitetsplattform (CIAM).
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/ownidp/"]
+    docs_url: https://developer.signicat.com/apis/siam/
+    spec_url: https://static.signicat.com/docs-apis/apis/siam-openapi.json
+    keywords: [scim, ciam, brukere, iam, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/ownidp/api/scim/v2/Users"
+
+  - id: signicat-usage-api
+    title: Signicat Usage API
+    title_en: Signicat Usage API
+    description: >-
+      Signicat-API for å hente bruks- og transaksjonstall for kontoen din. Spesifikasjonen er åpen, men
+      kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget API-produkt
+      med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/usage/"]
+    docs_url: https://developer.signicat.com/apis/usage/
+    spec_url: https://static.signicat.com/docs-apis/apis/usage-openapi.json
+    keywords: [bruk, transaksjoner, fakturagrunnlag, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/usage/transactions"
+
+  - id: signicat-account-management-api
+    title: Signicat Account API (kontoadministrasjon)
+    title_en: Signicat Account API
+    description: >-
+      Signicat-API for å opprette og administrere Signicat-kontoer og organisasjoner. Spesifikasjonen er åpen,
+      men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/account-management/"]
+    docs_url: https://developer.signicat.com/apis/account-management/
+    spec_url: https://static.signicat.com/docs-apis/apis/account-management-openapi.json
+    keywords: [konto, administrasjon, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/account-management/accounts"
+
+  - id: signicat-domain-management-api
+    title: Signicat Domain API
+    title_en: Signicat Domain API
+    description: >-
+      Signicat-API for å administrere egne domener brukt mot Signicat-tjenestene. Spesifikasjonen er åpen, men
+      kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget API-produkt
+      med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/domain-management/"]
+    docs_url: https://developer.signicat.com/apis/domain-management/
+    spec_url: https://static.signicat.com/docs-apis/apis/domain-management-openapi.json
+    keywords: [domene, administrasjon, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/domain-management/domains"
+
+  - id: signicat-ongoing-monitoring-api
+    title: Signicat Ongoing Monitoring API
+    title_en: Signicat Ongoing Monitoring API
+    description: >-
+      Signicat-API for å løpende overvåking av kunder mot sanksjons-, PEP- og andre lister (AML).
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/info/monitor/"]
+    docs_url: https://developer.signicat.com/apis/ongoing-monitoring/
+    spec_url: https://static.signicat.com/docs-apis/apis/ongoing-monitoring-openapi.json
+    keywords: [aml, pep, sanksjon, overvåking, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/info/monitor/"
+
+  - id: signicat-digital-evidence-management-api
+    title: Signicat Digital Evidence Management API
+    title_en: Signicat Digital Evidence Management API
+    description: >-
+      Signicat-API for å lagre og hente digitale bevis for transaksjoner som er signert eller autentisert.
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/dem/"]
+    docs_url: https://developer.signicat.com/apis/digital-evidence-management/
+    spec_url: https://static.signicat.com/docs-apis/apis/digital-evidence-management-openapi.json
+    keywords: [bevis, evidence, arkiv, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/dem/info"
+
+  - id: signicat-signing-express-api
+    title: Signicat Signature API (Express)
+    title_en: Signicat Signature API (Express)
+    description: >-
+      Signicat-API for å eldre signeringsløsning Express: opprette dokumenter og signeringsoppdrag.
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/express/sign/"]
+    docs_url: https://developer.signicat.com/apis/electronic-signing/express/
+    spec_url: https://static.signicat.com/docs-apis/apis/signing-express-openapi.json
+    keywords: [signering, express, dokumenter, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/express/sign/documents/summary"
+
+  - id: signicat-signing-enterprise-api
+    title: Signicat Sign API (Enterprise)
+    title_en: Signicat Sign API (Enterprise)
+    description: >-
+      Signicat-API for å signering for større virksomheter: arkivdokumenter og signeringsflyt. Spesifikasjonen
+      er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et
+      eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/enterprise/sign/"]
+    docs_url: https://developer.signicat.com/apis/electronic-signing/enterprise/
+    spec_url: https://static.signicat.com/docs-apis/apis/signing-enterprise-openapi.json
+    keywords: [signering, enterprise, arkiv, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/enterprise/sign/archive-documents/{archiveId}"
+
+  - id: signicat-mobileid-admin-api
+    title: Signicat MobileID Admin API
+    title_en: Signicat MobileID Admin API
+    description: >-
+      Signicat-API for å administrere MobileID-applikasjoner, konfigurasjon og brukere. Spesifikasjonen er
+      åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget
+      API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/mobileid/admin/"]
+    docs_url: https://developer.signicat.com/apis/mobileid-admin/
+    spec_url: https://static.signicat.com/docs-apis/apis/mobileid-admin-openapi.json
+    keywords: [mobileid, admin, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/mobileid/admin/application-configuration/state"
+
+  - id: signicat-reuseid-onboarding-api
+    title: Signicat ReuseID Onboarding API
+    title_en: Signicat ReuseID Onboarding API
+    description: >-
+      Signicat-API for å onboarding av ny ReuseID med ID-dokumentkontroll. Spesifikasjonen er åpen, men
+      kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard). Dette er et eget API-produkt
+      med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/reuseid/"]
+    docs_url: https://developer.signicat.com/apis/reuseid-onboarding/
+    spec_url: https://static.signicat.com/docs-apis/apis/reuseid-onboarding-openapi.json
+    keywords: [reuseid, onboarding, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/reuseid/id-onboardings/{transactionId}"
+
+  - id: signicat-assure-api
+    title: Signicat Assure API (ID-dokument og biometri)
+    title_en: Signicat Assure API
+    description: >-
+      Signicat-API for å dossier-basert verifisering av ID-dokumenter og biometri (tidligere Idfy/Assure).
+      Spesifikasjonen er åpen, men kallene krever OAuth2 client credentials fra en Signicat-konto (Dashboard).
+      Dette er et eget API-produkt med egen sti under api.signicat.com.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.signicat.com/assure/"]
+    docs_url: https://developer.signicat.com/apis/id-document-and-biometric-verification/
+    spec_url: https://static.signicat.com/docs-apis/apis/id-document-and-biometric-verification-openapi.json
+    keywords: [assure, id-dokument, biometri, kyc, signicat]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever Signicat-avtale og OAuth2-klient; test via Dashboard.
+    quick_start: |
+      # 1) Hent token (client credentials) fra Signicat Dashboard-klient
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://api.signicat.com/auth/open/connect/token
+      # 2) Kall API-et
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.signicat.com/assure/dossiers"

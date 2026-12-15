@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Åsane Tidende AS
+  orgnr: "976232720"
+  sector: privat
+apis:
+  - id: asane-tidende-rss
+    title: 'Åsane Tidende: nyheter (RSS)'
+    title_en: 'Åsane Tidende: news RSS feed'
+    description: >-
+      RSS-strøm fra Åsane Tidende, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.aasanetidende.no/service/rss"]
+    docs_url: https://www.aasanetidende.no/
+    probe_url: https://www.aasanetidende.no/service/rss
+    keywords: [åsane tidende, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.aasanetidende.no/service/rss"

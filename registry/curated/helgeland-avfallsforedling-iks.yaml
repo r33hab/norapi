@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Helgeland Avfallsforedling IKS
+  orgnr: "971140496"
+  sector: kommune
+apis:
+  - id: helgeland-avfallsforedling-iks-rss
+    title: 'Helgeland Avfallsforedling IKS: nyheter (RSS)'
+    title_en: 'Helgeland Avfallsforedling IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Helgeland Avfallsforedling IKS, uten nøkkel. Strømmen har 10 poster om
+      gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://haf.no/feed/"]
+    docs_url: https://www.haf.no/
+    probe_url: https://haf.no/feed/
+    keywords: [rss, nyheter, helgeland avfallsforedling iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://haf.no/feed/"

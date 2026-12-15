@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: BirdLife Norge
+  sector: privat
+apis:
+  - id: birdlife-norge-rss
+    title: 'BirdLife Norge: nyheter (RSS)'
+    title_en: 'BirdLife Norge: RSS feed'
+    description: >-
+      Siste nytt fra BirdLife Norge (Norsk Ornitologisk Forening): RSS-strøm som nettstedet annonserer på
+      forsiden. Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en
+      nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.birdlife.no/rss/"]
+    docs_url: https://www.birdlife.no
+    probe_url: https://www.birdlife.no/rss/
+    keywords: [birdlife norge, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.birdlife.no/rss/"

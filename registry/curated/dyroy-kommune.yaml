@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Dyrøy kommune
+  sector: kommune
+apis:
+  - id: dyroy-bibliotek-quria-oai
+    title: Dyrøy folkebibliotek (Quria OAI-PMH)
+    title_en: Dyrøy folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Dyrøy folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://dyroy.quria.axiell.com/integrations/oai-repository/0819f336-3ee3-4473-af2a-52d8e9021bdb/NO-2192600"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://dyroy.quria.axiell.com/integrations/oai-repository/0819f336-3ee3-4473-af2a-52d8e9021bdb/NO-2192600?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://dyroy.quria.axiell.com/integrations/oai-repository/0819f336-3ee3-4473-af2a-52d8e9021bdb/NO-2192600?verb=Identify"

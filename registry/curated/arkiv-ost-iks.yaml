@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Arkiv Øst IKS
+  orgnr: "984789572"
+  sector: kommune
+apis:
+  - id: arkiv-ost-iks-rss
+    title: 'Arkiv Øst IKS: nyheter (RSS)'
+    title_en: 'Arkiv Øst IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Arkiv Øst IKS, uten nøkkel. Strømmen har 20 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.arkivo.no/blog-feed.xml"]
+    docs_url: https://arkivo.no/
+    probe_url: https://www.arkivo.no/blog-feed.xml
+    keywords: [rss, nyheter, arkiv øst iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.arkivo.no/blog-feed.xml"

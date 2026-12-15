@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Go-Ahead Nordic
+  sector: privat
+apis:
+  - id: go-ahead-nordic-stasjoner-og-avvik
+    title: 'Go-Ahead Nordic: stasjoner, linjer og avvik'
+    title_en: 'Go-Ahead Nordic: stations, lines and deviations'
+    description: >-
+      Jernbaneoperatøren Go-Ahead Nordic (Sørlandsbanen og Jærbanen) har /rest/v2/Location/locations med
+      assistansestasjoner (NSR-StopPlace-ID), stoppesteder og linjer, og
+      api.gan.no/api/gan-web/deviation/critical med kritiske avvik. Stopp-ID-ene er de samme som i Entur.
+      Ingen nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://go-aheadnordic.no/rest/v2/Location/locations", "https://api.gan.no/api/gan-web/deviation/critical"]
+    docs_url: https://www.go-ahead.no/
+    probe_url: https://go-aheadnordic.no/rest/v2/Location/locations
+    keywords: [go-ahead, tog, jernbane, stasjoner, avvik, train, stations, deviations]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Avviksendepunktet svarte med tom liste da det ble testet, så feltstrukturen for avvik er ikke bekreftet.
+      - For sanntid og avganger er Entur det dokumenterte alternativet.
+    quick_start: |
+      curl "https://go-aheadnordic.no/rest/v2/Location/locations"

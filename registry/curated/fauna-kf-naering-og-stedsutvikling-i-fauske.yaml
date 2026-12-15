@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Fauna KF (næring og stedsutvikling i Fauske)
+  orgnr: "989497340"
+  sector: kommune
+apis:
+  - id: fauna-kf-naering-og-stedsutvikling-i-fauske-rss
+    title: 'Fauna KF (næring og stedsutvikling i Fauske): nyheter (RSS)'
+    title_en: 'Fauna KF (næring og stedsutvikling i Fauske): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Fauna KF (næring og stedsutvikling i Fauske), uten nøkkel. Strømmen har
+      20 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.faunakf.no/nyheter?format=rss"]
+    docs_url: https://www.faunakf.no/
+    probe_url: https://www.faunakf.no/nyheter?format=rss
+    keywords: [rss, nyheter, fauna kf (næring og stedsutvikling i fauske), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.faunakf.no/nyheter?format=rss"

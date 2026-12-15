@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Aker BP
+  sector: privat
+apis:
+  - id: aker-bp-nyheter-rss
+    title: 'Aker BP: nyheter (RSS)'
+    title_en: 'Aker BP: RSS feed'
+    description: >-
+      Nyheter og pressemeldinger fra oljeselskapet Aker BP: RSS-strøm som nettstedet annonserer på forsiden.
+      Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en
+      nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://akerbp.com/feed/"]
+    docs_url: https://akerbp.com
+    probe_url: https://akerbp.com/feed/
+    keywords: [aker bp, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://akerbp.com/feed/"

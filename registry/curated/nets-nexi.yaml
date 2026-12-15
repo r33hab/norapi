@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Nets (Nexi Group)
   sector: privat
@@ -26,3 +26,23 @@ apis:
       - Krever avtale og nøkkel fra Nexi; test-API finnes på test.api.dibspayment.eu.
     quick_start: |
       curl -i "https://api.dibspayment.eu/v1/payments/0"  # 401 uten Authorization-nøkkel
+
+  - id: nets-netaxept-api
+    title: Nets Netaxept (REST/SOAP betalings-API)
+    title_en: Nets Netaxept payment API
+    description: >-
+      Netaxept er Nets' eldre betalingsløsning for norske nettbutikker med Register, Process
+      (capture/credit/annul) og Query. Brukes via HTTP-kall med merchantId og token. Kall uten credentials
+      avvises med XML-feil.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [XML, SOAP]
+    endpoints: ["https://epayment.nets.eu/Netaxept"]
+    docs_url: https://developer.nexigroup.com/netaxept/en-EU/docs/
+    keywords: [netaxept, nets, nexi, betaling]
+    tags: [registration]
+    caveats:
+      - Eldre produkt; Nets Easy anbefales for nye integrasjoner
+    quick_start: |
+      curl -i "https://epayment.nets.eu/Netaxept/Query.aspx"

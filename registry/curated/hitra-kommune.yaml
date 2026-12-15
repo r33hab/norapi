@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Hitra kommune
   sector: kommune
@@ -26,3 +26,28 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2161700?verb=ListRecords&metadataPrefix=marcxml"
+
+  - id: hitra-kommune-wp-rest-api
+    title: 'Hitra kommune: arrangementer, nyheter (WordPress REST)'
+    title_en: 'Hitra kommune: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Hitra kommune er bygget på WordPress, og innholdet kan leses som JSON via REST-API-et
+      under /wp-json/wp/v2/. Åpne innholdstyper: arrangementer (events), nyheter (posts). Ingen nøkkel kreves;
+      bruk per_page (maks 100), _fields og page, og les antall treff fra headeren X-WP-Total. Dette er
+      CMS-innhold (HTML i feltet content.rendered), ikke et dokumentert fagdata-API, så felt og typer kan
+      endres uten varsel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.hitra.kommune.no/wp-json/wp/v2/events", "https://www.hitra.kommune.no/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.hitra.kommune.no/wp-json/wp/v2/events?per_page=1&_fields=id,title,link,date
+    keywords: [hitra kommune, wordpress, rest, json, arrangementer, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.hitra.kommune.no/wp-json/wp/v2/events?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.hitra.kommune.no/wp-json/wp/v2/posts?per_page=3&_fields=id,date,title,link"

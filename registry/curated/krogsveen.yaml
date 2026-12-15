@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Krogsveen
+  sector: privat
+apis:
+  - id: krogsveen-prisindeks-sanity
+    title: 'Krogsveen: boligprisindeks per område og region (Sanity)'
+    title_en: 'Krogsveen: housing price index per area and region (Sanity)'
+    description: >-
+      Månedlig prisstatistikk fra Krogsveens Sanity-datasett: priceIndex (hele landet fra 2003, med
+      kvadratmeterpris, solgte boliger, omsetningstid og endring siste 12 måneder), 131 områder (area, med
+      postnummer) og 15 regioner. Sanity-prosjektet er offentlig lesbart; prosjekt-ID ligger i bilde-URL-ene
+      (cdn.sanity.io) på krogsveen.no. Datasettet har også boligobjekter og meglere; disse er ikke omtalt her.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://u9ed36i9.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [krogsveen, boligpriser, prisindeks, kvadratmeterpris, eiendom, house prices]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett nettsiden selv leser; ikke et dokumentert utviklertilbud. Prosjekt, datasett og skjema kan endres uten varsel.
+      - Datasettet inneholder også andre dokumenttyper (boligobjekter, personer); hent bare priceIndex, area og region.
+    quick_start: |
+      curl -G "https://u9ed36i9.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="area"][0...3]{"region":meta.region,"ref":meta.eiendomNorgeReferenceName,"latest":numbers[-1]{date,pricePerSqm,index}}'

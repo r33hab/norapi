@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Hasvik og Loppa kommuner
+  sector: kommune
+apis:
+  - id: hasvik-og-loppar-bibliotek-quria-oai
+    title: Hasvik og Loppa folkebibliotek (felles katalog) (Quria OAI-PMH)
+    title_en: Hasvik og Loppa folkebibliotek (felles katalog) library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Hasvik og Loppa folkebibliotek (felles katalog) i Quria (Axiell).
+      Identify og ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes
+      til å høste hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://hasvik-loppa.quria.axiell.com/integrations/oai-repository/fe49a7f8-6233-43eb-916b-2ae81f2f209a/NO-2201400"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://hasvik-loppa.quria.axiell.com/integrations/oai-repository/fe49a7f8-6233-43eb-916b-2ae81f2f209a/NO-2201400?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://hasvik-loppa.quria.axiell.com/integrations/oai-repository/fe49a7f8-6233-43eb-916b-2ae81f2f209a/NO-2201400?verb=Identify"

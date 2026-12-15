@@ -93,3 +93,26 @@ apis:
       - Inneholder ikke eierinformasjon, kun eiendom og areal.
     quick_start: |
       curl -s "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/landbrukseiendommer/dataset.csv" | head -5
+
+  - id: hjorteviltregisteret-rapportgenerator
+    title: Hjorteviltregisteret Rapportgenerator API (individdata, for autoriserte brukere)
+    title_en: Hjorteviltregisteret Report Generator API
+    description: >-
+      Tredje API i Hjorteviltregisterets Swagger, ved siden av Fallvilt og Jaktdata. Gir uttrekk av
+      individdata om hjortevilt: fallvilt, fellingstillatelser (elg, hjort, rådyr, villrein), jaktdager og
+      områder (bestandsplanområder, jaktfelt, vald, villreinområder). Spesifikasjonen sier at API-et kun er
+      for autoriserte NINA-brukere; innlogging via /api/v1/brukerauth/login.
+    category: natur-og-miljo
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://www.hjorteviltregisteret.no/api/v1/rapportgenerator/kolonner/individ"]
+    docs_url: https://www.hjorteviltregisteret.no/swagger/index.html
+    spec_url: https://www.hjorteviltregisteret.no/swagger/Rapportgenerator/swagger.json
+    keywords: [hjortevilt, elg, hjort, rådyr, villrein, felling, fellingstillatelse, jakt, game, hunting]
+    tags: [restricted, login]
+    caveats:
+      - Kun for autoriserte NINA-brukere, ikke generelt tilgjengelig
+    quick_start: |
+      # innlogging via brukerauth (legitimasjon fra Hjorteviltregisteret/NINA)
+      curl https://www.hjorteviltregisteret.no/swagger/Rapportgenerator/swagger.json

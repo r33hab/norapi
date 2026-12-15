@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Peppes Pizza
+  sector: privat
+apis:
+  - id: peppes-restauranter-munu
+    title: 'Peppes Pizza: restauranter med åpningstider (munu API)'
+    title_en: 'Peppes Pizza: restaurants with opening hours (munu API)'
+    description: >-
+      Alle Peppes-restauranter (ca. 78) fra bestillingsplattformen munu: navn, kode, adresse, koordinater,
+      bestillingstyper (takeaway, levering) med leveringstid og åpningstider per ukedag, samt
+      allergendefinisjoner. Ingen nøkkel for restaurantlisten. Produkt- og bestillingskall i samme API er ikke
+      testet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api-munu.peppes.no/api/restaurant"]
+    docs_url: https://www.peppes.no/restauranter
+    probe_url: https://api-munu.peppes.no/api/restaurant
+    keywords: [peppes, pizza, restauranter, åpningstider, restaurants, opening hours]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://api-munu.peppes.no/api/restaurant"

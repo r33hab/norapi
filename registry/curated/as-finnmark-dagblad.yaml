@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: AS Finnmark Dagblad
+  orgnr: "934400372"
+  sector: privat
+apis:
+  - id: finnmark-dagblad-rss
+    title: 'Finnmark Dagblad: nyheter (RSS)'
+    title_en: 'Finnmark Dagblad: news RSS feed'
+    description: >-
+      RSS-strøm fra Finnmark Dagblad, en av Amedias lokalaviser. Strømmen ligger på plattformstien
+      /service/rss som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med
+      tittel, lenke, ingress og publiseringsdato. Samme strøm gjelder Finnmarken og iFinnmark, som deler
+      nettstedet ifinnmark.no. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.ifinnmark.no/service/rss"]
+    docs_url: https://www.ifinnmark.no/
+    probe_url: https://www.ifinnmark.no/service/rss
+    keywords: [finnmark dagblad, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.ifinnmark.no/service/rss"

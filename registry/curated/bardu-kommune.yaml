@@ -1,0 +1,46 @@
+updated: 2026-12-15
+provider:
+  name: Bardu kommune
+  orgnr: "864993982"
+  sector: kommune
+apis:
+  - id: bardu-kommune-rss
+    title: 'Bardu kommune: nyheter (RSS)'
+    title_en: 'Bardu kommune: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Bardu kommune, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.bardu.kommune.no/rss.php/cat/526070"]
+    docs_url: https://www.bardu.kommune.no/
+    probe_url: https://www.bardu.kommune.no/rss.php/cat/526070
+    keywords: [rss, nyheter, bardu kommune, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.bardu.kommune.no/rss.php/cat/526070"
+
+  - id: bardu-bibliotek-quria-oai
+    title: Bardu folkebibliotek (Quria OAI-PMH)
+    title_en: Bardu folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Bardu folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bardu.quria.axiell.com/integrations/oai-repository/9b660d50-f142-4b6c-a213-67386b7d9f55/NO-2192200"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://bardu.quria.axiell.com/integrations/oai-repository/9b660d50-f142-4b6c-a213-67386b7d9f55/NO-2192200?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://bardu.quria.axiell.com/integrations/oai-repository/9b660d50-f142-4b6c-a213-67386b7d9f55/NO-2192200?verb=Identify"

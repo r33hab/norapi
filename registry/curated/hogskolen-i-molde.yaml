@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Høgskolen i Molde
   sector: stat
@@ -26,3 +26,24 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIM?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: hogskolen-i-molde-rss
+    title: 'Høgskolen i Molde: nyheter og arrangementer (Atom)'
+    title_en: 'Høgskolen i Molde: news and events feed'
+    description: >-
+      Åpne strømmer fra Høgskolen i Molde, uten nøkkel: Atom (Arrangement - Høgskolen i Molde, 4 poster, siste
+      2026-11-09); iCal (4 hendelser).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, iCal, XML]
+    endpoints: ["https://www.himolde.no/om/aktuelt/arrangement/?vrtx=feed", "https://www.himolde.no/om/aktuelt/arrangement/?vrtx=ical"]
+    docs_url: https://www.himolde.no/
+    probe_url: https://www.himolde.no/om/aktuelt/arrangement/?vrtx=feed
+    keywords: [rss, nyheter, høgskolen i molde, news feed]
+    tags: [no-auth, feed, rss, ical]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+      - iCal-filen viser kommende arrangementer, så siste dato ligger fram i tid.
+    quick_start: |
+      curl "https://www.himolde.no/om/aktuelt/arrangement/?vrtx=feed"

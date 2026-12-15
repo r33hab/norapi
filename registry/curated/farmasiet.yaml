@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Farmasiet
+  sector: privat
+apis:
+  - id: farmasiet-produktsok
+    title: 'Farmasiet.no: produktsøk (apotekvarer)'
+    title_en: 'Farmasiet.no: product search (pharmacy goods)'
+    description: >-
+      Søk i nettapotekets sortiment: SKU, navn, merke, bilde, lenke og pris. Parameteren er q (ikke query).
+      Ingen innlogging for søk. Resept- og kundefunksjoner i samme /api/-sti krever innlogging og er ikke
+      omfattet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.farmasiet.no/api/products/search"]
+    docs_url: https://www.farmasiet.no/
+    probe_url: https://www.farmasiet.no/api/products/search?q=ibux
+    keywords: [apotek, farmasiet, produkter, legemidler, pharmacy, search]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Kun produktsøk er testet.
+    quick_start: |
+      curl "https://www.farmasiet.no/api/products/search?q=ibux"

@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Norske Kulturhus
+  sector: privat
+apis:
+  - id: norske-kulturhus-rss
+    title: 'Norske Kulturhus: nyheter (RSS/iCalendar)'
+    title_en: 'Norske Kulturhus: RSS/iCalendar feed'
+    description: >-
+      Nyheter og kalender (frister, konferanser) fra bransjeforeningen Norske Kulturhus: RSS-strøm og
+      iCalendar-kalender som nettstedet annonserer på forsiden. Åpen og uten nøkkel; hver post har tittel,
+      lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert API, og kan endres
+      uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, iCalendar]
+    endpoints: ["https://www.kulturhus.no/feed/", "https://www.kulturhus.no/kalender_kulturhus/?ical=1"]
+    docs_url: https://www.kulturhus.no
+    probe_url: https://www.kulturhus.no/feed/
+    keywords: [norske kulturhus, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, ical, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.kulturhus.no/feed/"
+      curl -s "https://www.kulturhus.no/kalender_kulturhus/?ical=1"

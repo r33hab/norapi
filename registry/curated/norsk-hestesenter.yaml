@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norsk hestesenter
+  sector: privat
+apis:
+  - id: norsk-hestesenter-bibliotek-quria-oai
+    title: Norsk hestesenter, bibliotek (Quria OAI-PMH)
+    title_en: Norsk hestesenter, bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Norsk hestesenter, bibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://nhest.quria.axiell.com/integrations/oai-repository/6394f63c-ef7a-11eb-9a03-0242ac130003/NO-3052802"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://nhest.quria.axiell.com/integrations/oai-repository/6394f63c-ef7a-11eb-9a03-0242ac130003/NO-3052802?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://nhest.quria.axiell.com/integrations/oai-repository/6394f63c-ef7a-11eb-9a03-0242ac130003/NO-3052802?verb=Identify"

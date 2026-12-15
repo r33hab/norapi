@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Diakonhjemmet Sykehus
+  sector: privat
+apis:
+  - id: diakonhjemmet-sykehus-mynewsdesk-rss
+    title: 'Diakonhjemmet Sykehus: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Diakonhjemmet Sykehus: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/127672"]
+    docs_url: https://www.mynewsdesk.com/no/diakonhjemmet-sykehus
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/127672
+    keywords: [diakonhjemmet sykehus, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/127672"

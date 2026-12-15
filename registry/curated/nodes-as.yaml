@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Nodes AS
+  sector: privat
+apis:
+  - id: nodes-market-public-api
+    title: NODES Market, åpne data om fleksibilitetsmarkeder (anonyme endepunkter)
+    title_en: NODES flexibility market public data
+    description: >-
+      Backend-API for fleksibilitetsmarkedet NODES med anonyme endepunkter under /api/bff/public og
+      /api/bff/public-ui/anon: anbud (tender-infos), markedsmeldinger, flaskehalsområder og prisstatistikk.
+      Dekker også nettselskaper utenfor Norge. Resten av API-et krever token og svarer 401.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.nodesmarket.com/api/bff/public/tender-infos", "https://api.nodesmarket.com/api/bff/public-ui/anon/price-statistics", "https://api.nodesmarket.com/api/bff/public-ui/anon/constraint-areas", "https://api.nodesmarket.com/api/bff/public/marketmessages"]
+    docs_url: https://api.nodesmarket.com/api/swagger/index.html
+    spec_url: https://api.nodesmarket.com/api/swagger/NODES/swagger.json
+    probe_url: https://api.nodesmarket.com/api/bff/public-ui/anon/tender-stats
+    keywords: [nodes, fleksibilitet, fleksibilitetsmarked, nettselskap, anbud, flaskehals, flexibility]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke ment som utviklerprodukt, kan endres uten varsel
+      - Svarene inneholder interne GUID-felt og flere land enn Norge
+    quick_start: |
+      curl "https://api.nodesmarket.com/api/bff/public-ui/anon/tender-stats"

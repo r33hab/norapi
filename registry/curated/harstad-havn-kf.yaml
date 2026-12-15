@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Harstad Havn KF
+  orgnr: "971035749"
+  sector: kommune
+apis:
+  - id: harstad-havn-wp-rest-api
+    title: 'Harstad Havn KF: kaier, areal og eiendom, nyttig informasjon, nyheter (WordPress REST)'
+    title_en: 'Harstad Havn KF: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Harstad Havn KF er bygget på WordPress, og innholdet kan leses som JSON via REST-API-et
+      under /wp-json/wp/v2/. Åpne innholdstyper: kaier (kaier), areal og eiendom (areal-og-eiendom), nyttig
+      informasjon (nyttig-informasjon), nyheter (posts). Ingen nøkkel kreves; bruk per_page (maks 100),
+      _fields og page, og les antall treff fra headeren X-WP-Total. Dette er CMS-innhold (HTML i feltet
+      content.rendered), ikke et dokumentert fagdata-API, så felt og typer kan endres uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.harstadhavn.no/wp-json/wp/v2/kaier", "https://www.harstadhavn.no/wp-json/wp/v2/areal-og-eiendom", "https://www.harstadhavn.no/wp-json/wp/v2/nyttig-informasjon", "https://www.harstadhavn.no/wp-json/wp/v2/posts"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.harstadhavn.no/wp-json/wp/v2/kaier?per_page=1&_fields=id,title,link,date
+    keywords: [harstad havn kf, wordpress, rest, json, kaier, areal og eiendom, nyttig informasjon, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.harstadhavn.no/wp-json/wp/v2/kaier?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.harstadhavn.no/wp-json/wp/v2/areal-og-eiendom?per_page=3&_fields=id,date,title,link"

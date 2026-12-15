@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-15
 provider:
   name: Norsk Rikstoto
   orgnr: "956444586"
@@ -26,3 +26,24 @@ apis:
       - Ingen lisens eller vilkår oppgitt.
     quick_start: |
       curl "https://www.rikstoto.no/api/racedays"
+
+  - id: rikstoto-spillinfo-priser
+    title: 'Norsk Rikstoto: spillstatus og innsatspriser (bettinginfo)'
+    title_en: 'Norsk Rikstoto: betting status and stake prices'
+    description: >-
+      Tre lesekall på rikstoto.no: /api/bettinginfo/isBettingSystemOpenForBet (er spillsystemet åpent),
+      /api/bettinginfo/priceinfo (innsatsgrenser, standardpriser og gebyrer per spilltype som V75 og V64) og
+      /api/settings/urls. Kommer i tillegg til den listede racedays-tjenesten. Ingen nøkkel.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.rikstoto.no/api/bettinginfo/priceinfo", "https://www.rikstoto.no/api/bettinginfo/isBettingSystemOpenForBet"]
+    docs_url: https://www.rikstoto.no/
+    probe_url: https://www.rikstoto.no/api/bettinginfo/isBettingSystemOpenForBet
+    keywords: [rikstoto, trav, hest, v75, innsats, priser, harness racing, betting]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Beløp er i øre.
+    quick_start: |
+      curl "https://www.rikstoto.no/api/bettinginfo/priceinfo"

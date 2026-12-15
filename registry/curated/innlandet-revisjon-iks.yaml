@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Innlandet Revisjon IKS
+  orgnr: "987769386"
+  sector: kommune
+apis:
+  - id: innlandet-revisjon-iks-rss
+    title: 'Innlandet Revisjon IKS: nyheter (RSS)'
+    title_en: 'Innlandet Revisjon IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Innlandet Revisjon IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://irev.no/feed/"]
+    docs_url: https://www.irev.no/
+    probe_url: https://irev.no/feed/
+    keywords: [rss, nyheter, innlandet revisjon iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://irev.no/feed/"

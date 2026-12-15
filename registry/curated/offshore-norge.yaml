@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Offshore Norge
+  sector: privat
+apis:
+  - id: offshore-norge-nyheter-rss
+    title: 'Offshore Norge: nyheter (RSS)'
+    title_en: 'Offshore Norge: RSS feed'
+    description: >-
+      Nyheter fra bransjeorganisasjonen Offshore Norge (olje og gass): RSS-strøm som nettstedet annonserer på
+      forsiden. Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en
+      nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.offshorenorge.no/rss/rss-nyheter/"]
+    docs_url: https://www.offshorenorge.no
+    probe_url: https://www.offshorenorge.no/rss/rss-nyheter/
+    keywords: [offshore norge, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.offshorenorge.no/rss/rss-nyheter/"

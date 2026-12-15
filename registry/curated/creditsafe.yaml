@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Creditsafe
+  sector: privat
+apis:
+  - id: creditsafe-connect-api
+    title: Creditsafe Connect API (kreditt- og selskapsinformasjon, Norge)
+    title_en: Creditsafe Connect API (Norway coverage)
+    description: >-
+      REST-API for kredittrapporter, selskapssøk og overvåking, med dekning av norske foretak (landkode NO).
+      Autentisering via POST /authenticate med brukernavn og passord som gir Bearer-token. Krever kommersiell
+      avtale.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://connect.creditsafe.com/v1"]
+    docs_url: https://developer.creditsafe.com/
+    keywords: [creditsafe, kredittvurdering, kredittsjekk, selskap]
+    tags: [registration]
+    caveats:
+      - Global tjeneste, omtalt fordi den brukes mye for norske foretak
+    quick_start: |
+      curl -i "https://connect.creditsafe.com/v1/companies"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Den Norske Opera & Ballett
+  orgnr: "992174270"
+  sector: statlig-selskap
+apis:
+  - id: operaen-forestillinger-kalender
+    title: 'Operaen: forestillinger (calendar/productions)'
+    title_en: 'Norwegian National Opera: productions calendar'
+    description: >-
+      Forestillingsoversikten på operaen.no: produksjons-ID, tittel, sjangre, bilde, lenke, neste
+      forestillingsdato og om den er digital eller ekstern produksjon. Ca. 32 produksjoner i testen.
+      Parameteren language velger språk. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.operaen.no/api/calendar/productions"]
+    docs_url: https://www.operaen.no/forestillinger/
+    probe_url: https://www.operaen.no/api/calendar/productions?language=no
+    keywords: [operaen, opera, ballett, forestillinger, kalender, productions, performing arts]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Gir produksjoner med neste dato, ikke full datoliste eller billettpriser.
+    quick_start: |
+      curl "https://www.operaen.no/api/calendar/productions?language=no"

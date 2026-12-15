@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norges Taekwon-Do Forbund
+  sector: privat
+apis:
+  - id: norges-taekwon-do-forbund-rss
+    title: 'Norges Taekwon-Do Forbund: nyheter (RSS)'
+    title_en: 'Norges Taekwon-Do Forbund: RSS feed'
+    description: >-
+      Nyheter fra Norges Taekwon-Do Forbund: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten
+      nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://taekwondo.no/feed/"]
+    docs_url: https://taekwondo.no
+    probe_url: https://taekwondo.no/feed/
+    keywords: [norges taekwon-do forbund, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://taekwondo.no/feed/"

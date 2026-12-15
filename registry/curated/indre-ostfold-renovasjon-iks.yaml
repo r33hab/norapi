@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Indre Østfold Renovasjon IKS
+  orgnr: "974642239"
+  sector: kommune
+apis:
+  - id: indre-ostfold-renovasjon-iks-rss
+    title: 'Indre Østfold Renovasjon IKS: nyheter (RSS)'
+    title_en: 'Indre Østfold Renovasjon IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Indre Østfold Renovasjon IKS, uten nøkkel. Strømmen har 10 poster om
+      gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://iorenovasjon.no/feed/"]
+    docs_url: https://www.iorenovasjon.no/
+    probe_url: https://iorenovasjon.no/feed/
+    keywords: [rss, nyheter, indre østfold renovasjon iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://iorenovasjon.no/feed/"

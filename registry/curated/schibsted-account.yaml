@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Schibsted
   sector: privat
@@ -25,3 +25,25 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://login.schibsted.com/.well-known/openid-configuration"
+
+  - id: schibsted-nyheter-rss
+    title: 'Schibsted: nyheter (RSS)'
+    title_en: 'Schibsted: RSS feed'
+    description: >-
+      Nyheter fra mediekonsernet Schibsted (engelsk): RSS-strøm som nettstedet annonserer på forsiden. Åpen og
+      uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://schibsted.com/feed/?post_type=brand_post"]
+    docs_url: https://schibsted.com
+    probe_url: https://schibsted.com/feed/?post_type=brand_post
+    keywords: [schibsted, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://schibsted.com/feed/?post_type=brand_post"

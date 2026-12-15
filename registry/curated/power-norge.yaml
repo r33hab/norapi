@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Power Norge
+  sector: privat
+apis:
+  - id: power-no-produkt-api
+    title: 'Power.no: produktdata (api/v2/products)'
+    title_en: 'Power.no: product data'
+    description: >-
+      Produktoppslag på power.no med ID-liste: pris, tidligere pris, kategori, produsent, lagerstatus
+      (nettlager og butikker), klikk-og-hent og salgsargumenter. Ingen nøkkel. Du må kjenne produkt-ID-ene
+      (kommaseparert); det finnes ikke åpent søk i dette kallet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.power.no/api/v2/products"]
+    docs_url: https://www.power.no/
+    probe_url: https://www.power.no/api/v2/products?ids=1500220
+    keywords: [power, elektronikk, priser, lager, produkter, electronics, prices, stock]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.power.no/api/v2/products?ids=1500220,2607809"

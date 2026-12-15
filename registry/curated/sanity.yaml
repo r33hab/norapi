@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Sanity
   orgnr: "918714529"
@@ -52,3 +52,181 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://www.sanity-status.com/api/v2/status.json"
+
+  - id: sanity-projects-api
+    title: Sanity Projects API (prosjektadministrasjon)
+    title_en: Sanity Projects API
+    description: >-
+      Liste, opprette og administrere Sanity-prosjekter, datasett, medlemmer og CORS-regler. Krever API-token
+      (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ)
+      som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/projects"]
+    docs_url: https://www.sanity.io/docs/http-reference/projects-api
+    keywords: [prosjekter, datasett, administrasjon, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/projects"
+
+  - id: sanity-access-api
+    title: Sanity Access API (tilgang og invitasjoner)
+    title_en: Sanity Access API
+    description: >-
+      Administrere roller, invitasjoner, tilgangsforespørsler og roboter (tokens) for organisasjoner og
+      prosjekter. Krever API-token (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i
+      tillegg til innholds-API-et (GROQ) som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-07-11/access/"]
+    docs_url: https://www.sanity.io/docs/http-reference/access-api
+    keywords: [tilgang, roller, invitasjoner, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-07-11/access/invites/me"
+
+  - id: sanity-backups
+    title: Sanity Backups API (sikkerhetskopier av datasett)
+    title_en: Sanity Backups API
+    description: >-
+      Liste og hente ned sikkerhetskopier av datasett. Krever API-token (Bearer) fra Sanity Manage. Egen
+      API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ) som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/projects/{projectId}/datasets/{dataset}/backups"]
+    docs_url: https://www.sanity.io/docs/http-reference/backups
+    keywords: [backup, datasett, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/projects/<PROJECT_ID>/datasets/<DATASET>/backups"
+
+  - id: sanity-functions-api
+    title: Sanity Functions API
+    title_en: Sanity Functions API
+    description: >-
+      Administrere og kjøre Sanity Functions (serverløse hendelsesfunksjoner) mot innholdet. Krever API-token
+      (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ)
+      som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/functions"]
+    docs_url: https://www.sanity.io/docs/http-reference/functions-api
+    keywords: [funksjoner, serverless, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/functions"
+
+  - id: sanity-activity-log
+    title: Sanity Activity Log API
+    title_en: Sanity Activity Log API
+    description: >-
+      Hente aktivitetslogg for organisasjonen, med CSV-eksport. Krever API-token (Bearer) fra Sanity Manage.
+      Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ) som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2021-02-01/activity"]
+    docs_url: https://www.sanity.io/docs/http-reference/activity-log
+    keywords: [aktivitetslogg, audit, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2021-02-01/activity"
+
+  - id: sanity-media-library
+    title: Sanity Media Library API
+    title_en: Sanity Media Library API
+    description: >-
+      Administrere mediebibliotek: laste opp fra URL og hente mediaobjekter delt på tvers av prosjekter.
+      Krever API-token (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til
+      innholds-API-et (GROQ) som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/media-libraries"]
+    docs_url: https://www.sanity.io/docs/http-reference/media-library
+    keywords: [media, bilder, bibliotek, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/media-libraries"
+
+  - id: sanity-user-attributes
+    title: Sanity User Attributes API
+    title_en: Sanity User Attributes API
+    description: >-
+      Definere og tildele brukerattributter på organisasjonsnivå, brukt i tilgangsstyring. Krever API-token
+      (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ)
+      som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2026-04-27/organizations/{organizationId}/attribute-definitions"]
+    docs_url: https://www.sanity.io/docs/http-reference/user-attributes
+    keywords: [attributter, tilgangsstyring, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2026-04-27/organizations/<ORG_ID>/attribute-definitions"
+
+  - id: sanity-usage-api
+    title: Sanity Usage API (forbruk)
+    title_en: Sanity Usage API
+    description: >-
+      Hente forbruksdata (historikk og øyeblikksbilde) for prosjekter og organisasjoner. Krever API-token
+      (Bearer) fra Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ)
+      som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/usage/{resourceType}/{resourceId}/"]
+    docs_url: https://www.sanity.io/docs/http-reference/usage-api
+    keywords: [forbruk, usage, fakturering, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/usage/project/<PROJECT_ID>/snapshot"
+
+  - id: sanity-webhooks
+    title: Sanity Webhooks API (administrasjon av webhooks)
+    title_en: Sanity Webhooks API
+    description: >-
+      Opprette, liste og slette webhooks som varsler om endringer i innholdet. Krever API-token (Bearer) fra
+      Sanity Manage. Egen API-flate med egen dokumentasjon, i tillegg til innholds-API-et (GROQ) som allerede
+      er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.sanity.io/v2025-02-19/hooks/projects/{projectId}"]
+    docs_url: https://www.sanity.io/docs/http-reference/webhooks
+    keywords: [webhooks, hendelser, sanity, cms]
+    tags: [registration]
+    caveats:
+      - Versjonsdato i URL-en (apiVersion) kan endres; sjekk docs.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.sanity.io/v2025-02-19/hooks/projects/<PROJECT_ID>"

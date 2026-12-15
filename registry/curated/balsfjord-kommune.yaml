@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Balsfjord kommune
+  sector: kommune
+apis:
+  - id: balsfjord-bibliotek-quria-oai
+    title: Balsfjord folkebibliotek (Quria OAI-PMH)
+    title_en: Balsfjord folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Balsfjord folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://balsfjord.quria.axiell.com/integrations/oai-repository/d2b03b1f-d460-4cf8-bf8d-916c5cf65d6e/NO-2193300"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://balsfjord.quria.axiell.com/integrations/oai-repository/d2b03b1f-d460-4cf8-bf8d-916c5cf65d6e/NO-2193300?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://balsfjord.quria.axiell.com/integrations/oai-repository/d2b03b1f-d460-4cf8-bf8d-916c5cf65d6e/NO-2193300?verb=Identify"

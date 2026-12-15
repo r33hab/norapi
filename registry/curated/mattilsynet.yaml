@@ -195,3 +195,22 @@ apis:
     tags: [maskinporten, consent]
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/plantevernjournal/kodeverk/v1/enhet"
+
+  - id: mattilsynet-rss
+    title: 'Mattilsynet: nyheter (RSS)'
+    title_en: 'Mattilsynet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Mattilsynet, uten nøkkel. Strømmen har 100 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.mattilsynet.no/rss/subscription"]
+    docs_url: https://www.mattilsynet.no/
+    probe_url: https://www.mattilsynet.no/rss/subscription
+    keywords: [rss, nyheter, mattilsynet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.mattilsynet.no/rss/subscription"

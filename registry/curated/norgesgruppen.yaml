@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-15
 provider:
   name: NorgesGruppen
   orgnr: "819731322"
@@ -26,3 +26,47 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://api.ngdata.no/sylinder/stores/v1/extended-info?chainId=1300"
+
+  - id: norgesgruppen-produktsok-ngdata
+    title: NorgesGruppen produktsøk med priser (Meny, Kiwi, Spar, Joker)
+    title_en: NorgesGruppen product search with prices (Meny, Kiwi, Spar, Joker)
+    description: >-
+      Produktsøk som nettbutikkene til Meny, Kiwi, Spar og Joker selv kaller: tittel, EAN, merke, leverandør,
+      pris, sammenligningspris, kategori og tilbudsflagg. Siffer 1300 i stien er kjede-ID for Meny; Kiwi
+      (1100), Spar (1210) og Joker (1220) bruker samme mønster. Ingen nøkkel kreves, men dette er ikke et
+      dokumentert utviklertilbud.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://platform-rest-prod.ngdata.no/api/episearch/1300/products"]
+    docs_url: https://meny.no/
+    probe_url: https://platform-rest-prod.ngdata.no/api/episearch/1300/products?search=melk&page_size=1
+    keywords: [dagligvarer, priser, meny, kiwi, spar, joker, ean, grocery prices, norgesgruppen]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; Meny-nettsiden kaller API-et selv. Kan endres eller stenges uten varsel.
+      - Priser er nettbutikkens priser for valgt kjede, ikke nødvendigvis hyllepris i hver butikk. Avklar gjenbruk av data før kommersiell bruk.
+    quick_start: |
+      curl "https://platform-rest-prod.ngdata.no/api/episearch/1300/products?search=melk&page_size=2"
+  - id: meny-nettbutikk-kategorier
+    title: 'Meny nettbutikk: kategorier og varegrupper'
+    title_en: 'Meny web shop: categories and shopping list groups'
+    description: >-
+      Kategoritreet i Meny-nettbutikken: kategori-ID og navn med beskrivelse og tilhørende varegrupper
+      (shoppingListGroups). Tilgjengelig både på meny.no/api/categories og på
+      platform-rest-prod.ngdata.no/api/products/1300/categories?store_id=... Nyttig til å bygge kategorifiltre
+      sammen med produktsøket. Ingen nøkkel.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://meny.no/api/categories", "https://platform-rest-prod.ngdata.no/api/products/1300/categories?store_id=7080001150488"]
+    docs_url: https://meny.no/varer/
+    probe_url: https://meny.no/api/categories
+    keywords: [meny, kategorier, varegrupper, dagligvarer, categories, grocery]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://meny.no/api/categories"

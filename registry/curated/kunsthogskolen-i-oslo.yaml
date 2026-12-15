@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Kunsthøgskolen i Oslo
   sector: stat
@@ -26,3 +26,23 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_KHIO?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: kunsthogskolen-i-oslo-rss
+    title: 'Kunsthøgskolen i Oslo: nyheter (RSS)'
+    title_en: 'Kunsthøgskolen i Oslo: news feed'
+    description: >-
+      Åpne strømmer fra Kunsthøgskolen i Oslo, uten nøkkel: RSS (Kunsthøgskolen i Oslo – Arrangementer, 10
+      poster, siste 2026-12-10); RSS (Kunsthøgskolen i Oslo – Aktuelt, 12 poster, siste 2026-12-14).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://khio.no/events.xml", "https://khio.no/om-kunsthogskolen-i-oslo/aktuelt.xml"]
+    docs_url: https://khio.no/
+    probe_url: https://khio.no/events.xml
+    keywords: [rss, nyheter, kunsthøgskolen i oslo, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://khio.no/events.xml"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Norges institusjon for menneskerettigheter (NIM)
+  orgnr: "914781175"
+  sector: stat
+apis:
+  - id: norges-institusjon-for-menneskerettigheter-nim-rss
+    title: 'Norges institusjon for menneskerettigheter (NIM): nyheter (RSS)'
+    title_en: 'Norges institusjon for menneskerettigheter (NIM): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Norges institusjon for menneskerettigheter (NIM), uten nøkkel. Strømmen
+      har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.nhri.no/feed/"]
+    docs_url: https://www.nhri.no/
+    probe_url: https://www.nhri.no/feed/
+    keywords: [rss, nyheter, norges institusjon for menneskerettigheter (nim), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.nhri.no/feed/"

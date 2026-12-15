@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Esval Miljøpark Nes KF
+  orgnr: "997756215"
+  sector: kommune
+apis:
+  - id: esval-miljopark-nes-kf-rss
+    title: 'Esval Miljøpark Nes KF: nyheter (RSS)'
+    title_en: 'Esval Miljøpark Nes KF: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Esval Miljøpark Nes KF, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.esval.no/feed/"]
+    docs_url: https://www.esval.no/
+    probe_url: https://www.esval.no/feed/
+    keywords: [rss, nyheter, esval miljøpark nes kf, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.esval.no/feed/"

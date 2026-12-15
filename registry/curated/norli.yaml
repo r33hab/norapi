@@ -28,3 +28,23 @@ apis:
         -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
         -H "Content-Type: application/json" \
         -d '{"params": "query=harry+potter&hitsPerPage=3&attributesToRetrieve=name,sku,price"}'
+  - id: norli-magento-graphql
+    title: 'Norli: bøker og priser (Magento GraphQL)'
+    title_en: 'Norli: books and prices (Magento GraphQL)'
+    description: >-
+      Magento 2-GraphQL på norli.no/graphql: produktfilter på navn (filter: {name: {match: ...}}) med SKU
+      (ISBN for bøker), navn og pris, pluss CMS-blokker. Ingen nøkkel; GET med query-parameter fungerer. Over
+      400 treff på «bok» i testen.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.norli.no/graphql"]
+    docs_url: https://developer.adobe.com/commerce/webapi/graphql/
+    probe_url: https://www.norli.no/graphql?query=%7BstoreConfig%7Bstore_name%7D%7D
+    keywords: [norli, bøker, isbn, bokhandel, magento, graphql, books, prices]
+    tags: [undocumented, no-auth, graphql]
+    caveats:
+      - Nettstedets eget API; ikke et dokumentert utviklertilbud. Skjema og tilgang kan endres uten varsel.
+    quick_start: |
+      curl -G "https://www.norli.no/graphql" --data-urlencode 'query={products(filter:{name:{match:"bok"}},pageSize:2){total_count items{name sku price_range{minimum_price{final_price{value}}}}}}'

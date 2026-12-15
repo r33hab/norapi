@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Lustrabadet KF
+  orgnr: "997392388"
+  sector: kommune
+apis:
+  - id: lustrabadet-kf-rss
+    title: 'Lustrabadet KF: nyheter (RSS)'
+    title_en: 'Lustrabadet KF: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Lustrabadet KF, uten nøkkel. Strømmen har 11 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.lustrabadet.no/heim?format=rss"]
+    docs_url: https://www.lustrabadet.no/
+    probe_url: https://www.lustrabadet.no/heim?format=rss
+    keywords: [rss, nyheter, lustrabadet kf, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.lustrabadet.no/heim?format=rss"

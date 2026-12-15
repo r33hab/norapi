@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Burger King Norge
+  sector: privat
+apis:
+  - id: burger-king-norge-bestillings-api
+    title: 'Burger King Norge: tilbud og leveringspartnere (ordering API)'
+    title_en: 'Burger King Norway: offers and delivery partners (ordering API)'
+    description: >-
+      Innholds-API bak burgerking.no: tilbud (/cms/no/offers) med navn, slug, gyldighetsperiode og innhold,
+      leveringspartnere (/cms/no/deliverypartners), innholdssider og funksjonsflagg (/general/features). Ingen
+      nøkkel. Host er en Azure Front Door-adresse som kan skifte navn.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://bk-no-ordering-api-fd-ebghbnd6ebadc7fz.z01.azurefd.net/cms/no/offers", "https://bk-no-ordering-api-fd-ebghbnd6ebadc7fz.z01.azurefd.net/cms/no/deliverypartners"]
+    docs_url: https://burgerking.no/
+    probe_url: https://bk-no-ordering-api-fd-ebghbnd6ebadc7fz.z01.azurefd.net/cms/no/deliverypartners
+    keywords: [burger king, tilbud, restaurant, hurtigmat, offers, fast food]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; hostnavnet er en generert Azure Front Door-adresse og kan endres uten varsel.
+      - Bare innholds-endepunktene er testet, ikke bestilling eller kunde.
+    quick_start: |
+      curl "https://bk-no-ordering-api-fd-ebghbnd6ebadc7fz.z01.azurefd.net/cms/no/offers"

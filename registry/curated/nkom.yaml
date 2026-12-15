@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-15
 provider:
   name: Nasjonal kommunikasjonsmyndighet (Nkom)
   orgnr: "974446871"
@@ -27,3 +27,23 @@ apis:
     quick_start: |
       # lenkene til CSV-filene, hentet fra nedlastingssiden
       curl -s "https://nkom.no/statistikk/nedlasting-av-datasett" | grep -o 'href="[^"]*\.csv"'
+
+  - id: nasjonal-kommunikasjonsmyndighet-nkom-rss
+    title: 'Nasjonal kommunikasjonsmyndighet (Nkom): nyheter (RSS)'
+    title_en: 'Nasjonal kommunikasjonsmyndighet (Nkom): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Nasjonal kommunikasjonsmyndighet (Nkom), uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://nkom.no/aktuelt/rss.xml"]
+    docs_url: https://www.nkom.no/
+    probe_url: https://nkom.no/aktuelt/rss.xml
+    keywords: [rss, nyheter, nasjonal kommunikasjonsmyndighet (nkom), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://nkom.no/aktuelt/rss.xml"

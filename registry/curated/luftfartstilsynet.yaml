@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-15
 provider:
   name: Luftfartstilsynet
   orgnr: "981105516"
@@ -43,3 +43,22 @@ apis:
       - Ingen lisens oppgitt i Felles datakatalog.
     quick_start: |
       curl -O "https://data.caa.no/nlr/norgesluftfartoyregister.json"
+
+  - id: luftfartstilsynet-rss
+    title: 'Luftfartstilsynet: nyheter (RSS)'
+    title_en: 'Luftfartstilsynet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Luftfartstilsynet, uten nøkkel. Strømmen har 50 poster om gangen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.luftfartstilsynet.no/om-oss/nyheter/feed"]
+    docs_url: https://www.luftfartstilsynet.no/
+    probe_url: https://www.luftfartstilsynet.no/om-oss/nyheter/feed
+    keywords: [rss, nyheter, luftfartstilsynet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.luftfartstilsynet.no/om-oss/nyheter/feed"

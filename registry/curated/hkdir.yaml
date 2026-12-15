@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-15
 provider:
   name: Direktoratet for høyere utdanning og kompetanse
   orgnr: "974788985"
@@ -53,3 +53,50 @@ apis:
     quick_start: |
       # nøkkeldata og koder for yrket sykepleier
       curl "https://api.utdanning.no/sammenligning/main?uno_id=y_sykepleier"
+
+  - id: hkdir-kanalregister-api
+    title: Kanalregisteret API (vitenskapelige publiseringskanaler)
+    title_en: Norwegian Register for Scientific Journals, Series and Publishers API
+    description: >-
+      Åpent API mot Kanalregisteret, med tidsskrifter, serier og forlag, ISSN/ISBN-prefiks og kvalitetsnivå
+      (nivå 0, 1 og 2) per år. Spørringer sendes som JSON med POST til hentJSONTabellData (eller CSV til
+      hentCSVTabellData), og hele tabeller kan lastes ned som CSV fra bulk-csv. Tabell 851 er tidsskrift.
+      Samme oppsett som DBH-API-et, men egen vert og egne tabeller.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://kanalregister.hkdir.no/api/krtabeller/hentJSONTabellData", "https://kanalregister.hkdir.no/api/krtabeller/hentCSVTabellData", "https://kanalregister.hkdir.no/api/krtabeller/bulk-csv?rptNr=851"]
+    docs_url: https://dbh.hkdir.no/static/files/dokumenter/api/api_dokumentasjon.pdf
+    probe_url: https://kanalregister.hkdir.no/api/krtabeller/
+    license: NLOD 1.0
+    keywords: [kanalregister, publiseringskanaler, tidsskrift, forlag, nivå 1, nivå 2, vitenskapelig publisering, journal ranking, NPI, ISSN]
+    tags: [no-auth, post-query]
+    caveats:
+      - Dokumentasjonen står i DBH-API-dokumentet (kapittel om kanalregisterdata), ikke på en egen side.
+      - bulk-csv for store tabeller kan gi 504 gjennom gatewayen; hent heller med filter.
+    quick_start: |
+      curl -X POST "https://kanalregister.hkdir.no/api/krtabeller/hentJSONTabellData" \
+        -H "Content-Type: application/json" \
+        -d '{"tabell_id":851,"api_versjon":1,"statuslinje":"J","kodetekst":"J","desimal_separator":".","variabler":["*"],"sortBy":[],"filter":[{"variabel":"Original tittel","selection":{"filter":"item","values":["Nature"]}}]}'
+
+  - id: hkdir-utdanning-no-utdanningsbeskrivelser
+    title: Utdanningsbeskrivelser fra utdanning.no (JSON)
+    title_en: Education descriptions from utdanning.no (JSON)
+    description: >-
+      Redaksjonelle beskrivelser og klassifisering av over 350 utdanninger, hentet fra utdanning.no.
+      Listeendepunktet gir en JSON-liste med lenker (448 stk. ved test), og hver lenke gir tittel, brødtekst,
+      opptakskrav, varighet og nøkkelen sammenligning_id (prefiks u_). Åpent uten nøkkel. Yrkesbeskrivelsene i
+      samme API-familie er beskrevet i oppføringen for utdanning.no API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://utdanning.no/api/v1/data_norge--utdanningsbeskrivelse", "https://utdanning.no/api/v1/data_norge--utdanningsbeskrivelse/{sammenligning_id}"]
+    docs_url: https://data.norge.no/datasets/1a9eafec-c28d-3d81-9c85-654a23bb9486
+    probe_url: https://utdanning.no/api/v1/data_norge--utdanningsbeskrivelse
+    license: NLOD 2.0
+    keywords: [utdanning, studier, opptakskrav, utdanningsbeskrivelse, hkdir]
+    tags: [dataset, no-auth]
+    quick_start: |
+      curl "https://utdanning.no/api/v1/data_norge--utdanningsbeskrivelse/u_sprak_vesteuropeisk"

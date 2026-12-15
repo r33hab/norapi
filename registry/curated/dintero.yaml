@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Dintero
   sector: privat
@@ -50,3 +50,175 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.dintero.com/api/v2/status.json"
+  - id: dintero-discounts
+    title: Dintero Discounts API (kampanjer og rabattregler)
+    title_en: Dintero Discounts API
+    description: >-
+      Oppretter og administrerer kampanjer, rabattregler og automasjoner som brukes i Dintero Checkout. Krever
+      Dintero-konto og OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/campaigns/aid_discounts_campaigns_get
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-discounts.yaml
+    keywords: [dintero, betaling, payment, rabatt, kampanje, discount]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/discounts/campaigns"
+
+  - id: dintero-account-management
+    title: Dintero Account Management API (butikker, terminaler, brukere)
+    title_en: Dintero Account Management API
+    description: >-
+      Administrerer butikker, terminaler, brukere, klienter og utbetalingsdestinasjoner på en Dintero-konto.
+      Brukes til selvbetjening og onboarding. Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/account-stores/aid_account_management_stores_get
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-management-auth.yaml
+    keywords: [dintero, betaling, payment, butikk, terminal, bruker, utbetaling]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/management/stores"
+
+  - id: dintero-receipts
+    title: Dintero Receipts API (kvitteringer)
+    title_en: Dintero Receipts API
+    description: >-
+      Henter og lagrer kvitteringer for kjøp i butikk og nett, også per kunde. Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/customer-receipts/aid_receipts_customers_cid_get
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-receipts.yaml
+    keywords: [dintero, betaling, payment, kvittering, receipt]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/receipts"
+
+  - id: dintero-wallets
+    title: Dintero Wallet og Cards API (kort og lommebok)
+    title_en: Dintero Wallet / Cards API
+    description: >-
+      Utsteder og administrerer kort, kort-tokens og lommebokfunksjoner (PIN, aktivering). Krever OAuth2-token
+      og avtale med Dintero.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/cards/aid_cards_get
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-wallets.yaml
+    keywords: [dintero, betaling, payment, kort, lommebok, wallet, card]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/wallets/cards"
+
+  - id: dintero-customers
+    title: Dintero Customers API (kundekonto og innlogging)
+    title_en: Dintero Customers API
+    description: >-
+      Kundekonto, innlogging og lagrede kort for kunder i en Dintero-handelsflyt. Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/customers/aid_customers_cid_cards_get
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-customers.yaml
+    keywords: [dintero, betaling, payment, kunde, customer, login]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/customers/x/cards"
+
+  - id: dintero-shopping-orders
+    title: Dintero Shopping API (ordrer)
+    title_en: Dintero Shopping (orders) API
+    description: >-
+      Ordre-API for kunder, med ordrelister, utkast, captures, refusjoner og kanselleringer på tvers av butikk
+      og nett. Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/orderlist/
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-orders.yaml
+    keywords: [dintero, betaling, payment, ordre, order, refund]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/shopping/customers/x/orders"
+
+  - id: dintero-insight
+    title: Dintero Insight API (KPI og rapporter)
+    title_en: Dintero Insight API
+    description: >-
+      KPI-er og rapportgenerering for checkout og betalinger (salg, konvertering). Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/kpi/
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-insight.yaml
+    keywords: [dintero, betaling, payment, kpi, rapport, analytics]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://api.dintero.com/v1/accounts/T00000000/insight/kpi/checkout"
+
+  - id: dintero-payments-transactions
+    title: Dintero Payments API (transaksjoner og sesjoner)
+    title_en: Dintero Payments (transactions) API
+    description: >-
+      Henter og administrerer transaksjoner (capture, refund, void) og betalingssesjoner på
+      checkout.dintero.com. Utfyller Checkout-API-et som allerede er oppført. Krever OAuth2-token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://checkout.dintero.com/v1"]
+    docs_url: https://docs.dintero.com/api-reference/transactions/
+    spec_url: https://docs.dintero.com/mintlify-docs/openapi/spec-payments.yaml
+    keywords: [dintero, betaling, payment, transaksjon, capture, refund]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever Dintero-konto (account id) og klient-credentials; test på test.dintero.com
+    quick_start: |
+      # 1) Hent token: POST https://api.dintero.com/v1/accounts/<aid>/auth/token med client-id/secret
+      # 2) Uten token avvises kallet:
+      curl -i "https://checkout.dintero.com/v1/transactions"

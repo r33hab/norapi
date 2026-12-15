@@ -23,3 +23,24 @@ apis:
       - Krever eIDAS-klientsertifikat; testtilgang via instasupport hos banken
     quick_start: |
       curl -i https://openbanking.instabank.no/v1/accounts
+  - id: instabank-mynewsdesk-rss
+    title: 'Instabank: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Instabank: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: finans
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/86757"]
+    docs_url: https://www.mynewsdesk.com/no/instabank
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/86757
+    keywords: [instabank, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/86757"

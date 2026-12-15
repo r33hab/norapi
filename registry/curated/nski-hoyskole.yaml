@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: NSKI Høyskole
+  sector: privat
+apis:
+  - id: nski-hoyskole-rss
+    title: 'NSKI Høyskole: nyheter (RSS)'
+    title_en: 'NSKI Høyskole: news feed'
+    description: >-
+      Åpne strømmer fra NSKI Høyskole, uten nøkkel: RSS (Velkommen til bloggen vår!, 8 poster, siste
+      2026-10-08); Atom (Velkommen til bloggen vår!, 8 poster, siste 2026-10-08).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, RSS, XML]
+    endpoints: ["https://www.nski.no/feed/rss2", "https://www.nski.no/feed/atom"]
+    docs_url: https://www.nski.no/
+    probe_url: https://www.nski.no/feed/rss2
+    keywords: [rss, nyheter, nski høyskole, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.nski.no/feed/rss2"

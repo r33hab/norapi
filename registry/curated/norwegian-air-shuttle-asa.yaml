@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Norwegian Air Shuttle ASA
+  orgnr: "965920358"
+  sector: privat
+apis:
+  - id: norwegian-air-shuttle-retail-ndc-api
+    title: Norwegian retail-API (NDC, flysalg)
+    title_en: Norwegian Air Shuttle retail API (NDC flight distribution)
+    description: >-
+      NDC-basert API for å søke, prise og bestille Norwegian-flyvninger (AirShopping, shop-and-order).
+      Dokumentasjonen er åpen, men API-et krever godkjenning som agent, teknologileverandør eller
+      bedriftskunde og innloggingsdetaljer fra Norwegian. Bruksvilkårene begrenser bruken til salgskanal eller
+      visning, og nye registreringer kan være satt på pause i perioder.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: unknown
+    formats: [XML, JSON]
+    endpoints: ["https://services.prod.norwegian.com/retail/"]
+    docs_url: https://services.dev.norwegian.com/retail/docs/index.html
+    keywords: [Norwegian, flyselskap, NDC, flybestilling, airshopping, airline API]
+    tags: [registration, ndc]
+    caveats:
+      - Utviklerportalen på norwegian.com svarer med bot-sjekk (403) mot automatiserte klienter
+      - Autentiseringsmetoden er ikke bekreftet i åpen dokumentasjon
+    quick_start: |
+      # krever API-tilgang fra Norwegian; uten tilgang svarer produksjonsendepunktet 401
+      curl -i "https://services.prod.norwegian.com/retail/"

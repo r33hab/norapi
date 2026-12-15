@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: M Nordvik AS
+  sector: privat
+apis:
+  - id: nordvik-forhandlere-algolia
+    title: Nordvik bilforhandlere og avdelinger (Algolia, wp_terms_departments)
+    title_en: Nordvik car dealerships and departments (Algolia, wp_terms_departments)
+    description: >-
+      Algolia-indeksen wp_terms_departments (103 oppføringer) i app BB4Z5OY88A, som nordvik.no kaller fra
+      nettleseren: avdeling/forhandlersted med navn (by og adresse), beskrivelse og lenker. App-ID, indeksnavn
+      og søkenøkkel ligger i variabelen algolia i sidekilden. Kun avdelingsindeksen er brukt; de øvrige
+      indeksene i samme app inneholder blant annet ansatte og er ikke oppført.
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://BB4Z5OY88A-dsn.algolia.net/1/indexes/wp_terms_departments/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/
+    keywords: [bilforhandler, avdeling, nordvik, forhandlere, verksted, algolia]
+    tags: [embedded-key, undocumented]
+    caveats:
+      - Nøkkelen er en offentlig søkenøkkel som nordvik.no selv eksponerer; hent den fra sidekilden og sett den inn i stedet for <SEARCH_KEY>. Verdien er ikke lagret her.
+      - Beskrivelsesfeltet er rå WordPress-innhold med kortkoder.
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl -X POST "https://BB4Z5OY88A-dsn.algolia.net/1/indexes/wp_terms_departments/query" \
+        -H "X-Algolia-Application-Id: BB4Z5OY88A" -H "X-Algolia-API-Key: <SEARCH_KEY>" \
+        -d '{"query":"","hitsPerPage":2,"attributesToRetrieve":["name","taxonomy"]}'

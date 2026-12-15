@@ -1163,3 +1163,28 @@ apis:
       - GET mot sti-ene i spec-en svarer 404; bruk POST med token
     quick_start: |
       curl -s https://spapi.nav.no/swagger/prod-openapi.yml | head -30   # OpenAPI-spec med scope og audience
+
+  - id: nav-arbeidsplassen-stillingsimport-api
+    title: Arbeidsplassen import-API (publisering av stillingsannonser)
+    title_en: Arbeidsplassen Job Import API
+    description: >-
+      API for jobbleverandører og rekrutteringssystemer som skal laste opp og publisere stillingsannonser på
+      arbeidsplassen.nav.no (POST til /api/v1/transfers/{providerId}, batch og statistikk). Krever
+      registrering som leverandør og en hemmelig nøkkel som Bearer-token. Kodelister som /properties/names og
+      OpenAPI-spesifikasjonen er åpne. Eget testmiljø finnes.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://arbeidsplassen-api.nav.no/stillingsimport/api/v1/transfers/{providerId}", "https://arbeidsplassen-api.nav.no/stillingsimport/api/v1/properties/names"]
+    docs_url: https://navikt.github.io/pam-import-api/
+    spec_url: https://arbeidsplassen-api.nav.no/stillingsimport/openapi/arbeidsplassen-1.0-openapi.json
+    probe_url: https://arbeidsplassen-api.nav.no/stillingsimport/api/v1/properties/names
+    keywords: [arbeidsplassen, stillingsannonser, import, rekruttering, jobb, nav, stilling]
+    tags: [api-key, registration, partly-open, openapi]
+    caveats:
+      - Opplasting krever leverandøravtale med Nav
+      - Dette er import-siden; lesing av annonser dekkes av stillingsfeed og stillingssøk (listet separat)
+    quick_start: |
+      curl "https://arbeidsplassen-api.nav.no/stillingsimport/api/v1/properties/names"
+      curl "https://arbeidsplassen-api.nav.no/stillingsimport/openapi/arbeidsplassen-1.0-openapi.json"

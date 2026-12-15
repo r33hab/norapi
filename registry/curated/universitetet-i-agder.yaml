@@ -1,0 +1,50 @@
+updated: 2026-12-15
+provider:
+  name: Universitetet i Agder
+  orgnr: "970546200"
+  sector: stat
+apis:
+  - id: universitetet-i-agder-rss
+    title: 'Universitetet i Agder: nyheter og arrangementer (Atom)'
+    title_en: 'Universitetet i Agder: news and events feed'
+    description: >-
+      Åpne strømmer fra Universitetet i Agder, uten nøkkel: Atom (Arrangementer, 10 poster, siste 2026-12-14);
+      iCal (49 hendelser); Atom (Nyheter fra UiA, 10 poster, siste 2026-12-11).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, iCal, XML]
+    endpoints: ["https://www.uia.no/arrangementer/?vrtx=feed", "https://www.uia.no/arrangementer/?vrtx=ical", "https://www.uia.no/om-uia/nyheter/?vrtx=feed"]
+    docs_url: https://www.uia.no/
+    probe_url: https://www.uia.no/arrangementer/?vrtx=feed
+    keywords: [rss, nyheter, universitetet i agder, news feed]
+    tags: [no-auth, feed, rss, ical]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+      - iCal-filen viser kommende arrangementer, så siste dato ligger fram i tid.
+    quick_start: |
+      curl "https://www.uia.no/arrangementer/?vrtx=feed"
+
+  - id: universitetet-i-agder-bibliotek-alma-sru
+    title: Universitetet i Agder, biblioteket (Alma SRU)
+    title_en: Universitetet i Agder, biblioteket library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot Universitetet i Agder sin katalog i biblioteksystemet Alma, driftet av Sikt
+      (institusjonskode 47BIBSYS_UBA). Søk med CQL (alma.title, alma.creator, alma.isbn m.fl.) og få
+      MARCXML/Dublin Core tilbake, uten innlogging. Katalogen inneholder kun det denne institusjonen eier, og
+      den er en delmengde av samkatalogen BIBSYS (se Sikt-oppføringen).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBA"]
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBA?version=1.2&operation=searchRetrieve&query=alma.title%3Dnorge&maximumRecords=1
+    keywords: [bibliotek, Alma, SRU, katalog, MARC, Sikt, library catalogue]
+    tags: [library, sru, alma, marcxml, no-auth]
+    caveats:
+      - Institusjonskoden i URL-en må være riktig; ukjent kode gir en SRU-diagnostikk (200810).
+      - Maks 50 poster per kall; bruk startRecord for å bla.
+      - Katalogen kan ha få poster for små institusjoner.
+    quick_start: |
+      curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBA" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"

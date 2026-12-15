@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Vadsø kommune
+  sector: kommune
+apis:
+  - id: vadso-bibliotek-oai
+    title: Vadsø bibliotek (OAI-PMH)
+    title_en: Vadsø bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for Vadsø bibliotek i Bibliofil. Identify svarer uten innlogging; formatene oai_dc,
+      marcxchange og bibliofilmarc er tilgjengelige. Brukes til å høste katalogposter med ListRecords og
+      dato-avgrensning.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["http://vadbib.bib.no/cgi-bin/oai"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: http://vadbib.bib.no/cgi-bin/oai?verb=Identify
+    keywords: [bibliotek, Bibliofil, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, bibliofil, no-auth]
+    caveats:
+      - Mange Bibliofil-installasjoner svarer 'Access denied' på OAI; dette endepunktet er åpent nå, men kan lukkes.
+    quick_start: |
+      curl "http://vadbib.bib.no/cgi-bin/oai?verb=Identify"
