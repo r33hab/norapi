@@ -231,7 +231,10 @@ class Site:
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{self.url("favicon.ico")}" sizes="48x48">
 <link rel="icon" href="{self.url("assets/favicon.svg")}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{self.url("assets/apple-touch-icon.png")}">
+<link rel="manifest" href="{self.url("manifest.webmanifest")}">
 {
             "".join(
                 f'<link rel="preload" href="{self.url(f)}" as="font" type="font/woff2" crossorigin>'
@@ -651,12 +654,31 @@ class Site:
 </div>
 </main>
 """
+        org_id = self.canonical + "#organization"
         jsonld = [
+            {
+                # The publisher, with the logo Google shows next to results from the site.
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "@id": org_id,
+                "name": "norapi",
+                "url": self.canonical,
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": self.curl("assets/icon-512.png"),
+                    "width": 512,
+                    "height": 512,
+                },
+                "description": "Oversikt over norske API-er fra stat, kommune og privat sektor, for utviklere og KI-agenter.",
+                "sameAs": [REPO],
+            },
             {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
                 "name": "norapi",
+                "alternateName": ["Norske API-er", "norapi.no"],
                 "url": self.canonical,
+                "publisher": {"@id": org_id},
                 "description": "Søkbart register over norske offentlige API-er, for utviklere og KI-agenter.",
                 "inLanguage": "nb",
                 "potentialAction": {
@@ -674,10 +696,14 @@ class Site:
                 "name": "norapi registry",
                 "description": "Metadata om norske offentlige API-er: tilgang, autentisering, formater, dokumentasjon og endepunkter.",
                 "url": self.canonical,
+                "creator": {"@id": org_id},
+                "dateModified": self.generated,
+                "spatialCoverage": "Norge",
                 "license": "https://opensource.org/licenses/MIT",
                 "isAccessibleForFree": True,
                 "keywords": [
                     "norske API-er",
+                    "API-oversikt",
                     "offentlige API-er",
                     "åpne data",
                     "Maskinporten",
@@ -1521,6 +1547,32 @@ Bidrag via GitHub følger GitHubs regler, og navnet ditt vises der du selv har v
             for op in ops
         ]
 
+    def manifest(self) -> str:
+        """Web app manifest: name, colours and icons for home screens and browser UI."""
+        icons = [
+            {"src": self.url("assets/icon-192.png"), "sizes": "192x192", "type": "image/png"},
+            {"src": self.url("assets/icon-512.png"), "sizes": "512x512", "type": "image/png"},
+            {
+                "src": self.url("assets/icon-maskable-512.png"),
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+        ]
+        manifest = {
+            "name": "norapi: norske API-er",
+            "short_name": "norapi",
+            "description": "Søkbar oversikt over norske offentlige og åpne API-er.",
+            "lang": "nb",
+            "start_url": self.url(),
+            "scope": self.url(),
+            "display": "standalone",
+            "background_color": "#f7f5f0",
+            "theme_color": "#1a1715",
+            "icons": icons,
+        }
+        return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
     def sitemap(self, paths: list[tuple[str, str | None]]) -> str:
         entries = "".join(
             f"<url><loc>{e(self.curl(p))}</loc>"
@@ -1671,6 +1723,7 @@ def generate_site(
     )
     put("ops-index.json", json.dumps(site.ops_index(), ensure_ascii=False, separators=(",", ":")))
     put(".nojekyll", "")
+    put("manifest.webmanifest", site.manifest())
 
     for name in ("registry.json", "llms.txt", "operations.json", "specs.json", "samples.json"):
         source = registry_dir / name
@@ -1679,6 +1732,7 @@ def generate_site(
             written += 1
     assets_out = out_dir / "assets"
     shutil.copytree(ASSETS, assets_out)
+    shutil.copy(ASSETS / "favicon.ico", out_dir / "favicon.ico")  # browsers ask for /favicon.ico
     written += sum(1 for f in assets_out.rglob("*") if f.is_file())
     (out_dir / "generated.json").write_text(
         json.dumps(

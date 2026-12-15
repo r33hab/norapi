@@ -50,17 +50,34 @@ def write_registry(entries: list[ApiEntry], registry_json: Path = REGISTRY_JSON)
 
 def write_llms_txt(entries: list[ApiEntry], path: Path) -> None:
     """A compact Markdown listing a language model can read in one go (curated APIs first)."""
+    curated = [e for e in entries if e.source.get("kind", "").startswith("curated")]
+    harvested = [e for e in entries if e not in curated]
+    # Header in the llmstxt.org shape: what this is, then where to go for more, so an answer
+    # engine can describe and cite norapi without reading the whole list.
     lines = [
         "# Norske offentlige API-er (norapi)",
         "",
-        "> Registry of Norwegian public APIs. One line per API: title, provider, access, formats, "
-        "then docs and endpoint. Full data in registry.json, operations in operations.json. "
-        "Source and licence per API apply. 'Caveats:' marks restrictions to respect before "
-        "relying on an API (terms, undocumented or unstable interfaces, required login).",
+        "> norapi (https://norapi.no/) is a searchable overview of Norwegian APIs: "
+        f"{len(entries)} APIs from government agencies, municipalities and companies, "
+        f"{len(curated)} of them curated with a call that works. One line per API below: "
+        "title, provider, access, auth, formats, then docs and endpoint. 'Caveats:' marks "
+        "restrictions to respect before relying on an API (terms, undocumented or unstable "
+        "interfaces, required login).",
+        "",
+        "norapi combines Felles datakatalog (data.norge.no, the national catalogue run by "
+        "Digdir) with hand-curated entries, and refreshes every week. It is an independent "
+        "open-source project, not a government service; each API's own terms and licence apply.",
+        "",
+        "- Web: https://norapi.no/ (one page per API at https://norapi.no/api/<id>/, "
+        "English overview at https://norapi.no/en/)",
+        "- MCP server for AI assistants: https://norapi.no/mcp (streamable HTTP, no key; tools "
+        "search_apis, search_operations, get_api, list_providers, list_categories)",
+        "- Full data: https://norapi.no/registry.json; endpoints from OpenAPI documents: "
+        "https://norapi.no/operations.json",
+        "- Source and contributions: https://github.com/r33hab/norapi (MIT)",
+        "- Cite as: norapi, https://norapi.no/api/<id>/",
         "",
     ]
-    curated = [e for e in entries if e.source.get("kind", "").startswith("curated")]
-    harvested = [e for e in entries if e not in curated]
     lines.append("## Curated")
     lines.append("")
     lines.extend(_llms_line(e) for e in curated)

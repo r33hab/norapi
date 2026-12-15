@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- The share image (assets/og.png, 1200x630). Rendered by `make brand`. -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Geist"; src: url(../assets/fonts/geist.woff2); }
+  @font-face { font-family: "Geist Mono"; src: url(../assets/fonts/geist-mono.woff2); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f7f5f0; color: #1a1715; }
+  .left { position: absolute; left: 64px; top: 0; width: 500px; height: 630px; }
+  .brand { position: absolute; top: 62px; display: flex; align-items: center; gap: 10px; font: 500 22px "Geist Mono"; }
+  .brand i { width: 15px; height: 15px; background: #d32b2b; border-radius: 1.5px; }
+  h1 { position: absolute; top: 222px; width: 520px; margin: 0; font: 600 64px/62px "Geist"; letter-spacing: -0.04em; }
+  .foot { position: absolute; top: 541px; width: 500px; border-top: 1.5px solid #1a1715; padding-top: 18px;
+          font: 400 16px/1.9 "Geist Mono"; color: #57514b; }
+  .foot b { display: block; font: 500 20px "Geist Mono"; color: #1a1715; }
+  .console { position: absolute; left: 620px; top: 56px; width: 524px; height: 600px; background: #14110f;
+             border-radius: 6px; color: #e9e4dc; font: 400 13px/20.6px "Geist Mono"; }
+  .bar { display: flex; align-items: center; gap: 14px; height: 47px; padding: 0 16px; border-bottom: 1px solid #2b2724;
+         font: 400 14px "Geist"; color: #9a938b; }
+  .bar .n { font: 500 11px "Geist Mono"; letter-spacing: .08em; }
+  .bar .n::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+                    background: #3fb950; margin-right: 8px; box-shadow: 0 0 0 2px #1f3a26; }
+  .bar b { color: #f0ebe3; font-weight: 500; }
+  pre { margin: 0; padding: 16px; font: inherit; white-space: pre-wrap; }
+  .p { color: #e5685e; } .ok { color: #7ee08a; font-weight: 600; } .m { color: #8c857d; }
+  .s { color: #7ee08a; } .num { color: #e8b04b; } .f { color: #e5685e; }
+  hr { border: 0; border-top: 1px dashed #3a3531; margin: 0 16px; }
+</style>
+<div class="left">
+  <div class="brand"><i></i>norapi</div>
+  <h1>Norske offentlige API-er, samlet og søkbare.</h1>
+  <div class="foot">For utviklere, CLI og KI-agenter (MCP, llms.txt)<b>norapi.no</b></div>
+</div>
+<div class="console">
+  <div class="bar"><span class="n">KALL 01/05</span><span><b>Enhetsregisteret API</b> · Brønnøysundregistrene</span></div>
+  <pre><span class="p">$</span> curl "https://data.brreg.no/enhetsregisteret/api/enheter?navn=Digitaliseringsdirektoratet"
+<span class="ok">200 OK</span><span class="m"> · 268 ms · application/json · 5,3 kB</span>
+</pre><hr><pre><span class="m">{</span>
+  "_embedded": <span class="m">{</span>
+    "enheter": <span class="m">[</span>
+      <span class="m">{</span>
+        "antallAnsatte": <span class="num">487</span><span class="m">,</span>
+        "erIKonsern": <span class="f">false</span><span class="m">,</span>
+        "harRegistrertAntallAnsatte": <span class="f">true</span><span class="m">,</span>
+        "hjemmeside": <span class="s">"www.digdir.no"</span><span class="m">,</span>
+        "konkurs": <span class="f">false</span><span class="m">,</span>
+        "maalform": <span class="s">"Bokmål"</span><span class="m">,</span>
+        "navn": <span class="s">"DIGITALISERINGSDIREKTORATET"</span><span class="m">,</span>
+        "organisasjonsnummer": <span class="s">"991825827"</span><span class="m">,</span>
+        "overordnetEnhet": <span class="s">"932384469"</span><span class="m">,</span>
+        "registrertIMvaregisteret": <span class="f">true</span><span class="m">,</span>
+<span class="m">…</span></pre>
+</div>
