@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Bane NOR
   orgnr: "917082308"
@@ -30,3 +30,25 @@ apis:
       # 1. Logg inn og abonner på produktet: https://api-portal.banenor.no/
       # 2. Kall API-et med abonnementsnøkkelen (Azure API Management)
       curl -H "Ocp-Apim-Subscription-Key: $BANENOR_KEY" "<endepunkt fra produktsiden i portalen>"
+
+  - id: bane-nor-dim-sparql-jernbaneinfrastruktur
+    title: Bane NOR DIM (jernbaneinfrastruktur som RDF/SPARQL)
+    title_en: Bane NOR DIM railway infrastructure SPARQL endpoint
+    description: >-
+      Kunnskapsgraf over jernbaneinfrastrukturen (railML 3, RINF, GeoSPARQL) med offentlig SPARQL-endepunkt,
+      ontologi og datasettkatalog på data.banenor.no. Portalen er en SPA bak innlogging; /sparql sender
+      uautentiserte kall til OAuth2-pålogging (Entra), så du trenger en Bane NOR-/Microsoft-konto.
+      Hjelpesidene beskriver datasett, ontologi og dereferering.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: oauth2
+    formats: [SPARQL, RDF, JSON]
+    endpoints: ["https://data.banenor.no/sparql", "https://data.banenor.no/sparql-metadata"]
+    docs_url: https://data.banenor.no/help/getting-started
+    keywords: [jernbane, railML, RINF, SPARQL, GeoSPARQL, infrastruktur, Bane NOR, kunnskapsgraf]
+    tags: [registration, sparql, undocumented]
+    caveats:
+      - 'Tilgangsnivå fra portalens JS: ''authenticated''; ikke verifisert hvem som får konto'
+      - Hjelpesidene er en SPA og ikke bekreftet lesbare uten pålogging
+    quick_start: |
+      curl -si -G --data-urlencode "query=SELECT * WHERE {?s ?p ?o} LIMIT 2" https://data.banenor.no/sparql | head -5

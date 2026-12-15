@@ -1,4 +1,4 @@
-updated: 2026-10-20
+updated: 2026-12-15
 provider:
   name: Arbeidstilsynet
   orgnr: "974761211"
@@ -43,3 +43,26 @@ apis:
     tags: [no-auth, data-files]
     quick_start: |
       curl -O "https://registerdata.arbeidstilsynet.no/bht_register.xml"
+
+  - id: arbeidstilsynet-arbeidstidsvedtak
+    title: Arbeidstilsynets arbeidstidsvedtak (XML-fil)
+    title_en: Labour Inspection Authority working-time decisions (XML file)
+    description: >-
+      Åpen XML-fil (ca. 2 MB) med Arbeidstilsynets vedtak om unntak fra arbeidstidsreglene, med saksnummer,
+      lenke til journalpost i eInnsyn, dato, vedtakstype, hjemmel, mottaker, næring og region. Ligger på samme
+      åpne registerdata-vert som bedriftshelsetjeneste- og renholdsregisteret. Hele filen lastes ned hver
+      gang; det finnes ingen filtrering.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://registerdata.arbeidstilsynet.no/arbeidstilsynets_arbeidstidsvedtak.xml"]
+    docs_url: https://registerdata.arbeidstilsynet.no/
+    probe_url: https://registerdata.arbeidstilsynet.no/arbeidstilsynets_arbeidstidsvedtak.xml
+    keywords: [arbeidstid, arbeidsmiljøloven, unntak, vedtak, working time, labour inspection]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ingen formell dokumentasjon eller lisens funnet
+      - Mottaker er normalt virksomhet, men enkeltpersonforetak kan forekomme
+    quick_start: |
+      curl "https://registerdata.arbeidstilsynet.no/arbeidstilsynets_arbeidstidsvedtak.xml" -o arbeidstidsvedtak.xml

@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: SpareBank 1 SMN
+  sector: privat
+apis:
+  - id: sparebank1-smn-psd2-api
+    title: SpareBank 1 SMN PSD2-API (kontoinformasjon og betalingsinitiering)
+    title_en: SpareBank 1 SMN PSD2 API (account information and payment initiation)
+    description: >-
+      PSD2-grensesnitt for tredjepartsleverandører (AISP/PISP) hos SpareBank 1 SMN: konto-, kortkonto-,
+      samtykke-, betalings- og bekreftelse-av-midler-API-er i Berlin Group-stil. Utviklerportalen med
+      dokumentasjon er åpen; selve API-et krever gyldig eIDAS-sertifikat (QWAC/QSealC) og at TPP-en lastes opp
+      i portalen. Sandbox finnes på /api-sandbox.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://psd2.smn.no/api", "https://psd2.smn.no/api-sandbox"]
+    docs_url: https://psd2.smn.no/developer/getting-started/
+    keywords: [psd2, open banking, åpen bank, kontoinformasjon, betalingsinitiering, bank, SpareBank 1 SMN]
+    tags: [registration, psd2, eidas-certificate]
+    caveats:
+      - Krever eIDAS-sertifikat og TPP-lisens (PSD2); ikke for vanlige sluttbrukere
+      - Brukerens samtykke gis via BankID/SCA-flyt
+    quick_start: |
+      # Portalen er åpen; API-et avviser uten sertifikat
+      curl -i "https://psd2.smn.no/api/v1/accounts"

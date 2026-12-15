@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Hadeland og Ringerike Avfallsselskap (HRA)
+  sector: kommune
+apis:
+  - id: hra-hentedager-api
+    title: HRA hentedager (adressesøk og kommende tømminger)
+    title_en: HRA waste collection (address search and upcoming pickups)
+    description: >-
+      Uoffisielt men åpent JSON-API bak hra.no for adressesøk og kommende tømminger for Hadeland og Ringerike
+      (Hønefoss, Jevnaker, Lunner m.fl.). Søk gir et agreementGuid som brukes til å hente neste hentedatoer
+      per avfallstype. Ingen dokumentasjon eller garanti for stabilitet.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.hra.no/search/address", "https://api.hra.no/Renovation/UpcomingGarbageDisposals/{agreementGuid}"]
+    docs_url: https://www.hra.no
+    probe_url: https://api.hra.no/search/address?query=Storgata
+    keywords: [hra, hadeland, ringerike, renovasjon, hentedager, avfall, tømmekalender]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert; kan endres uten varsel
+      - Svarene gjelder eiendommer; bruk offentlige gatenavn ved testing
+    quick_start: |
+      curl "https://api.hra.no/search/address?query=Storgata"
+      curl "https://api.hra.no/Renovation/UpcomingGarbageDisposals/{agreementGuid}"

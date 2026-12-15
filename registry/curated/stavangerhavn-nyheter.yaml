@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Stavangerregionen Havn IKS
   sector: kommune
@@ -27,3 +27,177 @@ apis:
       - Ingen lisens eller vilkår oppgitt for innholdet.
     quick_start: |
       curl "https://www.stavangerhavn.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,link,title"
+
+  - id: opencom-stavangerregionen-havn-skipsanlop
+    title: Skipsanløp i Stavanger havn 2015
+    title_en: Ship calls at Stavanger port 2015
+    description: >-
+      Skipsanløp i Stavanger havn i 2015 med kai, fartøy, type og oppholdstid. Hentes uten nøkkel som fil fra
+      Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/78a0cc73-b4de-4c87-84b0-c5bb7ba079c2/resource/861fb364-ca4f-46dc-856a-83f8ed5f927d/download/opendata-quayvisits-portofstavanger2015v3.csv"]
+    docs_url: https://opencom.no/dataset/skipsanlop-stavanger-havn-2015
+    probe_url: https://opencom.no/dataset/78a0cc73-b4de-4c87-84b0-c5bb7ba079c2/resource/861fb364-ca4f-46dc-856a-83f8ed5f927d/download/opendata-quayvisits-portofstavanger2015v3.csv
+    license: NLOD 1.0
+    keywords: [skipsanløp, havn, Stavanger, port calls, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    caveats:
+      - Historisk datasett som ikke nødvendigvis oppdateres lenger; sjekk perioden i datasettbeskrivelsen.
+    quick_start: |
+      curl "https://opencom.no/dataset/78a0cc73-b4de-4c87-84b0-c5bb7ba079c2/resource/861fb364-ca4f-46dc-856a-83f8ed5f927d/download/opendata-quayvisits-portofstavanger2015v3.csv" | head -c 400
+
+  - id: stavangerregionen-cruiseanlop-i-stavanger-forkortet
+    title: Cruiseanløp i Stavanger (skip og dimensjoner)
+    title_en: Cruise calls in Stavanger (vessels and dimensions)
+    description: >-
+      Anløp med skipstype, navn, tonnasje, lengde, bredde og dybde. Fra Stavangerregionen havn; fartøysdata,
+      ikke passasjerdata. Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=b1c9c5d3-05ee-4067-91b3-3c4d783d6705"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-forkortet
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=b1c9c5d3-05ee-4067-91b3-3c4d783d6705&limit=3
+    license: NLOD 2.0
+    keywords: [cruiseanløp, stavanger, skip, dimensjoner, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=b1c9c5d3-05ee-4067-91b3-3c4d783d6705&limit=3"
+
+  - id: stavangerregionen-cruiseanlop-i-stavanger-flaggstater
+    title: Cruiseanløp i Stavanger etter flaggstat
+    title_en: Cruise calls in Stavanger by flag state
+    description: >-
+      Én rad med antall anløp per flaggstat, som kolonner. Liten aggregert tabell fra Stavangerregionen havn.
+      Åpent CKAN-datastore-API på opencom.no, uten nøkkel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=07d307e9-819a-4eeb-b5ac-4b61c989dbdd"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-flaggstater
+    probe_url: https://opencom.no/api/3/action/datastore_search?resource_id=07d307e9-819a-4eeb-b5ac-4b61c989dbdd&limit=3
+    license: NLOD 2.0
+    keywords: [cruiseanløp, stavanger, etter, flaggstat, opencom, ckan]
+    tags: [no-auth, ckan]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=07d307e9-819a-4eeb-b5ac-4b61c989dbdd&limit=3"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-antall-passasjerer
+    title: Cruiseanløp i Stavanger, antall passasjerer (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger. Det inkluderer det totale antallet
+      passasjerer som har besøkt byen i løpet av inneværende år, basert på feltet totalPassengers (totalt
+      antall registrerte passasjerer). Data fra Stavangerregionen havn på opencom.no i formatene CSV, JSON,
+      TEXT, XLSX, XML. Spørres via CKAN-API-et (datastore_search, filtrering og paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=3f994b3d-8155-4a73-a17d-097eb262e69b"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-antall-passasjerer
+    license: NLOD
+    keywords: [cruise, cruise calls, cruiseanløp, cruisebåt, ferje, ferry, havn, havneanløp, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=3f994b3d-8155-4a73-a17d-097eb262e69b&limit=5"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-gjennomsnittlig-og
+    title: Cruiseanløp i Stavanger, gjennomsnittlig og median varighet (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger, og hvor lenge fartøyene ligger i havnen.
+      Det gir en enkel oversikt over gjennomsnittlig og median liggetid, målt i timer. Data fra
+      Stavangerregionen havn på opencom.no i formatene CSV, JSON, TEXT, XLSX, XML. Spørres via CKAN-API-et
+      (datastore_search, filtrering og paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=62324d51-be33-48f7-9c32-ed8a7543ab99"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-gjennomsnittlig-og-median-varighet
+    license: NLOD
+    keywords: [cruise, cruise calls, cruiseanløp, cruisebåt, fartsgrense, fartøyregistrering, ferje, ferry, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=62324d51-be33-48f7-9c32-ed8a7543ab99&limit=5"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-unike-til-lokasjone
+    title: Cruiseanløp i Stavanger, unike til lokasjoner (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger, inkludert antall anløp og lokasjoner de
+      skal videre. Lokasjonene identifiseres ved navnet på stedet skipene skal til når de forlater Stavanger.
+      Data fra Stavangerregionen havn på opencom.no i formatene CSV, JSON, TEXT, XLSX, XML. Spørres via
+      CKAN-API-et (datastore_search, filtrering og paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=9f23ba9e-8611-4e5b-bb76-c55b6fea5d85"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-unike-til-lokasjoner
+    license: NLOD
+    keywords: [anløp, boat, båt, cruise, cruise calls, cruiseanløp, cruisebåt, fartøyregistrering, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=9f23ba9e-8611-4e5b-bb76-c55b6fea5d85&limit=5"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-unike-fra-lokasjone
+    title: Cruiseanløp i Stavanger, unike fra lokasjoner (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger, inkludert antall anløp fra ulike
+      lokasjoner. Lokasjonene identifiseres ved navnet på stedet skipene kommer fra når de ankommer Stavanger.
+      Data fra Stavangerregionen havn på opencom.no i formatene CSV, JSON, TEXT, XLSX, XML. Spørres via
+      CKAN-API-et (datastore_search, filtrering og paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=1c411871-8cf0-43eb-939b-e1142f60c85d"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-unike-fra-lokasjoner
+    license: NLOD
+    keywords: [anløp, boat, båt, cruise, cruise calls, cruiseanløp, cruisebåt, fartøyregistrering, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=1c411871-8cf0-43eb-939b-e1142f60c85d&limit=5"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-antall-unike-skip
+    title: Cruiseanløp i Stavanger, antall unike skip (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger. Inkludert i dette datasettet er totalt
+      antall unike skip som kommer innom for inneværende år. Data fra Stavangerregionen havn på opencom.no i
+      formatene CSV, JSON, TEXT, XLSX, XML. Spørres via CKAN-API-et (datastore_search, filtrering og
+      paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=cd921e18-969f-4fed-a039-6a94a640cfd6"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-antall-unike-skip
+    license: NLOD
+    keywords: [anløp, boat, båt, cruise, cruise calls, cruiseanløp, cruisebåt, fartøyregistrering, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=cd921e18-969f-4fed-a039-6a94a640cfd6&limit=5"
+
+  - id: stavangerregionen-havn-iks-cruiseanlop-i-stavanger-antall-anlop
+    title: Cruiseanløp i Stavanger, antall anløp (åpne data)
+    description: >-
+      Datasettet inneholder informasjon om cruiseanløp i Stavanger, inkludert totalt antall anløp for
+      inneværende år. En komplett oversikt over dataene finnes her. Data fra Stavangerregionen havn på
+      opencom.no i formatene CSV, JSON, TEXT, XLSX, XML. Spørres via CKAN-API-et (datastore_search, filtrering
+      og paginering).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV, JSON, XLSX, XML]
+    endpoints: ["https://opencom.no/api/3/action/datastore_search?resource_id=81aef2c5-0412-4f90-9971-ac56eb3ae05f"]
+    docs_url: https://opencom.no/dataset/cruiseanlop-i-stavanger-antall-anlop
+    license: NLOD
+    keywords: [anløp, boat, båt, cruise, cruise calls, cruiseanløp, cruisebåt, fartøyregistrering, opencom, åpne data]
+    tags: [no-auth, opencom]
+    quick_start: |
+      curl "https://opencom.no/api/3/action/datastore_search?resource_id=81aef2c5-0412-4f90-9971-ac56eb3ae05f&limit=5"

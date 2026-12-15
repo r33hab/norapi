@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Nationaltheatret
+  sector: statlig-selskap
+apis:
+  - id: nationaltheatret-forestillinger-sanity
+    title: Nationaltheatret forestillinger og arrangementer (Sanity)
+    title_en: Nationaltheatret productions and events (Sanity)
+    description: >-
+      Rundt 50 forestillingssider (webpage.dynamic.production) og 30 arrangementssider med tittel, ingress,
+      spilleperiode og scene. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Sidetypen webpage.dynamic.person er personsider og skal ikke
+      hentes.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://4hthkcie.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [nationaltheatret, teater, forestillinger, theatre, productions, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://4hthkcie.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="webpage.dynamic.production"][0...3]{_id,title,"slug":slug.current,introduction}'

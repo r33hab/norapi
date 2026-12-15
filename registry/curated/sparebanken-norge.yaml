@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Sparebanken Norge
+  sector: privat
+apis:
+  - id: sparebanken-norge-psd2-api
+    title: Sparebanken Norge PSD2-API
+    title_en: Sparebanken Norge PSD2 API
+    description: >-
+      PSD2-API for tredjeparter hos Sparebanken Norge, delt plattform og dokumentasjon med Sparebanken Norge
+      og Bulder (developer.spvapi.no). Dokumentasjonen og et felles sandbox-miljø er åpne uten registrering.
+      Produksjons-API-et krever eIDAS-sertifikat (QWAC for mTLS), og avviser ellers med 401.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://psd2.spvapi.no", "https://psd2-sandbox.spvapi.no"]
+    docs_url: https://developer.spvapi.no/documentation/psd2/
+    keywords: [psd2, open banking, åpen bank, Sparebanken Norge, kontoinformasjon]
+    tags: [psd2, eidas-certificate, registration]
+    caveats:
+      - Krever eIDAS-QWAC og PSD2-lisens
+    quick_start: |
+      curl -i https://psd2.spvapi.no/

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Tensio AS
+  sector: privat
+apis:
+  - id: tensio-stromstans-featureserver
+    title: Tensio strømstans og planlagte utkoblinger (ArcGIS FeatureServer)
+    title_en: Tensio power outages and planned shutdowns (ArcGIS FeatureServer)
+    description: >-
+      Pågående og historiske strømstanser (StromstansTN og StromstansTS) som ArcGIS FeatureServer-lag med
+      eventid, antall berørte abonnenter, kommune, årsak, starttid og kundetekst. Bruk query med where=1=1 og
+      f=json. Åpent uten nøkkel, og er driftsdata fra kartet på tensio.no.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://kart.tensio.no/enterprise/rest/services/Hosted/StromstansTN/FeatureServer/0/query", "https://kart.tensio.no/enterprise/rest/services/Hosted/StromstansTS/FeatureServer/0/query"]
+    docs_url: https://www.tensio.no/
+    probe_url: https://kart.tensio.no/enterprise/rest/services/Hosted/StromstansTN/FeatureServer/0/query?where=1%3D1&outFields=eventid,municipal_txt,num_ab&f=json&returnGeometry=false
+    keywords: [strømstans, strømbrudd, Tensio, Trøndelag, ArcGIS, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - ArcGIS REST-tjeneste bak kartet på nettsiden, kan endres uten varsel.
+      - Kundetekst kan inneholde malvariabler som {ADRESSE}.
+    quick_start: |
+      curl "https://kart.tensio.no/enterprise/rest/services/Hosted/StromstansTN/FeatureServer/0/query?where=1%3D1&outFields=eventid,municipal_txt,num_ab&f=json&returnGeometry=false"

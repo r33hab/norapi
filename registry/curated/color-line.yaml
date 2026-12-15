@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Color Line
+  sector: privat
+apis:
+  - id: color-line-avvik-sailinger
+    title: 'Color Line: avvik på seilinger (status)'
+    title_en: 'Color Line: sailing deviations status'
+    description: >-
+      Anonymt JSON-endepunkt som sidene på colorline.com laster for å vise avvik og forsinkelser på avganger.
+      Returnerer en tom liste når alt går etter planen. Udokumentert.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.colorline.com/api/sailings/deviations/status"]
+    docs_url: https://www.colorline.com/api/sailings/deviations/status
+    probe_url: https://www.colorline.com/api/sailings/deviations/status
+    keywords: [Color Line, ferge, avvik, forsinkelser, sailings]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert; skjema for ikke-tom respons er ikke verifisert.
+      - Kan endres uten varsel.
+    quick_start: |
+      curl "https://www.colorline.com/api/sailings/deviations/status?per_page=1"

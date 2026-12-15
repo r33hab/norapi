@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Perspektivet Museum
+  sector: privat
+apis:
+  - id: perspektivet-museum-utstillinger
+    title: 'Perspektivet Museum: utstillinger og arrangementer (WordPress REST)'
+    title_en: 'Perspektivet Museum: exhibitions and events (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST med utstillinger (bc_exhibition), arrangementer (bc_event), publikasjoner og
+      samlinger fra Perspektivet Museum i Tromsø/Oslo. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.perspektivet.no/wp-json/wp/v2/bc_exhibition", "https://www.perspektivet.no/wp-json/wp/v2/bc_event", "https://www.perspektivet.no/wp-json/wp/v2/bc_publication"]
+    docs_url: https://www.perspektivet.no/wp-json/wp/v2/bc_exhibition
+    probe_url: https://www.perspektivet.no/wp-json/wp/v2/bc_exhibition
+    keywords: [museum, utstilling, arrangement, Perspektivet]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon fra leverandør; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.perspektivet.no/wp-json/wp/v2/bc_exhibition?per_page=1"

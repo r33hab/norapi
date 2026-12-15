@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Universitetet i Oslo
   orgnr: "971035854"
@@ -122,3 +122,25 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_UBO?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: uio-ltg-huggingface-hub
+    title: UiO Language Technology Group på Hugging Face (NorBERT m.fl.)
+    title_en: UiO Language Technology Group on Hugging Face (NorBERT and more)
+    description: >-
+      Hugging Face Hub-API filtrert på organisasjonen ltg gir norske og nordiske språkmodeller som NorBERT fra
+      språkteknologigruppa ved UiO. Åpent uten nøkkel for metadata. Tjenesten er Hugging Faces, og
+      organisasjonen publiserer også modeller for andre språk.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://huggingface.co/api/models?author=ltg", "https://huggingface.co/api/datasets?author=ltg"]
+    docs_url: https://huggingface.co/docs/hub/api
+    probe_url: https://huggingface.co/api/models?author=ltg&limit=1
+    keywords: [NorBERT, norsk språkmodell, språkteknologi, UiO, NLP, Norwegian BERT]
+    tags: [no-auth, foreign-platform]
+    caveats:
+      - Plattformen er utenlandsk (Hugging Face)
+      - Ikke alle modeller under ltg er norske
+    quick_start: |
+      curl "https://huggingface.co/api/models?author=ltg&limit=5"

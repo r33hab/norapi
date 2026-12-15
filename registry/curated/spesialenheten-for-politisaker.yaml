@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Spesialenheten for politisaker
+  sector: stat
+apis:
+  - id: spesialenheten-wp-api
+    title: Spesialenheten.no (innholds-API for avgjørelser og nyheter)
+    title_en: Norwegian Bureau for the Investigation of Police Affairs content API
+    description: >-
+      WordPress REST-API for spesialenheten.no, åpent uten nøkkel. Innleggene er nyheter og publiserte
+      avgjørelser i saker mot politi og påtalemyndighet, med tittel, dato og lenke. Lavt volum.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.spesialenheten.no/wp-json/wp/v2"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.spesialenheten.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,title
+    keywords: [spesialenheten, politisaker, påtale, politiet, police investigation]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Standard WordPress-API uten dokumentasjon fra tilbyderen; kan endres uten varsel
+      - Bruk _fields og per_page (maks 100) for å begrense svar
+    quick_start: |
+      curl "https://www.spesialenheten.no/wp-json/wp/v2/posts?per_page=1&_fields=id,date,title"

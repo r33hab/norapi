@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Visit Bodø
+  sector: privat
+apis:
+  - id: visit-bodo-reiseliv-cbis
+    title: 'Visit Bodø: arrangementer, aktiviteter, overnatting og mat (WordPress REST/CBIS)'
+    title_en: 'Visit Bodø: events, activities, accommodation and food (WordPress REST/CBIS)'
+    description: >-
+      Åpent WordPress-REST med reiselivsdata fra CBIS-plattformen: arrangementer, aktiviteter, overnatting,
+      mat og drikke, reisemål. Ingen nøkkel. Samme plattform som Visit Lofoten, så skjemaet er det samme.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://visitbodo.com/wp-json/wp/v2/cbis_event", "https://visitbodo.com/wp-json/wp/v2/cbis_activity", "https://visitbodo.com/wp-json/wp/v2/cbis_accommodation", "https://visitbodo.com/wp-json/wp/v2/cbis_food_and_drink"]
+    docs_url: https://visitbodo.com/wp-json/wp/v2/cbis_event
+    probe_url: https://visitbodo.com/wp-json/wp/v2/cbis_event
+    keywords: [Bodø, reiseliv, arrangement, aktiviteter, overnatting, CBIS]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon fra leverandør; kan endres uten varsel.
+    quick_start: |
+      curl "https://visitbodo.com/wp-json/wp/v2/cbis_event?per_page=1"

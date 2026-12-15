@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Nansen senter for miljø og fjernmåling (NERSC)
   orgnr: "943432449"
@@ -25,3 +25,119 @@ apis:
       - Hvert datasett kan ha egne bruksvilkår i metadataene.
     quick_start: |
       curl "https://thredds.nersc.no/thredds/catalog.xml"
+
+  - id: nersc-thredds-sarvind
+    title: SAR havvind (NERSC THREDDS)
+    title_en: SAR ocean wind (NERSC THREDDS)
+    description: >-
+      Havvind estimert fra SAR-satellittbilder, aggregert sett via OPeNDAP. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/sarvind/catalog.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sarvind/catalog.xml
+    keywords: [SAR, vind, hav, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sarvind/catalog.xml"
+
+  - id: nersc-thredds-icedrift
+    title: SAR isdrift (NERSC THREDDS)
+    title_en: SAR sea ice drift (NERSC THREDDS)
+    description: >-
+      Isdrift og deformasjon (2 km mosaikk) fra SAR, SIOS InfraNor. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/sios_infranor_icedrift/catalog.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sios_infranor_icedrift/catalog.xml
+    keywords: [isdrift, SAR, SIOS, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sios_infranor_icedrift/catalog.xml"
+
+  - id: nersc-thredds-icetype
+    title: SAR istype (NERSC THREDDS)
+    title_en: SAR sea ice type (NERSC THREDDS)
+    description: >-
+      Istype-klassifisering (2 km mosaikk) fra SAR, SIOS InfraNor. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/sios_infranor_icetype/catalog.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sios_infranor_icetype/catalog.xml
+    keywords: [istype, SAR, SIOS, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sios_infranor_icetype/catalog.xml"
+
+  - id: nersc-thredds-oceancolor
+    title: CMEMS havfarge 1 km (NERSC THREDDS)
+    title_en: CMEMS ocean colour 1 km (NERSC THREDDS)
+    description: >-
+      Havfarge (klorofyll m.m.) på 1 km for nordlige farvann, aggregert. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/sios_infranor_oceancolor/catalog.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sios_infranor_oceancolor/catalog.xml
+    keywords: [havfarge, klorofyll, CMEMS, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sios_infranor_oceancolor/catalog.xml"
+
+  - id: nersc-thredds-normap
+    title: NORMAP havis 12 km (NERSC THREDDS)
+    title_en: NORMAP sea ice 12 km (NERSC THREDDS)
+    description: >-
+      Havisprodukter (blant annet konsentrasjon på 12 km) for Arktis. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/normap/catalog.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/normap/catalog.xml
+    keywords: [havis, NORMAP, Arktis, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/normap/catalog.xml"
+
+  - id: nersc-thredds-radarsat
+    title: Radarsat iskart (NERSC THREDDS)
+    title_en: Radarsat ice charts (NERSC THREDDS)
+    description: >-
+      Arktiske iskart basert på Radarsat. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints: ["https://thredds.nersc.no/thredds/catalog/radarsat/radarsat.xml"]
+    docs_url: https://thredds.nersc.no/thredds/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/radarsat/radarsat.xml
+    keywords: [iskart, Radarsat, Arktis, THREDDS, OPeNDAP, NERSC]
+    tags: [no-auth, opendap]
+    caveats:
+      - Prosjektbasert; kataloger kan endres eller forsvinne
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/radarsat/radarsat.xml"

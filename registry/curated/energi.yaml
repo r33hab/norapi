@@ -1,4 +1,4 @@
-updated: 2026-10-21
+updated: 2026-12-15
 provider:
   name: Statnett
   orgnr: "962986633"
@@ -23,3 +23,169 @@ apis:
       - Ikke dokumentert av Statnett, og kan endres uten forvarsel.
     quick_start: |
       curl "https://driftsdata.statnett.no/restapi/ProductionConsumption/GetLatestDetailedOverview"
+
+  - id: statnett-driftsdata-frekvens
+    title: 'Statnett driftsdata: nordisk systemfrekvens (per sekund og minutt)'
+    title_en: 'Statnett operational data: Nordic system frequency (per second and minute)'
+    description: >-
+      Åpen JSON-feed fra Statnetts driftsdata-nettsted med målt nordisk systemfrekvens i Hz, som en tidsserie
+      med start- og sluttidspunkt, tikk-lengde (1000 ms eller 60 000 ms) og en liste med målinger. Ingen
+      nøkkel. Udokumentert utenfor nettstedets egne grafer, så parametre og stabilitet kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/Frequency/BySecond", "https://driftsdata.statnett.no/restapi/Frequency/ByMinute"]
+    docs_url: https://www.statnett.no/en/for-stakeholders-in-the-power-industry/data-from-the-power-system/
+    probe_url: https://driftsdata.statnett.no/restapi/Frequency/ByMinute?From=2026-12-15
+    keywords: [frekvens, strømnett, Statnett, systemfrekvens, frequency, grid]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert, kan endres uten varsel
+      - From-parameter er dato; tidsstempler er epoch millisekunder (UTC)
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Frequency/BySecond?From=2026-12-15"
+      curl "https://driftsdata.statnett.no/restapi/Frequency/ByMinute?From=2026-12-15"
+
+  - id: statnett-driftsdata-fysisk-flyt
+    title: 'Statnett driftsdata: fysisk kraftflyt mellom budområder'
+    title_en: 'Statnett operational data: physical power flow between bidding zones'
+    description: >-
+      Åpen JSON-liste med siste målte fysiske kraftflyt (MW) mellom budområder og nabolandene, med
+      fra-/til-område (elspot-ID som NO1, SE4, DK1, DE) og måletidspunkt. Fra Statnetts driftsdata-nettsted,
+      uten nøkkel. Udokumentert API som nettstedets flytkart bruker.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/PhysicalFlowMap/GetFlow"]
+    docs_url: https://www.statnett.no/en/for-stakeholders-in-the-power-industry/data-from-the-power-system/
+    probe_url: https://driftsdata.statnett.no/restapi/PhysicalFlowMap/GetFlow
+    keywords: [kraftflyt, utveksling, budområder, Statnett, power flow, cross-border]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert, kan endres uten varsel
+      - Fortegn angir retning relativt til Out/In-område
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/PhysicalFlowMap/GetFlow"
+
+  - id: statnett-produksjon-forbruk-data
+    title: Statnett produksjon og forbruk per dag (tidsserie)
+    title_en: Statnett production and consumption per day (time series)
+    description: >-
+      Daglige summer for kraftproduksjon og forbruk i Norge fra en valgt startdato, med min/maks/snitt i
+      sidebar-feltet. Samme driftsdata-REST som brukes på statnett.no, åpent uten nøkkel. Verdier er MWh per
+      døgn, og det finnes en nedlasting av grunndata per år på /restapi/download.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/ProductionConsumption/GetData"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/ProductionConsumption/GetData?From=2026-12-01
+    keywords: [produksjon, forbruk, kraftbalanse, Statnett, production, consumption, MWh]
+    tags: [no-auth]
+    caveats:
+      - Tidsstempler er epoch-millisekunder. Enheten er ikke oppgitt i svaret.
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/ProductionConsumption/GetData?From=2026-12-01"
+
+  - id: statnett-mfrr-aktivering
+    title: Statnett mFRR-aktivering og -pris per prisområde
+    title_en: Statnett mFRR activation and price per bidding zone
+    description: >-
+      Kvartersvise rader med tilbudt volum, planlagt og direkte aktivering og pris for manuell
+      frekvensgjenopprettingsreserve (mFRR) per elspot-område og retning, for en valgt dato. Samme host har
+      OtherReserveActivationPerDay for aFRR (returnerte tom liste ved test). Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/MfrrActivation/PerDay", "https://driftsdata.statnett.no/restapi/OtherReservesActivation/OtherReserveActivationPerDay"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/MfrrActivation/PerDay?localDateTime=2026-12-01
+    keywords: [mFRR, balansering, reserver, regulerkraft, Statnett, balancing, activation]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/MfrrActivation/PerDay?localDateTime=2026-12-01"
+
+  - id: statnett-primaerreserver
+    title: Statnett primærreserver (FCR) per dag og uke
+    title_en: Statnett primary reserves (FCR) per day and week
+    description: >-
+      Timevise (per dag) og ukevise (per år) tall for primærreserver i Norden fra Statnetts driftsdata-REST.
+      Svaret er lister av tekstverdier uten kolonnenavn, så du må lese kolonnerekkefølgen fra
+      driftsdata-sidene. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/Reserves/PrimaryReservesPerDay", "https://driftsdata.statnett.no/restapi/Reserves/PrimaryReservesPerWeek", "https://driftsdata.statnett.no/restapi/Reserves/SecondaryReservesPerWeek"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/Reserves/PrimaryReservesPerDay?localDateTime=2026-12-01
+    keywords: [primærreserver, FCR, reserver, Statnett, frequency containment]
+    tags: [no-auth]
+    caveats:
+      - 'Uten kolonnenavn: svaret er en matrise av strenger.'
+      - Ukevisningene returnerte tomt svar ved test (2024 og 2026).
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Reserves/PrimaryReservesPerDay?localDateTime=2026-12-01"
+
+  - id: statnett-kraftsituasjon
+    title: Statnett kraftsituasjon per prisområde
+    title_en: Statnett power situation per bidding zone
+    description: >-
+      Statnetts vurdering av kraftsituasjonen (for eksempel Normal) per prisområde NO1-NO5, med
+      forklaringstekst på norsk og engelsk. Inneholder også polygonkoordinater for kartvisning. Åpent uten
+      nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/ElspotPowerSituation/GetPowerSituations/"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/ElspotPowerSituation/GetPowerSituations/
+    keywords: [kraftsituasjon, prisområde, NO1, NO2, NO3, NO4, NO5, Statnett, power situation]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/ElspotPowerSituation/GetPowerSituations/"
+
+  - id: statnett-magasinfylling-driftsdata
+    title: Statnett magasinfylling siste uker (per prisområde)
+    title_en: Statnett reservoir filling, last weeks (per bidding zone)
+    description: >-
+      Ukentlig fyllingsgrad i vannmagasinene totalt og for NO1-NO5, for inneværende og tidligere år. Hentes
+      fra Statnetts driftsdata-REST, åpent uten nøkkel. NVEs egen magasinstatistikk-API er oppført separat.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/Reservoir/LastWeekData/3"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/Reservoir/LastWeekData/3
+    keywords: [magasinfylling, vannmagasin, fyllingsgrad, Statnett, reservoir]
+    tags: [no-auth]
+    caveats:
+      - Tallet etter LastWeekData styrer antall uker; underliggende NVE-proxy (Reservoir/NveProxy) svarte ikke ved test.
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Reservoir/LastWeekData/3"
+
+  - id: statnett-nokkeltall-kraft
+    title: Statnett nøkkeltall for kraftproduksjon og -forbruk siden 1974
+    title_en: Statnett key figures for power production and consumption since 1974
+    description: >-
+      Årlige nøkkeltall (produksjon, forbruk, netto) for Norge fra 1974 og framover, som JSON. Verdiene er
+      strenger med komma som desimaltegn. Åpent uten nøkkel.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://driftsdata.statnett.no/restapi/Keyfigures"]
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/Keyfigures
+    keywords: [nøkkeltall, kraftstatistikk, produksjon, forbruk, historikk, Statnett]
+    tags: [no-auth]
+    caveats:
+      - Tall som strenger med norsk desimaltegn.
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Keyfigures"

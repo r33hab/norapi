@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Haugaland Interkommunale Miljøverk (HIM)
+  sector: kommune
+apis:
+  - id: him-tommekalender-api
+    title: HIM tømmekalender (eiendomssøk og tømminger)
+    title_en: HIM waste collection (property search and pickups)
+    description: >-
+      WordPress REST-endepunkter på him.as for adressesøk og tømmedatoer for Haugesund, Karmøy, Tysvær, Bokn,
+      Vindafjord og Etne. Eiendomssøk gir en id (med gnr/bnr), og tomminger-kallet tar eiendomId og et
+      datointervall. Brukes av tredjepartsklienter; ingen offisiell dokumentasjon.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://him.as/wp-json/him/eiendommer", "https://him.as/wp-json/him/tomminger"]
+    docs_url: https://him.as
+    probe_url: https://him.as/wp-json/him/eiendommer?adresse=Strandgaten
+    keywords: [him, haugesund, karmøy, tysvær, renovasjon, tømmekalender, avfall]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Uoffisielt endepunkt, kan endres uten varsel
+      - Eiendomssøk-svaret har et eier-felt (tomt ved test); ikke lagre eiendomsdata
+    quick_start: |
+      curl "https://him.as/wp-json/him/eiendommer?adresse=Strandgaten"
+      curl "https://him.as/wp-json/him/tomminger?eiendomId={id}&datoFra=2026-12-15&datoTil=2027-01-31"

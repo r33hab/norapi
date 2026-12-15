@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Helsedirektoratet
   orgnr: "983544622"
@@ -115,3 +115,87 @@ apis:
     quick_start: |
       # HelseID-token med scope hdir:frikortsporring/read og resource hdir:frikortsporring
       curl -H "Authorization: Bearer $TOKEN" "https://frikortbifrost.nav.no/<endepunkt fra dokumentasjonen>"
+
+  - id: helsedirektoratet-fat-kodeverk
+    title: 'FAT, Front API for Terminologi: kodeverk (ICPC-2, ICD-10 m.fl.)'
+    title_en: FAT code systems API (ICPC-2, ICD-10 and more)
+    description: >-
+      Åpent REST-API bak FinnKode med nasjonale helsefaglige kodeverk som ICPC-2, ICD-10, NKPK og NLK. Hent
+      kodeverkslisten, alle koder, enkeltkoder og barnekoder. Ingen nøkkel eller registrering. Swagger-UI
+      finnes på rotadressen, med en egen spesifikasjon per delomrade.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://fat.kote.helsedirektoratet.no/api/code-systems"]
+    docs_url: https://fat.kote.helsedirektoratet.no/
+    spec_url: https://fat.kote.helsedirektoratet.no/swagger/code-systems/swagger.json
+    probe_url: https://fat.kote.helsedirektoratet.no/api/code-systems
+    keywords: [kodeverk, ICPC-2, ICD-10, FinnKode, helsekoder, terminology, code systems]
+    tags: [no-auth, openapi]
+    caveats:
+      - Lisens er ikke oppgitt i API-et; Helsedirektoratets åpne data bruker normalt NLOD 2.0 (ikke bekreftet for dette API-et)
+    quick_start: |
+      curl "https://fat.kote.helsedirektoratet.no/api/code-systems/icpc2/N01"
+
+  - id: helsedirektoratet-fat-diagnose
+    title: 'FAT: diagnosekoder med SNOMED CT-kobling (ICPC-2 og ICD-10)'
+    title_en: FAT diagnosis API (ICPC-2, ICD-10 with SNOMED CT)
+    description: >-
+      Del av FAT. Diagnosebegreper fra ICPC-2 og ICD-10 refsett med norske og engelske SNOMED CT-termer,
+      paginert. Åpent uten autentisering. Nyttig for apper som skal slå opp eller vise diagnoser på norsk.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://fat.kote.helsedirektoratet.no/api/diagnosis/icpc2"]
+    docs_url: https://fat.kote.helsedirektoratet.no/
+    spec_url: https://fat.kote.helsedirektoratet.no/swagger/diagnosis/swagger.json
+    probe_url: https://fat.kote.helsedirektoratet.no/api/diagnosis/icpc2?pageSize=5
+    keywords: [diagnose, ICPC-2, ICD-10, SNOMED CT, terminologi]
+    tags: [no-auth, openapi]
+    caveats:
+      - Ingen fritekstsøk, bruk paging
+    quick_start: |
+      curl "https://fat.kote.helsedirektoratet.no/api/diagnosis/icpc2?pageSize=5"
+
+  - id: helsedirektoratet-fat-legemidler
+    title: 'FAT: legemiddelterminologi (virkestoff og kliniske legemidler)'
+    title_en: FAT medicines API (active substances, clinical drugs)
+    description: >-
+      Del av FAT. Virkestoff fra FEST og kliniske legemidler (SNOMED CT/Norwegian Medicines Terminology) med
+      virkestoff-id, norsk og engelsk navn. Åpent og uten nøkkel. Responsene kan bli store, bruk pageSize.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://fat.kote.helsedirektoratet.no/api/medicines/fest/virkestoff", "https://fat.kote.helsedirektoratet.no/api/medicines/clinical-drugs/v2"]
+    docs_url: https://fat.kote.helsedirektoratet.no/
+    spec_url: https://fat.kote.helsedirektoratet.no/swagger/medicines/swagger.json
+    probe_url: https://fat.kote.helsedirektoratet.no/api/medicines/fest/virkestoff
+    keywords: [legemiddel, virkestoff, FEST, SNOMED CT, medicines]
+    tags: [no-auth, openapi]
+    caveats:
+      - Stor respons uten pageSize
+    quick_start: |
+      curl "https://fat.kote.helsedirektoratet.no/api/medicines/fest/virkestoff"
+
+  - id: helsedirektoratet-fat-snomed
+    title: 'FAT: SNOMED CT-oppslag (norsk utgave)'
+    title_en: FAT SNOMED CT concept lookup (Norwegian edition)
+    description: >-
+      Del av FAT. Slår opp ett SNOMED CT-begrep på conceptId og gir norske og engelske foretrukne termer og
+      synonymer. Åpent uten autentisering. Dekker begreper i den norske utgaven som Helsedirektoratet
+      publiserer.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://fat.kote.helsedirektoratet.no/api/snomed/{conceptId}"]
+    docs_url: https://fat.kote.helsedirektoratet.no/
+    spec_url: https://fat.kote.helsedirektoratet.no/swagger/snomed/swagger.json
+    probe_url: https://fat.kote.helsedirektoratet.no/api/snomed/22298006
+    keywords: [SNOMED CT, hjerteinfarkt, terminologi, begrep]
+    tags: [no-auth, openapi]
+    quick_start: |
+      curl "https://fat.kote.helsedirektoratet.no/api/snomed/22298006"

@@ -1,0 +1,51 @@
+updated: 2026-12-15
+provider:
+  name: Energidepartementet
+  orgnr: "977161630"
+  sector: stat
+apis:
+  - id: datahotellet-eiti-2009
+    title: 'EITI Norge 2009: rapporterte betalinger per oljeselskap (arkiv)'
+    title_en: 'EITI Norway 2009: reported payments per oil company (archive)'
+    description: >-
+      Rapporterte betalingsstrømmer for 2009 fra olje- og gasselskaper til staten (skatt, CO2-avgift,
+      NOx-avgift, arealavgift, overskuddsandel og totalt), med selskapets og myndighetenes tall og avvik.
+      Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/totalt/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/skatt/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/co2-avgift/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/nox-avgift/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/arealavgift/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/overskuddsandel/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/005113e5-fe76-3392-bf5a-9989c1a5004f
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/totalt/dataset.csv
+    license: NLOD 1.0
+    keywords: [EITI, petroleum, skatt, oljeselskap, transparency, payments, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/totalt/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/oed/eiti-2009/skatt/dataset.csv" | head -5
+
+  - id: datahotellet-normpriser-raolje
+    title: Normpriser for råolje (arkiv)
+    title_en: Norm prices for crude oil (archive)
+    description: >-
+      Daglige normpriser per råoljekvalitet i NOK og USD per fat, med differanse og sist endret-dato, som én
+      CSV. Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/oed/normpriser/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/a37beaa3-bc74-302b-acfe-fb90428e7ca2
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/oed/normpriser/dataset.csv
+    license: NLOD 1.0
+    keywords: [normpris, råolje, olje, crude oil, norm price, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/oed/normpriser/dataset.csv" | head -5

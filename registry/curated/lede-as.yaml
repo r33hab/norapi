@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Lede AS
+  sector: privat
+apis:
+  - id: lede-avbruddskart-outagemap
+    title: Lede avbruddskart (strømstans per område, Tekla OutageMap)
+    title_en: Lede outage map data (power outages per area, Tekla OutageMap)
+    description: >-
+      JSON bak Ledes avbruddskart: antall pågående feil og planlagte avbrudd per hovedområde (Holmestrand,
+      Horten, Porsgrunn, Skien) og en tidsserie over avbruddsgrafen. Åpent uten nøkkel. Samme produkt har
+      flere geoserver-api-metoder (GetNetworkObjects m.fl.) som ikke er testet.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://avbruddskart.lede.no/OutageMap/geoserver-api/content/outageTableData.json", "https://avbruddskart.lede.no/OutageMap/geoserver-api/content/outageGraphData.json"]
+    docs_url: https://lede.no/stromstans/kart-over-stromstanser/
+    probe_url: https://avbruddskart.lede.no/OutageMap/geoserver-api/content/outageTableData.json
+    keywords: [strømbrudd, avbrudd, driftsmeldinger, nettselskap, Lede, outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Bak kartet på nettsiden, kan endres uten varsel.
+    quick_start: |
+      curl "https://avbruddskart.lede.no/OutageMap/geoserver-api/content/outageTableData.json"

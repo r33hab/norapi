@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Rogaland Teater
+  sector: privat
+apis:
+  - id: rogaland-teater-forestillinger
+    title: 'Rogaland Teater: forestillinger (WordPress REST)'
+    title_en: 'Rogaland Teater: productions (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST med forestillinger (show) og magasinartikler fra Rogaland Teater. Ingen nøkkel.
+      Typen actor inneholder personer og er ikke tatt med.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://rogaland-teater.no/wp-json/wp/v2/show", "https://rogaland-teater.no/wp-json/wp/v2/magasin_post"]
+    docs_url: https://rogaland-teater.no/wp-json/wp/v2/show
+    probe_url: https://www.rogaland-teater.no/wp-json/wp/v2/show?per_page=1&_fields=id,title,link
+    keywords: [teater, Stavanger, forestillinger, scene]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon; kan endres uten varsel.
+      - 'Bruk ikke actor: personopplysninger.'
+    quick_start: |
+      curl "https://www.rogaland-teater.no/wp-json/wp/v2/show?per_page=1&_fields=id,title,link"

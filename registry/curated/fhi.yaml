@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Folkehelseinstituttet (FHI)
   orgnr: "983744516"
@@ -76,3 +76,25 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.fhi.no/rss/nyheter"
+
+  - id: datahotellet-fhi-atc-indeks-2021
+    title: ATC-indeks for legemidler 2021 (arkiv)
+    title_en: ATC index for medicines 2021 (archive)
+    description: >-
+      ATC-kodeverket for legemidler 2021 med substansnavn og hierarkisk gruppering (fordøyelsesorganer, munn
+      og tenner m.fl.), som én CSV. Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive,
+      åpent uten nøkkel. Semikolonseparert med BOM.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/fhi/atc-kodenavn-virkestoff-2021/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/3fd3beda-b905-361e-8b7c-3f55115aceda
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/fhi/atc-kodenavn-virkestoff-2021/dataset.csv
+    license: NLOD 1.0
+    keywords: [ATC, legemidler, virkestoff, kodeverk, drug classification, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/fhi/atc-kodenavn-virkestoff-2021/dataset.csv" | head -5

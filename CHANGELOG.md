@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com), newest first, grouped by date.
 
+## 2026-12-15
+### Added
+- 523 curated entries from sectors and kinds of service the earlier rounds left thin, each verified with a live anonymous call (open ones answered with their own data; restricted ones with a docs page and a path that refuses without credentials) and screened for personal data in the open response. No map catalogues, library catalogues, news feeds or status pages.
+- Health: Helsedirektoratet's terminology API (FAT: code systems, diagnoses, medicines and SNOMED CT, with OpenAPI) and Norsk helsenett APIs behind HelseID (Reseptformidleren, Sentral forskrivningsmodul, EDI 2.0, DEFT, PaRek, document sharing, the pregnancy health card, municipal journal services).
+- Restricted public-sector APIs: Nav (AAP, nærmeste leder, inntektsmelding, yrkesskade, oppgjørsrapporter, pension earning and AFP), Altinn 3 (system users, authorized parties, consent, register, profile, authorization), data.altinn.no, Sjøfartsdirektoratet, Fiskeridirektoratet (VMS, biomass, weighing), DSB facility registers, Tolletaten, Løsøreregisteret, eFormidling and 31 KS Fiks APIs with their published OpenAPI documents.
+- Open public data: DSB fire stations, fire departments, 110 centres, Civil Defence and insurance claims per municipality; Våpenregisteret code lists; Tolletaten's tariff, duty and exchange-rate files; Statnett's frequency, reserves, reservoir, flow and key-figure endpoints; Udir's PP-tjeneste, SFO, opplæringskontor and NXR registers; Brreg's party register; Arbeidstilsynet's working-time decisions; 42 MET THREDDS product catalogues (MEPS, AROME-Arctic, MET Nordic, NorKyst, NORA3, seNorge and more) and NERSC and NIVA sub-catalogues; GBIF occurrences for Norway; Språkbanken and Nasjonalbiblioteket.
+- Municipal open data: about 145 datasets and CKAN datastore endpoints from Stavanger, Sandnes, Gjesdal, Randaberg, Time, Sandefjord, Larvik, Trondheim and Kolumbus (sensors, school calendars, budgets and accounts, KOSTRA, parking, bicycle counters, bathing water, chargers, cruise calls), waste-collection lookups for nine renovation services, and grid outage data from Lede, Vevig, Tensio, Helgeland Kraft, Varanger Kraft and Sognekraft.
+- Banks: PSD2 developer portals for 68 Norwegian banks (SpareBank 1, Eika and independent savings banks, Sparebanken Norge, Bulder, KLP, OBOS, Pareto, BN Bank, Instabank and others), each with its own verified host.
+- Private: NOBB, Tradesolution EPD, DNV Veracity, RecMan, Planday, Quinyx, Teamtailor, Budbee, EQ Timing, Ticketmaster Discovery for Norway, eSett and ENTSO-E for the Norwegian bidding zones, Energy-Charts, grid tariff and price datasets, and content APIs for theatres, festivals, airports and destinations.
+- Website content and search APIs: 40 entries for the public Sanity datasets and Algolia search indexes that Norwegian retail, food, travel and culture sites query from the browser, tagged `embedded-key` and `undocumented`. The key value is never stored; the entry says where the site keeps it.
+### Changed
+- Registry total 2 215 to 2 729: the 523 above (five of them merged with harvested entries) and the weekly catalogue churn.
+
 ## 2026-12-09
 ### Added
 - 478 more curated entries, each verified with a live anonymous call (open ones answered with their own data; restricted ones with a docs page and a path that refuses without credentials), taking the registry past 2 000.

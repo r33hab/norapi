@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Visit Bø
+  sector: privat
+apis:
+  - id: visit-bo-arrangementer-aktiviteter
+    title: 'Visit Bø: arrangementer og aktiviteter (WordPress REST)'
+    title_en: 'Visit Bø: events and activities (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST med arrangementer (mec-events) og aktiviteter (activity) i Bø i Telemark. Ingen
+      nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://visitbo.no/wp-json/wp/v2/mec-events", "https://visitbo.no/wp-json/wp/v2/activity"]
+    docs_url: https://visitbo.no/wp-json/wp/v2/mec-events
+    probe_url: https://visitbo.no/wp-json/wp/v2/mec-events
+    keywords: [Bø, Telemark, arrangement, aktiviteter, reiseliv]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon fra leverandør; kan endres uten varsel.
+    quick_start: |
+      curl "https://visitbo.no/wp-json/wp/v2/mec-events?per_page=1"

@@ -1,0 +1,49 @@
+updated: 2026-12-15
+provider:
+  name: Norrøna
+  sector: privat
+apis:
+  - id: norrona-produkter-sanity
+    title: Norrøna produkter (Sanity)
+    title_en: Norrona products (Sanity)
+    description: >-
+      Rundt 1 000 produkter, 1 400 farger og 4 000 varianter med navn, kjønn, passform, kategori og aktivitet,
+      pluss butikksider (storePage), materialer og produkttester. Sanity-prosjektet er offentlig lesbart;
+      prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://2zizwu75.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [norrøna, outdoor, klær, produkter, products, apparel, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://2zizwu75.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="product"][0...3]{id,name,"gender":gender.name,"fit":fit.name}'
+
+  - id: norrona-eventyrreiser-sanity
+    title: Norrøna eventyrreiser og kurs (Sanity)
+    title_en: Norrona adventure trips and courses (Sanity)
+    description: >-
+      Rundt 220 reisemål og kurs (travelDestination) fra Norrøna Adventure med tittel, underoverskrift,
+      område, startpris i NOK, om det finnes avganger, lenke til detaljside og aktiviteter. Sanity-prosjektet
+      er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+      Filtrer på language ('no' eller 'en'). Dokumenttypen personPage er personsider og skal ikke hentes.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://2zizwu75.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [norrøna, eventyr, topptur, kurs, reiser, adventure travel, courses, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://2zizwu75.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="travelDestination" && language=="no"][0...3]{title,subtitle,"area":area.name,startPriceNok,detailPage}'

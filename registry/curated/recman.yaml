@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: RecMan AS
+  sector: privat
+apis:
+  - id: recman-rekruttering-api
+    title: RecMan API (rekrutteringssystem)
+    title_en: RecMan recruitment API
+    description: >-
+      REST-API for det norske rekrutteringssystemet RecMan: kandidater, stillinger og prosesser. Kunden
+      oppretter API-nøkkel under systeminnstillinger; GET går mot api.recman.io/v2/get/ og POST mot /v2/post/.
+      Dokumentasjonen ligger på developers.recman.io og oppgir en dagsgrense på kall i gratisnivået. API-et
+      inneholder søkerdata, så det krever nøkkel og rett behandlingsgrunnlag.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.recman.io/v2/get/"]
+    docs_url: https://developers.recman.io
+    probe_url: https://api.recman.io/v2/get/
+    keywords: [RecMan, rekruttering, ATS, kandidater, stillinger, recruitment]
+    tags: [api-key, registration]
+    caveats:
+      - Svarer HTTP 200 med success:false uten gyldig nøkkel, ikke 401
+      - Personopplysninger i søkerdata (GDPR)
+    quick_start: |
+      curl "https://api.recman.io/v2/get/"

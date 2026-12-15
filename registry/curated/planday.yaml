@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Planday
+  sector: privat
+apis:
+  - id: planday-open-api
+    title: Planday Open API (vaktplan og HR)
+    title_en: Planday Open API
+    description: >-
+      REST-API for vaktplanlegging og ansattdata i Planday, et system som brukes mye i norsk servering og
+      retail. Moduler som HR, Scheduling og Punch Clock har egne OpenAPI-dokumenter. Krever OAuth 2.0 og en
+      registrert app-ID; uten token svarer API-et 401. Selskapet er dansk, men API-et brukes av norske kunder
+      og integratører.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://openapi.planday.com/hr/v1.0"]
+    docs_url: https://openapi.planday.com
+    spec_url: https://openapi.planday.com/hr/swagger/v1.0/swagger.json
+    keywords: [Planday, vaktplan, timeføring, HR, scheduling, shift planning]
+    tags: [oauth2, registration]
+    caveats:
+      - Dansk leverandør, ikke norsk-spesifikt
+      - Krever X-ClientId og token per kunde
+    quick_start: |
+      curl "https://openapi.planday.com/hr/swagger/v1.0/swagger.json"

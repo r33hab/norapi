@@ -1,0 +1,48 @@
+updated: 2026-12-15
+provider:
+  name: Renovasjonen IKS
+  sector: kommune
+apis:
+  - id: stavanger-renovasjonservice-adressesok
+    title: Stavanger kommune renovasjonservice (adressesøk)
+    title_en: Stavanger waste service address search
+    description: >-
+      Adressesøk i JSON på stavanger.kommune.no for tømmekalenderen i Stavanger (Renovasjonen IKS). Gir id og
+      matrikkelnummer per eiendom, som brukes på siden finn-kalender/show for å hente tømmedatoer som HTML.
+      Samme tjenestetype finnes hos Sandnes på hentavfall.no. Uoffisielt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, HTML]
+    endpoints: ["https://www.stavanger.kommune.no/api/renovasjonservice/GroupedAddressSearch"]
+    docs_url: https://www.stavanger.kommune.no/renovasjon-og-miljo/tommekalender/finn-kalender/
+    probe_url: https://www.stavanger.kommune.no/api/renovasjonservice/GroupedAddressSearch?address=Olav%20Kyrres
+    keywords: [stavanger, renovasjonen, tømmekalender, hentedager, avfall, adressesøk]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Kalenderen leveres som HTML
+      - Uoffisielt endepunkt, kan endres uten varsel
+    quick_start: |
+      curl "https://www.stavanger.kommune.no/api/renovasjonservice/GroupedAddressSearch?address=Olav%20Kyrres"
+
+  - id: hentavfall-sandnes-adressesok
+    title: hentavfall.no adressesøk (Sandnes)
+    title_en: hentavfall.no address search (Sandnes)
+    description: >-
+      Adressesøk i JSON på hentavfall.no for tømmekalenderen i Sandnes, med kommunenummer som parameter.
+      Svaret pakkes i et Result-felt med id og matrikkelnummer, som brukes mot tommekalender/show-siden
+      (HTML). Uoffisielt; samme tjenestetype som Stavanger kommune.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, HTML]
+    endpoints: ["https://www.hentavfall.no/api/renovasjonservice/AddressSearch"]
+    docs_url: https://www.hentavfall.no/rogaland/sandnes/tommekalender/show
+    probe_url: https://www.hentavfall.no/api/renovasjonservice/AddressSearch?address=Langgata&municipalityId=1108
+    keywords: [sandnes, hentavfall, renovasjonen, tømmekalender, avfall, adressesøk]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Kalenderen leveres som HTML
+      - Uoffisielt endepunkt, kan endres uten varsel
+    quick_start: |
+      curl "https://www.hentavfall.no/api/renovasjonservice/AddressSearch?address=Langgata&municipalityId=1108"

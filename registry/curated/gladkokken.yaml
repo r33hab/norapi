@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Gladkokken
+  sector: privat
+apis:
+  - id: gladkokken-oppskrifter-algolia
+    title: Gladkokken oppskrifter (Algolia)
+    title_en: Gladkokken recipes (Algolia)
+    description: >-
+      Algolia-indeksen bak søket på gladkokken.no: rundt 820 oppskrifter med tittel, sammendrag, ingredienser,
+      kategori og dato. App-ID er 2IEDUULCG2; oppskriftene ligger i indeksen prod_RECIPES (siden bygger
+      indeksnavnet av miljø, type og postfix, og har også VIDEOS og BLOGPOSTS). Nøkkelen ligger i
+      window.vrsgConfig i forsidens HTML. Feltet author er en byline; utelat det med attributesToRetrieve.
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://2IEDUULCG2-dsn.algolia.net/1/indexes/prod_RECIPES/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [gladkokken, oppskrifter, kylling, middag, recipes, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://2IEDUULCG2-dsn.algolia.net/1/indexes/prod_RECIPES/query" \
+        -H "X-Algolia-Application-Id: 2IEDUULCG2" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=kylling&hitsPerPage=3&attributesToRetrieve=title,uri,summary,recipeCategory"}'

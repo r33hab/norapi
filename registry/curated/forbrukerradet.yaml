@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Forbrukerrådet
   orgnr: "871033382"
@@ -76,3 +76,42 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.forbrukerradet.no/feed/"
+
+  - id: forbrukerradet-finansportalen-fond-api
+    title: Finansportalen Fond-API (fondsdistributørers kostnader, OAuth2)
+    title_en: Finansportalen fund API (distributor fund costs)
+    description: >-
+      API for fondsdistributører som rapporterer distribusjonskostnader per ISIN til Finansportalen, med
+      fondsunivers-oppslag. Autentisering med client credentials (client_id og client_secret fra
+      administrasjonsverktøyet) mot /oauth/token, deretter bearer-token. Swagger er åpen, data krever token.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://fond-api.forbrukerradet.no/oauth/token", "https://fond-api.forbrukerradet.no/distribution-fees"]
+    docs_url: https://docs.forbrukerradet.no/docs/finansportalen/fond/
+    probe_url: https://fond-api.forbrukerradet.no/swagger/
+    keywords: [fond, fondskostnader, ISIN, distributør, Finansportalen, fund costs, oauth2]
+    tags: [oauth2, registration]
+    quick_start: |
+      TOKEN=$(curl -s -X POST -H "Content-Type: application/json" -d '{"grant_type":"client_credentials","client_id":"...","client_secret":"..."}' https://fond-api.forbrukerradet.no/oauth/token | jq -r .access_token)
+      curl -H "Authorization: Bearer $TOKEN" "https://fond-api.forbrukerradet.no/distribution-fees"
+
+  - id: forbrukerradet-finansportalen-pensjon-api
+    title: Finansportalen Pensjon-API (pensjonsprodukter, OAuth2)
+    title_en: Finansportalen pension products API
+    description: >-
+      API for å administrere pensjonsprodukter og hente pensjonsprofiler i Finansportalen: liste, hente,
+      opprette, oppdatere og lage ny versjon av produkter. Samme host som bank-feeden
+      (finans-api.forbrukerradet.no). Krever bearer-token. Swagger er åpen.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://finans-api.forbrukerradet.no/pension/products"]
+    docs_url: https://docs.forbrukerradet.no/docs/finansportalen/pensjon/
+    probe_url: https://finans-api.forbrukerradet.no/swagger/index.html
+    keywords: [pensjon, pensjonsprodukter, Finansportalen, pension products, oauth2]
+    tags: [oauth2, registration]
+    quick_start: |
+      curl -H "Authorization: Bearer $ACCESS_TOKEN" "https://finans-api.forbrukerradet.no/pension/products?limit=10&page=1&sort=name&sortDir=asc"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Teamtailor
+  sector: privat
+apis:
+  - id: teamtailor-api
+    title: Teamtailor API (rekruttering, JSON:API)
+    title_en: Teamtailor API
+    description: >-
+      JSON:API-basert REST-API for Teamtailor, et rekrutteringssystem mye brukt av norske selskaper. Krever
+      API-token i Authorization-header og versjonsheader X-Api-Version; uten versjonsheader svarer API-et 406
+      med gjeldende versjon. Dokumentasjon på docs.teamtailor.com. Svensk leverandør.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.teamtailor.com/v1/jobs"]
+    docs_url: https://docs.teamtailor.com
+    keywords: [Teamtailor, rekruttering, stillinger, ATS, JSON:API]
+    tags: [api-key, registration]
+    caveats:
+      - Svensk leverandør
+      - Kandidatdata er personopplysninger
+    quick_start: |
+      curl -H "Authorization: Token token=$KEY" -H "X-Api-Version: 20240404" "https://api.teamtailor.com/v1/jobs"

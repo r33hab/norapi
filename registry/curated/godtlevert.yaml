@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: GodtLevert
+  sector: privat
+apis:
+  - id: godtlevert-matkasser-og-oppskrifter-sanity
+    title: GodtLevert matkasser og oppskriftskategorier (Sanity)
+    title_en: GodtLevert meal boxes and recipe categories (Sanity)
+    description: >-
+      Rundt 20 matkasse-sider per leveringsområde (mealbox), 270 oppskriftsnav (recipeHubCategory) og artikler
+      fra GodtLevert. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://h56zgnhl.apicdn.sanity.io/v2021-06-07/data/query/godtlevert"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [godtlevert, matkasse, oppskrifter, meal kit, recipes, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://h56zgnhl.apicdn.sanity.io/v2021-06-07/data/query/godtlevert" \
+        --data-urlencode 'query=*[_type=="mealbox"][0...3]{title,"slug":slug.current}'

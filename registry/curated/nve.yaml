@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Norges vassdrags- og energidirektorat
   orgnr: "970205039"
@@ -325,3 +325,25 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://asp.bibliotekservice.no/nve/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2026-01-01"
+
+  - id: nve-mottak-api-tilknytningstid
+    title: NVE Mottak-API, tilknytningstid for nettilknytning (Maskinporten)
+    title_en: NVE intake API, grid connection time reporting (Maskinporten)
+    description: >-
+      REST-tjeneste for innsending av informasjon til NVE og RME, foreløpig tilknytningsforespørsler (nye og
+      eksisterende tilknytninger, med og uten anleggsbidrag) for nettselskap. Åpen OpenAPI-spesifikasjon,
+      Maskinporten-bearer-token (scope nve:tilknytningstid). Rate limit 5 kall per 60 sekunder på utvalgte
+      endepunkt.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://mottak.dataplattform.nve.no/tilknytning/forespoersler"]
+    docs_url: https://mottak.dataplattform.nve.no/docs
+    spec_url: https://mottak.dataplattform.nve.no/openapi.json
+    probe_url: https://mottak.dataplattform.nve.no/healthcheck
+    keywords: [tilknytningstid, nettilknytning, nettselskap, anleggsbidrag, "nve:tilknytningstid", RME, maskinporten, grid connection]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://mottak.dataplattform.nve.no/tilknytning/forespoersler"
+      # åpent: curl https://mottak.dataplattform.nve.no/healthcheck

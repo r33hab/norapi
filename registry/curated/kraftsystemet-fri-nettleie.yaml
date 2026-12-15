@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Kraftsystemet (fri-nettleie)
+  sector: privat
+apis:
+  - id: kraftsystemet-fri-nettleie
+    title: fri-nettleie, åpne nettleietariffer for alle netteiere
+    title_en: fri-nettleie, open grid tariffs for all Norwegian network owners
+    description: >-
+      Dugnadsbasert og åpent datasett med nettleietariffer (energiledd og fastledd, uten avgifter) per
+      netteier og GLN i standardisert YAML, tilgjengelig som filer på GitHub (raw) og som LLM-tekst på
+      kraftsystemet.no. Ikke et REST-API: du leser filene direkte eller via GitHub. Lisens CC BY 4.0, så
+      navngivelse kreves.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [YAML, Markdown]
+    endpoints: ["https://raw.githubusercontent.com/kraftsystemet/fri-nettleie/main/tariffer/", "https://kraftsystemet.no/fri-nettleie/llm/llms.txt"]
+    docs_url: https://github.com/kraftsystemet/fri-nettleie
+    probe_url: https://kraftsystemet.no/fri-nettleie/llm/llms.txt
+    license: CC BY 4.0
+    keywords: [nettleie, tariff, netteier, GLN, energiledd, fastledd, grid tariff, open data]
+    tags: [no-auth, community, bulk-file]
+    caveats:
+      - Fil-basert, ikke REST
+      - Frivillig innsamlet og ikke offisielt godkjent av netteierne; sjekk sist_oppdatert
+    quick_start: |
+      curl "https://raw.githubusercontent.com/kraftsystemet/fri-nettleie/main/tariffer/alut.yml"

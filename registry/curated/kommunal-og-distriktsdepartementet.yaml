@@ -1,0 +1,74 @@
+updated: 2026-12-15
+provider:
+  name: Kommunal- og distriktsdepartementet
+  orgnr: "972417858"
+  sector: stat
+apis:
+  - id: datahotellet-statens-satser-utland
+    title: Statens satser for reise utland 2011-2019 (arkiv)
+    title_en: State travel rates abroad 2011-2019 (archive)
+    description: >-
+      Kostsatser per verdensdel, land og by for statens reiser utenlands i 2011, 2016, 2018 og 2019, pluss en
+      perioder-fil som kobler datasett til gyldighet. Statiske CSV-filer på GitHub Pages i arkivet
+      datahotellet/dataset-archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/fad/reise/utland/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/statens-satser/utland/2016/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/statens-satser/utland/2018/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/statens-satser/utland/2019/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/statens-satser/utland/perioder/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/d6c143c2-4caf-376e-ba61-5594e4972ae3
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/fad/reise/utland/dataset.csv
+    license: NLOD 1.0
+    keywords: [statens satser, reiseregning, kostgodtgjørelse, diett, travel allowance, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/fad/reise/utland/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/statens-satser/utland/2016/dataset.csv" | head -5
+
+  - id: datahotellet-lonnstrinn-staten-2011
+    title: 'Lønnstrinn i staten 2011: tabell A, B, C og trekktabeller (arkiv)'
+    title_en: 'State salary scales 2011: tables A, B, C and tax-deduction tables (archive)'
+    description: >-
+      Lønnstabellene i staten for 2011 (hovedlønnstabell, tilleggslønn, hjelpetabell og trekktabeller) med
+      brutto og netto per år, måned og dag per lønnstrinn. Statiske CSV-filer på GitHub Pages i arkivet
+      datahotellet/dataset-archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/a-tabell/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/b-tabell/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/c-tabell/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/t-a-tabell/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/t-b-tabell/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/ca200292-556a-326d-96d7-d62d6d098bac
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/a-tabell/dataset.csv
+    license: NLOD 1.0
+    keywords: [lønnstrinn, statens lønnsregulativ, lønnstabell, salary scale, state pay, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/a-tabell/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/fad/lonn/b-tabell/dataset.csv" | head -5
+
+  - id: datahotellet-valglokaler-2015-2017
+    title: Valglokaler 2015 og 2017 (arkiv)
+    title_en: Polling places 2015 and 2017 (archive)
+    description: >-
+      Valglokaler for forhånds- og valgdagsstemming ved kommunevalget 2015 og for stortings- og
+      sametingsvalget 2017, med kommune, adresse, åpningstider og koordinater. Statiske CSV-filer på GitHub
+      Pages i arkivet datahotellet/dataset- archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/kmd/valglokaler/2015/forhand/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/kmd/valglokaler/2015/valgdagen/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/valg/valglokaler/2017/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/c1a6f479-2291-349e-bb5a-3a2e08a1dba3
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/kmd/valglokaler/2015/forhand/dataset.csv
+    license: NLOD 1.0
+    keywords: [valglokaler, valg, åpningstider, polling places, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/valglokaler/2015/forhand/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/valglokaler/2015/valgdagen/dataset.csv" | head -5

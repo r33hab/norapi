@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Atmospore
+  sector: privat
+apis:
+  - id: atmospore-pollen-forecast-api
+    title: Atmospore pollenvarsel-API (7 dagers prognose, global)
+    title_en: Atmospore pollen forecast API (7-day, global)
+    description: >-
+      Pollenprognoser (daglig eller timesoppløsning, opptil 7 dager) for et punkt eller område, med 37 arter
+      (bjørk, gress, burot, sopp m.m.) og kartfliser. Krever API-nøkkel i x-api-key; gratisplan med 100 kall
+      per dag uten kort. Artslisten og OpenAPI-spesifikasjonen er åpne uten nøkkel.
+    category: vaer-og-klima
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://pollenapi.com/v1/pollen", "https://pollenapi.com/v1/pollen-area", "https://pollenapi.com/v1/pollen-top", "https://pollenapi.com/v1/species", "https://pollenapi.com/v1/map-tiles"]
+    docs_url: https://atmospore.com/no/api-docs
+    spec_url: https://pollenapi.com/openapi.json
+    probe_url: https://pollenapi.com/v1/species
+    keywords: [pollen, allergi, pollenvarsel, prognose, pollen forecast]
+    tags: [registration, openapi, free-tier]
+    caveats:
+      - Global dekning, ikke bare Norge
+      - 'Gratisplan: 100 kall per dag'
+    quick_start: |
+      curl https://pollenapi.com/v1/species
+      # Data kreves nøkkel:
+      curl -H "x-api-key: DIN_NOKKEL" "https://pollenapi.com/v1/pollen?lat=59.9&lon=10.7"

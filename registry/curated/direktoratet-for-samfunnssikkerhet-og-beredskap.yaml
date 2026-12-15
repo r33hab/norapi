@@ -1,0 +1,158 @@
+updated: 2026-12-15
+provider:
+  name: Direktoratet for samfunnssikkerhet og beredskap
+  orgnr: "974760983"
+  sector: stat
+apis:
+  - id: dsb-data-api-skadestatistikk-kommune
+    title: DSB data-API, forsikringsskader per kommune og år
+    title_en: DSB data API, insurance claims per municipality and year
+    description: >-
+      Åpent endepunkt i DSBs data-API med aggregerte forsikringsutbetalinger fra Finans Norge (naturskade,
+      vannskade, driftsavbrudd) per kommune og år. Ingen nøkkel. Svaret er hele tabellen (ca. 220 kB) og
+      parameteren limit har ingen effekt. Detaljerte skadedata (fact_claim) krever Maskinporten.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/finance_norway_open/claims_per_municipality_and_year"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/finance_norway_open/claims_per_municipality_and_year
+    keywords: [naturskade, vannskade, forsikring, Finans Norge, kommune, claims, natural damage, insurance, DSB]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-api.dsb.no/api/v1/datasets/finance_norway_open/claims_per_municipality_and_year"
+
+  - id: dsb-data-api-sivilforsvaret
+    title: DSB data-API, Sivilforsvarets distrikter og lokasjoner (GeoJSON)
+    title_en: DSB data API, Civil Defence districts and locations (GeoJSON)
+    description: >-
+      Åpne GeoJSON-endepunkter i DSBs data-API for Sivilforsvarets distrikter (polygoner) og lokasjoner
+      (distriktskontor m.m.). Ingen nøkkel. Distriktene er et stort svar (ca. 8 MB). Lokasjonene er lite (7
+      kB) og best å starte med.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/locations", "https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/districts"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/locations
+    keywords: [Sivilforsvaret, distrikt, beredskap, civil defence, geojson, DSB]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/locations"
+
+  - id: dsb-data-api-brannstasjoner
+    title: DSB data-API, brannstasjoner og depot (GeoJSON)
+    title_en: DSB data API, fire stations and depots (GeoJSON)
+    description: >-
+      Åpent endepunkt i DSBs data-API med aktive brannstasjoner og depot fra Sambas, med posisjon,
+      stasjonstype og tilhørende brannvesen. Ingen nøkkel. Svaret er hele settet (ca. 200 kB).
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/fire/fire_station_locations"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/fire/fire_station_locations
+    keywords: [brannstasjon, brannvesen, Sambas, fire station, beredskap, geojson, DSB]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-api.dsb.no/api/v1/datasets/fire/fire_station_locations"
+
+  - id: dsb-data-api-110-sentraler
+    title: DSB data-API, 110-sentraler og ansvarsområder
+    title_en: DSB data API, 110 emergency centrals and their areas
+    description: >-
+      Åpne endepunkter i DSBs data-API: aktive 110-sentraler med koordinat, og GeoJSON-polygoner for områdene
+      hver sentral dekker. Ingen nøkkel. Områdepolygonene er et stort svar (ca. 6 MB).
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/fire/110_centrals", "https://data-api.dsb.no/api/v1/datasets/fire/110_central_areas"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/fire/110_centrals
+    keywords: [110-sentral, brann, nødsentral, beredskap, 110 central, emergency, DSB]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-api.dsb.no/api/v1/datasets/fire/110_centrals"
+
+  - id: dsb-data-api-brannvesen
+    title: DSB data-API, brannvesen og kommunene de dekker
+    title_en: DSB data API, fire departments and municipalities covered
+    description: >-
+      Åpne endepunkter i DSBs data-API: liste over brannvesen med kommunenummer de er ansvarlig for, og
+      GeoJSON-polygoner for ansvarsområdene. Ingen nøkkel. Områdepolygonene er svært store (ca. 27 MB), listen
+      er 21 kB.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/fire/fire_departments", "https://data-api.dsb.no/api/v1/datasets/fire/fire_department_areas"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/fire/fire_departments
+    keywords: [brannvesen, kommune, fire department, ansvarsområde, DSB]
+    tags: [no-auth]
+    quick_start: |
+      curl "https://data-api.dsb.no/api/v1/datasets/fire/fire_departments"
+
+  - id: dsb-data-api-branndata
+    title: DSB data-API, branndata (hendelser og rapportspørsmål, Maskinporten)
+    title_en: DSB data API, fire incident data (Maskinporten)
+    description: >-
+      Brannhendelser og svar fra brannrapporter i DSBs data-API. Krever Maskinporten-token med scope
+      dsb:data/fire.read, og tilgang tildeles av DSB. Spesifikasjonen er åpen. Sporingsspørsmål og
+      svaralternativer ligger som egne endepunkter.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/datasets/fire/fact_incident", "https://data-api.dsb.no/api/v1/datasets/fire/fact_incident_report"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    keywords: [brann, brannhendelse, brannrapport, "dsb:data/fire.read", maskinporten, fire incidents]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://data-api.dsb.no/api/v1/datasets/fire/fact_incident"
+
+  - id: dsb-data-api-eksplosivanlegg
+    title: DSB data-API, eksplosivanlegg (Maskinporten)
+    title_en: DSB data API, explosive facilities (Maskinporten)
+    description: >-
+      Register over eksplosivanlegg i DSBs data-API. Krever Maskinporten-token med scope
+      dsb:data/explosive.facility.read. Spesifikasjonen er åpen, selve dataene ikke.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/explosive/explosive_facilities"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    keywords: [eksplosiv, anlegg, "dsb:data/explosive.facility.read", maskinporten, explosives]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://data-api.dsb.no/api/v1/explosive/explosive_facilities"
+
+  - id: dsb-data-api-farlige-stoffer-anlegg
+    title: DSB data-API, anlegg med farlige stoffer (Maskinporten)
+    title_en: DSB data API, hazardous-substance facilities (Maskinporten)
+    description: >-
+      Register over anlegg med farlige stoffer i DSBs data-API. Krever Maskinporten-token med scope
+      dsb:data/hazardous.facility.read. Spesifikasjonen er åpen.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://data-api.dsb.no/api/v1/hazardous/hazardous_facilities"]
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    keywords: [farlige stoffer, storulykke, "dsb:data/hazardous.facility.read", maskinporten, hazardous]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://data-api.dsb.no/api/v1/hazardous/hazardous_facilities"

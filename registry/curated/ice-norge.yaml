@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Ice Norge
+  sector: privat
+apis:
+  - id: ice-driftsmeldinger-alert
+    title: Ice driftsmeldinger (varselbanner på ice.no)
+    title_en: Ice network incident alerts (banner feed on ice.no)
+    description: >-
+      JSON-endepunkt som ice.no bruker til å vise aktive driftsvarsler. AlertList er tom når alt er normalt,
+      så du må polle for å fange hendelser. Åpent uten nøkkel, men ikke dokumentert.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://alert.ice.no/api/client/getlatest/Ice-Forside"]
+    docs_url: https://www.ice.no/driftsmeldinger/
+    probe_url: https://alert.ice.no/api/client/getlatest/Ice-Forside
+    keywords: [Ice, driftsmelding, mobilnett, nettbrudd, telecom outage]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Bak nettsiden, kan endres uten varsel.
+      - Feltene for en aktiv melding ble ikke observert siden listen var tom ved test.
+    quick_start: |
+      curl "https://alert.ice.no/api/client/getlatest/Ice-Forside"

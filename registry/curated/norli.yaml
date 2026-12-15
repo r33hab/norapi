@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Norli
+  sector: privat
+apis:
+  - id: norli-boksok-algolia
+    title: Norli produktsøk (Algolia, bøker og papirvarer)
+    title_en: Norli product search (Algolia, books and stationery)
+    description: >-
+      Algolia-indeksen bak søket på norli.no: rundt 650 000 produkter med navn, SKU/ISBN, pris (NOK),
+      kategorier, lager og bilde-URL. App-ID er AEEYIEERSJ og indeksen heter norli_pwa_products; nøkkelen
+      ligger i sidens JavaScript, i forsidens klient-bunt (client.<hash>.js). Søkenøkkelen er skrivebeskyttet,
+      og indeksen har også kategorier og sider.
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://AEEYIEERSJ-dsn.algolia.net/1/indexes/norli_pwa_products/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [norli, bøker, isbn, produktsøk, pris, books, product search, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://AEEYIEERSJ-dsn.algolia.net/1/indexes/norli_pwa_products/query" \
+        -H "X-Algolia-Application-Id: AEEYIEERSJ" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=harry+potter&hitsPerPage=3&attributesToRetrieve=name,sku,price"}'

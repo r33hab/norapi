@@ -1,0 +1,43 @@
+updated: 2026-12-15
+provider:
+  name: Randaberg kommune
+  orgnr: "934945514"
+  sector: kommune
+apis:
+  - id: opencom-skolerute-randaberg
+    title: Skolerute for Randaberg
+    title_en: School calendar for Randaberg
+    description: >-
+      Skoleruten for kommunen: dato, skole og om det er elev-, lærer- eller SFO-dag. Hentes uten nøkkel som
+      fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på Opencom.no, åpne data-portalen for
+      Stavangerregionen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/de487b7d-9030-4ca6-beed-3b0291e8b608/resource/769d4422-3068-4c52-90ec-eb2ff459329c/download/opne-datarandabergskulerute2017-2018.csv"]
+    docs_url: https://opencom.no/dataset/skolerute-randaberg
+    probe_url: https://opencom.no/dataset/de487b7d-9030-4ca6-beed-3b0291e8b608/resource/769d4422-3068-4c52-90ec-eb2ff459329c/download/opne-datarandabergskulerute2017-2018.csv
+    license: NLOD 1.0
+    keywords: [skolerute, skoleferie, skolekalender, school calendar, Opencom, CKAN, åpne data]
+    tags: [no-auth, ckan, opencom]
+    quick_start: |
+      curl "https://opencom.no/dataset/de487b7d-9030-4ca6-beed-3b0291e8b608/resource/769d4422-3068-4c52-90ec-eb2ff459329c/download/opne-datarandabergskulerute2017-2018.csv" | head -c 400
+
+  - id: randaberg-skoler-randaberg
+    title: Skoler i Randaberg
+    title_en: Schools in Randaberg
+    description: >-
+      Skolenavn, adresse, koordinater og hjemmeside. Fil-URL fra Opencom (CKAN), uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/ee2f48ab-5b04-4c80-ad3f-0c6cfb87cc27/resource/4bf87106-fd74-4c8c-89ca-d4c7e9889371/download/skoler-i-randaberg-kart-koordinat13-09.txt"]
+    docs_url: https://opencom.no/dataset/skoler-randaberg
+    probe_url: https://opencom.no/dataset/ee2f48ab-5b04-4c80-ad3f-0c6cfb87cc27/resource/4bf87106-fd74-4c8c-89ca-d4c7e9889371/download/skoler-i-randaberg-kart-koordinat13-09.txt
+    license: NLOD 1.0
+    keywords: [skoler, randaberg, opencom, ckan]
+    tags: [no-auth, ckan, file]
+    quick_start: |
+      curl "https://opencom.no/dataset/ee2f48ab-5b04-4c80-ad3f-0c6cfb87cc27/resource/4bf87106-fd74-4c8c-89ca-d4c7e9889371/download/skoler-i-randaberg-kart-koordinat13-09.txt"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Trøndelag Teater
+  sector: privat
+apis:
+  - id: trondelag-teater-forestillinger
+    title: 'Trøndelag Teater: forestillinger og pressemeldinger (WordPress REST)'
+    title_en: 'Trøndelag Teater: performances and press releases (WordPress REST)'
+    description: >-
+      Åpent WordPress-REST med forestillinger (performances) og pressemeldinger fra Trøndelag Teater. Ingen
+      nøkkel. Typene actors og artistic_team_member inneholder personer og er ikke tatt med.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.trondelag-teater.no/wp-json/wp/v2/performances", "https://www.trondelag-teater.no/wp-json/wp/v2/pressemeldinger"]
+    docs_url: https://www.trondelag-teater.no/wp-json/wp/v2/performances
+    probe_url: https://www.trondelag-teater.no/wp-json/wp/v2/performances
+    keywords: [teater, Trondheim, forestillinger, scene]
+    tags: [no-auth, undocumented]
+    caveats:
+      - WordPress REST uten dokumentasjon; kan endres uten varsel.
+      - 'Bruk ikke actors/candidate: personopplysninger.'
+    quick_start: |
+      curl "https://www.trondelag-teater.no/wp-json/wp/v2/performances?per_page=1"

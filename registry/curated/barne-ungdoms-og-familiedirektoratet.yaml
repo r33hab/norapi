@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Barne-, ungdoms- og familiedirektoratet
+  orgnr: "986128433"
+  sector: stat
+apis:
+  - id: datahotellet-bufdir-rapporteringsenheter
+    title: 'Bufdir: kommune- og fylkesstruktur for rapportering (arkiv)'
+    title_en: 'Bufdir: municipality and county structure for reporting (archive)'
+    description: >-
+      Kommuner med kommunenummer, fylke, fylkesnummer og tilhørende fylkesmannsembete og orgnr, brukt som
+      rapporteringsenheter i barnevern. Statiske CSV-filer på GitHub Pages i arkivet
+      datahotellet/dataset-archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/bufdir/rapporteringsenheter/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/7d7ae2a3-6e6c-3de3-9a95-a42f22a98274
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/bufdir/rapporteringsenheter/dataset.csv
+    license: NLOD 1.0
+    keywords: [kommunenummer, fylke, rapporteringsenheter, barnevern, municipality codes, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/bufdir/rapporteringsenheter/dataset.csv" | head -5

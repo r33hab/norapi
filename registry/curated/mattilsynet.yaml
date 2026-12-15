@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Mattilsynet
   orgnr: "985399077"
@@ -128,3 +128,70 @@ apis:
       organisasjonsnummer og adresser, og enkeltpersonforetak kan være navngitt med personnavn.
     quick_start: |
       curl -s "https://smilefjes.mattilsynet.no/api/tilsyn.csv" | head -3
+
+  - id: mattilsynet-innrapportering-akvakultur-api
+    title: Mattilsynet innrapportering (REST-API for akvakultur, lakselus, rensefisk, settefisk, slakt)
+    title_en: Mattilsynet aquaculture reporting API (sea lice, cleaner fish, smolt, slaughter)
+    description: >-
+      REST-API der oppdrettere og fagsystemer rapporterer direkte til Mattilsynet, for eksempel
+      lakselustelling, automatisk lusetelling, rensefisk, settefisk, planlagt og utført slakt og driftsplan.
+      Krever Maskinporten-token og avtalt scope. OpenAPI-spesifikasjonen og Swagger-UI er åpne, selve
+      datakallene gir 401 uten token. Alternativet er manuell rapportering via Altinn.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://innrapportering-api.fisk.mattilsynet.io/api/"]
+    docs_url: https://www.mattilsynet.no/om-mattilsynet/api/maskinell-innrapportering-via-api-innen-akvakultur-omradet
+    spec_url: https://innrapportering-api.fisk.mattilsynet.io/q/openapi
+    probe_url: https://innrapportering-api.fisk.mattilsynet.io/docs/
+    keywords: [akvakultur, lakselus, rensefisk, settefisk, slakt, driftsplan, oppdrett, rapportering, Maskinporten]
+    tags: [maskinporten, openapi]
+    caveats:
+      - Spesifikasjonen leveres som YAML, ikke JSON
+      - Et testmiljø finnes på innrapportering-api.fisk-dev.mattilsynet.io
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://innrapportering-api.fisk.mattilsynet.io/api/lakselus/v1/lakselus"
+
+  - id: mattilsynet-tilbakekallinger-json
+    title: Tilbakekallinger av mat og produkter (nettsidens JSON-data)
+    title_en: Product recalls (website JSON data)
+    description: >-
+      Mattilsynets liste over tilbakekallinger er en SvelteKit-side, og den underliggende JSON-en hentes ved å
+      legge /__data.json bak sidens adresse. Gir tittel, lenke og metadata for tilbakekalte matvarer og andre
+      produkter. Udokumentert og bygget for nettsiden, så strukturen er en indeksert array som må pakkes ut,
+      og den kan endres uten varsel. Det finnes ingen offisiell API-versjon av tilbakekallingene.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.mattilsynet.no/tilbakekallinger/__data.json"]
+    docs_url: https://www.mattilsynet.no/tilbakekallinger
+    probe_url: https://www.mattilsynet.no/tilbakekallinger/__data.json
+    keywords: [tilbakekalling, tilbaketrekking, matvarer, recall, matvaresikkerhet, E. coli, allergen]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert, kan endres uten varsel
+      - 'SvelteKit devalue-format: indeksert array, ikke et vanlig objekt'
+    quick_start: |
+      curl "https://www.mattilsynet.no/tilbakekallinger/__data.json"
+
+  - id: mattilsynet-plantevernjournal-innlesing-api
+    title: Mattilsynet plantevernjournal, innlesings-API (Maskinporten)
+    title_en: Norwegian Food Safety Authority pesticide journal intake API (Maskinporten)
+    description: >-
+      API for elektronisk innsending av plantevernjournal (bruk av plantevernmidler ute, inne og
+      formeringsmateriale) til Mattilsynet, med kodeverk for enhet, bruksområde og geometritype. Åpen
+      OpenAPI-spesifikasjon. Produksjon krever Maskinporten og godkjenning fra Mattilsynet etter test i
+      staging. Skiftleverandører sender token med samtykke fra sluttbruker.
+    category: natur-og-miljo
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/plantevernjournal/innlesing/v1/utendoersbruk", "https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/plantevernjournal/innlesing/v1/innendoersbruk", "https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/plantevernjournal/kodeverk/v1/enhet"]
+    docs_url: https://github.com/Mattilsynet/plantevernjournal-innlesing-api
+    spec_url: https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/v3/api-docs
+    keywords: [plantevernjournal, plantevernmidler, sprøytejournal, innlesing, "mattilsynet:plantevern.journal.innlesing", maskinporten, pesticide journal]
+    tags: [maskinporten, consent]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://plantevernjournal-innlesing-api.plantevernjournal.mattilsynet.io/plantevernjournal/kodeverk/v1/enhet"

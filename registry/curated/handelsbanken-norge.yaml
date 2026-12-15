@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Handelsbanken Norge
+  sector: privat
+apis:
+  - id: handelsbanken-norge-open-banking
+    title: Handelsbanken Norge Open Banking (PSD2)
+    title_en: Handelsbanken Norway Open Banking (PSD2)
+    description: >-
+      Dokumentasjon for Handelsbankens PSD2-API i Norge, med sandbox og mock-data for testing av
+      AISP/PISP-flyter. Dokumentasjonen er åpen; bruk i produksjon krever eIDAS-sertifikat og HTTP Signatures
+      (draft-cavage) som beskrevet i dokumentasjonen.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://openbanking.handelsbanken.no/"]
+    docs_url: https://openbanking.handelsbanken.no/developer/docs/documentation/
+    keywords: [psd2, handelsbanken, open banking, åpen bank]
+    tags: [psd2, registration]
+    caveats:
+      - API-sti ikke verifisert med 401/403; tilgangskrav fra dokumentasjonen
+    quick_start: |
+      # Docs (åpne)
+      curl -sL https://openbanking.handelsbanken.no/developer/docs/documentation/ | head

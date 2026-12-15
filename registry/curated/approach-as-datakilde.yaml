@@ -1,0 +1,77 @@
+updated: 2026-12-15
+provider:
+  name: Approach AS (Datakilde)
+  sector: privat
+apis:
+  - id: datakilde-address-api
+    title: Datakilde adresse-API (eiendom, bygg, fare og modeller)
+    title_en: Datakilde Address API (property, buildings, hazards, models)
+    description: >-
+      Oppslag på adresse som samler matrikkel-, bygg-, farekart-, støy-, energi- og markedsverdidata fra
+      Kartverket, NVE, SSB m.fl. i ett svar, med seksjoner, kilde-status og forbehold per felt. Stort
+      katalogomfang (250+ seksjoner). API-nøkkel (X-API-Key eller Bearer) kreves; en gratis prøveperiode og en
+      offentlig demo på nettsiden finnes. OpenAPI-spesifikasjonen er åpen.
+    category: kart-og-geodata
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.approach.no/api/v1/addresses/"]
+    docs_url: https://datakilde.no/en/api
+    spec_url: https://api.approach.no/api/v1/addresses/openapi.json
+    keywords: [datakilde, approach, eilavo, MCP, adresse, eiendom, selskap, region]
+    tags: [registration, openapi, mcp]
+    caveats:
+      - Kommersiell videreformidler av offentlige data
+      - API-et tilbyr også en MCP-server
+    quick_start: |
+      curl -s https://api.approach.no/api/v1/addresses/openapi.json | head -c 300
+      # Dataendepunkt uten nøkkel:
+      curl -i "https://api.approach.no/api/v1/addresses/search?q=Storgata+1"
+
+  - id: datakilde-company-api
+    title: Datakilde selskaps-API (status, konkurs, overvåking)
+    title_en: Datakilde Company API (status, bankruptcy, watchlist)
+    description: >-
+      Selskapsoppslag og søk basert på åpne registre, med seksjoner for konkurs/avvikling og en
+      overvåkingsliste (watchlist) med leveranser. API-nøkkel (X-API-Key eller Bearer) kreves; en gratis
+      prøveperiode og en offentlig demo på nettsiden finnes. OpenAPI-spesifikasjonen er åpen.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.approach.no/api/v1/companies/"]
+    docs_url: https://datakilde.no/en/api
+    spec_url: https://api.approach.no/api/v1/companies/openapi.json
+    keywords: [datakilde, approach, eilavo, MCP, adresse, eiendom, selskap, region]
+    tags: [registration, openapi, mcp]
+    caveats:
+      - Kommersiell videreformidler av offentlige data
+      - API-et tilbyr også en MCP-server
+    quick_start: |
+      curl -s https://api.approach.no/api/v1/companies/openapi.json | head -c 300
+      # Dataendepunkt uten nøkkel:
+      curl -i "https://api.approach.no/api/v1/addresses/search?q=Storgata+1"
+
+  - id: datakilde-region-api
+    title: Datakilde regions-API (kommune, fylke, geometri)
+    title_en: Datakilde Region API (municipality, county, geometry)
+    description: >-
+      Oppslag på regioner (land, fylke, kommune) med barn-relasjoner og geometri, for kobling mot statistikk
+      og seriedata. API-nøkkel (X-API-Key eller Bearer) kreves; en gratis prøveperiode og en offentlig demo på
+      nettsiden finnes. OpenAPI-spesifikasjonen er åpen.
+    category: kart-og-geodata
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.approach.no/api/v1/regions/"]
+    docs_url: https://datakilde.no/en/api
+    spec_url: https://api.approach.no/api/v1/regions/openapi.json
+    keywords: [datakilde, approach, eilavo, MCP, adresse, eiendom, selskap, region]
+    tags: [registration, openapi, mcp]
+    caveats:
+      - Kommersiell videreformidler av offentlige data
+      - API-et tilbyr også en MCP-server
+    quick_start: |
+      curl -s https://api.approach.no/api/v1/regions/openapi.json | head -c 300
+      # Dataendepunkt uten nøkkel:
+      curl -i "https://api.approach.no/api/v1/addresses/search?q=Storgata+1"

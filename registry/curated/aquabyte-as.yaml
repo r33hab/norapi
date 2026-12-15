@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Aquabyte AS
+  sector: privat
+apis:
+  - id: aquabyte-api
+    title: Aquabyte API (biomasse, lus, miljø og atferd i merd)
+    title_en: Aquabyte API (biomass, lice, environment and behaviour in fish pens)
+    description: >-
+      REST-API for oppdrettere med Aquabytes kamerabaserte målinger per lokalitet og merd: biomasse og
+      slaktrapport, lusetelling, miljødata, svømmehastighet og pusteindeks, også som bulk-uttak (v3.1). Krever
+      utstedt API-nøkkel i headeren apikey, 1000 kall per time. OpenAPI-spesifikasjon og ReDoc-dokumentasjon
+      er åpne.
+    category: natur-og-miljo
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.aquabyte.ai/v3/sites", "https://api.aquabyte.ai/v3/biomass", "https://api.aquabyte.ai/v3/liceCount", "https://api.aquabyte.ai/v3/environmental"]
+    docs_url: https://api.aquabyte.ai/v3/docs
+    spec_url: https://api.aquabyte.ai/v3/openapi.json
+    keywords: [akvakultur, oppdrett, lakselus, biomasse, merd, aquaculture, sea lice]
+    tags: [registration, openapi]
+    caveats:
+      - Kun for Aquabyte-kunder med nøkkel
+    quick_start: |
+      curl -i https://api.aquabyte.ai/v3/sites
+      # med nøkkel:
+      curl -H "apikey: DIN_NOKKEL" https://api.aquabyte.ai/v3/sites

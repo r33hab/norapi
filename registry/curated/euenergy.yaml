@@ -1,0 +1,53 @@
+updated: 2026-12-15
+provider:
+  name: euenergy.live
+  sector: privat
+apis:
+  - id: euenergy-nettleie-per-kommune
+    title: euenergy åpne strømdata, nettleie og nettselskap per kommune
+    title_en: euenergy open data, grid tariff and DSO per municipality
+    description: >-
+      Åpent datasett (CC BY 4.0) med én rad per norsk kommune (357): lokalt nettselskap og orgnr, prisområde
+      og all-in nettleie i øre/kWh for en referansehusholdning på 20 000 kWh/år, beregnet fra NVEs
+      områdekonsesjon og nettleietariffer. Tilgjengelig som JSON og CSV uten nøkkel, med CORS. Dette er
+      avledede tall fra en privat sammenligningstjeneste, ikke NVEs egne, og referansehusholdningen forenkler
+      hos nettselskap med flere tariffer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://euenergy.live/no/stromavtale/data/nettleie.json", "https://euenergy.live/no/stromavtale/data/nettleie.csv"]
+    docs_url: https://euenergy.live/no/stromavtale/data
+    probe_url: https://euenergy.live/no/stromavtale/data/nettleie.json
+    license: CC BY 4.0
+    keywords: [nettleie, nettselskap, kommune, DSO, strøm, tariff, prisområde, åpne data]
+    tags: [no-auth, cors, bulk-file]
+    caveats:
+      - Privat tjeneste (sammenligningsside for strømavtaler), avledet fra NVE-data
+      - Kan endres uten varsel
+    quick_start: |
+      curl "https://euenergy.live/no/stromavtale/data/nettleie.json"
+
+  - id: euenergy-billigste-totalpris-per-prisomrade
+    title: euenergy billigste reelle strøm-totalpris per prisområde (JSON, live)
+    title_en: euenergy cheapest real total electricity price per price area (live JSON)
+    description: >-
+      JSON som oppdateres omtrent hvert 15. minutt med billigste strømavtale per prisområde NO1-NO5 rangert
+      etter reell totalpris: spotpris, påslag, månedsavgift, nettleie, elavgift og mva fratrukket strømstøtte.
+      Inneholder topp 5 avtaler og Norgespris-sammenligning per område, og kombinerer Forbrukerrådets
+      avtaledata, ENTSO-E/Nord Pool-spot og NVE-nettleie. Åpent under CC BY 4.0, uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://euenergy.live/no/stromavtale/data/totalpris.json"]
+    docs_url: https://euenergy.live/no/stromavtale/data
+    probe_url: https://euenergy.live/no/stromavtale/data/totalpris.json
+    license: CC BY 4.0
+    keywords: [strømavtale, totalpris, spotpris, norgespris, prisområde, billigste strøm, nettleie]
+    tags: [no-auth, cors]
+    caveats:
+      - Privat tjeneste, ikke offisiell prisinformasjon
+      - Kan endres uten varsel
+    quick_start: |
+      curl "https://euenergy.live/no/stromavtale/data/totalpris.json"

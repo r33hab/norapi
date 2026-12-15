@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Ferde
+  sector: privat
+apis:
+  - id: ferde-bomstasjoner-sanity
+    title: Ferde bomstasjoner og takstrapporter (Sanity)
+    title_en: Ferde toll stations and tariff reports (Sanity)
+    description: >-
+      Rundt 130 bomstasjoner (bomstasjon) med navn og koordinater, bompengeprosjekter og rundt 300 rapporter
+      (rapport) som takstvedtak og kunngjøringer med år, kategori og fil. Sanity-prosjektet er offentlig
+      lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://0cmsx83u.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [ferde, bompenger, bomstasjoner, takster, toll stations, road tolls, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://0cmsx83u.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="bomstasjon"][0...5]{navn,breddegrad,lengdegrad}'

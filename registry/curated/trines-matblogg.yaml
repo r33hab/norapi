@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Trines Matblogg
+  sector: privat
+apis:
+  - id: trines-matblogg-oppskrifter-algolia
+    title: Trines Matblogg oppskrifter (Algolia)
+    title_en: Trines Matblogg recipes (Algolia)
+    description: >-
+      Algolia-indeksen bak søket på trinesmatblogg.no: rundt 3 200 oppskrifter og innlegg med tittel, lenke og
+      bilde. App-ID er X10CD8S1K5 og indeksen heter wp_searchable_posts; nøkkelen ligger i forsidens HTML
+      (WordPress-oppsett for Algolia). Responsen har utdrag av oppskriftstekst; ingredienslister må hentes fra
+      selve siden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://X10CD8S1K5-dsn.algolia.net/1/indexes/wp_searchable_posts/query"]
+    docs_url: https://www.algolia.com/doc/rest-api/search/#tag/Search/operation/searchSingleIndex
+    keywords: [trines matblogg, oppskrifter, matblogg, kake, recipes, food blog, algolia]
+    tags: [embedded-key, undocumented, api-key, algolia]
+    caveats:
+      - Bruker en offentlig nøkkel som nettsiden selv bygger inn; ikke en dokumentert utviklertilgang, og nøkkelen kan byttes uten varsel.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -s "https://X10CD8S1K5-dsn.algolia.net/1/indexes/wp_searchable_posts/query" \
+        -H "X-Algolia-Application-Id: X10CD8S1K5" \
+        -H "X-Algolia-API-Key: <ALGOLIA_SEARCH_KEY>" \
+        -H "Content-Type: application/json" \
+        -d '{"params": "query=kake&hitsPerPage=3&attributesToRetrieve=post_title,permalink"}'

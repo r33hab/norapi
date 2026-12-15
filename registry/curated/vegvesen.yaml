@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Statens vegvesen
   orgnr: "971032081"
@@ -758,3 +758,22 @@ apis:
     quick_start: |
       curl -i "https://delutb-ext.atlas.vegvesen.no/api/"
       # 401 uten innlogging
+
+  - id: vegvesen-tmc-location-table
+    title: TMC Location Table, norsk lokasjonstabell (ZIP-nedlasting)
+    title_en: Norwegian TMC location table (ZIP download)
+    description: >-
+      Statens vegvesens kvalitetssikrede og TISA-sertifiserte TMC Location Table for stedfesting i
+      trafikkmeldinger, kart og navigasjon. Direkte nedlasting av ZIP (V.9.2 fra 2024, V.8.1 fra 2022), ingen
+      nøkkel. Lisens NLOD.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [ZIP]
+    endpoints: ["https://www.vegvesen.no/contentassets/0f444a6d347744ce8b5b13d29d3f4fbc/v.9.2-location-table-2024.zip"]
+    docs_url: https://www.vegvesen.no/fag/teknologi/apne-data/et-utvalg-apne-data/tmc-location-table/
+    probe_url: https://www.vegvesen.no/contentassets/0f444a6d347744ce8b5b13d29d3f4fbc/v.9.2-location-table-2024.zip
+    keywords: [TMC, location table, lokasjonstabell, trafikkmeldinger, TISA, traffic message channel]
+    tags: [no-auth, file-download]
+    quick_start: |
+      curl -LO "https://www.vegvesen.no/contentassets/0f444a6d347744ce8b5b13d29d3f4fbc/v.9.2-location-table-2024.zip"

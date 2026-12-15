@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Digitaliseringsdirektoratet
   orgnr: "991825827"
@@ -199,3 +199,450 @@ apis:
       - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
     quick_start: |
       curl -s "https://status.digdir.no/api/v2/status.json"
+
+  - id: uutilsynet-tilgjengelighetserklaeringer
+    title: Tilgjengelighetserklæringer (uustatus.no, åpne data)
+    title_en: Accessibility statements (uustatus.no open data)
+    description: >-
+      Liste over virksomheters tilgjengelighetserklæringer for nettsteder og apper som JSON (HAL): orgnummer,
+      virksomhet, IKT-løsning, type, adresse og om erklæringen er oppdatert. Åpent uten nøkkel. Nyttig for å
+      kartlegge status på universell utforming i offentlig sektor.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data.uutilsynet.no/dataset/alle-erklaeringer"]
+    docs_url: https://data.norge.no/datasets/3f80c27a-c22c-36bf-b89b-2bdd7df2c6f4
+    probe_url: https://data.uutilsynet.no/dataset/alle-erklaeringer
+    license: CC0 1.0
+    keywords: [universell utforming, tilgjengelighetserklæring, uustatus, WCAG, accessibility statement]
+    tags: [no-auth, hal]
+    caveats:
+      - Responsen er stor (alle erklæringer i én respons).
+    quick_start: |
+      curl -s "https://data.uutilsynet.no/dataset/alle-erklaeringer" | head -c 500
+
+  - id: digdir-los-felles-begrepsapparat
+    title: 'LOS: felles begrepsapparat for offentlige tjenester (RDF/SKOS)'
+    title_en: 'LOS: shared vocabulary for public services (RDF/SKOS)'
+    description: >-
+      Det nasjonale emneordsystemet LOS (Felles begrepsapparat for offentlig sektor) som SKOS i RDF/XML:
+      temaer, hendelser og kommunale varianter (kommune-los). Åpent uten nøkkel på stabil URL. Brukes til å
+      klassifisere tjenester og datasett.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RDF/XML, SKOS]
+    endpoints: ["https://psi.norge.no/los/all.rdf", "https://psi.norge.no/los/samling/kommune-los/all.rdf"]
+    docs_url: https://data.norge.no/datasets/985c7ff5-98f8-3630-914e-7ad9c7558ec9
+    probe_url: https://psi.norge.no/los/all.rdf
+    license: CC0 1.0
+    keywords: [LOS, SKOS, emneord, begrepsapparat, vocabulary, RDF]
+    tags: [no-auth, rdf, skos]
+    caveats:
+      - Stor RDF-fil (flere MB).
+    quick_start: |
+      curl -s "https://psi.norge.no/los/all.rdf" | head -c 600
+
+  - id: datanorge-kontrollerte-vokabular
+    title: Kontrollerte vokabularer på data.norge.no (SKOS)
+    title_en: Controlled vocabularies on data.norge.no (SKOS)
+    description: >-
+      Vokabularer som tjenestetype, rolletype, hendelsestype og dokumentasjonstype publisert som SKOS
+      ConceptScheme på data.norge.no. Hent som Turtle (Accept: text/turtle); JSON-forespørsel gir 406. Åpent
+      uten nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Turtle, RDF]
+    endpoints: ["https://data.norge.no/vocabulary/service-type", "https://data.norge.no/vocabulary/role-type", "https://data.norge.no/vocabulary/event-type"]
+    docs_url: https://data.norge.no/datasets/cce00f8a-27a0-37a5-b450-88437b0d9695
+    probe_url: https://data.norge.no/vocabulary/service-type
+    license: CC0 1.0
+    keywords: [vokabular, SKOS, tjenestetype, rolletype, controlled vocabulary, Turtle]
+    tags: [no-auth, rdf, skos, content-negotiation]
+    caveats:
+      - 'Krever Accept: text/turtle; application/json gir HTTP 406.'
+    quick_start: |
+      curl -s -H "Accept: text/turtle" "https://data.norge.no/vocabulary/service-type" | head -20
+
+  - id: datahotellet-etatsbasen
+    title: 'Etatsbasen: statlige virksomheter og kommuner (arkiv)'
+    title_en: 'Etatsbasen: state agencies and municipalities (archive)'
+    description: >-
+      Oversikt over enheter i offentlig forvaltning (navn nb/nn/en, org-id, kommunenummer), dekningskommuner,
+      nettadresser, kartkoordinater, post- og besøksadresser, koblet på tailid. Statiske CSV-filer på GitHub
+      Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel. Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/organization/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/covers/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/url/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/position/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/postaddress/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/visitaddress/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/042e0127-d79e-3451-9da2-573b8c712231
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/organization/dataset.csv
+    license: NLOD 1.0
+    keywords: [etatsbasen, offentlig forvaltning, enheter, adresser, public sector units, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/organization/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/etatsbasen/covers/dataset.csv" | head -5
+
+  - id: datahotellet-kvalitet-pa-nett
+    title: 'Kvalitet på nett: resultater for offentlige nettsteder 2010-2016 (arkiv)'
+    title_en: 'Quality on the web: public website evaluations 2010-2016 (archive)'
+    description: >-
+      Poeng og detaljresultat per nettsted og krav fra Difis kvalitetsmåling (tilgjengelighet,
+      brukertilpasning, nytteverdi) for 2010, 2011, 2013, 2014 og 2016, delt i oversikt og detaljresultat.
+      Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2016/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/resultat2016/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2014/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/resultat2014/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2013/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2011/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2010/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/ba14208b-e08e-350c-b278-6ffa1f9743bb
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2016/dataset.csv
+    license: NLOD 1.0
+    keywords: [kvalitet på nett, nettsteder, tilgjengelighet, Difi, web quality, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/oversikt2016/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/kvalitet/resultat2016/dataset.csv" | head -5
+
+  - id: datahotellet-oep-innsynskrav
+    title: 'OEP: innsynskrav per virksomhet 2010 og 2011 (arkiv)'
+    title_en: 'OEP: freedom-of-information requests per agency 2010 and 2011 (archive)'
+    description: >-
+      Antall innsynskrav i Offentlig elektronisk postjournal per virksomhet og måned for 2010 og 2011.
+      Statiske CSV-filer på GitHub Pages i arkivet datahotellet/dataset-archive, åpent uten nøkkel.
+      Semikolonseparert med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://datahotellet.github.io/dataset-archive/datasets/difi/oep/innsynskrav-2010/dataset.csv", "https://datahotellet.github.io/dataset-archive/datasets/difi/oep/innsynskrav-2011/dataset.csv"]
+    docs_url: https://data.norge.no/datasets/75c94a43-8571-34b3-9add-6d3e2577cbb0
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/oep/innsynskrav-2010/dataset.csv
+    license: NLOD 1.0
+    keywords: [OEP, innsynskrav, postjournal, offentlighet, freedom of information, datahotellet, CSV]
+    tags: [no-auth, github-pages, arkiv, bulk-fil]
+    caveats:
+      - Arkivert datasett fra det nedlagte datahotell.difi.no; innholdet er historisk og oppdateres ikke.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/oep/innsynskrav-2010/dataset.csv" | head -5
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/difi/oep/innsynskrav-2011/dataset.csv" | head -5
+
+  - id: digdir-eformidling-adressetjeneste
+    title: eFormidling adressetjeneste (Service Registry, Maskinporten)
+    title_en: eFormidling service registry (address lookup)
+    description: >-
+      Adressetjenesten i eFormidling slår opp hvilke meldingstjenester (DPO, DPE, DPI, DPF, DPV, DPH) en
+      virksomhet kan motta, og gir tilgang til sertifikatkatalogen VirkSert. Krever Maskinporten-token med
+      scope eformidling:dpo/dpe/dpi/dpf/dpv/dph. JWK-endepunktet er åpent. Oppslag på person (DPI) krever
+      eformidling:dpi.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://eformidling.no/adressetjeneste/identifier/{identifier}", "https://eformidling.no/adressetjeneste/info/{identifier}", "https://eformidling.no/adressetjeneste/jwk"]
+    docs_url: https://docs.digdir.no/docs/eFormidling/Utvikling/serviceregistry_api_restdocs
+    probe_url: https://eformidling.no/adressetjeneste/jwk
+    keywords: [eFormidling, adressetjeneste, service registry, VirkSert, "eformidling:dpo", DPI, DPO, maskinporten]
+    tags: [maskinporten]
+    caveats:
+      - JWK-nøkkelen /jwk er åpen, alle oppslag krever token
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://eformidling.no/adressetjeneste/identifier/<orgnr>"
+      # åpent: curl "https://eformidling.no/adressetjeneste/jwk"
+
+  - id: altinn-systembruker-systemregister-api
+    title: Altinn Systembruker- og Systemregister-API (Maskinporten)
+    title_en: Altinn system user and system register API (Maskinporten)
+    description: >-
+      Altinn 3 API for leverandører av sluttbrukersystemer: registrere og oppdatere system i systemregisteret,
+      opprette systembrukerforespørsler, hente systembrukere og delegere API-tilganger. Krever
+      Maskinporten-token med scope som altinn:authentication/systemregister.write og
+      altinn:authentication/systemuser.request.write. Dokumentert på docs.altinn.studio, spesifikasjon finnes
+      som OpenAPI under Authentication.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/authentication/api/v1/systemregister", "https://platform.altinn.no/authentication/api/v1/systemregister/vendor", "https://platform.altinn.no/authentication/api/v1/systemuser/request/vendor"]
+    docs_url: https://docs.altinn.studio/nb/api/authentication/systemuserapi/
+    keywords: [systembruker, systemregister, system user, "altinn:authentication/systemregister.write", "altinn:authentication/systemuser.request.write", leverandør, maskinporten]
+    tags: [maskinporten]
+    caveats:
+      - Eksisterende oppføring altinn-platform-api dekker authentication bare som sti, ikke systembruker-flyten
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/authentication/api/v1/systemregister/vendor"
+
+  - id: altinn-access-management-enduser-api
+    title: Altinn Access Management Enduser API (tilgangsforbindelser, Altinn-token)
+    title_en: Altinn Access Management enduser API
+    description: >-
+      Altinn 3 Access Management Enduser API for å se og administrere tilgangsforbindelser (connections),
+      rettigheter og delegeringer på vegne av en bruker eller virksomhet. Dokumentert i versjon 1 og 2 på
+      docs.altinn.studio. Krever Altinn-token og tilgang for innlogget bruker. Metadata-delen (roller,
+      tilgangspakker) er åpen og er en egen oppføring.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/accessmanagement/api/v1/enduser/connections"]
+    docs_url: https://docs.altinn.studio/nb/api/accessmanagement/enduser/
+    keywords: [tilgangsstyring, delegering, connections, access management, Altinn, fullmakt, rettigheter]
+    tags: [altinn-token]
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/accessmanagement/api/v1/enduser/connections"
+
+  - id: dan-ebevis-leverandorinformasjon
+    title: data.altinn.no eBevis, leverandørinformasjon i offentlige anskaffelser
+    title_en: data.altinn.no eBevis (supplier evidence for public procurement)
+    description: >-
+      eBevis gir offentlige innkjøpere sanntidsdata om leverandører: Enhetsregisteret, årsregnskap (PDF),
+      skatteattest (restanser, MVA-meldingsopplysning, arbeidsgiveravgift, oppdrag utenlandske virksomheter)
+      og mer. Ikke-åpne data krever samtykke fra leverandør eller hjemmel. Krever Maskinporten-scope
+      altinn:dataaltinnno/ebevis og abonnementsnøkkel for api.data.altinn.no. Kun for offentlige virksomheter.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.data.altinn.no/v1/directharvest/RestanserV2", "https://api.data.altinn.no/v1/directharvest/Arbeidsgiveravgift", "https://api.data.altinn.no/v1/directharvest/AnnualFinancialReportPdf"]
+    docs_url: https://docs.data.altinn.no/tjenester/ebevis/
+    keywords: [eBevis, anskaffelse, skatteattest, leverandør, "altinn:dataaltinnno/ebevis", data.altinn.no, procurement, tax certificate]
+    tags: [maskinporten, api-key, consent]
+    caveats:
+      - Eksakt dataset-sti kan variere, se datasettlisten i dokumentasjonen
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $DAN_KEY" "https://api.data.altinn.no/v1/directharvest/RestanserV2"
+
+  - id: dan-bits-kontrollinformasjon-utleggspant
+    title: data.altinn.no BITS, finansinstitusjoners API-endepunkter (kontrollinformasjon og utleggspant)
+    title_en: data.altinn.no BITS financial institution API endpoint directory
+    description: >-
+      Distribusjonstjeneste som utleverer hvilke API-endepunkter norske finansinstitusjoner har for DSOP
+      FinansData (kontrollinformasjon) og utleggspant (BlockFund). Tre datasett: Kontrollinformasjon,
+      KontrollinformasjonUtvidet (med fremtidige endepunkter og datoer) og Utleggspant. Krever
+      Maskinporten-scope altinn:dataaltinnno/kontrollinformasjon eller /utleggspant og abonnementsnøkkel. For
+      Altinn-tjenesteeiere.
+    category: finans
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.data.altinn.no/v1/directharvest/Kontrollinformasjon/", "https://api.data.altinn.no/v1/directharvest/KontrollinformasjonUtvidet/", "https://api.data.altinn.no/v1/directharvest/Utleggspant/"]
+    docs_url: https://docs.data.altinn.no/tjenester/bitskontrollinformasjon/
+    keywords: [BITS, DSOP, kontrollinformasjon, utleggspant, BlockFund, finansinstitusjon, "altinn:dataaltinnno/kontrollinformasjon", "altinn:dataaltinnno/utleggspant"]
+    tags: [maskinporten, api-key]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $DAN_KEY" "https://api.data.altinn.no/v1/directharvest/Kontrollinformasjon/?envelope=false"
+
+  - id: fdk-begrepskatalog-registrering-api
+    title: Felles datakatalog begrepskatalog, registrerings-API (Maskinporten)
+    title_en: National Data Catalog concept catalogue registration API
+    description: >-
+      Backend for registrering av begreper i Felles datakatalog: begreper, endringsforslag, import,
+      publisering og revisjon, per katalog. OpenAPI-spesifikasjon er åpen. Lesetilgang til virksomhetens egen
+      begrepskatalog gis via Maskinporten-scope datanorge:catalog.read, og kall uten token gir 401. Publiserte
+      begreper kan i stedet leses åpent via søke-API-et i Felles datakatalog.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://concept-catalog.fellesdatakatalog.digdir.no/begreper", "https://concept-catalog.fellesdatakatalog.digdir.no/{catalogId}/endringsforslag"]
+    docs_url: https://concept-catalog.fellesdatakatalog.digdir.no/swagger-ui/index.html
+    spec_url: https://concept-catalog.fellesdatakatalog.digdir.no/v3/api-docs
+    keywords: [begrepskatalog, begreper, data.norge.no, "datanorge:catalog.read", Felles datakatalog, concept catalogue, maskinporten]
+    tags: [maskinporten]
+    caveats:
+      - Spesifikasjonens server-URL er http, bruk https
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://concept-catalog.fellesdatakatalog.digdir.no/begreper"
+
+  - id: fdk-datasettkatalog-registrering-api
+    title: Felles datakatalog datasettkatalog, registrerings-API (innlogget)
+    title_en: National Data Catalog dataset catalogue registration API
+    description: >-
+      Backend for registrering og publisering av datasettbeskrivelser i Felles datakatalog: kataloger og
+      datasett per katalog, med publish/unpublish. OpenAPI-spesifikasjon er åpen, selve endepunktene krever
+      innlogging og gir 401 uten token. Offentlig lesing av publiserte datasett gjøres via søke-API-et.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://dataset-catalog.fellesdatakatalog.digdir.no/catalogs", "https://dataset-catalog.fellesdatakatalog.digdir.no/catalogs/{catalogId}/datasets/{id}"]
+    docs_url: https://dataset-catalog.fellesdatakatalog.digdir.no/swagger-ui/index.html
+    spec_url: https://dataset-catalog.fellesdatakatalog.digdir.no/v3/api-docs
+    keywords: [datasettkatalog, datasett, data.norge.no, Felles datakatalog, registrering, dataset catalogue, DCAT-AP-NO]
+    tags: [oauth2]
+    caveats:
+      - Hvilket token som kreves er ikke dokumentert i spesifikasjonen
+    quick_start: |
+      curl -H "Authorization: Bearer $TOKEN" "https://dataset-catalog.fellesdatakatalog.digdir.no/catalogs"
+
+  - id: altinn-authorized-parties-api
+    title: Altinn Authorized Parties API (avgiverliste, hvem en bruker kan representere)
+    title_en: Altinn authorized parties API (reportees)
+    description: >-
+      Nytt Altinn 3-API som erstatter avgiverlisten (reportees): hvilke parter en bruker eller et system kan
+      representere. Tre varianter: sluttbrukersystem (GET /enduser/authorizedparties, scope
+      altinn:accessmanagement/authorizedparties), tjenesteeier (POST /resourceowner/authorizedparties) og
+      admin for utvalgte partnere. OpenAPI-filer er åpne på docs.altinn.studio.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/accessmanagement/api/v1/enduser/authorizedparties", "https://platform.altinn.no/accessmanagement/api/v1/resourceowner/authorizedparties"]
+    docs_url: https://docs.altinn.studio/nb/api/accessmanagement/resourceowneropenapi/
+    spec_url: https://docs.altinn.studio/swagger/altinn-platform-accessmanagement-v1-resourceowner.json
+    keywords: [avgiverliste, reportees, authorized parties, representasjon, "altinn:accessmanagement/authorizedparties", maskinporten, Altinn]
+    tags: [maskinporten]
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/accessmanagement/api/v1/enduser/authorizedparties"
+
+  - id: altinn-consent-enterprise-api
+    title: Altinn Consent Enterprise API (samtykkeforespørsler fra virksomhet)
+    title_en: Altinn consent request API for enterprises
+    description: >-
+      Altinn 3 Access Management API som virksomheter bruker til å be sluttbrukere om samtykke og følge opp
+      status og hendelser for samtykkeforespørslene. Tre endepunkter (opprett, hent, events). Åpen
+      OpenAPI-spesifikasjon. Krever Maskinporten-token med scope altinn:consentrequests.write/read.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/accessmanagement/api/v1/enterprise/consentrequests", "https://platform.altinn.no/accessmanagement/api/v1/enterprise/consentrequests/{consentRequestId}", "https://platform.altinn.no/accessmanagement/api/v1/enterprise/consentrequests/events"]
+    docs_url: https://docs.altinn.studio/nb/api/accessmanagement/consententerprise/
+    spec_url: https://docs.altinn.studio/swagger/altinn-platform-accessmanagement-v1-consententerprise.json
+    keywords: [samtykke, consent, samtykkeforespørsel, "altinn:consentrequests.write", "altinn:consentrequests.read", maskinporten, Altinn]
+    tags: [maskinporten, consent]
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/accessmanagement/api/v1/enterprise/consentrequests/{consentRequestId}"
+
+  - id: altinn-register-api
+    title: Altinn Platform Register API (parter og organisasjoner)
+    title_en: Altinn platform register API (parties and organizations)
+    description: >-
+      Altinn 3 Register API for oppslag av organisasjon på organisasjonsnummer, part på partyId, bulk-oppslag
+      av parter og personer. Åpen OpenAPI-spesifikasjon. Krever Altinn-token (Maskinporten eller bruker).
+      Personoppslag krever særskilt tilgang.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/register/api/v1/organizations/{orgNr}", "https://platform.altinn.no/register/api/v1/parties/{partyId}", "https://platform.altinn.no/register/api/v1/parties/lookup"]
+    docs_url: https://docs.altinn.studio/nb/api/
+    spec_url: https://docs.altinn.studio/swagger/altinn-platform-register-v1.json
+    keywords: [register, partyId, organisasjon, parter, Altinn Register, parties lookup]
+    tags: [altinn-token]
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/register/api/v1/organizations/991825827"
+
+  - id: altinn-profile-api
+    title: Altinn Profile API (kontakt- og varslingsadresser)
+    title_en: Altinn profile API (contact and notification addresses)
+    description: >-
+      Altinn 3 Profile API: verifiserte adresser, oppslag av kontaktpunkter og varslingsadresser for
+      virksomheter (inkl. oppslag for Correspondence), og dashboard-oppslag på kontaktinformasjon. 29 stier i
+      åpen OpenAPI-spesifikasjon. Krever Altinn-token, scope for virksomhetsvarslingsadresser delegeres via
+      Altinn.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/profile/api/v1/users/current/verification/verified-addresses", "https://platform.altinn.no/profile/api/v1/correspondence/organizations/notificationaddresses/lookup", "https://platform.altinn.no/profile/api/v1/dashboard/organizations/{organizationNumber}/notificationaddresses"]
+    docs_url: https://docs.altinn.studio/nb/api/profile/
+    spec_url: https://docs.altinn.studio/swagger/altinn-platform-profile-v1.json
+    keywords: [profil, varslingsadresser, kontaktinformasjon, notification addresses, contact point, Altinn Profile]
+    tags: [altinn-token]
+    caveats:
+      - Endepunkt for brukerens egen kontaktinformasjon gir personopplysninger ved bruk
+    quick_start: |
+      curl -H "Authorization: Bearer $ALTINN_TOKEN" "https://platform.altinn.no/profile/api/v1/users/current/verification/verified-addresses"
+
+  - id: altinn-authorization-pdp-api
+    title: Altinn Authorization API (PDP, decision og authorize, Maskinporten)
+    title_en: Altinn authorization decision API (PDP)
+    description: >-
+      Altinn 3 Autorisasjons-API med to POST-endepunkter: /decision (XACML/JSON policy decision) og /authorize
+      for tjenesteeiere. Åpen OpenAPI-spesifikasjon. Krever Maskinporten-token med scope
+      altinn:authorization/authorize (admin-variant for utvalgte parter).
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/authorization/api/v1/decision", "https://platform.altinn.no/authorization/api/v1/authorize"]
+    docs_url: https://docs.altinn.studio/nb/api/authorization/
+    spec_url: https://docs.altinn.studio/swagger/altinn-platform-authorization-v1.json
+    keywords: [autorisasjon, PDP, XACML, decision, "altinn:authorization/authorize", policy decision, maskinporten]
+    tags: [maskinporten]
+    quick_start: |
+      curl -X POST -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Content-Type: application/json" -d @decision-request.json "https://platform.altinn.no/authorization/api/v1/decision"
+
+  - id: digdir-fdk-datasettkatalog-api
+    title: 'Felles datakatalog: datasettkatalog-API (registrering og publisering av datasett)'
+    title_en: 'National data catalogue: dataset catalogue API'
+    description: >-
+      API bak datasettregistreringen i Felles datakatalog (data.norge.no): hent og vedlikehold kataloger og
+      datasettbeskrivelser, og publiser eller avpubliser dem. Kallene under /internal krever token (401 uten).
+      OpenAPI-dokumentet (springdoc) er åpent tilgjengelig. Bruk det åpne søke-API-et for å lese publiserte
+      datasett.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://dataset-catalog.fellesdatakatalog.digdir.no/internal/catalogs"]
+    docs_url: https://dataset-catalog.fellesdatakatalog.digdir.no/v3/api-docs
+    spec_url: https://dataset-catalog.fellesdatakatalog.digdir.no/v3/api-docs
+    keywords: [datakatalog, datasett, dcat, data.norge.no, fdk, metadata]
+    tags: [openapi, undocumented]
+    caveats:
+      - Intern registrerings-API; ikke dokumentert som offentlig produkt, kan endres uten varsel
+    quick_start: |
+      curl -s https://dataset-catalog.fellesdatakatalog.digdir.no/v3/api-docs | head -c 300
+      curl -i https://dataset-catalog.fellesdatakatalog.digdir.no/internal/catalogs   # 401 uten token
+
+  - id: digdir-fdk-tjenestekatalog-api
+    title: 'Felles datakatalog: tjenestekatalog-API (tjenester og offentlige tjenester)'
+    title_en: 'National data catalogue: service catalogue API'
+    description: >-
+      API bak tjenestekatalogen i Felles datakatalog: opprett, hent, publiser og avpubliser tjenester og
+      offentlige tjenester per katalog. Kallene krever token (401 uten). OpenAPI-dokumentet er åpent
+      tilgjengelig via springdoc.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://service-catalog.api.fellesdatakatalog.digdir.no/internal/catalogs"]
+    docs_url: https://service-catalog.api.fellesdatakatalog.digdir.no/v3/api-docs
+    spec_url: https://service-catalog.api.fellesdatakatalog.digdir.no/v3/api-docs
+    keywords: [tjenestekatalog, offentlige tjenester, cpsv-ap, data.norge.no, fdk]
+    tags: [openapi, undocumented]
+    caveats:
+      - Intern registrerings-API; kan endres uten varsel
+    quick_start: |
+      curl -s https://service-catalog.api.fellesdatakatalog.digdir.no/v3/api-docs | head -c 300
+      curl -i https://service-catalog.api.fellesdatakatalog.digdir.no/internal/catalogs/974760673/services   # 401 uten token
+
+  - id: altinn-profile-api-2
+    title: Altinn 3 Profil (brukerprofil, favoritter og varslingsadresser)
+    title_en: Altinn 3 Profile API
+    description: >-
+      Altinn Profile-API for brukerprofil, favorittpartier og organisasjonens varslingsadresser, brukt av
+      sluttbrukersystemer og apper. Krever Altinn-token (Maskinporten eller ID-porten, byttet via Altinn
+      Authentication). Dokumentasjonen på docs.altinn.studio beskriver endepunktene; gamle Altinn 2-oppslag
+      dekkes ikke.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://platform.altinn.no/profile/api/v1"]
+    docs_url: https://docs.altinn.studio/en/api/profile/
+    keywords: [altinn, profil, varslingsadresser, favoritter, digdir]
+    tags: [registration]
+    quick_start: |
+      curl -i https://platform.altinn.no/profile/api/v1/users/current   # 401 uten Altinn-token

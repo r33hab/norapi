@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Rørosbanken Røros Sparebank
+  orgnr: "956548888"
+  sector: privat
+apis:
+  - id: rorosbanken-psd2-api
+    title: Røros Sparebank (Rørosbanken) PSD2-API (kontoinformasjon og betalingsinitiering)
+    title_en: Røros Sparebank (Rørosbanken) PSD2 API (account information and payment initiation)
+    description: >-
+      PSD2-grensesnitt for tredjepartsleverandører (AISP/PISP) hos Røros Sparebank (Rørosbanken): konto-,
+      kortkonto-, samtykke-, betalings- og bekreftelse-av-midler-API-er i Berlin Group-stil, med sandbox på
+      /api-sandbox. Utviklerportalen med dokumentasjon er åpen; selve API-et krever gyldig eIDAS-sertifikat og
+      at TPP-en registreres i portalen.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://psd2.rorosbanken.no/api", "https://psd2.rorosbanken.no/api-sandbox"]
+    docs_url: https://psd2.rorosbanken.no/developer/getting-started/
+    keywords: [psd2, open banking, åpen bank, kontoinformasjon, betalingsinitiering, bank, Røros Sparebank (Rørosbanken)]
+    tags: [registration, psd2, eidas-certificate]
+    caveats:
+      - Krever eIDAS-sertifikat og TPP-lisens (PSD2)
+      - Bankens navn er avledet av portalens tittel og domene; Eika-portaler viser bare «Eika»
+    quick_start: |
+      # Portalen er åpen; API-et avviser uten sertifikat
+      curl -i "https://psd2.rorosbanken.no/api/v1/accounts"

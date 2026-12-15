@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Opplevagent
+  sector: privat
+apis:
+  - id: opplevagent-opplevelser-api
+    title: Opplevagent (norske opplevelser og aktiviteter)
+    title_en: Opplevagent Norwegian experiences and activities API
+    description: >-
+      Åpent REST-API over norske opplevelser og aktiviteter (ca. 650 stk.) med kategori, fylke, kommune,
+      varighet og pris fra, hentet fra utvalgte kilder og verifisert mot Brønnøysundregistrene.
+      Leseendepunktene krever ingen nøkkel; OpenAPI 3.1, llms.txt og A2A-agentkort er publisert.
+      Booking-endepunktet er POST og ikke dekket her.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://opplevagent.no/api/opplevelser/discover", "https://opplevagent.no/api/opplevelser/categories", "https://opplevagent.no/api/opplevelser/{id}"]
+    docs_url: https://opplevagent.no/llms.txt
+    spec_url: https://opplevagent.no/openapi.json
+    probe_url: https://opplevagent.no/api/opplevelser/categories
+    keywords: [opplevelser, aktiviteter, turisme, reiseliv, A2A, MCP, experiences, tourism]
+    tags: [no-auth, openapi, a2a]
+    caveats:
+      - Liten uoffisiell aggregator; datakvalitet og oppdatering varierer
+    quick_start: |
+      curl "https://opplevagent.no/api/opplevelser/discover?limit=1"
+      curl https://opplevagent.no/api/opplevelser/categories

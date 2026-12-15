@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Vitusapotek
+  sector: privat
+apis:
+  - id: vitusapotek-helseartikler-sanity
+    title: Vitusapotek helseartikler (Sanity)
+    title_en: Vitusapotek health articles (Sanity)
+    description: >-
+      Rundt 880 artikler og 150 SKOS-begreper fra Vitusapotek sine helse- og rådgivningssider (symptomer,
+      medisinbruk, egenbehandling). Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger
+      i bilde-URL-ene (cdn.sanity.io) på forsiden. Dokumenttypen author skal ikke hentes. Innholdet er
+      generell informasjon, ikke medisinsk rådgivning.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://uw8earlf.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [vitusapotek, apotek, helseartikler, helse, pharmacy, health articles, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://uw8earlf.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="article"][0...3]{_id,title}'

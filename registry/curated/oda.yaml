@@ -1,4 +1,4 @@
-updated: 2026-11-24
+updated: 2026-12-15
 provider:
   name: Oda
   orgnr: "912262510"
@@ -28,3 +28,48 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl -A "mittprogram-bot (kontakt@example.com)" "https://oda.com/api/v1/search/?q=melk"
+
+  - id: oda-oppskrifter-sanity
+    title: Oda oppskrifter (Sanity)
+    title_en: Oda recipes (Sanity)
+    description: >-
+      Over 9 000 oppskriftsdokumenter fra netthandelen Oda, med innhold og koblinger til produkt-ID-er i
+      Oda-butikken. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene
+      (cdn.sanity.io) på forsiden. Dokumentene er nøstet under feltet recipe.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://1teetjp9.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [oda, oppskrifter, mat, dagligvare, recipes, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://1teetjp9.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="recipe"][0...2]{_id,"id":recipe.id,"image":recipe.metadata.image_url}'
+
+  - id: oda-produktdokumenter-sanity
+    title: Oda produktdokumenter (Sanity)
+    title_en: Oda product documents (Sanity)
+    description: >-
+      Over 33 000 produktdokumenter fra Oda, nøstet under feltet product med produkt-ID og metadata.
+      Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene
+      (cdn.sanity.io) på forsiden. Brukbart til å slå opp produkt-ID-er; priser og lager hentes ikke herfra.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://1teetjp9.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [oda, dagligvare, produkter, products, grocery, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Se også det eksisterende oda-produktsok for søk mot Odas eget API.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://1teetjp9.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="product"][0...3]{_id,"id":product.id,"metadata":product.metadata}'

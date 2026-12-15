@@ -1,0 +1,31 @@
+updated: 2026-12-15
+provider:
+  name: Henteplan
+  sector: privat
+apis:
+  - id: henteplan-hentedager-api
+    title: Henteplan API (felles hentedager for 13 renovasjonsselskaper)
+    title_en: Henteplan API (unified waste collection schedules)
+    description: >-
+      Åpent REST-API som samler adressesøk og hentekalender fra 13 renovasjonsselskaper (200+ kommuner) bak
+      ett grensesnitt, med JSON og iCalendar-abonnement. Du kan finne selskap fra postnummer (detect), søke
+      adresse (search) og hente kalender (schedule eller schedule.ics). Drives av en privatperson og er et
+      mellomledd mot selskapenes egne tjenester, så tilgjengelighet og dekning kan endre seg; bruk selskapenes
+      egne API-er der de finnes hvis du trenger garantier.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, iCalendar]
+    endpoints: ["https://henteplan.no/api/v1"]
+    docs_url: https://henteplan.no/docs
+    spec_url: https://henteplan.no/openapi.json
+    probe_url: https://henteplan.no/api/v1/providers
+    license: MIT (kildekode)
+    keywords: [renovasjon, hentedager, tømmekalender, avfall, søppel, waste collection, ical, henteplan]
+    tags: [no-auth, community, aggregator]
+    caveats:
+      - Uoffisiell tjeneste drevet av én utvikler, ikke av renovasjonsselskapene
+      - Ratebegrenset; API-nøkkel kan kreves ved høy bruk
+    quick_start: |
+      curl "https://henteplan.no/api/v1/detect?postalCode=7013"
+      curl "https://henteplan.no/api/v1/search?q=Kongens"

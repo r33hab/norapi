@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Bergensområdets Interkommunale Renovasjonsselskap (BIR)
+  sector: kommune
+apis:
+  - id: bir-adressesok-tommekalender
+    title: BIR adressesøk for tømmekalender
+    title_en: BIR address search for waste calendar
+    description: >-
+      Søke-endepunkt på bir.no som gir eiendomsid (GUID og matrikkel-id) for adresser i BIRs område (Bergen,
+      Askøy, Voss m.fl.). Id-en brukes mot siden /adressesok/toemmekalender, som svarer med HTML og må skrapes
+      for datoene. JSON-delen er stabil nok til oppslag, kalenderen er ikke et ekte API.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, HTML]
+    endpoints: ["https://bir.no/api/search/AddressSearch", "https://bir.no/adressesok/toemmekalender"]
+    docs_url: https://bir.no
+    probe_url: https://bir.no/api/search/AddressSearch?q=Strandgaten
+    keywords: [bir, bergen, renovasjon, tømmekalender, hentedager, avfall, adressesøk]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Kalenderen leveres som HTML, ikke JSON
+      - Uoffisielt endepunkt, kan endres uten varsel
+    quick_start: |
+      curl "https://bir.no/api/search/AddressSearch?q=Strandgaten"
+      curl "https://bir.no/adressesok/toemmekalender?rId={Id}"

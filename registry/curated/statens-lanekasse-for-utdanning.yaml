@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Statens lånekasse for utdanning
+  orgnr: "960885406"
+  sector: stat
+apis:
+  - id: lanekassen-kodeliste-kvalifikasjon-normering
+    title: Lånekassens kodeliste for kvalifikasjon og normering
+    title_en: 'Lånekassen code list: qualification and norm'
+    description: >-
+      Åpen kodeliste (JSON) som angir normert studietid i studiepoeng per kvalifikasjon, med nivåkode og
+      verditype. Hver versjon har egen stabil URL (v1.0 til v1.4); velg versjonen som gjelder for studieåret.
+      Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://data.lanekassen.no/open/kodeliste/kvalifikasjon.normering.kode.v1.4.json", "https://data.lanekassen.no/open/kodeliste/kvalifikasjon.normering.kode.v1.2.json", "https://data.lanekassen.no/open/kodeliste/kvalifikasjon.normering.kode.v1.0.json"]
+    docs_url: https://data.norge.no/datasets/26680453-b3c7-36d3-8dc2-38b6a17992d8
+    probe_url: https://data.lanekassen.no/open/kodeliste/kvalifikasjon.normering.kode.v1.4.json
+    keywords: [Lånekassen, kodeliste, kvalifikasjon, studiepoeng, normert studietid]
+    tags: [no-auth, kodeliste]
+    caveats:
+      - Feltnavnene skifter mellom versjoner (Kode/kode, Beskrivelse/beskrivelse), og filene har BOM.
+    quick_start: |
+      curl -s "https://data.lanekassen.no/open/kodeliste/kvalifikasjon.normering.kode.v1.4.json"

@@ -1,0 +1,33 @@
+updated: 2026-12-15
+provider:
+  name: Apier.no
+  sector: privat
+apis:
+  - id: apier-no-company-authority-api
+    title: Apier.no (selskapsstatus og signaturrett, API)
+    title_en: Apier.no company status and signing authority API
+    description: >-
+      REST-API som samler Brønnøysund-, Altinn-, Nav- og Skatteetaten-data i verifiserte svar om
+      selskapsstatus og signaturrett, hvert svar stemplet med kilde og tidspunkt. Selskapsendepunktene krever
+      Bearer API-nøkkel (gratis førstetitt: 5 kall per dag på verifisering og signaturrett). En åpen
+      sandbox-speiling med syntetiske data finnes under /api/v1/sandbox/public/ uten nøkkel. Fullstendig
+      OpenAPI 3.1 er publisert.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://www.apier.no/api/v1/company/{org}/verify", "https://www.apier.no/api/v1/sandbox/public/company/{org}/verify"]
+    docs_url: https://www.apier.no/docs/api
+    spec_url: https://www.apier.no/openapi.json
+    probe_url: https://www.apier.no/api/v1/sandbox/public/company/999999999/verify
+    license: Proprietary
+    keywords: [selskap, signaturrett, prokura, KYB, enhetsregisteret, company verification, AI agents]
+    tags: [registration, openapi, sandbox, no-auth-sandbox]
+    caveats:
+      - Kommersiell videreformidler av offentlige registre, ikke en offentlig kilde
+      - Sandbox gir kun syntetiske data
+    quick_start: |
+      # Åpen sandbox (syntetisk selskap)
+      curl "https://www.apier.no/api/v1/sandbox/public/company/999999999/verify"
+      # Ekte data krever nøkkel: 401 uten
+      curl -i "https://www.apier.no/api/v1/company/search?q=test"

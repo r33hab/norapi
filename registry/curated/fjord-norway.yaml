@@ -1,0 +1,72 @@
+updated: 2026-12-15
+provider:
+  name: Fjord Norway
+  sector: privat
+apis:
+  - id: fjord-norway-steder-sanity
+    title: Fjord Norway steder (Visit Norway-innhold, Sanity)
+    title_en: Fjord Norway places (Sanity)
+    description: >-
+      Rundt 320 stedsdokumenter (byer, bygder, severdighetsområder) med flerspråklige titler, koordinater,
+      kategori og region fra reiselivsinnholdet bak fjordnorway.com og atlanterhavsveien.no. Sanity-prosjektet
+      er offentlig lesbart; prosjekt-ID og datasettnavn ligger i bilde-URL-ene (cdn.sanity.io) på forsiden.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [reiseliv, steder, fjord norway, visit norway, tourism, places, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Datasettet deles av flere reiselivssider (fjordnorway.com, atlanterhavsveien.no).
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="Place"][0...3]{_id,"title":locTitle.no,geopoint}'
+
+  - id: fjord-norway-arrangementer-sanity
+    title: Fjord Norway arrangementer (Sanity)
+    title_en: Fjord Norway events (Sanity)
+    description: >-
+      Rundt 5 000 arrangementsdokumenter (konserter, festivaler, kino m.m.) med flerspråklig tittel, kategori,
+      koordinater og adresse. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Dokumentene har også kontaktfelt (contactPoint): ikke hent
+      eller lagre dem, bruk en projeksjon som i eksempelet.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [arrangementer, events, reiseliv, festival, konsert, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="Event" && expired!=true][0...3]{_id,"title":locTitle.no,geopoint,"postal":address.postalAddress}'
+
+  - id: fjord-norway-aktiviteter-sanity
+    title: Fjord Norway aktiviteter og opplevelser (Sanity)
+    title_en: Fjord Norway activities (Sanity)
+    description: >-
+      Rundt 3 500 aktivitetsdokumenter (turstier, guidede turer, opplevelser) med flerspråklig tittel,
+      koordinater og kategori. Sanity-prosjektet er offentlig lesbart; prosjekt-ID og datasettnavn ligger i
+      bilde-URL-ene (cdn.sanity.io) på forsiden. Projiser bort contactPoint.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production"]
+    docs_url: https://www.sanity.io/docs/http-query
+    keywords: [aktiviteter, turstier, opplevelser, activities, hiking, reiseliv, sanity]
+    tags: [embedded-key, undocumented, no-auth, sanity, public-dataset]
+    caveats:
+      - Bruker et offentlig Sanity-datasett som nettsiden selv leser fra; ikke en dokumentert utviklertilgang, og prosjekt, datasett eller skjema kan endres uten varsel. Ingen nøkkel kreves, bare prosjekt-ID og datasettnavn.
+      - Ingen API-vilkår er knyttet til denne tilgangen; innholdet tilhører eieren, så avklar gjenbruk før kommersiell bruk.
+    quick_start: |
+      curl -G "https://ifljqzp4.apicdn.sanity.io/v2021-06-07/data/query/production" \
+        --data-urlencode 'query=*[_type=="Activity"][0...3]{_id,"title":locTitle.no,geopoint}'

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Brønnøysundregistrene
   orgnr: "974760673"
@@ -232,3 +232,70 @@ apis:
       - Kun overskrifter og ingress, ikke hele innholdet.
     quick_start: |
       curl -s "https://www.brreg.no/feed/"
+
+  - id: brreg-partiregisteret-csv
+    title: Partiregisteret (CSV-nedlasting av registrerte politiske partier)
+    title_en: Party Register (CSV download of registered political parties)
+    description: >-
+      Komplett liste over partier i Partiregisteret som semikolonseparert CSV med organisasjonsnummer, navn,
+      organisasjonsform, forretnings- og postadresse. Ingen nøkkel eller registrering. Filen har ingen
+      overskriftsrad, og kolonnene er dokumentert i Enhetsregisterets API-dokumentasjon (tag Partiregisteret).
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://data.brreg.no/partiregisteret/api/lastned/csv"]
+    docs_url: https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html#tag/Partiregisteret
+    probe_url: https://data.brreg.no/partiregisteret/api/lastned/csv
+    license: NLOD 2.0
+    keywords: [partiregisteret, politiske partier, organisasjonsnummer, party register, brreg]
+    tags: [no-auth]
+    caveats:
+      - Ingen overskriftsrad; kolonnerekkefølgen må hentes fra dokumentasjonen
+      - Noen partiadresser er c/o-adresser og kan inneholde en kontaktpersons navn; ikke bruk kontaktfeltene til noe annet enn partiadministrasjon
+    quick_start: |
+      curl "https://data.brreg.no/partiregisteret/api/lastned/csv"
+
+  - id: brreg-vaapenregisteret-kodelister
+    title: Våpenregisteret, kodelister (kaliber, våpentyper m.m.)
+    title_en: Norwegian Weapons Register, code lists
+    description: >-
+      Åpne kodelister fra Våpenregisteret (Brønnøysundregistrene): kaliber, fabrikkmerker, skytevåpentyper,
+      våpenstatus, lademekanismer, skyteprogram, skytterorganisasjoner, grunnlagstyper m.fl. som JSON med key
+      og displayValue. Ingen nøkkel. Resten av våpenregister-API-ene (virksomhet, personlig, politi) er ikke
+      åpne.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://vaapen.brreg.no/api/kodelister/kaliber", "https://vaapen.brreg.no/api/kodelister/skytevaapentyper", "https://vaapen.brreg.no/api/kodelister/vaapenstatus", "https://vaapen.brreg.no/api/kodelister/fabrikkmerker"]
+    docs_url: https://brreg.github.io/vaapen-openapi/?url=kodelister.yaml
+    spec_url: https://brreg.github.io/vaapen-openapi/kodelister.yaml
+    probe_url: https://vaapen.brreg.no/api/kodelister/skytevaapentyper
+    keywords: [våpen, våpenregister, kaliber, kodeliste, skytevåpen, weapons, firearms, code list]
+    tags: [no-auth]
+    caveats:
+      - Spesifikasjonen oppgir bare test-/utviklingsservere, produksjonsverten vaapen.brreg.no svarer likevel på kodelistene
+    quick_start: |
+      curl "https://vaapen.brreg.no/api/kodelister/skytevaapentyper"
+
+  - id: brreg-losoreregisteret-rettsstiftelser-api
+    title: Løsøreregisteret, rettsstiftelser (oppslag, totalbestand og endringslogg, Maskinporten)
+    title_en: Norwegian Register of Movable Property, legal instruments API (Maskinporten)
+    description: >-
+      Begrenset maskin-til-maskin-API for rettsstiftelser i Løsøreregisteret: oppslag på kjøretøy (regnr) og
+      organisasjonsnummer, samt totalbestand og 30 dagers endringslogg. Oppslag på fødselsnummer finnes også,
+      men er personopplysninger. Krever Maskinporten-token (scope fra brreg:losore-familien) og avtale med
+      Brønnøysundregistrene. Totalbestand har egen pris. Testmiljø med syntetiske data på
+      losoreregisteret.ppe.brreg.no.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/orgnr/{orgnr}", "https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/regnr/{regnr}", "https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/endringslogg", "https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/totalbestand"]
+    docs_url: https://brreg.github.io/docs/apidokumentasjon/losoreregisteret/rettsstiftelse/
+    spec_url: https://raw.githubusercontent.com/brreg/openAPI/master/specs/losore-tlg-api.json
+    keywords: [løsøre, rettsstiftelse, pant, kjøretøy, "brreg:losore/tlg", Maskinporten, movable property, lien]
+    tags: [maskinporten, agreement]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/orgnr/974760673"
