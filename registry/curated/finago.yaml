@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Finago
   sector: privat
@@ -28,3 +28,22 @@ apis:
       # token, se "Implement access token" i dokumentasjonen
       curl -X POST "https://login.24sevenoffice.com/oauth/token" -d "grant_type=client_credentials&client_id=<id>&client_secret=<secret>"
       curl "https://rest.api.24sevenoffice.com/v1/taxes" -H "Authorization: Bearer $TOKEN"
+
+  - id: finago-24sevenoffice-soap-api
+    title: 24SevenOffice SOAP API (webservices)
+    title_en: 24SevenOffice SOAP API
+    description: >-
+      Det eldre SOAP-grensesnittet til 24SevenOffice (regnskap, faktura, CRM, prosjekt) med egne
+      asmx-tjenester per område. WSDL-en kan hentes åpent, men all bruk krever pålogging via
+      Authenticate-tjenesten og API-nøkkel. Eget produkt ved siden av REST-API-et.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [SOAP, XML]
+    endpoints: ["https://webservices.24sevenoffice.com/"]
+    docs_url: https://finago.no/developer/soap-api
+    probe_url: https://webservices.24sevenoffice.com/authenticate/authenticate.asmx?WSDL
+    keywords: [24sevenoffice, soap, wsdl, regnskap, crm]
+    tags: [registration, soap]
+    quick_start: |
+      curl "https://webservices.24sevenoffice.com/authenticate/authenticate.asmx?WSDL"

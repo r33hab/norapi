@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Trollfjell Geopark kommunalt oppgavefellesskap
+  orgnr: "925909858"
+  sector: kommune
+apis:
+  - id: trollfjell-geopark-wp-rest-api
+    title: 'Trollfjell Geopark kommunalt oppgavefellesskap: geopark-lokasjoner, arrangementer (WordPress REST)'
+    title_en: 'Trollfjell Geopark kommunalt oppgavefellesskap: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Trollfjell Geopark kommunalt oppgavefellesskap er bygget på WordPress, og innholdet kan
+      leses som JSON via REST-API-et under /wp-json/wp/v2/. Åpne innholdstyper: geopark-lokasjoner (location),
+      arrangementer (event). Ingen nøkkel kreves; bruk per_page (maks 100), _fields og page, og les antall
+      treff fra headeren X-WP-Total. Dette er CMS-innhold (HTML i feltet content.rendered), ikke et
+      dokumentert fagdata-API, så felt og typer kan endres uten varsel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.trollfjellgeopark.no/wp-json/wp/v2/location", "https://www.trollfjellgeopark.no/wp-json/wp/v2/event"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.trollfjellgeopark.no/wp-json/wp/v2/location?per_page=1&_fields=id,title,link,date
+    keywords: [trollfjell geopark kommunalt oppgavefellesskap, wordpress, rest, json, geopark-lokasjoner, arrangementer]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.trollfjellgeopark.no/wp-json/wp/v2/location?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.trollfjellgeopark.no/wp-json/wp/v2/event?per_page=3&_fields=id,date,title,link"

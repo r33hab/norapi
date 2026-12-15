@@ -1,4 +1,4 @@
-updated: 2026-10-20
+updated: 2026-12-15
 provider:
   name: Artsdatabanken
   orgnr: "919666102"
@@ -42,3 +42,24 @@ apis:
     tags: [no-auth, reference-data]
     quick_start: |
       curl "https://nortaxa.artsdatabanken.no/api/v1/TaxonName/Search?Search=Lynx%20lynx&MaxResults=5"
+
+  - id: artsdatabanken-ninkode-api
+    title: NiN-kode API (Natur i Norge, koder for naturtyper og variasjon)
+    title_en: NiN code API (Nature in Norway)
+    description: >-
+      Åpent REST-API for kodene i Natur i Norge (NiN): alle koder, hent enkeltkode, variasjonskoder og
+      CSV-eksport, med versjonert sti (v2.2 er dokumentert, /versjoner lister v1 til v2.3). Swagger-spec er
+      åpen. Svarene bruker store bokstaver i feltnavn.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, CSV]
+    endpoints: ["https://nin-kode-api.artsdatabanken.no/"]
+    docs_url: https://nin-kode-api.artsdatabanken.no/swagger/index.html?urls.primaryName=NinKode%20API%20v2.2
+    spec_url: https://nin-kode-api.artsdatabanken.no/swagger/v2.2/swagger.json
+    probe_url: https://nin-kode-api.artsdatabanken.no/versjoner
+    keywords: [nin, naturtyper, natur i norge, artsdatabanken, koder, økologi]
+    tags: [no-auth, openapi]
+    quick_start: |
+      curl "https://nin-kode-api.artsdatabanken.no/versjoner"
+      curl "https://nin-kode-api.artsdatabanken.no/v2.2/koder/allekoder"

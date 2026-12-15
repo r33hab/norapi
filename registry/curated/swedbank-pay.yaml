@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Swedbank Pay
+  sector: privat
+apis:
+  - id: swedbank-pay-checkout-v3
+    title: Swedbank Pay Checkout v3 (betalingsordre, Norge)
+    title_en: Swedbank Pay Checkout v3 (Norway)
+    description: >-
+      REST-API for betalingsordrer (paymentorders), kunder og betalingsoperasjoner (capture, reversal, cancel)
+      med støtte for norske betalingsmåter som kort og Vipps. Autentiseres med Bearer-token fra Swedbank
+      Pay-portalen.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.payex.com/psp/paymentorders", "https://api.externalintegration.payex.com/psp/paymentorders"]
+    docs_url: https://developer.swedbankpay.com/checkout-v3/
+    keywords: [swedbank pay, payex, checkout, betaling]
+    tags: [registration]
+    caveats:
+      - Test-verten er api.externalintegration.payex.com
+    quick_start: |
+      curl -i "https://api.externalintegration.payex.com/psp/paymentorders/x"

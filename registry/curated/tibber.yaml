@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Tibber Norge
   orgnr: "917245975"
@@ -53,3 +53,25 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.tibber.com/api/v2/status.json"
+  - id: tibber-price-overview-lookup
+    title: Tibber prisoversikt per postnummer (nettsidens price-overview, uten nøkkel)
+    title_en: Tibber price overview by postal code (site JSON)
+    description: >-
+      JSON bak Tibbers prisside på nett: oppgi et norsk postnummer og få prisområde (NO1-NO5), timespriser og
+      kvartspriser for i går, i dag og i morgen (med og uten mva, med prisdeler), samt snitt for siste 30
+      dager og 12 måneder. Ikke det samme som Tibber GraphQL-API-et, som krever token.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://tibber.com/no/api/lookup/price-overview"]
+    docs_url: https://tibber.com/no
+    probe_url: https://tibber.com/no/api/lookup/price-overview?postalCode=0150
+    keywords: [tibber, strømpris, spotpris, postnummer, prisområde, kvartspris, timespris]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert og kan endres uten varsel
+      - Uten postalCode svarer den 204 med tom kropp
+      - Respekter Tibbers vilkår, bruk gjerne hvakosterstrommen.no eller Nord Pool for produksjonsbruk
+    quick_start: |
+      curl "https://tibber.com/no/api/lookup/price-overview?postalCode=0150"

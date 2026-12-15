@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Visma
   sector: privat
@@ -215,3 +215,83 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.visma.com/api/v2/status.json"
+
+  - id: visma-net-employee-api
+    title: Visma Net Employee API (ansattdata HRM)
+    title_en: Visma Net Employee API
+    description: >-
+      Lese, opprette og oppdatere ansatte og stillinger i Visma Net HRM. OpenAPI-spesifikasjon er åpen, selve
+      API-et krever OAuth2 via Visma Connect.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.employeecore.hrm.visma.net/v2/"]
+    docs_url: https://api.employeecore.hrm.visma.net/v2/
+    spec_url: https://api.employeecore.hrm.visma.net/v2/openapi.yaml
+    keywords: [ansatte, hrm, employee]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever app registrert i Visma Developer Portal og OAuth2 via Visma Connect.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.employeecore.hrm.visma.net/v2/employees"
+
+  - id: visma-net-calendar-api
+    title: Visma Net Calendar API (timer og fravær)
+    title_en: Visma Net Calendar API
+    description: >-
+      Registrere og lese arbeidstimer, fravær og andre registreringer for ansatte i Visma Net HRM. Åpen
+      OpenAPI-spesifikasjon, krever OAuth2 via Visma Connect.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.calendar.hrm.visma.net/v0/categories"]
+    docs_url: https://api.calendar.hrm.visma.net/swagger/
+    spec_url: https://api.calendar.hrm.visma.net/swagger/openapi.yaml
+    keywords: [fravær, timer, kalender, hrm]
+    tags: [registration, openapi, oauth2]
+    caveats:
+      - Krever app registrert i Visma Developer Portal og OAuth2 via Visma Connect.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" "https://api.calendar.hrm.visma.net/v0/categories"
+  - id: visma-payroll-public-api
+    title: Visma Payroll Public API (lønn, Norge)
+    title_en: Visma Payroll Public API
+    description: >-
+      OpenAPI 3-spesifikasjon for kjernefunksjonene i Visma Payroll på payrollapi.no.visma.net: lønnskoder,
+      lønnskjøringer og transaksjoner. OAuth2 client credentials via Visma Connect, én token per tenant.
+      Spesifikasjonen har en åpen mock-server for utprøving.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://payrollapi.no.visma.net/", "https://mock.payrollapi.no.visma.net/"]
+    docs_url: https://docs.payrollapi.no.visma.net/
+    spec_url: https://docs.payrollapi.no.visma.net/Payroll_PublicAPI_Production.openapi_v1.yaml
+    probe_url: https://payrollapi.no.visma.net/v1/query/paycodes
+    keywords: [visma, lønn, payroll, lønnskjøring, lønnskoder]
+    tags: [openapi, registration, oauth2]
+    caveats:
+      - Krever registrering på Visma Developer Portal og tilgang per scope
+    quick_start: |
+      curl -i "https://payrollapi.no.visma.net/v1/query/paycodes"   # 401 uten Visma Connect-token
+
+  - id: visma-payroll-accounting-api
+    title: Visma Payroll Accounting API (kostnadsenheter)
+    title_en: Visma Payroll Accounting API
+    description: >-
+      Eget API for regnskapsdata i Visma Payroll fra tredjepartssystemer uten Visma MDM: kostnadsenhetstyper
+      og -verdier, med bulkoperasjoner (maks 100 per kall). Samme OAuth2-oppsett via Visma Connect, scopes
+      payrollno:accounting:read og :write.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://payrollapi.no.visma.net/"]
+    docs_url: https://docs.payrollapi.no.visma.net/
+    spec_url: https://payrollapi.no.visma.net/accounting-openapi.yaml
+    keywords: [visma, lønn, regnskap, kostnadsenhet, dimensjoner]
+    tags: [openapi, registration, oauth2]
+    quick_start: |
+      curl -i "https://payrollapi.no.visma.net/tenants/<TENANT_ID>/cost-unit-types"   # 401 uten token

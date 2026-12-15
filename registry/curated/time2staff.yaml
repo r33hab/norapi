@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Time2Staff
+  orgnr: "924543450"
+  sector: privat
+apis:
+  - id: time2staff-mynewsdesk-rss
+    title: 'Time2Staff: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Time2Staff: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/123962"]
+    docs_url: https://www.mynewsdesk.com/no/time2staff
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/123962
+    keywords: [time2staff, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/123962"

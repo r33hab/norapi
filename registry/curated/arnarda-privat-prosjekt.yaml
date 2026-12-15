@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: arnarda (privat prosjekt)
+  sector: privat
+apis:
+  - id: arnarda-norway-property-tax-api
+    title: Eiendomsskatt per kommune (statisk JSON på GitHub Pages)
+    title_en: Norway municipal property tax data (static JSON)
+    description: >-
+      Ett JSON-dokument med eiendomsskatt for alle 357 kommuner (2025): om det er skatt på bolig,
+      promillesats, bunnfradrag og fritak for nye boliger. Basert på SSB-tall, kuratert av et privat prosjekt
+      og oppdatert sjelden. Statisk fil på GitHub Pages, ingen spørrefunksjon.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://arnarda.github.io/norway-property-tax-api/norwegian-municipalities-complete-2025.json"]
+    docs_url: https://github.com/arnarda/norway-property-tax-api
+    probe_url: https://arnarda.github.io/norway-property-tax-api/norwegian-municipalities-complete-2025.json
+    license: Public Domain (oppgitt i repoet)
+    keywords: [eiendomsskatt, kommune, skattesats, bunnfradrag, property tax]
+    tags: [no-auth, community, static-file]
+    caveats:
+      - Ikke offisiell kilde, sjekk mot SSB/kommunen før bruk
+      - Stats per 2025-01-15
+    quick_start: |
+      curl "https://arnarda.github.io/norway-property-tax-api/norwegian-municipalities-complete-2025.json"

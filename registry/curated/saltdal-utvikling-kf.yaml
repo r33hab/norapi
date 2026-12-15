@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Saltdal Utvikling KF
+  orgnr: "915802699"
+  sector: kommune
+apis:
+  - id: saltdal-utvikling-kf-rss
+    title: 'Saltdal Utvikling KF: nyheter (RSS)'
+    title_en: 'Saltdal Utvikling KF: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Saltdal Utvikling KF, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.saltdalutvikling.no/feed/"]
+    docs_url: https://www.saltdalutvikling.no/
+    probe_url: https://www.saltdalutvikling.no/feed/
+    keywords: [rss, nyheter, saltdal utvikling kf, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.saltdalutvikling.no/feed/"

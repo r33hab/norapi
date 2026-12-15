@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Ávvir
+  sector: privat
+apis:
+  - id: avvir-rss
+    title: 'Ávvir: nyheter (RSS)'
+    title_en: 'Ávvir: news RSS feed'
+    description: >-
+      RSS-strøm fra Ávvir, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir de
+      siste 10 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.avvir.no/feed/"]
+    docs_url: https://www.avvir.no/
+    probe_url: https://www.avvir.no/feed/
+    keywords: [ávvir, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg
+    quick_start: |
+      curl -s "https://www.avvir.no/feed/"

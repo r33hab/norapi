@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Møre-nytt AS
+  orgnr: "984036280"
+  sector: privat
+apis:
+  - id: more-nytt-rss
+    title: 'Møre-Nytt: nyheter (RSS)'
+    title_en: 'Møre-Nytt: news RSS feed'
+    description: >-
+      RSS-strøm fra Møre-Nytt, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir
+      de siste 83 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.morenytt.no/rss"]
+    docs_url: https://www.morenytt.no/
+    probe_url: https://www.morenytt.no/rss
+    keywords: [møre-nytt, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.morenytt.no/rss"

@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Mesterbrevnemnda
+  orgnr: "982786495"
+  sector: stat
+apis:
+  - id: mesterbrevnemnda-rss
+    title: 'Mesterbrevnemnda: nyheter (RSS)'
+    title_en: 'Mesterbrevnemnda: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Mesterbrevnemnda, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.mesterbrev.no/feed/"]
+    docs_url: https://www.mesterbrev.no/
+    probe_url: https://www.mesterbrev.no/feed/
+    keywords: [rss, nyheter, mesterbrevnemnda, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.mesterbrev.no/feed/"

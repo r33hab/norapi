@@ -1,0 +1,178 @@
+updated: 2026-12-15
+provider:
+  name: Roaring.io (Roaring Intelligence AB)
+  sector: privat
+apis:
+  - id: roaring-no-company-overview
+    title: 'Roaring Norge: Company Information (selskapsoversikt v4)'
+    title_en: Roaring Norway Company Information v4
+    description: >-
+      Selskapsoversikt for norske foretak fra organisasjonsnummer: navn, adresse, bransje, status og
+      nøkkeldata, også historikk. Kommersielt API fra Roaring med OAuth2 client credentials.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/overview/4.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-overview-4.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-overview-4.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, selskap, foretak, overview]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/overview/4.0/999999999"
+
+  - id: roaring-no-company-search
+    title: 'Roaring Norge: Company Search (selskapssøk v2)'
+    title_en: Roaring Norway Company Search v2
+    description: >-
+      Fritekst- og filtersøk i norske foretak (geografi, bransje, størrelse) som returnerer treff med
+      organisasjonsnummer. Kommersielt med OAuth2 client credentials.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/search/2.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-search-2.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-search-2.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, søk, search]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/search/2.0/search"
+
+  - id: roaring-no-company-activity
+    title: 'Roaring Norge: Company Activity (næringskode og aktivitet)'
+    title_en: Roaring Norway Company Activity
+    description: >-
+      Hovedaktivitet og tilleggsaktiviteter (næringskoder) for norske foretak, med historikk. Kommersielt med
+      OAuth2.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/activity/1.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-activity-1.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-activity-1.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, næringskode, bransje, activity]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/activity/1.0/999999999"
+
+  - id: roaring-no-company-risk
+    title: 'Roaring Norge: Company Risk (risikoindikatorer)'
+    title_en: Roaring Norway Company Risk
+    description: >-
+      Risikoindikatorer og kredittrelaterte signaler for norske foretak basert på maler (templates). Brukes i
+      KYC og kredittvurdering. Kommersielt med OAuth2.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/risk/1.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-risk-1.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-risk-1.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, risiko, kredittvurdering, kyc, risk]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/risk/1.0/templates"
+
+  - id: roaring-no-company-financial-information
+    title: 'Roaring Norge: Financial Information (regnskapstall)'
+    title_en: Roaring Norway Financial Information
+    description: >-
+      Regnskapsnøkkeltall for norske foretak. Kommersielt med OAuth2; sammenlignbart med åpne data fra
+      Regnskapsregisteret, men levert i Roaring-format.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/financial-information/1.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-financial-information-1.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-financial-information-1.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, regnskap, nøkkeltall, financials]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/financial-information/1.0/999999999"
+
+  - id: roaring-no-company-establishment
+    title: 'Roaring Norge: Establishments (underenheter)'
+    title_en: Roaring Norway Establishments
+    description: >-
+      Underenheter og lokale enheter for et norsk foretak. Kommersielt med OAuth2.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/establishment/2.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-establishment-2.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-establishment-2.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, underenhet, establishment]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/establishment/2.0/999999999"
+
+  - id: roaring-no-company-group-structure
+    title: 'Roaring Norge: Group Structure (konsernstruktur)'
+    title_en: Roaring Norway Group Structure
+    description: >-
+      Konsernstruktur for norske foretak (morselskap og datterselskaper). Kommersielt med OAuth2.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/no/company/group-structure/1.0"]
+    docs_url: https://developer.roaring.io/docs/apis/no-company-group-structure-1.0
+    spec_url: https://developer.roaring.io/docs/apis/no-company-group-structure-1.0/openapi.json
+    keywords: [roaring, selskapsdata, organisasjonsnummer, konsern, group]
+    tags: [registration, oauth2]
+    caveats:
+      - Krever betalt avtale og OAuth2 client credentials (token fra https://api.roaring.io/token); sandbox og produksjon har egne nøkler
+      - Svensk leverandør som videreformidler norske registerdata
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/no/company/group-structure/1.0/999999999"
+
+  - id: roaring-global-sanctions-lists
+    title: 'Roaring: Sanctions Lists (sanksjonslister EU/UN/OFAC/UK/CH)'
+    title_en: Roaring Sanctions Lists
+    description: >-
+      Sjekker personer og organisasjoner mot sanksjonslister fra EU, FN, OFAC, UK og Sveits. Brukes av norske
+      finansaktører til hvitvaskings- og sanksjonskontroll. Kommersielt med OAuth2.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.roaring.io/global/sanctions-lists/3.0"]
+    docs_url: https://developer.roaring.io/docs/apis/global-sanctions-lists-3.0
+    spec_url: https://developer.roaring.io/docs/apis/global-sanctions-lists-3.0/openapi.json
+    keywords: [sanksjoner, sanctions, aml, kyc, roaring]
+    tags: [registration, oauth2]
+    caveats:
+      - Global, ikke bare norsk; omtalt her fordi det brukes i norske KYC-flyter
+      - Krever betalt avtale og OAuth2 client credentials
+    quick_start: |
+      # Uten token avvises kallet
+      curl -i "https://api.roaring.io/global/sanctions-lists/3.0/search"

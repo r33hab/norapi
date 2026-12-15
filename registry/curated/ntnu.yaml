@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Norges teknisk-naturvitenskapelige universitet (NTNU)
   orgnr: "974767880"
@@ -50,3 +50,46 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NTNU_UB?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: ntnu-vitenskapsmuseet-collections-online-api
+    title: NTNU Vitenskapsmuseet Collections Online API
+    title_en: NTNU University Museum Collections Online API
+    description: >-
+      REST-API bak Collections Online ved NTNU Vitenskapsmuseet, med JSON for gjenstander (artefakter),
+      samlinger og forslag til søk. Ressursene under /api/v1/ krever personlig API-nøkkel, mens meldinger og
+      foreslåtte søk svarer uten. Dokumentasjonen ligger på siden «aboutApi» i tjenesten.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://collections.vm.ntnu.no/api/v1/artefacts", "https://collections.vm.ntnu.no/api/v1/suggestedSearches/"]
+    docs_url: https://collections.vm.ntnu.no/aboutApi
+    probe_url: https://collections.vm.ntnu.no/api/v1/suggestedSearches/
+    keywords: [museum, gjenstander, artefakter, samlinger, NTNU, Vitenskapsmuseet, collections online, universitetsmuseet]
+    tags: [registration, api-key]
+    caveats:
+      - Dokumentasjonssiden er en JavaScript-app og er ikke lesbar uten nettleser.
+      - Gjenstandsdata ligger også i UniMus-samlings-API-et; dette er museets egen innfallsport.
+    quick_start: |
+      # Åpent: foreslåtte søk
+      curl "https://collections.vm.ntnu.no/api/v1/suggestedSearches/"
+      # Krever API-nøkkel: gjenstander
+      curl "https://collections.vm.ntnu.no/api/v1/artefacts?language=en&limit=1"
+  - id: ntnu-rss
+    title: 'NTNU: nyheter (RSS)'
+    title_en: 'NTNU: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra NTNU, uten nøkkel. Strømmen har 100 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.ntnu.no/aktuelt/rss.xml"]
+    docs_url: https://www.ntnu.no/
+    probe_url: https://www.ntnu.no/aktuelt/rss.xml
+    keywords: [rss, nyheter, ntnu, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.ntnu.no/aktuelt/rss.xml"

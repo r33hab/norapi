@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Gassror IKS
+  orgnr: "989633902"
+  sector: kommune
+apis:
+  - id: gassror-iks-rss
+    title: 'Gassror IKS: nyheter (RSS)'
+    title_en: 'Gassror IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Gassror IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://gassror.no/feed/"]
+    docs_url: https://www.gassror.no/
+    probe_url: https://gassror.no/feed/
+    keywords: [rss, nyheter, gassror iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://gassror.no/feed/"

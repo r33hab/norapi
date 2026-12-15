@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Fremtind Forsikring AS
+  sector: privat
+apis:
+  - id: fremtind-mynewsdesk-rss
+    title: 'Fremtind Forsikring AS: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Fremtind Forsikring AS: press releases (Mynewsdesk RSS)'
+    description: >-
+      Forsikringsselskap eid av SpareBank 1 og DNB. Pressemeldinger fra nyhetsrommet på Mynewsdesk som
+      RSS-strøm (nettsiden annonserer den med link rel=alternate). Åpen og uten nøkkel; 20 siste poster med
+      tittel, lenke, utdrag og dato. Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon,
+      ikke et dokumentert API.
+    category: finans
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/125098"]
+    docs_url: https://www.mynewsdesk.com/no/fremtind
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/125098
+    keywords: [fremtind forsikring as, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/125098"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: SJ Norge AS
+  sector: statlig-selskap
+apis:
+  - id: sj-norge-wordpress-rest
+    title: 'SJ Norge: stasjoner, strekninger og destinasjoner (WordPress REST)'
+    title_en: 'SJ Norge: stations, lines and destinations (WordPress REST)'
+    description: >-
+      WordPress REST-API på sj.no med innholdstyper for stasjoner (station), strekninger (line) og
+      destinasjoner (destination), både norsk og engelsk. Åpent uten nøkkel. Nettstedets innholds-API, ikke
+      billett- eller sanntidsdata, og kan endres uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.sj.no/wp-json/wp/v2/station", "https://www.sj.no/wp-json/wp/v2/line", "https://www.sj.no/wp-json/wp/v2/destination"]
+    docs_url: https://developer.wordpress.org/rest-api/
+    probe_url: https://www.sj.no/wp-json/wp/v2/station?per_page=2&_fields=id,title,slug,link
+    keywords: [SJ, SJ Norge, tog, stasjon, strekning, destinasjon, jernbane, WordPress]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Udokumentert for SJ; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.sj.no/wp-json/wp/v2/station?per_page=2&_fields=id,title,slug,link"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: MA – Rusfri Trafikk
+  sector: privat
+apis:
+  - id: ma-rusfri-trafikk-mynewsdesk-rss
+    title: 'MA – Rusfri Trafikk: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'MA – Rusfri Trafikk: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/126382"]
+    docs_url: https://www.mynewsdesk.com/no/ma-rusfri-trafikk
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/126382
+    keywords: [ma – rusfri trafikk, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/126382"

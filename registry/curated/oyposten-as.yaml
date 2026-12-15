@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Øyposten AS
+  orgnr: "880815822"
+  sector: privat
+apis:
+  - id: oyposten-rss
+    title: 'Øyposten: nyheter (RSS)'
+    title_en: 'Øyposten: news RSS feed'
+    description: >-
+      RSS-strøm fra Øyposten, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel; gir
+      de siste 70 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.oyposten.no/rss"]
+    docs_url: https://www.oyposten.no/
+    probe_url: https://www.oyposten.no/rss
+    keywords: [øyposten, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.oyposten.no/rss"

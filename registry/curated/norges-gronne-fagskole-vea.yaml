@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norges grønne fagskole - Vea
+  sector: privat
+apis:
+  - id: norges-gronne-fagskole-vea-bibliotek-quria-oai
+    title: Norges grønne fagskole - Vea, biblioteket (Quria OAI-PMH)
+    title_en: Norges grønne fagskole - Vea, biblioteket library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Norges grønne fagskole - Vea, biblioteket i Quria (Axiell). Identify
+      og ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å
+      høste hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://vea.quria.axiell.com/integrations/oai-repository/50bcab48-25c7-456a-a068-2074a883420e/NO-3041202"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://vea.quria.axiell.com/integrations/oai-repository/50bcab48-25c7-456a-a068-2074a883420e/NO-3041202?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://vea.quria.axiell.com/integrations/oai-repository/50bcab48-25c7-456a-a068-2074a883420e/NO-3041202?verb=Identify"

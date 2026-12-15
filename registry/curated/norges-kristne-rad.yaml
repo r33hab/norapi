@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norges Kristne Råd
+  sector: privat
+apis:
+  - id: norges-kristne-rad-rss
+    title: 'Norges Kristne Råd: nyheter (RSS)'
+    title_en: 'Norges Kristne Råd: RSS feed'
+    description: >-
+      Nyheter fra Norges Kristne Råd (kirkesamfunn): RSS-strøm som nettstedet annonserer på forsiden. Åpen og
+      uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://norgeskristnerad.no/feed/"]
+    docs_url: https://norgeskristnerad.no
+    probe_url: https://norgeskristnerad.no/feed/
+    keywords: [norges kristne råd, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://norgeskristnerad.no/feed/"

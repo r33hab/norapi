@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Vestby kommune
   sector: kommune
@@ -50,3 +50,28 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://vestby.quria.axiell.com/integrations/oai-repository/11e2aea6-7438-497f-9a15-7e1478931b95/NO-2021100?verb=ListRecords&metadataPrefix=marc21_marcxchange"
+
+  - id: vestby-kommune-kommuneplaner-arcgis-server
+    title: Vestby kommunes kommuneplaner på ArcGIS Server (REST, WMS)
+    title_en: Vestby municipality municipal plans on ArcGIS Server (REST, WMS)
+    description: >-
+      Vestby kommunes egen ArcGIS Server har tre kartlagstjenester (MapServer) med kommuneplanens arealdel i
+      tre versjoner (2007, 2014 og 2019), til sammen 46 lag. Lagene kan spørres med /query og gir JSON,
+      GeoJSON eller PBF uten nøkkel. Tjenestene er skrivebeskyttet, og feltlistene til alle lagene er sjekket.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON, PBF]
+    endpoints: ["https://vestby.kommunegis.no/arcgis/rest/services"]
+    docs_url: https://vestby.kommunegis.no/arcgis/rest/services
+    probe_url: https://vestby.kommunegis.no/arcgis/rest/services?f=json
+    keywords: [vestby, kommune, kommuneplan, arealdel, arcgis, arcgis server, kartlag, gis, mapserver]
+    tags: [map, arcgis, no-auth]
+    caveats:
+      - Ingen lisens oppgitt.
+      - Kun kommuneplanens arealdel i tre historiske og gjeldende versjoner; sjekk hvilken versjon som gjelder.
+    quick_start: |
+      # tjenestene
+      curl "https://vestby.kommunegis.no/arcgis/rest/services?f=json"
+      # antall objekter i ett lag
+      curl "https://vestby.kommunegis.no/arcgis/rest/services/3019_kommuneplan_2019/MapServer/46/query?where=1%3D1&returnCountOnly=true&f=json"

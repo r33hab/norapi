@@ -2644,3 +2644,117 @@ apis:
       - Datasettet er ikke oppdatert siden 2022.
     quick_start: |
       curl "https://opencom.no/dataset/b618029c-3f30-4ea1-a2be-44387de5cb9d/resource/620a50d5-0567-4b35-a572-3a1ffc6444b3/download/ssbdata.json"
+
+  - id: stavanger-kommune-skulpturer-i-stavanger
+    title: Kunst og skulpturer i Stavanger (GeoJSON, JSON, CSV)
+    title_en: Art and sculptures in Stavanger (GeoJSON, JSON, CSV)
+    description: >-
+      Fil med skulpturer i Stavanger: navn, kunstner, årstall, plassering og koordinater. Samme data ligger
+      som GeoJSON, TopoJSON, JSON og CSV (CSV også via datastore). Datasettet er ikke komplett og oppdateres
+      manuelt (sist 2024). Skiller seg fra kunstdatabase-datasettet som allerede er i registeret.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [GeoJSON, JSON, CSV, TopoJSON]
+    endpoints: ["https://opencom.no/dataset/afae0c45-1c59-44b5-a433-a6c61da2cb2e/resource/c348f4ee-7f21-43a2-b1bd-b962fa7942c5/download/kunst_og_skulpturer_i_stavanger.geojson", "https://opencom.no/dataset/afae0c45-1c59-44b5-a433-a6c61da2cb2e/resource/d5fc6de8-7e27-434b-9927-0bf531352b17/download/skulpturer-i-stavanger.json"]
+    docs_url: https://opencom.no/dataset/skulpturer-i-stavanger
+    probe_url: https://opencom.no/dataset/afae0c45-1c59-44b5-a433-a6c61da2cb2e/resource/d5fc6de8-7e27-434b-9927-0bf531352b17/download/skulpturer-i-stavanger.json
+    license: NLOD 2.0
+    keywords: [skulpturer, kunst, offentlig kunst, Stavanger, GeoJSON, sculptures, public art]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Statisk fil, ikke et spørre-API. Ressurs-ID i URL-en kan endre seg når filen lastes opp på nytt; slå opp gjeldende lenke via package_show på opencom.no.
+    quick_start: |
+      curl "https://opencom.no/dataset/afae0c45-1c59-44b5-a433-a6c61da2cb2e/resource/d5fc6de8-7e27-434b-9927-0bf531352b17/download/skulpturer-i-stavanger.json"
+
+  - id: stavanger-kommune-sykkelnett-og-sykkelruter
+    title: Sykkelnettkart Nord-Jæren og sykkelruter i Stavanger (GeoJSON, KML)
+    title_en: Cycle network Nord-Jæren and cycle routes in Stavanger (GeoJSON, KML)
+    description: >-
+      To linjedatasett for sykkelveier: sykkelnettkart for Nord-Jæren (GeoJSON, utgaver 2016 og 2019) og
+      sykkelruter i Stavanger (GeoJSON og KML, nylig oppdatert). Geometri er LineString; sykkelruter har
+      feltene NAVN, KOMM og VEDLIKEH, sykkelnettkartet har bare geometri. Datasettene oppdateres manuelt av
+      kommunen uten fast frekvens.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [GeoJSON, KML]
+    endpoints: ["https://opencom.no/dataset/8113c645-840b-4cb3-adec-ffdcf7d1c07b/resource/4baffcde-f2ec-4cbf-bc20-b0d4999253d1/download/sykkelruter.json", "https://opencom.no/dataset/8113c645-840b-4cb3-adec-ffdcf7d1c07b/resource/156e66ae-4c5c-4ce3-ae91-d3bf556015d2/download/sykkelruter_stavanger.kml", "https://opencom.no/dataset/0f0e037e-b5e8-453f-97ca-8ae9be7e523c/resource/a5eb4392-4847-47a6-80fd-a877dec11522/download/sykkelnettkartnord-jaeren2019.json"]
+    docs_url: https://opencom.no/dataset/sykkelruter-stavanger
+    probe_url: https://opencom.no/dataset/8113c645-840b-4cb3-adec-ffdcf7d1c07b/resource/4baffcde-f2ec-4cbf-bc20-b0d4999253d1/download/sykkelruter.json
+    license: NLOD 2.0
+    keywords: [sykkelvei, sykkelnett, sykkelruter, Nord-Jæren, Stavanger, cycle network, bike lanes]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - sykkelruter.json er en liste av FeatureCollection-objekter (en per rutetype), ikke én FeatureCollection.
+      - Filene er store; hent med komprimering eller ranged GET ved testing.
+    quick_start: |
+      curl "https://opencom.no/dataset/8113c645-840b-4cb3-adec-ffdcf7d1c07b/resource/4baffcde-f2ec-4cbf-bc20-b0d4999253d1/download/sykkelruter.json"
+
+  - id: stavanger-kommune-parkeringsautomater
+    title: Parkeringsautomater i Stavanger med priser (CSV)
+    title_en: Parking meters in Stavanger with prices (CSV)
+    description: >-
+      CSV-fil med plassering, parkeringstid, avgiftstider, pris per time, døgnpris, takstgruppe og koordinater
+      for parkeringsautomatene i Stavanger. Filen ble sist lastet opp i 2021 og er ikke markert som avsluttet,
+      så priser og takster kan være foreldet. Filen starter med BOM og bruker komma som skilletegn.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/95797234-3d9b-415c-a7e2-c4660843ee20/resource/79d59048-799c-4217-adf4-4826c7a9378f/download/parkeringsautomater.csv"]
+    docs_url: https://opencom.no/dataset/par
+    probe_url: https://opencom.no/dataset/95797234-3d9b-415c-a7e2-c4660843ee20/resource/79d59048-799c-4217-adf4-4826c7a9378f/download/parkeringsautomater.csv
+    license: NLOD 2.0
+    keywords: [parkering, parkeringsautomat, takst, Stavanger, parking meters, parking prices]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Statisk fil fra 2021; sjekk priser mot kommunens egne sider før bruk.
+      - Utvalgte kolonner har anførselstegn og mellomrom i tallverdier (f.eks. koordinater med innledende mellomrom).
+    quick_start: |
+      curl "https://opencom.no/dataset/95797234-3d9b-415c-a7e2-c4660843ee20/resource/79d59048-799c-4217-adf4-4826c7a9378f/download/parkeringsautomater.csv"
+
+  - id: stavanger-kommune-ansatte-per-organisasjonsenhet
+    title: Ansatte og årsverk per organisasjonsenhet i Stavanger kommune (CSV, månedlig)
+    title_en: Employees and FTEs per organisational unit in Stavanger municipality (monthly CSV)
+    description: >-
+      Aggregert CSV med antall ansatte og årsverk (stillingsprosent over 0) per organisasjonsenhet, inkludert
+      faste, vikarer og lønnet permisjon. Oppdateres den 12. hver måned, og URL-en er stabil. Kolonner: Enhet,
+      Årsverk, Antall_ansatte. Ingen persondata, bare tall per enhet.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/11beccfb-8c17-4114-8d8e-de00c99be632/resource/fab3343a-0d85-457c-8f27-efbfd64792d8/download/brukere_per_avdeling.csv"]
+    docs_url: https://opencom.no/dataset/ansatte-per-organisasjonsenhet-stavanger-kommune
+    probe_url: https://opencom.no/dataset/11beccfb-8c17-4114-8d8e-de00c99be632/resource/fab3343a-0d85-457c-8f27-efbfd64792d8/download/brukere_per_avdeling.csv
+    license: NLOD 2.0
+    keywords: [ansatte, årsverk, organisasjonsenhet, kommune, Stavanger, workforce, FTE]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Stabsenheter får høye tall fordi ledere føres på enheten over den de leder.
+      - Datastore-ressursen finnes også via CKAN (datastore_search), men filen er det stabile punktet.
+    quick_start: |
+      curl "https://opencom.no/dataset/11beccfb-8c17-4114-8d8e-de00c99be632/resource/fab3343a-0d85-457c-8f27-efbfd64792d8/download/brukere_per_avdeling.csv"
+
+  - id: stavanger-kommune-byggeskikkprisen
+    title: Byggeskikkprisen i Stavanger, vinnerprosjekter (CSV)
+    title_en: Stavanger Byggeskikk Award, winning projects (CSV)
+    description: >-
+      CSV med prosjekter som har vunnet Stavanger kommunes byggeskikkpris: koordinater, adresse, prosjekt,
+      tema, årstall, beskrivelse, arkitekt/byggherre og juryens begrunnelse. Filen ble sist lastet opp i 2020
+      og oppdateres ikke jevnlig. Bruker komma og anførselstegn, med lange tekstfelt.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://opencom.no/dataset/8c4b8bf5-736e-4555-8029-d9f6d6b74c73/resource/e97e1229-4666-4508-9a3e-80c47e18bab2/download/byggeskikk-stavanger.csv"]
+    docs_url: https://opencom.no/dataset/byggeskikk-stavanger
+    probe_url: https://opencom.no/dataset/8c4b8bf5-736e-4555-8029-d9f6d6b74c73/resource/e97e1229-4666-4508-9a3e-80c47e18bab2/download/byggeskikk-stavanger.csv
+    license: NLOD 2.0
+    keywords: [byggeskikk, arkitektur, pris, Stavanger, architecture award]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Statisk fil fra 2020; ikke oppdatert siden.
+    quick_start: |
+      curl "https://opencom.no/dataset/8c4b8bf5-736e-4555-8029-d9f6d6b74c73/resource/e97e1229-4666-4508-9a3e-80c47e18bab2/download/byggeskikk-stavanger.csv"

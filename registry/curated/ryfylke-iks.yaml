@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Ryfylke IKS
+  orgnr: "983780822"
+  sector: kommune
+apis:
+  - id: ryfylke-iks-rss
+    title: 'Ryfylke IKS: nyheter (RSS)'
+    title_en: 'Ryfylke IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Ryfylke IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://ryfylkeiks.no/feed/"]
+    docs_url: https://www.ryfylkeiks.no/
+    probe_url: https://ryfylkeiks.no/feed/
+    keywords: [rss, nyheter, ryfylke iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://ryfylkeiks.no/feed/"

@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Nordic Choice Hotels (Strawberry)
+  sector: privat
+apis:
+  - id: strawberry-hotell-destinasjoner
+    title: 'Strawberry: hoteller og destinasjoner (book/destinations)'
+    title_en: 'Strawberry: hotels and destinations'
+    description: >-
+      Hotellregisteret bak strawberry.no (Nordic Choice Hotels): ca. 260 hoteller i Norden, hvorav ca. 115 i
+      Norge, med navn, hotellkode (propertyCode), sti på nettstedet, bilde og stedsnavn med søkeord, pluss
+      egen liste over destinasjoner. Ingen nøkkel. Ikke priser eller ledighet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.strawberry.no/api/book/destinations"]
+    docs_url: https://www.strawberry.no/
+    probe_url: https://www.strawberry.no/api/book/destinations
+    keywords: [strawberry, nordic choice, hotell, hoteller, destinasjoner, hotels, comfort, quality, clarion]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel. Svaret kommer komprimert, bruk curl --compressed.
+    quick_start: |
+      curl -L --compressed "https://www.strawberry.no/api/book/destinations"

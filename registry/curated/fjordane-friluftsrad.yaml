@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Fjordane Friluftsråd
+  orgnr: "918552537"
+  sector: kommune
+apis:
+  - id: fjordane-friluftsrad-rss
+    title: 'Fjordane Friluftsråd: nyheter (RSS)'
+    title_en: 'Fjordane Friluftsråd: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Fjordane Friluftsråd, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://fjordanefr.no/feed/"]
+    docs_url: https://www.fjordanefr.no/
+    probe_url: https://fjordanefr.no/feed/
+    keywords: [rss, nyheter, fjordane friluftsråd, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://fjordanefr.no/feed/"

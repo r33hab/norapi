@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Simployer
   sector: privat
@@ -27,3 +27,42 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.simployer.com/api/v2/status.json"
+
+  - id: simployer-hrm-one-api
+    title: Simployer HRM One API (ansatte, permisjon og tid)
+    title_en: Simployer HRM One API
+    description: >-
+      REST-API mot kjernen av HR-data i Simployer HRM One (tidl. Alexis HR): ansatte, ansettelsesforhold,
+      lønn, permisjon, tidsregistrering og organisasjon. OpenAPI-spesifikasjonen er åpen, kall krever
+      bearer-token. Sandbox finnes.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.alexishr.com/v1", "https://api.sandbox.alexishr.com/v1"]
+    docs_url: https://docs.simployer.com/
+    spec_url: https://docs.simployer.com/api-docs-json
+    keywords: [hr, ansatte, permisjon, simployer, alexis]
+    tags: [registration, openapi]
+    caveats:
+      - Produksjonsverten heter fortsatt alexishr.com.
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" https://api.alexishr.com/v1/employee
+
+  - id: simployer-hrm-one-scim-api
+    title: Simployer HRM One Provisioning API (SCIM 2.0)
+    title_en: Simployer HRM One Provisioning API (SCIM)
+    description: >-
+      SCIM 2.0-API for brukerprovisjonering mot Simployer HRM One, for synk av ansatte fra eller til
+      identitetsleverandører. Spesifikasjonen er åpen, kallene krever token.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.alexishr.com/scim/v2"]
+    docs_url: https://docs.simployer.com/scim
+    spec_url: https://docs.simployer.com/scim-docs-json
+    keywords: [scim, provisjonering, brukere, simployer]
+    tags: [registration, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer <TOKEN>" https://api.alexishr.com/scim/v2/Users

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Universitetet i Bergen og Språkrådet
   orgnr: "874789542"
@@ -46,3 +46,22 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.sprakradet.no/feed/"
+
+  - id: universitetet-i-bergen-rss
+    title: 'Universitetet i Bergen: nyheter (RSS)'
+    title_en: 'Universitetet i Bergen: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Universitetet i Bergen, uten nøkkel. Strømmen har 15 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.uib.no/forskning/aktuelt/feed"]
+    docs_url: https://www.uib.no/
+    probe_url: https://www.uib.no/forskning/aktuelt/feed
+    keywords: [rss, nyheter, universitetet i bergen, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.uib.no/forskning/aktuelt/feed"

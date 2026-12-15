@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Sør-Varanger kommune
+  sector: kommune
+apis:
+  - id: sor-varanger-bibliotek-quria-oai
+    title: Sør-Varanger bibliotek (Quria OAI-PMH)
+    title_en: Sør-Varanger bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Sør-Varanger bibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://sorvaranger.quria.axiell.com/integrations/oai-repository/885d36fe-45fe-497d-91cb-a1036e117a58/NO-2203000"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://sorvaranger.quria.axiell.com/integrations/oai-repository/885d36fe-45fe-497d-91cb-a1036e117a58/NO-2203000?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://sorvaranger.quria.axiell.com/integrations/oai-repository/885d36fe-45fe-497d-91cb-a1036e117a58/NO-2203000?verb=Identify"

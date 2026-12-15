@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Brannvesenet Sør IKS
+  orgnr: "969952890"
+  sector: kommune
+apis:
+  - id: brannvesenet-sor-iks-rss
+    title: 'Brannvesenet Sør IKS: nyheter (RSS)'
+    title_en: 'Brannvesenet Sør IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Brannvesenet Sør IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.brannsor.no/rss.php/cat/589848"]
+    docs_url: https://www.brannsor.no/
+    probe_url: https://www.brannsor.no/rss.php/cat/589848
+    keywords: [rss, nyheter, brannvesenet sør iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.brannsor.no/rss.php/cat/589848"

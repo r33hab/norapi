@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Interkommunalt arkiv i Hordaland IKS
+  orgnr: "971348496"
+  sector: kommune
+apis:
+  - id: interkommunalt-arkiv-i-hordaland-iks-rss
+    title: 'Interkommunalt arkiv i Hordaland IKS: nyheter (RSS)'
+    title_en: 'Interkommunalt arkiv i Hordaland IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Interkommunalt arkiv i Hordaland IKS, uten nøkkel. Strømmen har 10 poster
+      om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.ikah.no/rss.php/cat/532482"]
+    docs_url: https://www.ikah.no/
+    probe_url: https://www.ikah.no/rss.php/cat/532482
+    keywords: [rss, nyheter, interkommunalt arkiv i hordaland iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.ikah.no/rss.php/cat/532482"

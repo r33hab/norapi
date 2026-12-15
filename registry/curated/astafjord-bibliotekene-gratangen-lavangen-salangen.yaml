@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Astafjord bibliotekene (Gratangen, Lavangen, Salangen)
+  sector: privat
+apis:
+  - id: astafjord-bibliotekene-gratangen-lavangen-salangen-bibliotek-quria-oai
+    title: Astafjord-bibliotekene (felles katalog) (Quria OAI-PMH)
+    title_en: Astafjord-bibliotekene (felles katalog) library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Astafjord-bibliotekene (felles katalog) i Quria (Axiell). Identify
+      og ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å
+      høste hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://astafjord.quria.axiell.com/integrations/oai-repository/05675db3-7ae6-43d1-a09e-84286a6038a5/NO-2191900"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://astafjord.quria.axiell.com/integrations/oai-repository/05675db3-7ae6-43d1-a09e-84286a6038a5/NO-2191900?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://astafjord.quria.axiell.com/integrations/oai-repository/05675db3-7ae6-43d1-a09e-84286a6038a5/NO-2191900?verb=Identify"

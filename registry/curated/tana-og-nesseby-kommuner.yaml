@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Tana og Nesseby kommuner
+  sector: kommune
+apis:
+  - id: tana-og-nessebyr-bibliotek-quria-oai
+    title: Tana og Nesseby bibliotek (felles katalog) (Quria OAI-PMH)
+    title_en: Tana og Nesseby bibliotek (felles katalog) library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Tana og Nesseby bibliotek (felles katalog) i Quria (Axiell).
+      Identify og ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes
+      til å høste hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://tana-nesseby.quria.axiell.com/integrations/oai-repository/566f8e9d-4f26-4083-bddd-a4ba4bcfd64e/NO-2200091"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://tana-nesseby.quria.axiell.com/integrations/oai-repository/566f8e9d-4f26-4083-bddd-a4ba4bcfd64e/NO-2200091?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://tana-nesseby.quria.axiell.com/integrations/oai-repository/566f8e9d-4f26-4083-bddd-a4ba4bcfd64e/NO-2200091?verb=Identify"

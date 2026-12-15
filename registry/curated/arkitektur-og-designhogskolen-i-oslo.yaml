@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Arkitektur- og designhøgskolen i Oslo
   sector: stat
@@ -26,3 +26,23 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_AHO?version=1.2&operation=searchRetrieve&query=alma.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+
+  - id: arkitektur-og-designhogskolen-i-oslo-rss
+    title: 'Arkitektur- og designhøgskolen i Oslo: nyheter (Atom)'
+    title_en: 'Arkitektur- og designhøgskolen i Oslo: news feed'
+    description: >-
+      Åpen Atom-strøm med nyheter fra Arkitektur- og designhøgskolen i Oslo, uten nøkkel. Strømmen har 25
+      poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, XML]
+    endpoints: ["https://www.aho.no/om/nyheter/?vrtx=feed"]
+    docs_url: https://www.aho.no/
+    probe_url: https://www.aho.no/om/nyheter/?vrtx=feed
+    keywords: [rss, nyheter, arkitektur- og designhøgskolen i oslo, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.aho.no/om/nyheter/?vrtx=feed"

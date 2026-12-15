@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Narvik Vann KF
+  orgnr: "986377395"
+  sector: kommune
+apis:
+  - id: narvik-vann-kf-rss
+    title: 'Narvik Vann KF: nyheter (RSS)'
+    title_en: 'Narvik Vann KF: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Narvik Vann KF, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://narvikvann.no/feed/"]
+    docs_url: https://www.narvikvann.no/
+    probe_url: https://narvikvann.no/feed/
+    keywords: [rss, nyheter, narvik vann kf, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://narvikvann.no/feed/"

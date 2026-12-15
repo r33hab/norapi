@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Ibestad kommune
+  sector: kommune
+apis:
+  - id: ibestad-bibliotek-quria-oai
+    title: Ibestad folkebibliotek (Quria OAI-PMH)
+    title_en: Ibestad folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Ibestad folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://ibestad.quria.axiell.com/integrations/oai-repository/3517caaf-8b94-4f9a-a4d4-4f583816ce14/NO-2191700"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://ibestad.quria.axiell.com/integrations/oai-repository/3517caaf-8b94-4f9a-a4d4-4f583816ce14/NO-2191700?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://ibestad.quria.axiell.com/integrations/oai-repository/3517caaf-8b94-4f9a-a4d4-4f583816ce14/NO-2191700?verb=Identify"

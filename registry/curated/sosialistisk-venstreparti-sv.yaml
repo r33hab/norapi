@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Sosialistisk Venstreparti (SV)
+  sector: privat
+apis:
+  - id: sv-nyheter-rss
+    title: 'Sosialistisk Venstreparti (SV): nyheter (RSS)'
+    title_en: 'Sosialistisk Venstreparti (SV): RSS feed'
+    description: >-
+      Nyheter fra Sosialistisk Venstreparti: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten
+      nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et
+      dokumentert API, og kan endres uten varsel.
+    category: politikk-og-valg
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://sv.no/feed"]
+    docs_url: https://sv.no
+    probe_url: https://sv.no/feed
+    keywords: [sosialistisk venstreparti (sv), rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://sv.no/feed"

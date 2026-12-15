@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Furøya IKS
+  orgnr: "813174812"
+  sector: kommune
+apis:
+  - id: furoya-iks-rss
+    title: 'Furøya IKS: nyheter (RSS)'
+    title_en: 'Furøya IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Furøya IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.furoya.no/feed/"]
+    docs_url: https://furoya.no/
+    probe_url: https://www.furoya.no/feed/
+    keywords: [rss, nyheter, furøya iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.furoya.no/feed/"

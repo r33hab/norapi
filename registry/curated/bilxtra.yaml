@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: BilXtra
+  sector: privat
+apis:
+  - id: bilxtra-produktsok-helloretail
+    title: BilXtra produktsøk (Hello Retail, bildeler og bilpleie)
+    title_en: BilXtra product search (Hello Retail, car parts and care)
+    description: >-
+      Produktsøk fra Hello Retail som bilxtra.no kaller fra nettleseren (POST): tittel, EAN, merke, pris,
+      førpris, lagerstatus, kategorihierarki og bilde fra Crystallize. Søkenøkkelen er innebygd i
+      JavaScript-pakken til nettsiden (chunk som kaller core.helloretail.com/serve/search). Ikke et
+      dokumentert utviklertilbud fra BilXtra.
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://core.helloretail.com/serve/search"]
+    docs_url: https://helloretail.com/
+    keywords: [bildeler, bilpleie, produktsøk, priser, ean, hello retail, bilxtra]
+    tags: [embedded-key, undocumented, product-search]
+    caveats:
+      - Nøkkelen er en offentlig søkenøkkel som bilxtra.no selv sender fra nettleseren; hent den fra nettsidens JavaScript og sett den inn i stedet for <HELLORETAIL_KEY>. Verdien er ikke lagret her.
+      - Ikke dokumentert av BilXtra; kan endres eller stenges uten varsel. Lagersaldo-felt per butikk følger med i extraDataNumber.
+    quick_start: |
+      curl -X POST "https://core.helloretail.com/serve/search" \
+        -H "Content-Type: application/json" \
+        -d '{"query":"olje","key":"<HELLORETAIL_KEY>","format":"json","products":{"start":0,"count":2}}'

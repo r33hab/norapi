@@ -1,0 +1,66 @@
+updated: 2026-12-15
+provider:
+  name: Svea Bank AB
+  sector: privat
+apis:
+  - id: svea-checkout-api
+    title: Svea Checkout API (betaling og checkout, Norge)
+    title_en: Svea Checkout API (Norway)
+    description: >-
+      REST-API for å opprette og oppdatere Svea Checkout-ordrer (faktura, delbetaling, kort, Vipps m.m.),
+      støttet for Norge. Autentiseres med HMAC-signert Authorization-header basert på checkout-ID og hemmelig
+      nøkkel fra Svea. Test-miljø på checkoutapistage.svea.com.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://checkoutapi.svea.com/api"]
+    docs_url: https://docs.payments.svea.com/docs/getting-started/intro
+    keywords: [svea, checkout, faktura, delbetaling, betaling]
+    tags: [registration]
+    caveats:
+      - Krever Svea-avtale og nøkler
+      - Signeringsdetaljer står i docs.payments.svea.com
+    quick_start: |
+      # Uten Authorization-header avvises kallet
+      curl -i "https://checkoutapi.svea.com/api/orders/1"
+
+  - id: svea-payment-admin-api
+    title: Svea Payment Admin API (ordreadministrasjon)
+    title_en: Svea Payment Admin API
+    description: >-
+      API for etterbehandling av Svea Checkout-ordrer: capture, kreditering, kansellering og ordreoppslag.
+      Samme HMAC-autentisering som Checkout-API-et. Test på paymentadminapistage.svea.com.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://paymentadminapi.svea.com/api/v1"]
+    docs_url: https://docs.payments.svea.com/docs/getting-started/intro
+    keywords: [svea, ordre, capture, kreditering]
+    tags: [registration]
+    caveats:
+      - Krever Svea-avtale og nøkler
+    quick_start: |
+      # Uten Authorization-header avvises kallet
+      curl -i "https://paymentadminapi.svea.com/api/v1/orders/1"
+
+  - id: svea-webpay-soap
+    title: Svea WebPay SOAP (eldre betalings- og fakturaintegrasjon)
+    title_en: Svea WebPay SOAP service
+    description: >-
+      SOAP-tjeneste (SveaWebPay.asmx) for faktura, delbetaling og kontokredittordrer samt administrasjon av
+      disse. WSDL er åpen; operasjoner krever Svea-brukernavn, passord og klient-ID i SOAP-meldingen.
+    category: finans
+    access: restricted
+    auth: api-key
+    formats: [SOAP, XML]
+    endpoints: ["https://webpayws.svea.com/SveaWebPay.asmx"]
+    docs_url: https://paymentsdocs.svea.com/docs/standalone/overview
+    keywords: [svea, soap, wsdl, faktura]
+    tags: [registration, soap]
+    caveats:
+      - Eldre grensesnitt; Svea anbefaler Checkout-API for nye integrasjoner
+    quick_start: |
+      # WSDL er åpen
+      curl "https://webpayws.svea.com/SveaWebPay.asmx?WSDL" | head

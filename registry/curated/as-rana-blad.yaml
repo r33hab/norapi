@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: AS Rana Blad
+  orgnr: "915292372"
+  sector: privat
+apis:
+  - id: rana-blad-rss
+    title: 'Rana Blad: nyheter (RSS)'
+    title_en: 'Rana Blad: news RSS feed'
+    description: >-
+      RSS-strøm fra Rana Blad, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.ranablad.no/service/rss"]
+    docs_url: https://www.ranablad.no/
+    probe_url: https://www.ranablad.no/service/rss
+    keywords: [rana blad, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.ranablad.no/service/rss"

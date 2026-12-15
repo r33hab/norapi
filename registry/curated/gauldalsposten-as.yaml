@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Gauldalsposten AS
+  orgnr: "992151773"
+  sector: privat
+apis:
+  - id: gauldalsposten-rss
+    title: 'Gauldalsposten: nyheter (RSS)'
+    title_en: 'Gauldalsposten: news RSS feed'
+    description: >-
+      RSS-strøm fra Gauldalsposten, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel;
+      gir de siste 77 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.gauldalsposten.no/rss"]
+    docs_url: https://www.gauldalsposten.no/
+    probe_url: https://www.gauldalsposten.no/rss
+    keywords: [gauldalsposten, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.gauldalsposten.no/rss"

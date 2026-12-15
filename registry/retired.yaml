@@ -1,5 +1,5 @@
 # Harvested entries left out of the registry because a manual check found the service gone:
-# the host no longer resolves. Felles datakatalog still lists them, so the weekly harvest
+# the host no longer resolves, or the owner has removed it. Felles datakatalog still lists them, so the weekly harvest
 # would bring them back without this list. Matching is on the catalogue URI; `id` is there
 # for readability. Keep `reason` to what was observed, and remove an entry once the service
 # answers again.
@@ -11,3 +11,6 @@ entries:
   - id: oslo-kommune-hc-plasser-i-oslo-wfs-tjeneste
     uri: "https://geoserver.data.oslo.systems/geoserver/bym/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=bym%3Ahc-plasser&maxFeatures=50&outputFormat=application%2Fjson"
     reason: "Vertsnavnet geoserver.data.oslo.systems finnes ikke lenger (NXDOMAIN)."
+  - id: statistisk-sentralbyra-api-ferdige-datasett-fra-ssbs-statistikkbank
+    uri: "https://dataservice-catalog.fellesdatakatalog.digdir.no/data-services/5fb508d0daa71629bc78326e"
+    reason: "SSB har faset ut ferdige datasett: list.json svarer 410 «Ready-made dataset is removed» (sjekket 2026-12-15)."

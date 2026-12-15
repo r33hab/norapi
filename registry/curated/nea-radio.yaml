@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Nea Radio
+  sector: privat
+apis:
+  - id: nea-radio-rss
+    title: 'Nea Radio: nyheter (RSS)'
+    title_en: 'Nea Radio: RSS feed'
+    description: >-
+      Lokalradio og nettavis for Selbu, Tydal, Holtålen og Midtre Gauldal: RSS-strøm som nettstedet annonserer
+      på forsiden. Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en
+      nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.nearadio.no/rss"]
+    docs_url: https://www.nearadio.no
+    probe_url: https://www.nearadio.no/rss
+    keywords: [nea radio, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.nearadio.no/rss"

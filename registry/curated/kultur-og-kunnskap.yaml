@@ -276,3 +276,300 @@ apis:
       - Rate limits for anonyme kall
     quick_start: |
       curl "https://huggingface.co/api/models?author=NbAiLab&limit=5"
+
+  - id: nasjonalbiblioteket-sprakbanken-maalfrid-korpus
+    title: Målfrid-korpuset (tekster fra statlige nettsider, 2021-2026)
+    title_en: Målfrid corpus (texts from Norwegian state websites, 2021-2026)
+    description: >-
+      Årlige nedlastinger av tekst høstet fra norske statlige nettsider (720 domener i 2026-utgaven, ca. 2,6
+      milliarder ord) på bokmål, nynorsk, samisk og engelsk, som gzippet JSONL per språk og domene (doc_id,
+      url, date, mimetype, lang, fulltext). URL-mønster:
+      https://www.nb.no/sbfil/tekst/maalfrid_ÅÅÅÅ/maalfrid_ÅÅÅÅ.tar(.gz), 2026 er delt i én tar per språk
+      (_nob, _nno, _eng, _sma). Utgavene 2021-2026 finnes; i tillegg finnes dokumentparallelle tekster
+      (målfrid_parallel) og TMX-oversettelsesminner (maalfrid_tmx). Filene er flere GB hver, og det finnes
+      intet søke-API, bare nedlasting.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSONL, TAR, GZIP]
+    endpoints: ["https://www.nb.no/sbfil/tekst/maalfrid_2026/maalfrid_2026_nno.tar", "https://www.nb.no/sbfil/tekst/maalfrid_2026/maalfrid_2026_nob.tar", "https://www.nb.no/sbfil/tekst/maalfrid_2025/maalfrid_2025.tar", "https://www.nb.no/sbfil/tekst/maalfrid_2024/maalfrid_2024.tar.gz", "https://www.nb.no/sbfil/målfrid_parallel/målfrid_parallel.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-107/
+    probe_url: https://www.nb.no/sbfil/tekst/maalfrid_2026/maalfrid_2026.md
+    license: NLOD 2.0
+    keywords: [målfrid, korpus, statlige nettsider, bokmål, nynorsk, samisk, språkdata, JSONL, corpus, language technology]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Nedlastingene er fra ca. 1 GB til over 20 GB.
+      - Språkkoden per dokument er maskinell og ikke alltid riktig.
+    quick_start: |
+      # beskrivelse av nyeste utgave (3 kB)
+      curl "https://www.nb.no/sbfil/tekst/maalfrid_2026/maalfrid_2026.md"
+      # minste språkfil (samisk, ca. 1 MB)
+      curl -O "https://www.nb.no/sbfil/tekst/maalfrid_2026/maalfrid_2026_sma.tar"
+
+  - id: nasjonalbiblioteket-sprakbanken-nbdigital-ngrammer
+    title: N-grammer fra Nasjonalbiblioteket (NBdigital, 2021-2026)
+    title_en: N-grams from the National Library of Norway (NBdigital, 2021-2026)
+    description: >-
+      Uni-, bi- og trigrammer fra alle digitaliserte bøker (digibok) og aviser (digavis) ved
+      Nasjonalbiblioteket, ca. 160 milliarder tokens i 2026-utgaven. 2026 er JSONL komprimert med Zstandard,
+      2021 og 2022 er CSV.gz. Mønster:
+      https://www.nb.no/sbfil/ngram/ngram_ÅÅÅÅ/(digavis|digibok)-(unigram|bigram|trigram).jsonl.zst, pluss
+      metadata- og totals-filer per utgave. Filene er på 1 til over 20 GB, så start med totals.json og
+      unigram-filene.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSONL, CSV, ZSTD, GZIP, JSON]
+    endpoints: ["https://www.nb.no/sbfil/ngram/ngram_2026/digibok-unigram.jsonl.zst", "https://www.nb.no/sbfil/ngram/ngram_2026/digavis-unigram.jsonl.zst", "https://www.nb.no/sbfil/ngram/ngram_2026/ngram-2026-totals.json", "https://www.nb.no/sbfil/ngram/ngram_2022/ngram-2022-digibok-unigram.csv.gz", "https://www.nb.no/sbfil/ngram/ngram_2021/ngram-2021-digibok-unigram.csv.gz"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-108/
+    probe_url: https://www.nb.no/sbfil/ngram/ngram_2026/ngram-2026-totals.json
+    license: CC0 1.0
+    keywords: [n-gram, ngram, unigram, bigram, trigram, ordfrekvens, bøker, aviser, språkdata, word frequency, corpus]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Eldre utgaver fra 2015 (CSV/SQLite) og NST-baserte n-grammer finnes også, men er ikke oppdatert siden.
+    quick_start: |
+      curl "https://www.nb.no/sbfil/ngram/ngram_2026/ngram-2026-totals.json" | head -c 400
+      # stor fil, bare de første MB-ene
+      curl -r 0-1000000 -o part.zst "https://www.nb.no/sbfil/ngram/ngram_2026/digibok-unigram.jsonl.zst"
+
+  - id: nasjonalbiblioteket-sprakbanken-norsk-ordvev
+    title: Norsk ordvev (norsk WordNet, bokmål og nynorsk)
+    title_en: Norwegian wordnet "Norsk ordvev" (Bokmål and Nynorsk)
+    description: >-
+      Det norske ordnettet (synsett og relasjoner), bygd på danske DanNet og manuelt korrigert. Bokmål 1.1.2
+      har ca. 305 000 synsett (ca. 250 000 er navneentiteter), nynorsk er versjon 1.1.0. Hver utgave er en zip
+      med filer i RDF/OWL og tekstformat, med dokumentasjon som egen txt/pdf. Utgitt 2020, ingen løpende
+      oppdateringer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, RDF, OWL, TXT]
+    endpoints: ["https://www.nb.no/sbfil/leksikalske_databaser/norsk_ordvev_nob_1.1.2.zip", "https://www.nb.no/sbfil/leksikalske_databaser/norsk_ordvev_nno_1.1.0.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-27/
+    probe_url: https://www.nb.no/sbfil/dok/norwordnet_nob_1.1.2.txt
+    license: CC BY 4.0
+    keywords: [wordnet, ordnett, synsett, semantikk, leksikon, DanNet, bokmål, nynorsk, språkteknologi]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Statisk utgave fra 2020, ikke et søkbart API.
+    quick_start: |
+      curl "https://www.nb.no/sbfil/dok/norwordnet_nob_1.1.2.txt" | head -20
+      curl -O "https://www.nb.no/sbfil/leksikalske_databaser/norsk_ordvev_nob_1.1.2.zip"   # 18 MB
+
+  - id: nasjonalbiblioteket-sprakbanken-uttaleleksikon
+    title: Uttaleleksikon for norsk (NB Uttale, NLB, Lingit)
+    title_en: Norwegian pronunciation lexicons (NB Uttale, NLB, Lingit)
+    description: >-
+      NB Uttale (2023) har 785 000 bokmålsord med fonemisk transkripsjon til fem dialektområder, som CSV-filer
+      i én zip (nb_uttale_leksika.zip, 165 MB) med dokumentasjon som pdf. I tillegg finnes NLB-leksikonet for
+      bokmål og nynorsk (2019, brukt i tekst-til-tale) og Lingits nynorskleksikon (2021). Alle er statiske
+      nedlastinger.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, CSV, TAR, PDF]
+    endpoints: ["https://www.nb.no/sbfil/uttaleleksikon/nb_uttale_leksika.zip", "https://www.nb.no/sbfil/uttaleleksikon/nb_uttale_tillegg.zip", "https://www.nb.no/sbfil/leksikalske_databaser/20191016_nlb_trans.tar.gz", "https://www.nb.no/sbfil/leksikalske_databaser/lgt_pronlex_nn_20210315.tar.gz"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-79/
+    probe_url: https://www.nb.no/sbfil/uttaleleksikon/NB_Uttale_v_1_0_documentation.pdf
+    license: CC0 1.0
+    keywords: [uttale, uttaleleksikon, fonetisk transkripsjon, dialekter, tekst-til-tale, talesyntese, pronunciation lexicon, TTS]
+    tags: [dataset, bulk-file, no-auth]
+    quick_start: |
+      curl -O "https://www.nb.no/sbfil/uttaleleksikon/nb_uttale_leksika.zip"    # 165 MB
+      unzip -l nb_uttale_leksika.zip
+
+  - id: nasjonalbiblioteket-sprakbanken-oversettelsesminner-termbaser
+    title: Oversettelsesminner og termbaser (TMX) fra Språkbanken
+    title_en: Translation memories and term bases (TMX) from Språkbanken
+    description: >-
+      Samling av parallelltekster og termbaser som NB har overtatt og frigitt: UD-oversettelsesminner for
+      EØS-regelverk (2020), Nynorsk pressekontor 2011-2022 (1,07 millioner setningspar, TMX og TSV), Amesto,
+      Standard Norge, Semantix, Doffin, Sjøfartsdirektoratet og EFTA, TMX fra Målfrid (2022), samt termbasene
+      SNORRE (2018) og UDs EU-termbase (2020). Hver ressurs er en egen tar.gz eller zip under /sbfil/tekst/
+      eller /sbfil/leksikalske_databaser/.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [TMX, TSV, XML, ZIP, TAR]
+    endpoints: ["https://www.nb.no/sbfil/npk-2011-2022/npk_2011_2022.tmx", "https://www.nb.no/sbfil/npk-2011-2022/npk_2011_2022.tsv", "https://www.nb.no/sbfil/tekst/2020_ud_tm.tar.gz", "https://www.nb.no/sbfil/tekst/maalfrid_tmx/20221223_maalfrid_tmx.tar.gz", "https://www.nb.no/sbfil/tekst/2021_efta_tm.zip", "https://www.nb.no/sbfil/leksikalske_databaser/2018_term_snorre.tar.gz", "https://www.nb.no/sbfil/leksikalske_databaser/2020_ud_eu_term.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-80/
+    probe_url: https://www.nb.no/sbfil/npk-2011-2022/npk_2011_2022_readme.md
+    license: 'CC0 1.0 (Målfrid-minnet: NLOD 2.0)'
+    keywords: [oversettelsesminne, translation memory, TMX, termbase, parallelltekst, maskinoversettelse, bokmål, nynorsk, SNORRE]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Enhetene i NPK-minnet er randomisert av opphavsrettslige grunner.
+      - Tekstene er nyhets- og forvaltningstekster og kan nevne personer i vanlig løpende tekst.
+    quick_start: |
+      curl "https://www.nb.no/sbfil/npk-2011-2022/npk_2011_2022_readme.md"
+      curl -r 0-2000 "https://www.nb.no/sbfil/npk-2011-2022/npk_2011_2022.tsv"   # periode<TAB>bokmål<TAB>nynorsk
+
+  - id: nasjonalbiblioteket-sprakbanken-trebanker-annoterte-korpus
+    title: Norske trebanker og annoterte korpus (NDT 2.0, UD, NorNE, NARC)
+    title_en: Norwegian treebanks and annotated corpora (NDT 2.0, UD, NorNE, NARC)
+    description: >-
+      Annotert tekst for NLP: Norsk dependenstrebank 2.0 (2023, CoNLL-U, bokmål og nynorsk), versjonen med
+      konstituentstruktur (4,5 GB), Universal Dependencies for bokmål og nynorsk (r2.12), NorNE med
+      navneentiteter (2019) og koreferansekorpuset NARC 1.1 (2023). Hver ressurs er en liten tar.gz eller zip
+      med lisensfil og dokumentasjon, og filene ligger under /sbfil/trebank/ og /sbfil/tekst/.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CoNLL-U, ZIP, TAR, GZIP]
+    endpoints: ["https://www.nb.no/sbfil/trebank/ndt_v2_0_bm.tar.gz", "https://www.nb.no/sbfil/trebank/ndt_v2_0_nn.tar.gz", "https://www.nb.no/sbfil/trebank/UD_Norwegian-Bokmaal-r2.12.zip", "https://www.nb.no/sbfil/trebank/UD_Norwegian-Nynorsk-r2.12.zip", "https://www.nb.no/sbfil/tekst/norne.tar.gz", "https://www.nb.no/sbfil/tekst/NARC_1_1.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-91/
+    probe_url: https://www.nb.no/sbfil/trebank/license_ndt.txt
+    license: CC0 1.0 (NDT, NorNE); CC BY-SA 4.0 (UD, NARC)
+    keywords: [trebank, dependenstrebank, NDT, Universal Dependencies, CoNLL-U, NorNE, navneentiteter, NER, koreferanse, NLP]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - De opprinnelige tredjepartstekstene i NDT er ikke dekket av CC0-frafallet (se license_ndt.txt).
+    quick_start: |
+      curl -O "https://www.nb.no/sbfil/trebank/ndt_v2_0_bm.tar.gz"   # 3 MB
+      tar tzf ndt_v2_0_bm.tar.gz
+
+  - id: nasjonalbiblioteket-sprakbanken-apne-tekstkorpus
+    title: Åpne tekstkorpus fra Språkbanken (Wikipedia, aviskorpus, bokselskap.no)
+    title_en: Open text corpora from Språkbanken (Wikipedia, newspaper corpus, bokselskap.no)
+    description: >-
+      Store tekstsamlinger som tar.gz/zip: Wikipedia-dump på bokmål, nynorsk og nordsamisk fra mars 2019
+      (JSON-array), bokselskap.no 2022 og 2023 (ca. 380 bøker som har falt i det fri, TEI-XML med
+      innholdsliste som txt), Norsk aviskorpus 1998-2019 (en tar per år, CC BY-NC), norsk-engelsk
+      parallellkorpus fra nav.no, nyinorge.no og skatteetaten.no (2018), og norsk Acquis Communautaire. Alle
+      er engangsutgivelser uten oppdatering.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON, XML, TXT, TAR, ZIP]
+    endpoints: ["https://www.nb.no/sbfil/tekst/2019_wikipedia.tar.gz", "https://www.nb.no/sbfil/tekst/20230119_bokselskap.no.tar.gz", "https://www.nb.no/sbfil/tekst/nak_2015.tar", "https://www.nb.no/sbfil/tekst/20180402_offweb.zip", "https://www.nb.no/sbfil/tekst/ac_no_txt.tar.gz"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-81/
+    probe_url: https://www.nb.no/sbfil/tekst/20230119_bokselskap.txt
+    license: CC0 1.0 (bokselskap.no); CC BY-SA 4.0 (Wikipedia); CC BY-NC 4.0 (aviskorpus, Acquis); CC BY 4.0 (parallellkorpus)
+    keywords: [tekstkorpus, Wikipedia, aviskorpus, bokselskap, TEI, parallellkorpus, Acquis, språkdata, corpus, bokmål, nynorsk]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Lisensene er ulike per korpus, sjekk dem før bruk i kommersielle sammenhenger (aviskorpus og Acquis er NC).
+      - Enkeltåpninger er opptil flere hundre MB.
+    quick_start: |
+      curl "https://www.nb.no/sbfil/tekst/20230119_bokselskap.txt" | head -20
+      curl -O "https://www.nb.no/sbfil/tekst/20230119_bokselskap.no.tar.gz"   # 39 MB
+
+  - id: nasjonalbiblioteket-sprakbanken-innbyggjarnamn
+    title: Innbyggjarnamn (navn på innbyggere per kommune, JSONL)
+    title_en: Demonyms for Norwegian municipalities (JSONL)
+    description: >-
+      Liste over innbyggernavn (f.eks. «altaværing» for Alta) per kommune eller område, hentet fra Språkrådets
+      navneliste og gjort om til to JSONL-filer: den opprinnelige tabellen (821 rader med Merknad) og en
+      samlet versjon med alle navn per sted (744 rader). Små filer (ca. 90 kB), oppdatert november 2025. Har
+      kommune- og fylkesnavn, men ikke kommunenummer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSONL, Markdown]
+    endpoints: ["https://www.nb.no/sbfil/innbyggjarnamn/innbyggjarnamn.jsonl", "https://www.nb.no/sbfil/innbyggjarnamn/innbyggjarnamn_samla.jsonl"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-105/
+    probe_url: https://www.nb.no/sbfil/innbyggjarnamn/innbyggjarnamn.jsonl
+    license: NLOD 2.0
+    keywords: [innbyggjarnamn, innbyggernavn, demonym, kommune, Språkrådet, navneliste, JSONL]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Fylkesnavn følger Språkrådets tabell og kan være utdaterte (f.eks. Hedmark).
+    quick_start: |
+      curl "https://www.nb.no/sbfil/innbyggjarnamn/innbyggjarnamn_samla.jsonl" | head -3
+
+  - id: nasjonalbiblioteket-sprakbanken-snomed-ct-norske-termer
+    title: SNOMED CT, engelske termer med norsk oversettelse (JSONL)
+    title_en: SNOMED CT English terms with Norwegian translations (JSONL)
+    description: >-
+      Helsefaglige begreper fra SNOMED CT med engelske termer (en-GB og en-US) og oversettelser til bokmål (og
+      nynorsk), delt i «tilrådd» og «akseptabel» term, som én JSONL-fil på 41 MB (juli 2025). Brukes til
+      terminologiarbeid og oversettelse i helse- og omsorgstjenesten. Filen har ingen SNOMED-ID per rad, så
+      den egner seg til termsøk, ikke til å slå opp koder.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSONL]
+    endpoints: ["https://www.nb.no/sbfil/leksikalske_databaser/snomed_ct_norwegian_terms.jsonl"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-104/
+    probe_url: https://www.nb.no/sbfil/leksikalske_databaser/snomed_ct_norwegian_terms.jsonl
+    license: CC0 1.0
+    keywords: [SNOMED CT, helseterminologi, medisinske termer, oversettelse, bokmål, nynorsk, terminologi, helse]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Lisensen i katalogen er CC0, men SNOMED CT selv har egne bruksvilkår hos SNOMED International; sjekk dem før bruk i produkter.
+    quick_start: |
+      curl -r 0-1500 "https://www.nb.no/sbfil/leksikalske_databaser/snomed_ct_norwegian_terms.jsonl"
+
+  - id: nasjonalbiblioteket-sprakbanken-kommune-dialektregion
+    title: Kobling mellom kommuner og dialektregioner (CSV)
+    title_en: Mapping between municipalities and dialect regions (CSV)
+    description: >-
+      En CSV-fil (35 kB, november 2023) som knytter gamle og nye kommuner og fylker til dialektregion, både
+      med navngitt dialekt (Skjekkeland 1997) og numerisk SpeechDat-klassifisering. Kolonner: old_muni,
+      new_muni, old_county, new_county, new_county_2024, named_dialect, numeric_dialect. Laget av NTNU for å
+      utlede dialekt fra fødested i taledatasett, men nyttig for all kommunebasert dialektanalyse.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV, Markdown]
+    endpoints: ["https://www.nb.no/sbfil/talegjenkjenning/dialektmapping/dialect_mapping.csv"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-92/
+    probe_url: https://www.nb.no/sbfil/talegjenkjenning/dialektmapping/dialect_mapping.csv
+    license: CC BY 4.0
+    keywords: [dialekt, dialektregion, kommune, fylke, SpeechDat, NTNU, kommunesammenslåing, dialect mapping]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Kommunenavn, ikke kommunenummer, er nøkkelen.
+    quick_start: |
+      curl "https://www.nb.no/sbfil/talegjenkjenning/dialektmapping/dialect_mapping.csv" | head -5
+
+  - id: nasjonalbiblioteket-sprakbanken-idiomer-orddeling
+    title: Norske idiomer og orddelingsdata (småfiler fra Språkbanken)
+    title_en: Norwegian idioms and hyphenation data (small files from Språkbanken)
+    description: >-
+      To mindre språkressurser: «Norske idiomer» med 3 537 idiomer og fraser (3 455 bokmål, 88 nynorsk) som
+      forekommer over 100 ganger i Nettbiblioteket (zip, 268 kB), og «Orddelingar» som er en frekvensbasert
+      CSV (53 MB) med ulike måter å dele norske ord på, bygd på 26 344 fritt tilgjengelige bøker. CSV-en har
+      kolonnene frekvens, ord og delene (f.eks. «19451,under,un,der»).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, CSV]
+    endpoints: ["https://www.nb.no/sbfil/norske_idiom/norske_idiom.zip", "https://www.nb.no/sbfil/leksikalske_databaser/hyphendata.csv"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-96/
+    probe_url: https://www.nb.no/sbfil/leksikalske_databaser/hyphendata.csv
+    license: CC0 1.0
+    keywords: [idiomer, fraser, orddeling, orddelingsdata, avstavelse, hyphenation, språkmodell, benchmark]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Orddelingsdataene bygger på eldre bokmateriale og har gammel rettskriving («saaledes»).
+    quick_start: |
+      curl -r 0-300 "https://www.nb.no/sbfil/leksikalske_databaser/hyphendata.csv"
+      curl -O "https://www.nb.no/sbfil/norske_idiom/norske_idiom.zip"
+
+  - id: nasjonalbiblioteket-sprakbanken-modeller-og-verktoy
+    title: Språkteknologiske modeller og verktøy (G2P, NoFA, samisk OCR)
+    title_en: Language technology models and tools (G2P, NoFA, Sámi OCR)
+    description: >-
+      Ferdigtrente ressurser som tar.gz/zip: grafem-til-fonem-modeller for norsk (v2.0 fra 2024,
+      Phonetisaurus), NoFA (forced alignment-modell for Montreal Forced Aligner, 2020), OCR-modeller for
+      nord-, sør-, lule- og inaresamisk (17 GB, 2025) og syntetiske tekstbilder for å finjustere dem (parquet,
+      13 GB). Hver ressurs har README eller pdf med bruksanvisning på norsk og engelsk.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [TAR, ZIP, PARQUET, PDF]
+    endpoints: ["https://www.nb.no/sbfil/verktoy/g2p_no/G2P-no-2_0.tar.gz", "https://www.nb.no/sbfil/verktoy/nofa/NoFA-1_0.tar.gz", "https://www.nb.no/sbfil/samisk_ocr/samisk_ocr.zip", "https://www.nb.no/sbfil/samisk_ocr/syntetisk_data/parquet_files.zip"]
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-100/
+    probe_url: https://www.nb.no/sbfil/samisk_ocr/README_eng.pdf
+    license: CC0 1.0 (G2P, NoFA); CC BY 4.0 (samisk OCR og syntetiske bilder)
+    keywords: [G2P, grafem-til-fonem, Phonetisaurus, forced alignment, Montreal Forced Aligner, OCR, samisk, nordsamisk, språkmodell]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Flere av filene er over 10 GB.
+      - NB BERT-base ligger i samme katalog, men peker bare til en handle-side og er ikke verifisert her.
+    quick_start: |
+      curl -O "https://www.nb.no/sbfil/samisk_ocr/README_eng.pdf"
+      curl -O "https://www.nb.no/sbfil/verktoy/nofa/NoFA-1_0.tar.gz"   # 26 MB

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T10:23:05+00:00",
- "count": 436,
+ "generated_at": "2026-12-15T14:52:53+00:00",
+ "count": 517,
  "specs": {
   "adax-client-api": {
    "format": "openapi 3.0.1",
@@ -171,6 +171,21 @@
    "source_url": "https://api.aquabyte.ai/v3/openapi.json",
    "fetched_at": "2026-12-15T10:23:02+00:00"
   },
+  "artsdatabanken-ninkode-api": {
+   "format": "openapi 3.0.4",
+   "title": "NinKode API",
+   "version": "2.2",
+   "servers": [],
+   "operations": 6,
+   "tags": [
+    "Eksport",
+    "Kode",
+    "Variasjon",
+    "Versjon"
+   ],
+   "source_url": "https://nin-kode-api.artsdatabanken.no/swagger/v2.2/swagger.json",
+   "fetched_at": "2026-12-15T12:54:56+00:00"
+  },
   "artsdatabanken-nortaxa": {
    "format": "swagger 2.0",
    "title": "Nortaxa",
@@ -199,6 +214,24 @@
    "tags": [],
    "source_url": "https://pollenapi.com/openapi.json",
    "fetched_at": "2026-12-15T10:23:02+00:00"
+  },
+  "aventra-crm-api": {
+   "format": "openapi 3.1.0",
+   "title": "Aventra CRM API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.aventra.no/api/v1"
+   ],
+   "operations": 20,
+   "tags": [
+    "account",
+    "companies",
+    "contacts",
+    "offers",
+    "tasks"
+   ],
+   "source_url": "https://www.aventra.no/docs/openapi.json",
+   "fetched_at": "2026-12-15T12:54:56+00:00"
   },
   "brreg-losoreregisteret-rettsstiftelser-api": {
    "format": "openapi 3.0.1",
@@ -278,6 +311,18 @@
    ],
    "source_url": "https://docs.gateway.conta.no/docs/conta-external-api.json",
    "fetched_at": "2026-12-15T09:16:46+00:00"
+  },
+  "dan-advokatregisteret-advokattilsynet": {
+   "format": "openapi 3.0.1",
+   "title": "Data.altinn.no - prod",
+   "version": "1.0",
+   "servers": [
+    "https://api.data.altinn.no/v1"
+   ],
+   "operations": 14,
+   "tags": [],
+   "source_url": "https://api.data.altinn.no/v1/public/metadata/oas/json",
+   "fetched_at": "2026-12-15T12:54:57+00:00"
   },
   "altinn-authorization-pdp-api": {
    "format": "openapi 3.0.1",
@@ -366,6 +411,18 @@
    ],
    "source_url": "https://docs.altinn.studio/swagger/altinn-platform-profile-v1.json",
    "fetched_at": "2026-12-15T10:23:02+00:00"
+  },
+  "dan-drosjeloyve-konkurs-restanser": {
+   "format": "openapi 3.0.1",
+   "title": "Data.altinn.no - prod",
+   "version": "1.0",
+   "servers": [
+    "https://api.data.altinn.no/v1"
+   ],
+   "operations": 14,
+   "tags": [],
+   "source_url": "https://api.data.altinn.no/v1/public/metadata/oas/json",
+   "fetched_at": "2026-12-15T12:54:57+00:00"
   },
   "digdir-elma-rest-api": {
    "format": "openapi 3.1.0",
@@ -530,6 +587,189 @@
    ],
    "source_url": "https://raw.githubusercontent.com/felleslosninger/einnsyn-api-spec/main/openapi/einnsyn.openapi.yml",
    "fetched_at": "2026-12-15T09:16:46+00:00"
+  },
+  "dintero-account-management": {
+   "format": "openapi 3.0.0",
+   "title": "Account Management API",
+   "version": "LATEST",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 155,
+   "tags": [
+    "account users",
+    "account-assets",
+    "account-cdd",
+    "account-connections",
+    "account-fraud-search",
+    "account-onboarding",
+    "account-price-package",
+    "account-settings",
+    "account-stores",
+    "account-terminals",
+    "accounts",
+    "admin-tasks",
+    "approvals",
+    "auth users",
+    "authenticate",
+    "challenge",
+    "clients",
+    "connection-onboarding",
+    "fund-transfers",
+    "grants",
+    "keys",
+    "payout-destinations",
+    "price-packages",
+    "roles"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-management-auth.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "dintero-customers": {
+   "format": "openapi 3.0.0",
+   "title": "Customers API",
+   "version": "LATEST",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 41,
+   "tags": [
+    "addresses",
+    "communication",
+    "company",
+    "locations",
+    "organizations",
+    "password",
+    "settings",
+    "tags",
+    "terms",
+    "tokens",
+    "users"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-customers.yaml",
+   "fetched_at": "2026-12-15T12:54:57+00:00"
+  },
+  "dintero-discounts": {
+   "format": "openapi 3.0.0",
+   "title": "Discounts API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 34,
+   "tags": [
+    "campaigns",
+    "conditions",
+    "rules",
+    "rules automations",
+    "rules customers",
+    "use discounts"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-discounts.yaml",
+   "fetched_at": "2026-12-15T12:54:57+00:00"
+  },
+  "dintero-insight": {
+   "format": "openapi 3.0.0",
+   "title": "Insight API",
+   "version": "LATEST",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 8,
+   "tags": [
+    "generate-insight-report",
+    "kpi",
+    "report-configuration"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-insight.yaml",
+   "fetched_at": "2026-12-15T12:54:57+00:00"
+  },
+  "dintero-payments-transactions": {
+   "format": "openapi 3.0.0",
+   "title": "Payments API",
+   "version": "LATEST",
+   "servers": [
+    "https://checkout.dintero.com/v1"
+   ],
+   "operations": 34,
+   "tags": [
+    "Generate checkout image",
+    "Sessions",
+    "Transactions",
+    "approvals",
+    "authenticate",
+    "example-session-callbacks",
+    "payment",
+    "reports",
+    "session",
+    "settlements",
+    "settlements.configuration",
+    "v2-config-payout-destinations",
+    "v2-fund-transfers"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-payments.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "dintero-receipts": {
+   "format": "openapi 3.0.0",
+   "title": "Receipts API",
+   "version": "LATEST",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 9,
+   "tags": [
+    "customer receipts",
+    "receipts",
+    "segment"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-receipts.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "dintero-shopping-orders": {
+   "format": "openapi 3.0.0",
+   "title": "Shopping API",
+   "version": "LATEST",
+   "servers": [
+    "https://api.dintero.com/v1",
+    "https://test.dintero.com/v1"
+   ],
+   "operations": 37,
+   "tags": [
+    "customer.order",
+    "draft",
+    "draft.items",
+    "order",
+    "order.authorizations",
+    "order.cancellations",
+    "order.captures",
+    "order.comments",
+    "order.events",
+    "order.list",
+    "order.refunds",
+    "order.sessions",
+    "order.status",
+    "store.order"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-orders.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "dintero-wallets": {
+   "format": "openapi 3.0.0",
+   "title": "Wallet / Cards API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.dintero.com/v1"
+   ],
+   "operations": 16,
+   "tags": [
+    "cards",
+    "customers",
+    "settings",
+    "transactions"
+   ],
+   "source_url": "https://docs.dintero.com/mintlify-docs/openapi/spec-wallets.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
   },
   "hkdir-utdanning-no": {
    "format": "openapi 3.1.0",
@@ -774,6 +1014,80 @@
    ],
    "source_url": "https://api.eqtiming.com/docs/v2",
    "fetched_at": "2026-12-15T10:23:03+00:00"
+  },
+  "elhub-access-api": {
+   "format": "openapi 3.1.1",
+   "title": "Access API",
+   "version": "0.1.0",
+   "servers": [
+    "https://api.elhub.no",
+    "https://api-mt1.elhub.no"
+   ],
+   "operations": 25,
+   "tags": [
+    "v0",
+    "v1"
+   ],
+   "source_url": "https://api.elhub.no/access/openapi/openapi.yaml",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
+  "elhub-contracts-api": {
+   "format": "openapi 3.1.1",
+   "title": "Contracts JSON:API",
+   "version": "0.0.1",
+   "servers": [
+    "/market-data/v1"
+   ],
+   "operations": 8,
+   "tags": [],
+   "source_url": "https://api.elhub.no/contract-service/v1/openapi.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "elhub-data-export-api": {
+   "format": "openapi 3.1.0",
+   "title": "Data Export API",
+   "version": "v0",
+   "servers": [],
+   "operations": 4,
+   "tags": [
+    "Secure ping",
+    "data-export"
+   ],
+   "source_url": "https://api.elhub.no/data-export/v0/openapi.yaml",
+   "fetched_at": "2026-12-15T12:54:58+00:00"
+  },
+  "elhub-virtual-calculations-api": {
+   "format": "openapi 3.1.1",
+   "title": "Virtual Calculations API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.elhub.no"
+   ],
+   "operations": 9,
+   "tags": [
+    "Events",
+    "Shared Production",
+    "Versions",
+    "Virtual Calculations"
+   ],
+   "source_url": "https://api.elhub.no/settlement/v0/virtual-calculations/openapi/documentation.yaml",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
+  "entur-distances-and-zones": {
+   "format": "openapi 3.1.1",
+   "title": "Distances and zones",
+   "version": "2026.12.0",
+   "servers": [
+    "https://api.entur.io/distance"
+   ],
+   "operations": 14,
+   "tags": [
+    "Distance",
+    "Fare Zone",
+    "Netex"
+   ],
+   "source_url": "https://developer.entur.no/apis/prdudisapi/latest/openapi.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "entur-clearing": {
    "format": "openapi 3.1.0",
@@ -1243,6 +1557,26 @@
    "source_url": "https://developer.entur.no/apis/skoleskyss/latest/openapi.json",
    "fetched_at": "2026-12-15T09:16:46+00:00"
   },
+  "entur-stop-place-register-read": {
+   "format": "openapi 3.1.0",
+   "title": "Stop Place Register",
+   "version": "2026.12.1",
+   "servers": [
+    "https://api.entur.io/stop-places/v1/read"
+   ],
+   "operations": 35,
+   "tags": [
+    "Fare Zones",
+    "Geographic Areas",
+    "Groupings",
+    "Parking",
+    "Quays",
+    "Scheduled Stop Points",
+    "Stop Places"
+   ],
+   "source_url": "https://developer.entur.no/apis/stop-place-v1-read/latest/openapi.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
   "entur-third-party-products": {
    "format": "openapi 3.1.1",
    "title": "Third Party Product - Partner",
@@ -1341,6 +1675,32 @@
    ],
    "source_url": "https://developer.entur.no/apis/emissions-calculator/latest/openapi.json",
    "fetched_at": "2026-12-15T09:16:47+00:00"
+  },
+  "finn-realestate-import-api": {
+   "format": "openapi 3.1.0",
+   "title": "Realestate import REST API",
+   "version": "0.1",
+   "servers": [
+    "https://dev.finn.no/realestate/integrator/api",
+    "https://www.finn.no/realestate/integrator/api"
+   ],
+   "operations": 48,
+   "tags": [
+    "Ad Data Management",
+    "Ad Management",
+    "BusinessCards",
+    "DEVS",
+    "Documents",
+    "Expenses",
+    "Images",
+    "OrgAdTypeAccess",
+    "OrgBusinessCardTypeAccess",
+    "Organisations",
+    "Status",
+    "Upsell Products"
+   ],
+   "source_url": "https://www.finn.no/realestate/integrator/documentation/openapi.yaml",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "fiken-api": {
    "format": "openapi 3.0.2",
@@ -2441,6 +2801,18 @@
    "source_url": "https://register.geonorge.no/swagger/docs/v1",
    "fetched_at": "2026-12-15T09:16:50+00:00"
   },
+  "kartverket-eiendom-geokoding-api": {
+   "format": "openapi 3.0.3",
+   "title": "Åpent eiendoms-API for lokalisering",
+   "version": "1.1.0",
+   "servers": [
+    "https://api.kartverket.no/eiendom/v1"
+   ],
+   "operations": 3,
+   "tags": [],
+   "source_url": "https://ws.geonorge.no/eiendom/v1/openapi.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
   "keysms-api": {
    "format": "openapi 3.1.0",
    "title": "KeySMS API",
@@ -2570,6 +2942,25 @@
    "source_url": "https://www.hjorteviltregisteret.no/swagger/JaktdataAPIv1/swagger.json",
    "fetched_at": "2026-12-15T09:16:52+00:00"
   },
+  "hjorteviltregisteret-rapportgenerator": {
+   "format": "openapi 3.0.1",
+   "title": "Hjorteviltregisteret Rapportgenerator API",
+   "version": "v1",
+   "servers": [],
+   "operations": 17,
+   "tags": [
+    "Autentisering bruker - innlogging",
+    "Rapportgenerator - Fallvilt",
+    "Rapportgenerator - Fellingstillatelse",
+    "Rapportgenerator - Individ",
+    "Rapportgenerator - Jaktdag",
+    "Rapportgenerator - Kolonner",
+    "Rapportgenerator - Område",
+    "Rapportgenerator - Telledata"
+   ],
+   "source_url": "https://www.hjorteviltregisteret.no/swagger/Rapportgenerator/swagger.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
   "lovdata-public-data": {
    "format": "openapi 3.1.0",
    "title": "Lovdata API",
@@ -2589,6 +2980,29 @@
    ],
    "source_url": "https://api.lovdata.no/swagger/api.json",
    "fetched_at": "2026-12-15T09:16:51+00:00"
+  },
+  "mailmojo-api": {
+   "format": "swagger 2.0",
+   "title": "Mailmojo API",
+   "version": "1.1.0",
+   "servers": [
+    "https://api.mailmojo.no"
+   ],
+   "operations": 55,
+   "tags": [
+    "Account",
+    "Automation",
+    "Contact",
+    "Embed",
+    "Form",
+    "List",
+    "Newsletter",
+    "Page",
+    "Template",
+    "Webhook"
+   ],
+   "source_url": "https://api.mailmojo.no/",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "mattilsynet-akvakultur-offentlig-api": {
    "format": "openapi 3.1.0",
@@ -2663,6 +3077,24 @@
    "tags": [],
    "source_url": "https://api.plantevernmidler.mattilsynet.io/json",
    "fetched_at": "2026-12-15T09:16:52+00:00"
+  },
+  "met-arctic-data-centre-csw": {
+   "format": "openapi 3.0.2",
+   "title": "Arctic Data Centre Catalogue Interface",
+   "version": "3.0-dev",
+   "servers": [
+    "https://adc.csw.met.no"
+   ],
+   "operations": 11,
+   "tags": [
+    "Capabilities",
+    "Facets",
+    "Federated catalogs",
+    "Metadata",
+    "Queryables"
+   ],
+   "source_url": "https://adc.csw.met.no/openapi?f=json",
+   "fetched_at": "2026-12-15T13:42:58+00:00"
   },
   "ndla-taxonomy": {
    "format": "openapi 3.1.0",
@@ -2890,6 +3322,16 @@
    ],
    "source_url": "https://aap-api.nav.no/swagger/openapi.yaml",
    "fetched_at": "2026-12-15T10:23:04+00:00"
+  },
+  "nav-arbeidsplassen-stillingsimport-api": {
+   "format": "openapi 3.1.0",
+   "title": "Arbeidsplassen import api",
+   "version": "1.0",
+   "servers": [],
+   "operations": 16,
+   "tags": [],
+   "source_url": "https://arbeidsplassen-api.nav.no/stillingsimport/openapi/arbeidsplassen-1.0-openapi.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "nav-dagpenger-datadeling": {
    "format": "openapi 3.0.0",
@@ -3406,6 +3848,79 @@
    "source_url": "https://navikt.github.io/pensjon-ekstern-api/api/uforetrygd-saralderspaslag/uforetrygd-saralderspaslag-api.yaml",
    "fetched_at": "2026-12-15T09:16:54+00:00"
   },
+  "nodes-market-public-api": {
+   "format": "openapi 3.0.1",
+   "title": "NODES",
+   "version": "2.3.1484.0",
+   "servers": [
+    "https://api.nodesmarket.com",
+    "http://api.nodesmarket.com"
+   ],
+   "operations": 532,
+   "tags": [
+    "Api",
+    "ApplicationUserMapping",
+    "ApplicationUserSecret",
+    "Asset",
+    "AssetGridAssignment",
+    "AssetPortfolio",
+    "AssetPortfolioAggregation",
+    "AssetPortfolioAssignment",
+    "AssetType",
+    "Auction",
+    "BankInfo",
+    "BaselineInterval",
+    "BaselinePrognosisSettings",
+    "BffDropdowns",
+    "BffGeoCode",
+    "BffLongflex",
+    "BffMaxUsage",
+    "BffPublicUiAnon",
+    "BrpBalanceReport",
+    "ContractAssessment",
+    "Country",
+    "Currency",
+    "DayAheadAuctionSettings",
+    "Deal",
+    "DigestSubscription",
+    "DispatchConfiguration",
+    "DispatchPlan",
+    "DryRun",
+    "EmailMessage",
+    "EnaAssetPqq",
+    "Enumeration",
+    "FlexAvailability",
+    "FlexUtilisation",
+    "FlexibleDispatchContract",
+    "FlexibleDispatchTender",
+    "FlowBff",
+    "GridArea",
+    "GridGroup",
+    "GridGroupAssignment",
+    "GridLocation"
+   ],
+   "source_url": "https://api.nodesmarket.com/api/swagger/NODES/swagger.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "nordpool-umm-public-api": {
+   "format": "openapi 3.0.4",
+   "title": "UMM Public API",
+   "version": "v1",
+   "servers": [
+    "https://ummapi.nordpoolgroup.com"
+   ],
+   "operations": 40,
+   "tags": [
+    "Account",
+    "DefaultValues",
+    "DraftMessage",
+    "Graph",
+    "Infrastructure",
+    "Message"
+   ],
+   "source_url": "https://ummapi.nordpoolgroup.com/swagger/v1/swagger.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
   "nordic-semiconductor-nrf-cloud-rest-api": {
    "format": "openapi 3.0.0",
    "title": "nRF Cloud REST API",
@@ -3492,6 +4007,40 @@
    ],
    "source_url": "https://export.byggtjeneste.no/swagger/v1/swagger.json",
    "fetched_at": "2026-12-15T09:16:55+00:00"
+  },
+  "nhn-cppa-api-samhandlingsprofiler": {
+   "format": "openapi 3.0.4",
+   "title": "CPPA API",
+   "version": "1",
+   "servers": [],
+   "operations": 13,
+   "tags": [
+    "AgreementSummaries",
+    "Agreements",
+    "Processes",
+    "Profiles"
+   ],
+   "source_url": "https://cppa.test.grunndata.nhn.no/swagger/v1/swagger.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
+  "nhn-communicationparty-api-adresseregisteret-rest": {
+   "format": "openapi 3.2.0",
+   "title": "CommunicationParty Api",
+   "version": "v1",
+   "servers": [
+    "https://cpapi.test.grunndata.nhn.no"
+   ],
+   "operations": 19,
+   "tags": [
+    "Certificate",
+    "CommunicationParty",
+    "Event",
+    "Organization",
+    "Person",
+    "Service"
+   ],
+   "source_url": "https://cpapi.test.grunndata.nhn.no/openapi/v1.json",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "nhn-dodsmelding-api": {
    "format": "openapi 3.0.4",
@@ -3590,6 +4139,32 @@
    "source_url": "https://api.bring.com/booking/api-docs",
    "fetched_at": "2026-12-15T09:16:55+00:00"
   },
+  "bring-bulksplit": {
+   "format": "openapi 3.0.1",
+   "title": "Bulksplit API",
+   "version": "1.0",
+   "servers": [
+    "https://api.bring.com/bulksplit/v1"
+   ],
+   "operations": 4,
+   "tags": [],
+   "source_url": "https://api.bring.com/bulksplit/v1/openapi",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
+  "bring-customer-info": {
+   "format": "openapi 3.1.0",
+   "title": "Customer Info API",
+   "version": null,
+   "servers": [
+    "https://api.bring.com/customer-info"
+   ],
+   "operations": 1,
+   "tags": [
+    "customer-to-product-mapping-controller"
+   ],
+   "source_url": "https://api.bring.com/customer-info/api-docs",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
+  },
   "bring-customs": {
    "format": "openapi 3.0.1",
    "title": "Customs API",
@@ -3601,6 +4176,20 @@
    "tags": [],
    "source_url": "https://api.bring.com/customs/v1/openapi",
    "fetched_at": "2026-12-15T09:16:55+00:00"
+  },
+  "bring-documents": {
+   "format": "openapi 3.1.0",
+   "title": "Document-search API",
+   "version": null,
+   "servers": [
+    "http://www.mybring.com/document-search"
+   ],
+   "operations": 2,
+   "tags": [
+    "api-controller"
+   ],
+   "source_url": "https://www.mybring.com/document-search/api-docs",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "bring-event-cast": {
    "format": "openapi 3.1.0",
@@ -3634,6 +4223,26 @@
    ],
    "source_url": "https://www.mybring.com/invoicearchive/api-docs",
    "fetched_at": "2026-12-15T09:16:55+00:00"
+  },
+  "bring-modify-delivery": {
+   "format": "openapi 3.1.0",
+   "title": "OpenAPI definition",
+   "version": "v0",
+   "servers": [
+    "http://www.mybring.com"
+   ],
+   "operations": 11,
+   "tags": [
+    "cash-on-delivery-controller",
+    "change-address-controller",
+    "customer-controller",
+    "modifications-history-controller",
+    "rule-controller",
+    "stop-delivery-controller",
+    "update-contact-details-controller"
+   ],
+   "source_url": "https://www.mybring.com/modify-delivery/api-docs",
+   "fetched_at": "2026-12-15T12:54:59+00:00"
   },
   "bring-order-management": {
    "format": "openapi 3.1.0",
@@ -3751,6 +4360,29 @@
    "source_url": "https://pristavla.no/api/v1/openapi.json",
    "fetched_at": "2026-12-15T10:23:04+00:00"
   },
+  "puzzel-contact-centre-rest-api": {
+   "format": "openapi 3.0.1",
+   "title": "Puzzel REST API Explorer",
+   "version": "5.59.0.99299 (April 2023)",
+   "servers": [
+    "https://api.puzzel.com/ContactCentre5",
+    "https://uk.puzzel.com/api/ContactCentre5"
+   ],
+   "operations": 102,
+   "tags": [
+    "Archive",
+    "Authentication",
+    "Catalog",
+    "Real-time",
+    "Request",
+    "SMS",
+    "Scheduled task",
+    "System",
+    "User"
+   ],
+   "source_url": "https://developer.puzzel.com/rest_api_5.59.0.99300_OAS3.0.yaml",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
   "quinyx-public-api": {
    "format": "openapi 3.1.0",
    "title": "Quinyx API",
@@ -3791,6 +4423,116 @@
    "source_url": "https://developer.quinyx.com/_spec/api/v2/specs/quinyx-public-api-v2.json",
    "fetched_at": "2026-12-15T09:16:56+00:00"
   },
+  "roaring-no-company-activity": {
+   "format": "openapi 3.0.1",
+   "title": "Company Activity",
+   "version": "1.0",
+   "servers": [
+    "https://api.roaring.io/no/company/activity/1.0"
+   ],
+   "operations": 2,
+   "tags": [
+    "ActivityNo"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-activity-1.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-overview": {
+   "format": "openapi 3.0.1",
+   "title": "Overview",
+   "version": "4.0",
+   "servers": [
+    "https://api.roaring.io/no/company/overview/4.0"
+   ],
+   "operations": 3,
+   "tags": [
+    "no-Overview"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-overview-4.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-risk": {
+   "format": "openapi 3.0.1",
+   "title": "Company Risk",
+   "version": "1.0",
+   "servers": [
+    "https://api.roaring.io/no/company/risk/1.0"
+   ],
+   "operations": 3,
+   "tags": [
+    "CompanyRiskNo"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-risk-1.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-search": {
+   "format": "openapi 3.0.1",
+   "title": "Company Search",
+   "version": "2.0",
+   "servers": [
+    "https://api.roaring.io/no/company/search/2.0"
+   ],
+   "operations": 1,
+   "tags": [
+    "no-CompanySearch"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-search-2.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-establishment": {
+   "format": "openapi 3.0.1",
+   "title": "Company Establishments",
+   "version": "2.0",
+   "servers": [
+    "https://api.roaring.io/no/company/establishment/2.0"
+   ],
+   "operations": 1,
+   "tags": [
+    "EstablishmentsNo"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-establishment-2.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-financial-information": {
+   "format": "openapi 3.0.1",
+   "title": "Financial Information",
+   "version": "1.0",
+   "servers": [
+    "https://api.roaring.io/no/company/financial-information/1.0"
+   ],
+   "operations": 1,
+   "tags": [
+    "FinancialInformationNo"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-financial-information-1.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-no-company-group-structure": {
+   "format": "openapi 3.0.1",
+   "title": "Group Structure",
+   "version": "1.0",
+   "servers": [
+    "https://api.roaring.io/no/company/group-structure/1.0"
+   ],
+   "operations": 1,
+   "tags": [
+    "GroupStructureNo"
+   ],
+   "source_url": "https://developer.roaring.io/docs/apis/no-company-group-structure-1.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "roaring-global-sanctions-lists": {
+   "format": "openapi 3.0.1",
+   "title": "Sanctions Lists",
+   "version": "3.0",
+   "servers": [
+    "https://api.roaring.io/global/sanctions-lists/3.0"
+   ],
+   "operations": 2,
+   "tags": [],
+   "source_url": "https://developer.roaring.io/docs/apis/global-sanctions-lists-3.0/openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
   "webapi-no": {
    "format": "openapi 3.2.0",
    "title": "Webapi.no - version 1.0",
@@ -3826,6 +4568,411 @@
    ],
    "source_url": "https://webapi.no/openapi/v1.json",
    "fetched_at": "2026-12-15T09:16:56+00:00"
+  },
+  "signicat-account-management-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Account API",
+   "version": "v1",
+   "servers": [
+    "/account-management"
+   ],
+   "operations": 23,
+   "tags": [
+    "Account",
+    "Contact",
+    "Invoice",
+    "Metadata",
+    "Organization"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/account-management-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-archive-api": {
+   "format": "openapi 3.1.0",
+   "title": "Archiving API",
+   "version": "1.0.0",
+   "servers": [
+    "/"
+   ],
+   "operations": 10,
+   "tags": [
+    "Archive",
+    "Archive Direct",
+    "AuditLog",
+    "File",
+    "Report"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/archive-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-assure-api": {
+   "format": "openapi 3.1.0",
+   "title": "ID Document and Biometric Verification: Assure API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.signicat.com/assure"
+   ],
+   "operations": 39,
+   "tags": [
+    "Assure",
+    "Capture",
+    "Dossiers",
+    "Matching",
+    "Processes"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/id-document-and-biometric-verification-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-audit-logs-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Audit API",
+   "version": "v1",
+   "servers": [
+    "/audit"
+   ],
+   "operations": 4,
+   "tags": [
+    "Query"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/audit-logs-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-eid-hub-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Authentication REST API",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/auth/rest"
+   ],
+   "operations": 3,
+   "tags": [
+    "Authentication Session"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/eid-hub-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-data-verification-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Data Verification API",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/info/lookup"
+   ],
+   "operations": 27,
+   "tags": [
+    "AccountsAndAttributes",
+    "BusinessRegistry",
+    "Geodata",
+    "Organizations",
+    "Persons",
+    "Sources"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/data-verification-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-digital-evidence-management-api": {
+   "format": "openapi 3.1.0",
+   "title": "Digital Evidence Management API",
+   "version": "1.0.0-SNAPSHOT",
+   "servers": [
+    "https://api.signicat.com/dem"
+   ],
+   "operations": 11,
+   "tags": [
+    "info",
+    "ping-rest-controller",
+    "records",
+    "reports",
+    "version-controller"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/digital-evidence-management-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-domain-management-api": {
+   "format": "openapi 3.0.4",
+   "title": "Domain API",
+   "version": "v1",
+   "servers": [
+    "/domain-management",
+    "https://api.signicat.com/domain-management"
+   ],
+   "operations": 10,
+   "tags": [
+    "Domains",
+    "Utilities"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/domain-management-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-events-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Events Management",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/events-management"
+   ],
+   "operations": 12,
+   "tags": [
+    "DeliveryLogs",
+    "Events",
+    "Metadata",
+    "Subscriptions"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/events-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-flow-api": {
+   "format": "openapi 3.1.1",
+   "title": "Signicat Flow API",
+   "version": "v2",
+   "servers": [
+    "https://api.signicat.com/mint"
+   ],
+   "operations": 43,
+   "tags": [
+    "Journey notes",
+    "Journeys",
+    "Liquid",
+    "Step definitions",
+    "Workflow secrets",
+    "Workflow templates",
+    "Workflows"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/flow-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-siam-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat IAM SCIM API",
+   "version": null,
+   "servers": [
+    "https://api.signicat.com/ownidp"
+   ],
+   "operations": 43,
+   "tags": [
+    "SCIM - Custom attribute management",
+    "SCIM - External idp management",
+    "SCIM - Membership management",
+    "SCIM - Organization management",
+    "SCIM - Role management",
+    "SCIM - User invitation management",
+    "SCIM - User management",
+    "SCIM Schemas"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/siam-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-mobileid-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat MobileID API",
+   "version": "1.0",
+   "servers": [
+    "https://api.signicat.com/mobileid/core"
+   ],
+   "operations": 29,
+   "tags": [
+    "Account recovery",
+    "Authentication",
+    "Device management",
+    "Identity verification",
+    "Registration",
+    "Signature",
+    "User"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/mobileid-openapi.json",
+   "fetched_at": "2026-12-15T12:55:00+00:00"
+  },
+  "signicat-mobileid-admin-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat MobileID Admin API",
+   "version": "1.0",
+   "servers": [
+    "https://api.signicat.com/mobileid/admin"
+   ],
+   "operations": 31,
+   "tags": [
+    "APNs tokens",
+    "Accounts",
+    "Application configuration",
+    "End-to-end (E2E) keys",
+    "Risk indicators configuration",
+    "Signing certificates",
+    "Statistics"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/mobileid-admin-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-oidc-config-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat OIDC Config API",
+   "version": "v1",
+   "servers": [
+    "/auth/open/config"
+   ],
+   "operations": 27,
+   "tags": [
+    "Clients",
+    "Custom claims",
+    "Errors",
+    "Public keys",
+    "Secrets"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/oidc-config-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-ongoing-monitoring-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Ongoing Monitoring API",
+   "version": null,
+   "servers": [
+    "https://api.signicat.com/"
+   ],
+   "operations": 15,
+   "tags": [
+    "Changes Endpoints",
+    "Monitor Endpoints",
+    "Organisation Endpoints",
+    "Person Endpoints"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/ongoing-monitoring-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-reuseid-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat ReuseID API",
+   "version": "1.0",
+   "servers": [
+    "https://api.signicat.com/reuseid/core"
+   ],
+   "operations": 48,
+   "tags": [
+    "MobileID account recovery",
+    "MobileID device authentication",
+    "MobileID device hash management",
+    "MobileID device management",
+    "MobileID device registration",
+    "MobileID device signature",
+    "Passkey authentication",
+    "Passkey management",
+    "Passkey registration",
+    "User"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/reuseid-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-reuseid-onboarding-api": {
+   "format": "openapi 3.0.0",
+   "title": "Signicat ReuseID Onboarding API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.signicat.com"
+   ],
+   "operations": 4,
+   "tags": [
+    "Onboarding",
+    "Step-up"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/reuseid-onboarding-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-secure-share-api": {
+   "format": "openapi 3.0.0",
+   "title": "Signicat Secure Share API",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/secure-share"
+   ],
+   "operations": 12,
+   "tags": [
+    "Files",
+    "Recipients",
+    "Shares"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/secure-share-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-signing-enterprise-api": {
+   "format": "openapi 3.0.1",
+   "title": "Signicat Sign API",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/enterprise/sign"
+   ],
+   "operations": 17,
+   "tags": [
+    "archive-document",
+    "document",
+    "signing-order"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/signing-enterprise-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-sign-api-v2-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat Sign API v2",
+   "version": "1.7.1",
+   "servers": [
+    "https://api.signicat.com/sign"
+   ],
+   "operations": 15,
+   "tags": [
+    "Document collections",
+    "Documents",
+    "Merchant signing",
+    "Packages",
+    "Signing sessions"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/sign-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-signing-express-api": {
+   "format": "openapi 3.0.1",
+   "title": "Signicat Signature API",
+   "version": "v1",
+   "servers": [
+    "https://api.signicat.com/express/sign"
+   ],
+   "operations": 33,
+   "tags": [
+    "Attachments",
+    "Documents",
+    "Files",
+    "Jwt",
+    "MerchantSign",
+    "Notifications",
+    "SignatureMethods",
+    "Signers",
+    "Themes",
+    "Validate"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/signing-express-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-usage-api": {
+   "format": "openapi 3.0.4",
+   "title": "Signicat Usage Api",
+   "version": "1",
+   "servers": [],
+   "operations": 1,
+   "tags": [
+    "usage"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/usage-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "signicat-id-proofing-api": {
+   "format": "openapi 3.1.0",
+   "title": "Signicat Verify API",
+   "version": "1.0.28",
+   "servers": [
+    "https://api.signicat.com/id-proofing/verify"
+   ],
+   "operations": 9,
+   "tags": [
+    "public"
+   ],
+   "source_url": "https://static.signicat.com/docs-apis/apis/id-proofing-openapi.json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
   },
   "sikt-nva-publiseringskanaler": {
    "format": "openapi 3.0.0",
@@ -3916,6 +5063,65 @@
    ],
    "source_url": "https://swagger-ui.nva.unit.no/docs/openapi.yaml",
    "fetched_at": "2026-12-15T09:16:59+00:00"
+  },
+  "simployer-hrm-one-api": {
+   "format": "openapi 3.0.0",
+   "title": "HRM One API",
+   "version": "v1",
+   "servers": [
+    "https://api.alexishr.com/v1",
+    "https://api.sandbox.alexishr.com/v1"
+   ],
+   "operations": 156,
+   "tags": [
+    "additional-compensation",
+    "bonus-compensation",
+    "child",
+    "company",
+    "compensation",
+    "competence",
+    "competence-employee",
+    "competence-level",
+    "cost-center",
+    "custom-field",
+    "custom-field-group",
+    "department",
+    "employee",
+    "employee-team-reference",
+    "employment",
+    "employment-type",
+    "leave",
+    "leave-transaction",
+    "leave-type",
+    "office",
+    "organization",
+    "project",
+    "scope",
+    "team",
+    "timesheet",
+    "timesheet-entry",
+    "timesheet-entry-type",
+    "vacation-balance",
+    "work-week"
+   ],
+   "source_url": "https://docs.simployer.com/api-docs-json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "simployer-hrm-one-scim-api": {
+   "format": "openapi 3.0.0",
+   "title": "HRM One Provisioning API",
+   "version": "v1",
+   "servers": [
+    "https://api.alexishr.com",
+    "https://api.sandbox.alexishr.com"
+   ],
+   "operations": 11,
+   "tags": [
+    "SCIM Discovery",
+    "Users"
+   ],
+   "source_url": "https://docs.simployer.com/scim-docs-json",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
   },
   "sdir-seagoing-api": {
    "format": "openapi 3.0.1",
@@ -4787,6 +5993,18 @@
    "source_url": "https://road-weather-and-view.atlas.vegvesen.no/v3/api-docs",
    "fetched_at": "2026-12-15T09:17:02+00:00"
   },
+  "hubocean-ocean-data-platform-ogc-features": {
+   "format": "openapi 3.0.3",
+   "title": "Ocean Data Platform OGC API – Features",
+   "version": "0.1.0",
+   "servers": [
+    "https://api.hubocean.earth/api/features"
+   ],
+   "operations": 6,
+   "tags": [],
+   "source_url": "https://api.hubocean.earth/api/features/api",
+   "fetched_at": "2026-12-15T13:42:58+00:00"
+  },
   "tidal-api": {
    "format": "openapi 3.0.1",
    "title": "TIDAL API",
@@ -5037,6 +6255,50 @@
    "source_url": "https://veldora.no/openapi.json",
    "fetched_at": "2026-12-15T10:23:05+00:00"
   },
+  "veterinaerinstituttet-laksetap-api": {
+   "format": "openapi 3.1.0",
+   "title": "Salmonid Mortality Public API",
+   "version": "1.1.11",
+   "servers": [
+    "/salmonid-mortality-public-api"
+   ],
+   "operations": 5,
+   "tags": [
+    "losses",
+    "mortality"
+   ],
+   "source_url": "https://apps.vetinst.no/salmonid-mortality-public-api/openapi.json",
+   "fetched_at": "2026-12-15T13:42:58+00:00"
+  },
+  "vipps-mobilepay-donations": {
+   "format": "openapi 3.0.1",
+   "title": "Donations API",
+   "version": "v1",
+   "servers": [
+    "https://api.vipps.no/"
+   ],
+   "operations": 7,
+   "tags": [
+    "Agreements",
+    "Reports",
+    "Tax deduction consents"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/donations-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-loyalty": {
+   "format": "openapi 3.0.3",
+   "title": "Vipps MobilePay Loyalty API",
+   "version": "1.0.0",
+   "servers": [
+    "https://api.vipps.no",
+    "https://apitest.vipps.no"
+   ],
+   "operations": 1,
+   "tags": [],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/loyalty-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
   "vipps-mobilepay-access-token": {
    "format": "openapi 3.0.0",
    "title": "Access token",
@@ -5197,6 +6459,131 @@
    "source_url": "https://developer.vippsmobilepay.com/redocusaurus/epayment-swagger-id.yaml",
    "fetched_at": "2026-12-15T09:17:05+00:00"
   },
+  "vipps-mobilepay-order-management": {
+   "format": "openapi 3.0.0",
+   "title": "Order Management API",
+   "version": "2.1",
+   "servers": [
+    "https://api.vipps.no/order-management",
+    "https://apitest.vipps.no/order-management"
+   ],
+   "operations": 12,
+   "tags": [
+    "Category",
+    "Deprecated endpoints",
+    "Image",
+    "Order",
+    "Orderlines"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/order_management-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-psp": {
+   "format": "openapi 3.0.0",
+   "title": "PSP API v3",
+   "version": "1.0.21",
+   "servers": [
+    "https://apitest.vipps.no/psp",
+    "https://api.vipps.no/psp"
+   ],
+   "operations": 5,
+   "tags": [
+    "Endpoints required by Vipps from the PSP",
+    "PSP API"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/psp-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-psp-merchant": {
+   "format": "swagger 2.0",
+   "title": "PSP Merchant API",
+   "version": "1.4.0",
+   "servers": [
+    "https://api.vipps.no/merchant-management/psp"
+   ],
+   "operations": 4,
+   "tags": [
+    "Merchant"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/psp-merchant-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-provisioning": {
+   "format": "openapi 3.0.0",
+   "title": "Push Provisioning API",
+   "version": "1.0.0",
+   "servers": [
+    "https://provisioning.vipps.no",
+    "https://provisioning-mt.vipps.no"
+   ],
+   "operations": 1,
+   "tags": [],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/provisioning-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:03+00:00"
+  },
+  "vipps-mobilepay-sales": {
+   "format": "openapi 3.0.4",
+   "title": "Sales API",
+   "version": "1.0",
+   "servers": [
+    "https://api.vipps.no/sales"
+   ],
+   "operations": 4,
+   "tags": [
+    "Merchant sales"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/sales-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-terminal": {
+   "format": "openapi 3.0.4",
+   "title": "Terminal Payment API",
+   "version": "1.0.0-draft",
+   "servers": [
+    "https://api.vippsmobilepay.com/terminal",
+    "https://apitest.vippsmobilepay.com/terminal"
+   ],
+   "operations": 7,
+   "tags": [
+    "Account verification",
+    "Payments",
+    "Refunds"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/terminal-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "vipps-mobilepay-ecom": {
+   "format": "openapi 3.0.0",
+   "title": "eCommerce API",
+   "version": "2.0.3",
+   "servers": [
+    "https://api.vipps.no",
+    "https://apitest.vipps.no"
+   ],
+   "operations": 10,
+   "tags": [
+    "Merchant Endpoints",
+    "eCom API"
+   ],
+   "source_url": "https://developer.vippsmobilepay.com/redocusaurus/ecom-swagger-id.yaml",
+   "fetched_at": "2026-12-15T12:55:01+00:00"
+  },
+  "visma-net-calendar-api": {
+   "format": "openapi 3.0.2",
+   "title": "CalendarAPI",
+   "version": "1.0.0",
+   "servers": [
+    "/v0",
+    "/v1"
+   ],
+   "operations": 8,
+   "tags": [
+    "Registrations",
+    "SicknessCertificates"
+   ],
+   "source_url": "https://api.calendar.hrm.visma.net/swagger/openapi.yaml",
+   "fetched_at": "2026-12-15T12:55:02+00:00"
+  },
   "visma-net-journal-transactions-api": {
    "format": "openapi 3.0.4",
    "title": "Visma.net.ERP.JournalTx.Api.Host",
@@ -5209,6 +6596,64 @@
    ],
    "source_url": "https://journaltx.visma.net/swagger/v1/swagger.json",
    "fetched_at": "2026-12-15T09:17:07+00:00"
+  },
+  "visma-net-employee-api": {
+   "format": "openapi 3.0.4",
+   "title": "EmployeeApi",
+   "version": "2.0.0",
+   "servers": [
+    "/v2"
+   ],
+   "operations": 30,
+   "tags": [
+    "Cars",
+    "CompanySettings",
+    "Creditor",
+    "Employee",
+    "Pension",
+    "Position",
+    "PositionTitles",
+    "Tags",
+    "TaxUnit",
+    "Union",
+    "WorkTimeAgreement"
+   ],
+   "source_url": "https://api.employeecore.hrm.visma.net/v2/openapi.yaml",
+   "fetched_at": "2026-12-15T12:55:02+00:00"
+  },
+  "visma-payroll-accounting-api": {
+   "format": "openapi 3.0.0",
+   "title": "Accounting API",
+   "version": "1.0.0",
+   "servers": [],
+   "operations": 9,
+   "tags": [
+    "CostUnit",
+    "CostUnitType"
+   ],
+   "source_url": "https://payrollapi.no.visma.net/accounting-openapi.yaml",
+   "fetched_at": "2026-12-15T12:55:02+00:00"
+  },
+  "visma-payroll-public-api": {
+   "format": "openapi 3.0.2",
+   "title": "Payroll Public Api",
+   "version": "1",
+   "servers": [
+    "https://payrollapi.no.visma.net/",
+    "https://mock.payrollapi.no.visma.net/"
+   ],
+   "operations": 16,
+   "tags": [
+    "Employee",
+    "Paycode",
+    "Transaction",
+    "TransactionCommand",
+    "TransactionJob",
+    "WageRun",
+    "WageRunAccountingResult"
+   ],
+   "source_url": "https://docs.payrollapi.no.visma.net/Payroll_PublicAPI_Production.openapi_v1.yaml",
+   "fetched_at": "2026-12-15T12:55:02+00:00"
   },
   "visma-severa-rest-api": {
    "format": "openapi 3.0.0",

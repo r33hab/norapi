@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: Bergen Arkitekthøgskole
+  sector: privat
+apis:
+  - id: bergen-arkitekthogskole-rss
+    title: 'Bergen Arkitekthøgskole: nyheter (RSS)'
+    title_en: 'Bergen Arkitekthøgskole: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Bergen Arkitekthøgskole, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://bas.org/feed/"]
+    docs_url: https://bas.org/
+    probe_url: https://bas.org/feed/
+    keywords: [rss, nyheter, bergen arkitekthøgskole, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://bas.org/feed/"

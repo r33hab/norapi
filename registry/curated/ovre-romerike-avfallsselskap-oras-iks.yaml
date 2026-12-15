@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Øvre Romerike Avfallsselskap (ØRAS) IKS
+  orgnr: "971040610"
+  sector: kommune
+apis:
+  - id: ovre-romerike-avfallsselskap-oras-iks-rss
+    title: 'Øvre Romerike Avfallsselskap (ØRAS) IKS: nyheter (RSS)'
+    title_en: 'Øvre Romerike Avfallsselskap (ØRAS) IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Øvre Romerike Avfallsselskap (ØRAS) IKS, uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.oeras.no/feed/"]
+    docs_url: https://www.oeras.no/
+    probe_url: https://www.oeras.no/feed/
+    keywords: [rss, nyheter, øvre romerike avfallsselskap (øras) iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.oeras.no/feed/"

@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Sør-Øst 110 IKS
+  orgnr: "987066857"
+  sector: kommune
+apis:
+  - id: sor-ost-110-iks-rss
+    title: 'Sør-Øst 110 IKS: nyheter (RSS)'
+    title_en: 'Sør-Øst 110 IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Sør-Øst 110 IKS, uten nøkkel. Strømmen har 30 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://sorost110.no/news/feed/"]
+    docs_url: https://www.sorost110.no/
+    probe_url: https://sorost110.no/news/feed/
+    keywords: [rss, nyheter, sør-øst 110 iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://sorost110.no/news/feed/"

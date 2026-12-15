@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Sikt - Kunnskapssektorens tjenesteleverandør
   orgnr: "919477822"
@@ -302,3 +302,70 @@ apis:
       - Kataloginnholdet er en JavaScript-app og ble ikke lest maskinelt, så API-listen er ikke verifisert her.
     quick_start: |
       curl "https://api-sikt.intark.uh-it.no/catalog/"
+
+  - id: sikt-feide-api-organisasjoner
+    title: Feide API (organisasjoner og tjenester tilknyttet Feide)
+    title_en: Feide API (organisations and services connected to Feide)
+    description: >-
+      Åpent API med oversikt over organisasjonene som er tilknyttet Feide, med navn på nb, nn og en, realm
+      (domene) og type, for eksempel høyere utdanning eller grunnopplæring. Uten token gjelder lav
+      rate-grense, mens et token fra Feide gir 180 kall per 15 minutter. Dokumentasjonen beskriver også
+      endepunkter for tjenester, statistikk, MFA og passnøkler.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://api.feide.no/2/org/all", "https://api.feide.no/2/org/ORG-ID"]
+    docs_url: https://docs.feide.no/reference/apis/feide-api/index.html
+    probe_url: https://api.feide.no/2/org/all
+    keywords: [Feide, organisasjoner, realm, utdanning, skoleeiere, universiteter, identitet, org]
+    tags: [no-auth, rate-limit]
+    caveats:
+      - Enkelte endepunkter (MFA, passnøkler) krever token; org-listen er åpen.
+      - Token fås ved å skrive til Feide-support.
+    quick_start: |
+      curl "https://api.feide.no/2/org/all"
+
+  - id: sikt-feide-user-attributes-api
+    title: Feide brukerattributter og brukeroppslag (userinfo lookup/exists)
+    title_en: Feide user attributes and user existence API
+    description: >-
+      API for å slå opp attributter om en bestemt Feide-bruker (lookup) og for å sjekke om en bruker finnes
+      hos en organisasjon (exists, exists-by-mail). Bruker OAuth2 client credentials med scopene
+      system-all-users eller system-check-user-existence, og tjenesten må være aktivert hos organisasjonen i
+      Feide kundeportal. Rettet mot tjenesteleverandører i utdanningssektoren.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.dataporten.no/userinfo/v1/lookup/{identifier}", "https://api.dataporten.no/userinfo/v1/exists/{identifier}", "https://api.dataporten.no/userinfo/v1/exists-by-mail/{domain}/{mail}"]
+    docs_url: https://docs.feide.no/reference/apis/attributes_feide/index.html
+    keywords: [Feide, brukeroppslag, userinfo, provisjonering, attributter, check user existence, dataporten]
+    tags: [oauth2, client-credentials, registration]
+    caveats:
+      - Returnerer personopplysninger om brukere, så tilgang er knyttet til avtale og scopes.
+      - Bare Feide-kontoer; gjester og ID-porten-brukere finnes ikke her.
+    quick_start: |
+      # Uten token: 401 {"message":"This endpoint requires a token"}
+      curl -i "https://api.dataporten.no/userinfo/v1/exists/ID"
+
+  - id: sikt-feide-guardian-api
+    title: Feide Guardian API (foresatte og elever)
+    title_en: Feide Guardian API
+    description: >-
+      API for å finne hvilke elever en foresatt er ansvarlig for, brukt av tjenester for grunnopplæringen. Er
+      bare tilgjengelig for brukere som har logget inn med ID-porten, og tilgang gis per OIDC-klient via
+      scopet guardian-students etter søknad til Sikt. Endepunktet godtar bare POST.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://guardianapi.dataporten-api.no/guardian_students"]
+    docs_url: https://docs.feide.no/reference/apis/guardianapi.html
+    keywords: [Feide, foresatt, elev, guardian, ID-porten, grunnskole, skole]
+    tags: [oauth2, registration, id-porten]
+    caveats:
+      - Behandler personopplysninger om barn; krever søknad og avtale, og kan testes med syntetiske ID-porten-brukere.
+    quick_start: |
+      # Endepunktet godtar bare POST med gyldig token; GET gir 405
+      curl -i "https://guardianapi.dataporten-api.no/guardian_students"

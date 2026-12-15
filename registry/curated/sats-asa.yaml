@@ -1,0 +1,46 @@
+updated: 2026-12-15
+provider:
+  name: SATS ASA
+  sector: privat
+apis:
+  - id: sats-treningssentre-apningsstatus
+    title: 'SATS: åpningsstatus for treningssentre'
+    title_en: 'SATS: gym opening status'
+    description: >-
+      Sanntids åpningsstatus per SATS-senter (nøkkel er senter-ID): isOpen, isClosingSoon, statusText og
+      metaText («Stenger 22:30»). Brukes av sats.no/treningssenter. Ingen nøkkel. Ingen sentre- eller
+      timeplanliste i samme kall, så du trenger senter-ID fra annen kilde.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.sats.no/api/clubs-open-status"]
+    docs_url: https://www.sats.no/treningssenter
+    probe_url: https://www.sats.no/api/clubs-open-status
+    keywords: [sats, trening, treningssenter, åpningstider, gym, opening hours]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.sats.no/api/clubs-open-status"
+  - id: sats-norge-as-mynewsdesk-rss
+    title: 'SATS: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'SATS: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/29042"]
+    docs_url: https://www.mynewsdesk.com/no/sats-norge-as
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/29042
+    keywords: [sats, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/29042"

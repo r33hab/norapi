@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Direktoratet for eksportkontroll og sanksjoner (DEKSA)
+  sector: stat
+apis:
+  - id: direktoratet-for-eksportkontroll-og-sanksjoner-deksa-rss
+    title: 'Direktoratet for eksportkontroll og sanksjoner (DEKSA): nyheter (RSS)'
+    title_en: 'Direktoratet for eksportkontroll og sanksjoner (DEKSA): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Direktoratet for eksportkontroll og sanksjoner (DEKSA), uten nøkkel.
+      Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://deksa.no/feed/"]
+    docs_url: https://www.deksa.no/
+    probe_url: https://deksa.no/feed/
+    keywords: [rss, nyheter, direktoratet for eksportkontroll og sanksjoner (deksa), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://deksa.no/feed/"

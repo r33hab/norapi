@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: FINN.no
   sector: privat
@@ -24,3 +24,25 @@ apis:
       - Krever API-nøkkel fra FINN; endepunktet svarer 403 uten nøkkel.
     quick_start: |
       curl -H "x-FINN-apikey: $FINN_API_KEY" "https://cache.api.finn.no/iad/"
+  - id: finn-realestate-import-api
+    title: FINN Eiendom Import API (publisering av boligannonser)
+    title_en: FINN Real Estate import API
+    description: >-
+      REST-API for integratorer som oppretter, endrer, sletter og lister eiendomsannonser på FINN.no, med
+      medier, kontaktpersoner og annonseprodukter. Basic-autentisering pluss X-Partner-Id; krever
+      partneravtale. OpenAPI 3.1-spesifikasjon er åpen. Enum-verdier endres og bør hentes daglig.
+    category: annet
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints: ["https://www.finn.no/realestate/integrator/api/organisations/v1"]
+    docs_url: https://www.finn.no/realestate/integrator/documentation/
+    spec_url: https://www.finn.no/realestate/integrator/documentation/openapi.yaml
+    probe_url: https://www.finn.no/realestate/integrator/api/organisations/v1
+    keywords: [finn, eiendom, bolig, annonse, megler, import]
+    tags: [openapi, registration]
+    caveats:
+      - Skiller seg fra det eldre FINN REST API (cache.api.finn.no) som allerede er i registeret
+      - Private annonsører skal bruke Min FINN
+    quick_start: |
+      curl -i "https://www.finn.no/realestate/integrator/api/organisations/v1"   # 401 uten Basic-credentials

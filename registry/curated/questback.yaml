@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Questback
+  sector: privat
+apis:
+  - id: questback-public-api
+    title: Questback Public API (spørreundersøkelser)
+    title_en: Questback Public API
+    description: >-
+      REST-API (JSON) mot Questback-plattformen for å administrere undersøkelser (quests), sende invitasjoner
+      og hente svar. OAuth 2.0 client credentials: hent token fra auth.questback.com og kall
+      api.questback.com. SOAP-API finnes som eldre alternativ.
+    category: annet
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://api.questback.com/"]
+    docs_url: https://apidocs.questback.com/api-reference
+    keywords: [questback, spørreundersøkelse, survey, medarbeiderundersøkelse]
+    tags: [registration, oauth2]
+    caveats:
+      - Svar kan inneholde personopplysninger.
+    quick_start: |
+      curl -u "<CLIENT_ID>:<CLIENT_SECRET>" -d grant_type=client_credentials https://auth.questback.com/oauth/v2/token
+      curl -H "Authorization: Bearer <TOKEN>" https://api.questback.com/v1/quests

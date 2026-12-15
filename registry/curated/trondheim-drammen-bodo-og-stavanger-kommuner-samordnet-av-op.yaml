@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Trondheim, Drammen, Bodø og Stavanger kommuner (samordnet av opendatalab-no)
+  sector: kommune
+apis:
+  - id: opendatalab-samordnede-energimalinger-kommunale-bygg
+    title: Samordnede energimålinger for kommunale bygg (Trondheim, Drammen, Bodø, Stavanger)
+    title_en: Coordinated energy measurements for municipal buildings (four municipalities)
+    description: >-
+      Fire CSV-filer per kommune i GitHub-repoet opendatalab-no/open-municipal-data: locations (bygg med
+      adresse og koordinater), measurement-points (målerid, type, enhet), location-measurement-points
+      (kobling) og measurements (timesverdier, 2 til 3 MB hver for Trondheim og Drammen). Felles skjema på
+      tvers av kommunene (semikolon, desimalkomma i Trondheim). Mønster:
+      raw.githubusercontent.com/opendatalab-no/open-municipal-data/main/coordinated-data/<kommune>/energy/<locations|measurement-points|location-measurement-points|measurements>/dataset.csv
+      med kommune trondheim, drammen, bodo eller stavanger. Siste commit er fra mars 2022, målingene starter
+      2021.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints: ["https://raw.githubusercontent.com/opendatalab-no/open-municipal-data/main/coordinated-data/trondheim/energy/measurements/dataset.csv", "https://raw.githubusercontent.com/opendatalab-no/open-municipal-data/main/coordinated-data/drammen/energy/measurements/dataset.csv"]
+    docs_url: https://github.com/opendatalab-no/open-municipal-data/blob/main/coordinated-data/README_no.md
+    probe_url: https://raw.githubusercontent.com/opendatalab-no/open-municipal-data/main/coordinated-data/trondheim/energy/locations/dataset.csv
+    license: NLOD
+    keywords: [energi, strøm, kommunale bygg, skole, barnehage, timesmåling, trondheim, drammen, bodø, stavanger, kWh, opendatalab]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Statisk snapshot, ikke oppdatert siden 2022. Bruk raw.githubusercontent.com, ikke github.com/blob-adressene som katalogen oppgir (de gir HTML).
+    quick_start: |
+      curl "https://raw.githubusercontent.com/opendatalab-no/open-municipal-data/main/coordinated-data/trondheim/energy/locations/dataset.csv"

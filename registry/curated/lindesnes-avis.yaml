@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Lindesnes Avis
+  sector: privat
+apis:
+  - id: lindesnes-avis-rss
+    title: 'Lindesnes Avis: nyheter (RSS)'
+    title_en: 'Lindesnes Avis: news RSS feed'
+    description: >-
+      RSS-strøm fra Lindesnes Avis, annonsert med link rel=alternate på nettstedets forside. Åpen uten nøkkel;
+      gir de siste 81 sakene med tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.l-a.no/rss"]
+    docs_url: https://www.l-a.no/
+    probe_url: https://www.l-a.no/rss
+    keywords: [lindesnes avis, lokalavis, nyheter, rss]
+    tags: [no-auth, rss, news]
+    caveats:
+      - Nettstedets egen strøm, annonsert i sidens HTML; ingen avtale eller dokumentasjon, kan endres uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg
+    quick_start: |
+      curl -s "https://www.l-a.no/rss"

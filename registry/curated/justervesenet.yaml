@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Justervesenet
+  orgnr: "874761192"
+  sector: stat
+apis:
+  - id: justervesenet-rss
+    title: 'Justervesenet: nyheter (RSS)'
+    title_en: 'Justervesenet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Justervesenet, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.justervesenet.no/feed/"]
+    docs_url: https://www.justervesenet.no/
+    probe_url: https://www.justervesenet.no/feed/
+    keywords: [rss, nyheter, justervesenet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.justervesenet.no/feed/"

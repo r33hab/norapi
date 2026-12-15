@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Nordre Follo Renseanlegg IKS
+  orgnr: "971521570"
+  sector: kommune
+apis:
+  - id: nordre-follo-renseanlegg-iks-rss
+    title: 'Nordre Follo Renseanlegg IKS: nyheter (RSS)'
+    title_en: 'Nordre Follo Renseanlegg IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Nordre Follo Renseanlegg IKS, uten nøkkel. Strømmen har 4 poster om
+      gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://nfra.no/blog.rss"]
+    docs_url: https://www.nfra.no/
+    probe_url: https://nfra.no/blog.rss
+    keywords: [rss, nyheter, nordre follo renseanlegg iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://nfra.no/blog.rss"

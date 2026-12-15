@@ -1,0 +1,50 @@
+updated: 2026-12-15
+provider:
+  name: Anno museum
+  sector: privat
+apis:
+  - id: anno-mynewsdesk-rss
+    title: 'Anno museum: pressemeldinger (Mynewsdesk RSS)'
+    title_en: 'Anno museum: press releases (Mynewsdesk RSS)'
+    description: >-
+      Pressemeldinger fra organisasjonens nyhetsrom på Mynewsdesk som RSS-strøm (nettsiden annonserer den med
+      link rel=alternate). Åpen og uten nøkkel; siste poster med tittel, lenke, utdrag og dato.
+      Kontaktpersonfeeden er bevisst utelatt. Strømmen er en plattformfunksjon, ikke et dokumentert API.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.mynewsdesk.com/no/rss/current_news/88007"]
+    docs_url: https://www.mynewsdesk.com/no/anno
+    probe_url: https://www.mynewsdesk.com/no/rss/current_news/88007
+    keywords: [anno museum, pressemelding, mynewsdesk, rss, nyheter]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformstrøm uten dokumentert avtale; kan endres uten varsel
+      - Innholdet er pressemeldinger fra organisasjonen selv
+    quick_start: |
+      curl -s "https://www.mynewsdesk.com/no/rss/current_news/88007"
+
+  - id: anno-museum-bibliotek-alma-sru
+    title: Anno museum (Glomdalsmuseet m.fl.) (Alma SRU)
+    title_en: Anno museum (Glomdalsmuseet m.fl.) library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot Anno museum sin katalog i biblioteksystemet Alma, driftet av Sikt (institusjonskode
+      47BIBSYS_GLOMDAL). Søk med CQL (alma.title, alma.creator, alma.isbn m.fl.) og få MARCXML/Dublin Core
+      tilbake, uten innlogging. Katalogen inneholder kun det denne institusjonen eier, og den er en delmengde
+      av samkatalogen BIBSYS (se Sikt-oppføringen).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_GLOMDAL"]
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_GLOMDAL?version=1.2&operation=searchRetrieve&query=alma.title%3Dnorge&maximumRecords=1
+    keywords: [bibliotek, Alma, SRU, katalog, MARC, Sikt, library catalogue]
+    tags: [library, sru, alma, marcxml, no-auth]
+    caveats:
+      - Institusjonskoden i URL-en må være riktig; ukjent kode gir en SRU-diagnostikk (200810).
+      - Maks 50 poster per kall; bruk startRecord for å bla.
+      - Katalogen kan ha få poster for små institusjoner.
+    quick_start: |
+      curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_GLOMDAL" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"

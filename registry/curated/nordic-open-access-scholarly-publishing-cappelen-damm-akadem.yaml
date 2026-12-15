@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Nordic Open Access Scholarly Publishing (Cappelen Damm Akademisk)
+  sector: privat
+apis:
+  - id: cappelen-damm-akademisk-noasp-oai
+    title: NOASP, Nordic Open Access Scholarly Publishing (OAI-PMH)
+    title_en: Nordic Open Access Scholarly Publishing (OAI-PMH)
+    description: >-
+      OAI-PMH-endepunkt for åpne bøker og tidsskrifter utgitt av Cappelen Damm Akademisk på NOASP-plattformen
+      (OJS/OMP). Støtter Identify, ListSets og ListRecords for høsting av metadata i oai_dc, og er åpent uten
+      nøkkel. noasp.no videresender til press.nordicopenaccess.no.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://press.nordicopenaccess.no/index/oai"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://press.nordicopenaccess.no/index/oai?verb=Identify
+    keywords: [open access, NOASP, Cappelen Damm Akademisk, bøker, tidsskrift, OAI-PMH, forlag, OJS, OMP]
+    tags: [no-auth, oai-pmh]
+    quick_start: |
+      curl "https://press.nordicopenaccess.no/index/oai?verb=Identify"
+      curl "https://press.nordicopenaccess.no/index/oai?verb=ListSets"

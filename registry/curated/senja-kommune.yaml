@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Senja kommune
+  sector: kommune
+apis:
+  - id: senja-bibliotek-quria-oai
+    title: Senja bibliotek (Quria OAI-PMH)
+    title_en: Senja bibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Senja bibliotek i Quria (Axiell). Identify og ListMetadataFormats
+      svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste hele eller deler av
+      katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://senja.quria.axiell.com/integrations/oai-repository/876f48cd-cc48-4528-947f-6f8c3d14fb2e/NO-2193100"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://senja.quria.axiell.com/integrations/oai-repository/876f48cd-cc48-4528-947f-6f8c3d14fb2e/NO-2193100?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://senja.quria.axiell.com/integrations/oai-repository/876f48cd-cc48-4528-947f-6f8c3d14fb2e/NO-2193100?verb=Identify"

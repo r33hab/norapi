@@ -299,3 +299,49 @@ apis:
     tags: [maskinporten, agreement]
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://losoreregisteret.brreg.no/registerinfo/api/v1/rettsstiftelse/orgnr/974760673"
+
+  - id: brreg-enhetsregisteret-nedlasting
+    title: Enhetsregisteret, nedlasting av hele registeret (enheter og underenheter)
+    title_en: Business Register bulk download (units and sub-units)
+    description: >-
+      Hele Enhetsregisteret som filer, bygget på nytt hver natt: /enheter/lastned (JSON, gzip, ca. 210 MB),
+      /enheter/lastned/csv (CSV, gzip, ca. 155 MB), /enheter/lastned/regneark (Excel) og tilsvarende for
+      /underenheter/lastned. Passer når du trenger hele bestanden i stedet for oppslag enhet for enhet. Bruk
+      /oppdateringer/enheter for å holde en lokal kopi à jour. Rollefilen (totalbestand for roller) er utelatt
+      her fordi den inneholder personer.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [JSON, CSV, XLSX, gzip]
+    endpoints: ["https://data.brreg.no/enhetsregisteret/api/enheter/lastned", "https://data.brreg.no/enhetsregisteret/api/enheter/lastned/csv", "https://data.brreg.no/enhetsregisteret/api/underenheter/lastned", "https://data.brreg.no/enhetsregisteret/api/underenheter/lastned/csv"]
+    docs_url: https://www.brreg.no/bruke-data-fra-bronnoysundregistrene/datasett-og-api/data-om-virksomheter/
+    probe_url: https://data.brreg.no/enhetsregisteret/api/oppdateringer/enheter
+    license: NLOD 2.0
+    keywords: [enhetsregisteret, organisasjonsnummer, bulk, nedlasting, csv, json, underenheter, brreg]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Store filer (hundrevis av MB, gzip). Kolonner for e-post, telefon og adresse finnes; enkeltpersonforetak kan være navngitt etter eieren, så behandle det som personopplysninger ved videre bruk.
+    quick_start: |
+      curl -L -o enheter.csv.gz "https://data.brreg.no/enhetsregisteret/api/enheter/lastned/csv"
+
+  - id: brreg-struktur-offentlig-sektor-xlsx
+    title: Offentlig sektor, organisasjonsstruktur fra Enhetsregisteret (Excel)
+    title_en: Public sector organisation structure from the Business Register (Excel)
+    description: >-
+      Excel-fil som viser statlige virksomheter under hvert departement (ett ark per departement, nivå 0, 1, 2
+      ...) med navn, orgnr, organisasjonsform og adresse. Genereres hver natt fra Enhetsregisteret. URL-en er
+      stabil, men filnavnet i content-disposition bærer dato og klokkeslett.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [XLSX]
+    endpoints: ["https://data.brreg.no/struktur/statligsektor/lastned"]
+    docs_url: https://www.brreg.no/bruke-data-fra-bronnoysundregistrene/datasett-og-api/data-om-virksomheter/
+    probe_url: https://data.brreg.no/struktur/statligsektor/lastned
+    license: NLOD 2.0
+    keywords: [statlig sektor, departement, underliggende virksomheter, organisasjonsstruktur, xlsx, brreg]
+    tags: [dataset, bulk-file, no-auth]
+    caveats:
+      - Bare statlig sektor, ikke kommuner. Excel-format; ingen JSON/CSV-variant funnet.
+    quick_start: |
+      curl -L -o offentlig-sektor.xlsx "https://data.brreg.no/struktur/statligsektor/lastned"

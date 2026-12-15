@@ -1,0 +1,31 @@
+updated: 2026-12-15
+provider:
+  name: Rogaland Parkering AS
+  orgnr: "993394378"
+  sector: kommune
+apis:
+  - id: rogaland-parkering-wp-rest-api
+    title: 'Rogaland Parkering AS: parkeringsautomater m.m. (WordPress REST)'
+    title_en: 'Rogaland Parkering AS: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Rogaland Parkering AS er bygget på WordPress, og innholdet kan leses som JSON via
+      REST-API-et under /wp-json/wp/v2/. Åpne innholdstyper: parkeringsautomater (automatoversikt),
+      betalingsløsninger per område (betal-parkering), bestillbar parkering (bestill-parkering), nyheter
+      (nyheter). Ingen nøkkel kreves; bruk per_page (maks 100), _fields og page, og les antall treff fra
+      headeren X-WP-Total. Dette er CMS-innhold (HTML i feltet content.rendered), ikke et dokumentert
+      fagdata-API, så felt og typer kan endres uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.rogaland-parkering.no/wp-json/wp/v2/automatoversikt", "https://www.rogaland-parkering.no/wp-json/wp/v2/betal-parkering", "https://www.rogaland-parkering.no/wp-json/wp/v2/bestill-parkering", "https://www.rogaland-parkering.no/wp-json/wp/v2/nyheter"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://www.rogaland-parkering.no/wp-json/wp/v2/automatoversikt?per_page=1&_fields=id,title,link,date
+    keywords: [rogaland parkering as, wordpress, rest, json, parkeringsautomater, betalingsløsninger per område, bestillbar parkering, nyheter]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://www.rogaland-parkering.no/wp-json/wp/v2/automatoversikt?per_page=3&_fields=id,date,title,link"
+      curl -s "https://www.rogaland-parkering.no/wp-json/wp/v2/betal-parkering?per_page=3&_fields=id,date,title,link"

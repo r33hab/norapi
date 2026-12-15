@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Karlsøy kommune
   sector: kommune
@@ -30,3 +30,25 @@ apis:
       curl "https://services-eu1.arcgis.com/n6x4811rArpOOeaT/arcgis/rest/services?f=json"
       # kommuneplanens arealformål, uten geometri
       curl "https://services-eu1.arcgis.com/n6x4811rArpOOeaT/arcgis/rest/services/KpArealform%C3%A5lOmr%C3%A5de_ny/FeatureServer/0/query?where=1%3D1&outFields=OBJTYPE,AREALST&resultRecordCount=1&returnGeometry=false&f=json"
+
+  - id: karlsoy-bibliotek-quria-oai
+    title: Karlsøy folkebibliotek (Quria OAI-PMH)
+    title_en: Karlsøy folkebibliotek library catalogue (OAI)
+    description: >-
+      OAI-PMH-endepunkt for katalogen til Karlsøy folkebibliotek i Quria (Axiell). Identify og
+      ListMetadataFormats svarer uten innlogging; metadataformatet er marc21_marcxchange. Brukes til å høste
+      hele eller deler av katalogen med ListRecords og from/until.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://karlsoy.quria.axiell.com/integrations/oai-repository/e2897846-a6b7-4200-a3ba-424fdd8d38e1/NO-2193600"]
+    docs_url: https://www.openarchives.org/OAI/openarchivesprotocol.html
+    probe_url: https://karlsoy.quria.axiell.com/integrations/oai-repository/e2897846-a6b7-4200-a3ba-424fdd8d38e1/NO-2193600?verb=Identify
+    keywords: [bibliotek, Quria, Axiell, OAI-PMH, katalog, høsting]
+    tags: [library, oai-pmh, quria, marcxml, no-auth]
+    caveats:
+      - Ett endepunkt per Quria-installasjon; en installasjon kan dekke flere biblioteker.
+      - Det finnes ingen SRU-søk her; kun høsting via OAI-PMH.
+    quick_start: |
+      curl "https://karlsoy.quria.axiell.com/integrations/oai-repository/e2897846-a6b7-4200-a3ba-424fdd8d38e1/NO-2193600?verb=Identify"

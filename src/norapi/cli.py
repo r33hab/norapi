@@ -12,6 +12,7 @@ from pathlib import Path
 from norapi.authprobe import apply_review as apply_auth_review
 from norapi.authprobe import load_review as load_auth_review
 from norapi.build import REGISTRY_DIR, REGISTRY_JSON, attach_specs, write_registry
+from norapi.categorise import categorise
 from norapi.curated import (
     add_retained,
     apply_access_review,
@@ -160,6 +161,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     for entry in sorted(entries, key=lambda e: e.source.get("kind") == "fdk-delisted"):
         seen.setdefault(entry.id, entry)
     entries = list(seen.values())
+    categorise(entries)
     # Keep link-check results and spec summaries from the previous registry.
     previous: dict[str, ApiEntry] = {}
     if REGISTRY_JSON.exists():

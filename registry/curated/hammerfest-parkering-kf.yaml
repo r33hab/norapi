@@ -1,0 +1,29 @@
+updated: 2026-12-15
+provider:
+  name: Hammerfest Parkering KF
+  orgnr: "992041765"
+  sector: kommune
+apis:
+  - id: hammerfest-parkering-wp-rest-api
+    title: 'Hammerfest Parkering KF: driftsmeldinger (WordPress REST)'
+    title_en: 'Hammerfest Parkering KF: website content API (WordPress REST)'
+    description: >-
+      Nettstedet til Hammerfest Parkering KF er bygget på WordPress, og innholdet kan leses som JSON via
+      REST-API-et under /wp-json/wp/v2/. Åpne innholdstyper: driftsmeldinger (driftsmelding). Ingen nøkkel
+      kreves; bruk per_page (maks 100), _fields og page, og les antall treff fra headeren X-WP-Total. Dette er
+      CMS-innhold (HTML i feltet content.rendered), ikke et dokumentert fagdata-API, så felt og typer kan
+      endres uten varsel.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://hammerfestparkering.no/wp-json/wp/v2/driftsmelding"]
+    docs_url: https://developer.wordpress.org/rest-api/reference/
+    probe_url: https://hammerfestparkering.no/wp-json/wp/v2/driftsmelding?per_page=1&_fields=id,title,link,date
+    keywords: [hammerfest parkering kf, wordpress, rest, json, driftsmeldinger]
+    tags: [no-auth, undocumented, wordpress]
+    caveats:
+      - 'Udokumentert for sluttbrukere: WordPress sitt innebygde REST-API, kan skrus av eller endres uten varsel'
+      - Innhold er redaksjonelt (HTML), ikke strukturerte fagdata
+    quick_start: |
+      curl -s "https://hammerfestparkering.no/wp-json/wp/v2/driftsmelding?per_page=3&_fields=id,date,title,link"

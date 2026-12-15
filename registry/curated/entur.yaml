@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Entur
   orgnr: "917422575"
@@ -984,3 +984,46 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.entur.org/api/v2/status.json"
+
+  - id: entur-stop-place-register-read
+    title: Stoppestedsregisteret, lese-API (v1/read)
+    title_en: Stop Place Register read API (v1/read)
+    description: >-
+      Lese-API for det nasjonale stoppestedsregisteret med stoppesteder, plattformer, takstsoner, parkeringer
+      og andre NeTEx-enheter. Åpent uten nøkkel, men Entur ber om en ET-Client-Name-header. Egen base-sti og
+      OpenAPI-spesifikasjon, adskilt fra eldre NSR-API.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://api.entur.io/stop-places/v1/read"]
+    docs_url: https://developer.entur.no/apis/stop-place-v1-read
+    spec_url: https://developer.entur.no/apis/stop-place-v1-read/latest/openapi.json
+    probe_url: https://api.entur.io/stop-places/v1/read/stop-places?count=1
+    license: NLOD 2.0
+    keywords: [Entur, NSR, stoppested, stop place, takstsone, fare zone, NeTEx, quay]
+    tags: [no-auth, et-client-name]
+    quick_start: |
+      curl -H "ET-Client-Name: norapi-research" "https://api.entur.io/stop-places/v1/read/stop-places?count=1"
+
+  - id: entur-distances-and-zones
+    title: Avstander og soner (takstavstander mellom stoppesteder)
+    title_en: Distances and zones API
+    description: >-
+      Beregner avstander mellom stoppesteder og takstsoner, med stier for naboavstander, tilgjengelige stopp
+      og prisingsrute, samt NeTEx-eksport av takstsoner og soner-grupper. Åpent med ET-Client-Name-header.
+      Enkelte NeTEx-stier svarer med omdirigering (302), så følg omdirigeringer.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, XML]
+    endpoints: ["https://api.entur.io/distance"]
+    docs_url: https://developer.entur.no/apis/prdudisapi
+    spec_url: https://developer.entur.no/apis/prdudisapi/latest/openapi.json
+    probe_url: https://api.entur.io/distance/netex/groups-of-tariff-zones
+    keywords: [Entur, avstand, distance, takstsone, tariff zone, NeTEx, stoppested, fare zone]
+    tags: [no-auth, et-client-name]
+    caveats:
+      - Enkelte stier (stop-place-distances) svarte HTTP 502 under test.
+    quick_start: |
+      curl -L -H "ET-Client-Name: norapi-research" "https://api.entur.io/distance/netex/groups-of-tariff-zones"

@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Sirkula IKS
+  orgnr: "916923082"
+  sector: kommune
+apis:
+  - id: sirkula-iks-rss
+    title: 'Sirkula IKS: nyheter (RSS)'
+    title_en: 'Sirkula IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Sirkula IKS, uten nøkkel. Strømmen har 5 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.sirkula.no/rss-1/nyheter/"]
+    docs_url: https://www.sirkula.no/
+    probe_url: https://www.sirkula.no/rss-1/nyheter/
+    keywords: [rss, nyheter, sirkula iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.sirkula.no/rss-1/nyheter/"

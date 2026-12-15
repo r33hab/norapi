@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Lofotposten AS
+  orgnr: "968386085"
+  sector: privat
+apis:
+  - id: lofotposten-rss
+    title: 'Lofotposten: nyheter (RSS)'
+    title_en: 'Lofotposten: news RSS feed'
+    description: >-
+      RSS-strøm fra Lofotposten, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.lofotposten.no/service/rss"]
+    docs_url: https://www.lofotposten.no/
+    probe_url: https://www.lofotposten.no/service/rss
+    keywords: [lofotposten, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.lofotposten.no/service/rss"

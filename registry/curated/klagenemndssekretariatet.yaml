@@ -1,0 +1,23 @@
+updated: 2026-12-15
+provider:
+  name: Klagenemndssekretariatet
+  sector: stat
+apis:
+  - id: klagenemndssekretariatet-rss
+    title: 'Klagenemndssekretariatet: nyheter (RSS)'
+    title_en: 'Klagenemndssekretariatet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Klagenemndssekretariatet, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.klagenemndssekretariatet.no/feed"]
+    docs_url: https://www.klagenemndssekretariatet.no/
+    probe_url: https://www.klagenemndssekretariatet.no/feed
+    keywords: [rss, nyheter, klagenemndssekretariatet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.klagenemndssekretariatet.no/feed"

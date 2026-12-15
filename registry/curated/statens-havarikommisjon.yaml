@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Statens havarikommisjon
+  sector: stat
+apis:
+  - id: statens-havarikommisjon-rss
+    title: 'Statens havarikommisjon: nyheter (RSS)'
+    title_en: 'Statens havarikommisjon: news feed'
+    description: >-
+      Åpne strømmer fra Statens havarikommisjon, uten nøkkel: RSS (Statens havarikommisjon, 10 poster, siste
+      2026-12-14); RSS (Statens havarikommisjon – veitrafikk, 10 poster, siste 2026-06-15); RSS (Statens
+      havarikommisjon – jernbane, 10 poster, siste 2026-11-23); RSS (Statens havarikommisjon – sjøfart, 10
+      poster, siste 2026-12-03); RSS (Statens havarikommisjon – luftfart, 10 poster, siste 2026-12-14).
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://havarikommisjonen.no/rss?lcid=1044&type=0", "https://havarikommisjonen.no/rss?lcid=1044&type=1", "https://havarikommisjonen.no/rss?lcid=1044&type=2", "https://havarikommisjonen.no/rss?lcid=1044&type=3", "https://havarikommisjonen.no/rss?lcid=1044&type=4"]
+    docs_url: https://havarikommisjonen.no/
+    probe_url: https://havarikommisjonen.no/rss?lcid=1044&type=0
+    keywords: [rss, nyheter, statens havarikommisjon, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://havarikommisjonen.no/rss?lcid=1044&type=0"

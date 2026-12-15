@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: SOS-barnebyer Norge
+  sector: privat
+apis:
+  - id: sos-barnebyer-nyheter-rss
+    title: 'SOS-barnebyer Norge: nyheter (RSS)'
+    title_en: 'SOS-barnebyer Norge: RSS feed'
+    description: >-
+      Nyheter fra hjelpeorganisasjonen SOS-barnebyer: RSS-strøm som nettstedet annonserer på forsiden. Åpen og
+      uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke
+      et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.sos-barnebyer.no/feed/"]
+    docs_url: https://www.sos-barnebyer.no
+    probe_url: https://www.sos-barnebyer.no/feed/
+    keywords: [sos-barnebyer norge, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.sos-barnebyer.no/feed/"

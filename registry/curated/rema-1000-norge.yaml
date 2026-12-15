@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: REMA 1000 Norge
+  sector: privat
+apis:
+  - id: rema-1000-sikkerhetsdatablad
+    title: 'REMA 1000: sikkerhetsdatablad (produktliste)'
+    title_en: 'REMA 1000: safety data sheets (product list)'
+    description: >-
+      Liste over REMA 1000-produkter som har sikkerhetsdatablad (rengjøringsmidler, kjemikalier m.m.) med
+      produktnavn, leverandør og språk. Hentes av siden rema.no/sikkerhetsdatablad. Ingen nøkkel. Bare listen;
+      selve databladene ligger som filer.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.rema.no/api/safety-data-sheets/"]
+    docs_url: https://www.rema.no/
+    probe_url: https://www.rema.no/api/safety-data-sheets/
+    keywords: [rema 1000, sikkerhetsdatablad, kjemikalier, safety data sheet, hms]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.rema.no/api/safety-data-sheets/"

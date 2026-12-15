@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Oslo Konserthus
+  sector: privat
+apis:
+  - id: oslo-konserthus-program
+    title: 'Oslo Konserthus: konsertprogram'
+    title_en: 'Oslo Concert Hall: programme'
+    description: >-
+      Konsertprogrammet på oslokonserthus.no: ID, tittel, undertittel, sal (store/lille), kategorier, serie,
+      billettlenke og liste med alle datoer (alledatoer). Ca. 100 konserter i testen. Filtre: kategori, sal og
+      serie som query-parametere. Ingen nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://oslokonserthus.no/api/program"]
+    docs_url: https://oslokonserthus.no/program
+    probe_url: https://oslokonserthus.no/api/program?kategori=all&sal=&serie=
+    keywords: [oslo konserthus, konserter, program, oslo-filharmonien, concerts, programme]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://oslokonserthus.no/api/program?kategori=all&sal=&serie="

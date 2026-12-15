@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Equihouse
+  sector: privat
+apis:
+  - id: equihouse-produktsok-clerk
+    title: Equihouse produktsøk (Clerk, rideutstyr)
+    title_en: Equihouse product search (Clerk.io, equestrian equipment shop)
+    description: >-
+      Produktsøk fra Clerk.io som nettbutikken equihouse.no kaller fra nettleseren: navn, pris, bilde,
+      kategori-ID-er og produkt-URL. Offentlig Clerk-nøkkel ligger i et inline-skript (Clerk('config', {key:
+      ...})) på forsiden, i kildekoden til equihouse.no. Dette er ikke et dokumentert utviklertilbud fra
+      butikken, og Clerk-API-et kan bli begrenset av butikken uten varsel.
+    category: annet
+    access: open
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.clerk.io/v2/search/search"]
+    docs_url: https://docs.clerk.io/reference/search-search
+    keywords: [ridesport, hest, rideutstyr, equestrian, produktsøk, priser, clerk]
+    tags: [embedded-key, undocumented, product-search]
+    caveats:
+      - Nøkkelen er en offentlig søkenøkkel som equihouse.no selv eksponerer i nettleserkoden; hent den fra sidekilden og sett den inn i stedet for <CLERK_KEY>. Verdien er ikke lagret her.
+      - Ikke dokumentert av equihouse.no; kan endres eller stenges uten varsel. Avklar gjenbruk av data før kommersiell bruk.
+      - Svaret har id-liste i result og produktdata i product_data når attributes er satt.
+    quick_start: |
+      curl -G "https://api.clerk.io/v2/search/search" \
+        --data-urlencode "key=<CLERK_KEY>" \
+        --data-urlencode "query=a" --data-urlencode "limit=2" \
+        --data-urlencode 'attributes=["name","price","url","image","categories"]'

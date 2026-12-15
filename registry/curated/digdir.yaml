@@ -646,3 +646,99 @@ apis:
     tags: [registration]
     quick_start: |
       curl -i https://platform.altinn.no/profile/api/v1/users/current   # 401 uten Altinn-token
+
+  - id: dan-advokatregisteret-advokattilsynet
+    title: Advokatregisteret via data.altinn.no (Advokattilsynet)
+    title_en: Bar Register (Advokatregisteret) via data.altinn.no
+    description: >-
+      Oppslag og bulknedlasting fra Advokattilsynets register, distribuert av Digdir gjennom data.altinn.no
+      (DAN). Krever godkjenning fra Advokattilsynet, Maskinporten-scope per oppslag
+      (altinn:dataaltinnno/advreg...) og API-nøkkel (Ocp-Apim-Subscription-Key) fra utviklerportalen. Svarene
+      inneholder personopplysninger, så du må ha eget rettslig grunnlag.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: maskinporten
+    formats: [JSON, ZIP]
+    endpoints: ["https://api.data.altinn.no/v1/directharvest/AdvokatverifikasjonPrivat", "https://api.data.altinn.no/v1/directharvest/AdvRegBulk.zip"]
+    docs_url: https://docs.data.altinn.no/tjenester/advokatregisteret/
+    spec_url: https://api.data.altinn.no/v1/public/metadata/oas/json
+    probe_url: https://api.data.altinn.no/v1/public/metadata/servicecontexts
+    keywords: [advokat, advokatregisteret, advokattilsynet, data.altinn.no, DAN, bulk, verifikasjon]
+    tags: [maskinporten, api-key, registration]
+    caveats:
+      - Personopplysninger i svar (navn på advokater); egen behandlingsgrunnlag kreves
+      - Tilgang må godkjennes av Advokattilsynet før Maskinporten-scope tildeles
+    quick_start: |
+      curl -i "https://api.data.altinn.no/v1/directharvest/AdvokatverifikasjonPrivat"   # 401 uten nøkkel/token
+
+  - id: dan-drosjeloyve-konkurs-restanser
+    title: Drosjeløyve via data.altinn.no (konkurs- og restansedata til søknadsprosess)
+    title_en: Taxi licence data via data.altinn.no (bankruptcy and arrears for applications)
+    description: >-
+      DAN-tjeneste som henter konkurstilstand (KonkursDrosje) og restanser for en virksomhet inn i
+      fylkeskommunal søknadsprosess for drosjeløyve, med samtykke. Kun for offentlige virksomheter,
+      Maskinporten-scope altinn:dataaltinnno/drosje og API-nøkkel. Ikke åpne data.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints: ["https://api.data.altinn.no/v1/directharvest/KonkursDrosje", "https://api.data.altinn.no/v1/directharvest/RestanserV2"]
+    docs_url: https://docs.data.altinn.no/tjenester/drosjeloyve/
+    spec_url: https://api.data.altinn.no/v1/public/metadata/oas/json
+    keywords: [drosjeløyve, konkurs, restanser, data.altinn.no, DAN, samtykke]
+    tags: [maskinporten, api-key, registration]
+    caveats:
+      - Juridisk konsument må være offentlig virksomhet; samtykke fra subjektet kreves for restanser
+    quick_start: |
+      curl -i "https://api.data.altinn.no/v1/directharvest/KonkursDrosje"   # 401 uten nøkkel
+
+  - id: altinn-apps-app-api
+    title: 'Altinn 3 app-API (standard-API i hver Altinn-app: instanser, data, prosess)'
+    title_en: Altinn 3 App API (instances, data elements, process in each app)
+    description: >-
+      Standard-API som alle apper bygget på Altinn Studio-malen eksponerer under
+      https://{org}.apps.altinn.no/{org}/{app}: applikasjonsmetadata, tekster, instanser, dataelementer,
+      prosess og validering. Metadata og tekster er åpne; alt som angår instanser krever Altinn-token
+      (ID-porten eller Maskinporten). Basestien varierer per tjenesteeier og app.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://{org}.apps.altinn.no/{org}/{app}/api/v1/applicationmetadata", "https://{org}.apps.altinn.no/{org}/{app}/instances"]
+    docs_url: https://docs.altinn.studio/nb/api/apps/
+    probe_url: https://skd.apps.altinn.no/skd/mva-melding-innsending-v1/api/v1/applicationmetadata
+    keywords: [altinn, app, instans, dataelement, altinn studio, skjema, tt02]
+    tags: [registration, partly-open]
+    caveats:
+      - 'Per-app-API: hver tjenesteeier dokumenterer egne tillegg'
+      - 'Test: https://{org}.apps.tt02.altinn.no/{org}/{app}'
+    quick_start: |
+      curl "https://skd.apps.altinn.no/skd/mva-melding-innsending-v1/api/v1/applicationmetadata"
+      curl -i "https://skd.apps.altinn.no/skd/mva-melding-innsending-v1/instances/1/00000000-0000-0000-0000-000000000000"   # 401
+
+  - id: digdir-felles-datakatalog-oai-pmh-uttrekk
+    title: Felles datakatalog, OAI-PMH-uttrekk (datasett, API-er, tjenester, informasjonsmodeller, begreper)
+    title_en: Norwegian Common Data Catalogue (FDK) OAI-PMH harvest feeds
+    description: >-
+      Felles datakatalog (data.norge.no) publiserer hele katalogen som OAI-PMH-feeder per ressurstype, i
+      RDF/XML (DCAT-AP-NO, CPSV-AP-NO, ModellDCAT-NO, SKOS-AP-NO). Samme mønster for alle:
+      .../v1/union-graphs/<id>/oai-pmh med verb=Identify eller ListRecords&metadataPrefix=rdfxml. Id-er:
+      datasett 3a529d72-2a15-4a08-817d-9a1287b0f138 (åpne data: ea654341-b155-423f-97e6-e64946187d34,
+      beskyttede: 3658f833-1ddf-4efc-85a0-844b53f64f3a), API-er 435606ba-2d07-4d85-96d5-0d33b742fda5,
+      tjenester 742eb80e-eae9-4f06-b596-98c444ca0bd2, informasjonsmodeller
+      4faae80c-ad4f-4cc7-8314-328490c47ea3, begreper 834ebf4d-0e40-4645-8e4a-9f1a087f5e96. Oppdateres
+      fortløpende. Lisens CC0 (en del NLOD 2.0 for modeller).
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RDF/XML, OAI-PMH]
+    endpoints: ["https://resource.api.fellesdatakatalog.digdir.no/v1/union-graphs/ea654341-b155-423f-97e6-e64946187d34/oai-pmh"]
+    docs_url: https://data.norge.no/nb/search/datasets?access=true
+    probe_url: https://resource.api.fellesdatakatalog.digdir.no/v1/union-graphs/ea654341-b155-423f-97e6-e64946187d34/oai-pmh?verb=Identify
+    license: CC0 1.0 (NLOD 2.0 for informasjonsmodeller)
+    keywords: [datakatalog, fdk, oai-pmh, dcat, data.norge.no, harvest, høsting, metadata, begrepskatalog, apikatalog, tjenestekatalog]
+    tags: [dataset, bulk-file, no-auth, oai-pmh]
+    caveats:
+      - Svaret er RDF/XML, ikke JSON. Hele katalogen kommer i store sider; bruk resumptionToken. Distribusjons-URL-en i katalogen for begreper og datasett peker også på GitHub Pages-sider som gir 404; bruk union-graphs-adressene.
+    quick_start: |
+      curl "https://resource.api.fellesdatakatalog.digdir.no/v1/union-graphs/ea654341-b155-423f-97e6-e64946187d34/oai-pmh?verb=ListRecords&metadataPrefix=rdfxml"

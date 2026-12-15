@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: Riksantikvaren
   orgnr: "974760819"
@@ -75,3 +75,56 @@ apis:
       - Kun overskrifter, ingress og lenker, ikke hele innholdet. Ingen lisens oppgitt i selve strømmen.
     quick_start: |
       curl -s "https://www.riksantikvaren.no/feed/"
+
+  - id: riksantikvaren-kulturminnebilder-fotoweb
+    title: Kulturminnebilder (FotoWeb-API for foto og tegninger)
+    title_en: Kulturminnebilder (FotoWeb API for photos and drawings)
+    description: >-
+      Riksantikvarens bildearkiv kulturminnebilder.ra.no kjører FotoWeb, og arkivlisten og bildemetadata kan
+      hentes som JSON uten innlogging når du sender Accept-headeren
+      application/vnd.fotoware.collectionlist+json eller application/vnd.fotoware.assetlist+json. Arkivene
+      dekker foto, tegninger, stavkirker, verdensarv, ruiner og arkeologi, delvis med CC BY og delvis CC
+      BY-NC-ND (sjekk lisensen per arkiv). Søk krever et gyldig søkeuttrykk; brukerkontoer og rettighetsstyrte
+      arkiver krever innlogging.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://kulturminnebilder.ra.no/fotoweb/archives/"]
+    docs_url: https://data.norge.no/datasets/79b654f7-4558-31f8-a7c3-f0bd3bbe5d85
+    probe_url: https://kulturminnebilder.ra.no/fotoweb/archives/
+    license: CC BY 4.0 / NLOD 2.0 (CC BY-NC-ND for noen arkiv)
+    keywords: [kulturminner, foto, bilder, tegninger, stavkirker, verdensarv, fotoweb, riksantikvaren, cultural heritage, photos]
+    tags: [dataset, no-auth]
+    caveats:
+      - FotoWeb-protokollen er dokumentert av Fotoware, ikke av Riksantikvaren; svaret er paginert via paging.next.
+      - Metadata kan inneholde fotografnavn og navn på portretterte personer i Norsk portrettarkiv; bruk dem med omhu.
+    quick_start: |
+      # liste over arkiver
+      curl -H "Accept: application/vnd.fotoware.collectionlist+json" "https://kulturminnebilder.ra.no/fotoweb/archives/"
+      # bilder i arkivet Stavkirker (11 per side)
+      curl -H "Accept: application/vnd.fotoware.assetlist+json" "https://kulturminnebilder.ra.no/fotoweb/archives/5025-Stavkirker/"
+
+  - id: riksantikvaren-bibliotek-alma-sru
+    title: Riksantikvarens bibliotek (Alma SRU)
+    title_en: Riksantikvarens bibliotek library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot Riksantikvaren sin katalog i biblioteksystemet Alma, driftet av Sikt
+      (institusjonskode 47BIBSYS_RIKSANT). Søk med CQL (alma.title, alma.creator, alma.isbn m.fl.) og få
+      MARCXML/Dublin Core tilbake, uten innlogging. Katalogen inneholder kun det denne institusjonen eier, og
+      den er en delmengde av samkatalogen BIBSYS (se Sikt-oppføringen).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_RIKSANT"]
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_RIKSANT?version=1.2&operation=searchRetrieve&query=alma.title%3Dnorge&maximumRecords=1
+    keywords: [bibliotek, Alma, SRU, katalog, MARC, Sikt, library catalogue]
+    tags: [library, sru, alma, marcxml, no-auth]
+    caveats:
+      - Institusjonskoden i URL-en må være riktig; ukjent kode gir en SRU-diagnostikk (200810).
+      - Maks 50 poster per kall; bruk startRecord for å bla.
+      - Katalogen kan ha få poster for små institusjoner.
+    quick_start: |
+      curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_RIKSANT" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"

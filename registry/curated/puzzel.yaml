@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Puzzel
+  sector: privat
+apis:
+  - id: puzzel-contact-centre-rest-api
+    title: Puzzel Contact Centre REST API
+    title_en: Puzzel Contact Centre REST API
+    description: >-
+      REST-API for Puzzels kontaktsenter (sanntidsdata, brukere, katalog, arkiv). OpenAPI 3-spesifikasjonen
+      ligger åpen på developer.puzzel.com, men alle kall krever access token fra Puzzel Auth Service eller
+      Puzzel ID.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.puzzel.com/ContactCentre5"]
+    docs_url: https://developer.puzzel.com/
+    spec_url: https://developer.puzzel.com/rest_api_5.59.0.99300_OAS3.0.yaml
+    keywords: [kontaktsenter, contact center, puzzel, callcenter]
+    tags: [registration, openapi]
+    caveats:
+      - Spesifikasjonen er fra april 2023 (v5.59).
+    quick_start: |
+      curl -H "Authorization: Bearer <ACCESS_TOKEN>" "https://api.puzzel.com/ContactCentre5/languages"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-15
 provider:
   name: PostNord Norge
   sector: privat
@@ -25,3 +25,43 @@ apis:
       - Krever konto i PostNords utviklerportal.
     quick_start: |
       curl -i "https://api2.postnord.com/rest/shipment/v5/trackandtrace/findByIdentifier.json?id=1"  # 403 Missing API Key
+  - id: postnord-tracking
+    title: PostNord Tracking API (sporing av sendinger)
+    title_en: PostNord Tracking API (shipment tracking)
+    description: >-
+      Sporing av PostNord-sendinger på sendings-ID, kundenummer eller referanse, med status, historikk,
+      avsender, mottaker og hentested. Egen API-produktside på PostNords norske utviklerportal; eksisterende
+      oppføring dekker PostNord samlet.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON, XML]
+    endpoints: ["https://api2.postnord.com/rest/shipment/v7/trackandtrace"]
+    docs_url: https://developer.postnord.no/browse-api/api-information/tracking-api
+    keywords: [PostNord, sporing, tracking, pakke, track and trace]
+    tags: [registration, api-key, restricted]
+    caveats:
+      - API-nøkkel (apikey) fås ved registrering på PostNords utviklerportal.
+      - Dekker også Danmark, Sverige og Finland.
+    quick_start: |
+      curl "https://api2.postnord.com/rest/shipment/v7/trackandtrace/findByIdentifier.json?id=<SENDINGSNUMMER>&locale=no&apikey=<API_NOEKKEL>"
+
+  - id: postnord-servicepoints
+    title: PostNord Service Point API (hentesteder og pakkebokser)
+    title_en: PostNord Service Point API (service points and lockers)
+    description: >-
+      Finner PostNords hentesteder, pakkebokser og terminaler nær en adresse eller postnummer, også for
+      levering av MyPack Collect til Norge. Krever API-nøkkel fra utviklerportalen.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON, XML]
+    endpoints: ["https://api2.postnord.com/rest/businesslocation/v5/servicepoints/nearest/byaddress"]
+    docs_url: https://developer.postnord.com/
+    keywords: [PostNord, hentested, service point, pakkeboks, utleveringssted]
+    tags: [registration, api-key, restricted]
+    caveats:
+      - API-nøkkel (apikey) fås ved registrering på PostNords utviklerportal.
+      - Dekker også Danmark, Sverige og Finland.
+    quick_start: |
+      curl "https://api2.postnord.com/rest/businesslocation/v5/servicepoints/nearest/byaddress?countryCode=NO&postalCode=0150&apikey=<API_NOEKKEL>"

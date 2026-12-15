@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: Høgskulen på Vestlandet
+  sector: stat
+apis:
+  - id: hogskulen-pa-vestlandet-bibliotek-alma-sru
+    title: Høgskulen på Vestlandet, biblioteket (Alma SRU)
+    title_en: Høgskulen på Vestlandet, biblioteket library catalogue (SRU)
+    description: >-
+      SRU-grensesnitt mot Høgskulen på Vestlandet sin katalog i biblioteksystemet Alma, driftet av Sikt
+      (institusjonskode 47BIBSYS_HIB). Søk med CQL (alma.title, alma.creator, alma.isbn m.fl.) og få
+      MARCXML/Dublin Core tilbake, uten innlogging. Katalogen inneholder kun det denne institusjonen eier, og
+      den er en delmengde av samkatalogen BIBSYS (se Sikt-oppføringen).
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints: ["https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIB"]
+    docs_url: https://developers.exlibrisgroup.com/alma/integrations/sru/
+    probe_url: https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIB?version=1.2&operation=searchRetrieve&query=alma.title%3Dnorge&maximumRecords=1
+    keywords: [bibliotek, Alma, SRU, katalog, MARC, Sikt, library catalogue]
+    tags: [library, sru, alma, marcxml, no-auth]
+    caveats:
+      - Institusjonskoden i URL-en må være riktig; ukjent kode gir en SRU-diagnostikk (200810).
+      - Maks 50 poster per kall; bruk startRecord for å bla.
+      - Katalogen kan ha få poster for små institusjoner.
+    quick_start: |
+      curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_HIB" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"

@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Norsk kulturminnefond
+  orgnr: "985980101"
+  sector: stat
+apis:
+  - id: norsk-kulturminnefond-rss
+    title: 'Norsk kulturminnefond: nyheter (RSS)'
+    title_en: 'Norsk kulturminnefond: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Norsk kulturminnefond, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://kulturminnefondet.no/feed/"]
+    docs_url: https://www.kulturminnefondet.no/
+    probe_url: https://kulturminnefondet.no/feed/
+    keywords: [rss, nyheter, norsk kulturminnefond, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://kulturminnefondet.no/feed/"

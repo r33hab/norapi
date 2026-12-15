@@ -1,0 +1,28 @@
+updated: 2026-12-15
+provider:
+  name: AS Ringerikes Blad
+  orgnr: "915402534"
+  sector: privat
+apis:
+  - id: ringerikes-blad-rss
+    title: 'Ringerikes Blad: nyheter (RSS)'
+    title_en: 'Ringerikes Blad: news RSS feed'
+    description: >-
+      RSS-strøm fra Ringerikes Blad, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.ringblad.no/service/rss"]
+    docs_url: https://www.ringblad.no/
+    probe_url: https://www.ringblad.no/service/rss
+    keywords: [ringerikes blad, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://www.ringblad.no/service/rss"

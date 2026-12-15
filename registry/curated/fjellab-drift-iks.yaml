@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Fjellab Drift IKS
+  orgnr: "932990628"
+  sector: kommune
+apis:
+  - id: fjellab-drift-iks-rss
+    title: 'Fjellab Drift IKS: nyheter (RSS)'
+    title_en: 'Fjellab Drift IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Fjellab Drift IKS, uten nøkkel. Strømmen har 3 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.fjellab.no/feed/"]
+    docs_url: https://www.fjellab.no/
+    probe_url: https://www.fjellab.no/feed/
+    keywords: [rss, nyheter, fjellab drift iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.fjellab.no/feed/"

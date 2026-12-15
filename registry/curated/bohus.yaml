@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Bohus
+  sector: privat
+apis:
+  - id: bohus-magento-graphql
+    title: 'Bohus: møbler, kategorier og priser (Magento GraphQL)'
+    title_en: 'Bohus: furniture, categories and prices (Magento GraphQL)'
+    description: >-
+      Magento 2-GraphQL på bohus.no/graphql: kategoritre (categoryList med product_count) og produktfilter på
+      navn (filter: {name: {match: ...}}) med SKU og pris. Ingen nøkkel; GET med query-parameter fungerer.
+      Fritekstsøk (search:) ga 0 treff i testen, bruk filter i stedet.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.bohus.no/graphql"]
+    docs_url: https://developer.adobe.com/commerce/webapi/graphql/
+    probe_url: https://www.bohus.no/graphql?query=%7BcategoryList%7Bname%20children%7Bname%20product_count%7D%7D%7D
+    keywords: [bohus, møbler, interiør, magento, graphql, furniture, prices]
+    tags: [undocumented, no-auth, graphql]
+    caveats:
+      - Nettstedets eget API; ikke et dokumentert utviklertilbud. Skjema og tilgang kan endres uten varsel.
+    quick_start: |
+      curl -G "https://www.bohus.no/graphql" --data-urlencode 'query={products(filter:{name:{match:"stol"}},pageSize:2){total_count items{name sku price_range{minimum_price{final_price{value}}}}}}'

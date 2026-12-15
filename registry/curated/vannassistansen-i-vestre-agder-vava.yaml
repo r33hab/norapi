@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Vannassistansen i Vestre Agder (VAVA)
+  sector: kommune
+apis:
+  - id: vannassistansen-i-vestre-agder-vava-rss
+    title: 'Vannassistansen i Vestre Agder (VAVA): nyheter (RSS)'
+    title_en: 'Vannassistansen i Vestre Agder (VAVA): news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Vannassistansen i Vestre Agder (VAVA), uten nøkkel. Strømmen har 10
+      poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://vava.no/feed/"]
+    docs_url: https://vava.no/
+    probe_url: https://vava.no/feed/
+    keywords: [rss, nyheter, vannassistansen i vestre agder (vava), news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://vava.no/feed/"

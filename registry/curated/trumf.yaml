@@ -1,0 +1,27 @@
+updated: 2026-12-15
+provider:
+  name: Trumf
+  sector: privat
+apis:
+  - id: trumf-netthandel-produktsok
+    title: 'Trumf Netthandel: produktsøk (Meny, Spar, Joker m.fl.)'
+    title_en: 'Trumf web shop: product search'
+    description: >-
+      Nyere produktsøke-API (productsearchapi.trumfnetthandel) som meny.no og spar.no bruker: søk, filtrering
+      på produkt-ID og kampanje-ID og aggregeringer (allergener, kategorier). Stien har kjede-ID (1300 Meny)
+      og butikk-GLN. Svaret har totalCount og hits med document (EAN, leverandør, bilde, vareenhet og pris).
+      Ingen nøkkel.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://productsearchapi.trumfnetthandel.prod.trumf.cloud/products/v1/{chainId}/{storeGln}/search/basic"]
+    docs_url: https://meny.no/varer/
+    probe_url: https://productsearchapi.trumfnetthandel.prod.trumf.cloud/products/v1/1300/7080001150488/search/basic?search=melk&showNotForSale=true&size=2
+    keywords: [trumf, netthandel, meny, spar, produktsøk, dagligvarer, grocery search]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+      - Priser og utvalg gjelder valgt butikk-GLN.
+    quick_start: |
+      curl "https://productsearchapi.trumfnetthandel.prod.trumf.cloud/products/v1/1300/7080001150488/search/basic?search=melk&showNotForSale=true&page=1&size=2"

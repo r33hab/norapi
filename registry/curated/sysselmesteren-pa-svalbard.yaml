@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Sysselmesteren på Svalbard
+  sector: stat
+apis:
+  - id: sysselmesteren-pa-svalbard-rss
+    title: 'Sysselmesteren på Svalbard: nyheter (RSS)'
+    title_en: 'Sysselmesteren på Svalbard: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Sysselmesteren på Svalbard, uten nøkkel. Strømmen har 20 poster om
+      gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.sysselmesteren.no/nb/nyheter/rss"]
+    docs_url: https://www.sysselmesteren.no/
+    probe_url: https://www.sysselmesteren.no/nb/nyheter/rss
+    keywords: [rss, nyheter, sysselmesteren på svalbard, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.sysselmesteren.no/nb/nyheter/rss"

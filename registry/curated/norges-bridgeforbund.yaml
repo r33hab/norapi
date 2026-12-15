@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norges Bridgeforbund
+  sector: privat
+apis:
+  - id: norges-bridgeforbund-nyheter-rss
+    title: 'Norges Bridgeforbund: nyheter (RSS)'
+    title_en: 'Norges Bridgeforbund: RSS feed'
+    description: >-
+      Nyheter fra Norges Bridgeforbund: RSS-strøm som nettstedet annonserer på forsiden. Åpen og uten nøkkel;
+      hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en nettstedsstrøm, ikke et dokumentert
+      API, og kan endres uten varsel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["http://bridge.no/rss/feed/nyheter"]
+    docs_url: https://www.bridge.no
+    probe_url: http://bridge.no/rss/feed/nyheter
+    keywords: [norges bridgeforbund, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "http://bridge.no/rss/feed/nyheter"

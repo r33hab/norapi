@@ -1,0 +1,581 @@
+updated: 2026-12-15
+provider:
+  name: Amedia AS
+  orgnr: "917127328"
+  sector: privat
+apis:
+  - id: akersposten-ullern-avis-rss
+    title: 'Akersposten/Ullern Avis: nyheter (RSS)'
+    title_en: 'Akersposten/Ullern Avis: news RSS feed'
+    description: >-
+      RSS-strøm fra Akersposten/Ullern Avis, en av Amedias lokalaviser. Strømmen ligger på plattformstien
+      /service/rss som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med
+      tittel, lenke, ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og
+      stien kan endres uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.akersposten.no/service/rss"]
+    docs_url: https://www.akersposten.no/
+    probe_url: https://www.akersposten.no/service/rss
+    keywords: [akersposten/ullern avis, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.akersposten.no/service/rss"
+
+  - id: bodo-nu-rss
+    title: 'Bodø Nu: nyheter (RSS)'
+    title_en: 'Bodø Nu: news RSS feed'
+    description: >-
+      RSS-strøm fra Bodø Nu, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.bodonu.no/service/rss"]
+    docs_url: https://www.bodonu.no/
+    probe_url: https://www.bodonu.no/service/rss
+    keywords: [bodø nu, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.bodonu.no/service/rss"
+
+  - id: bondebladet-rss
+    title: 'Bondebladet: nyheter (RSS)'
+    title_en: 'Bondebladet: news RSS feed'
+    description: >-
+      RSS-strøm fra Bondebladet, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.bondebladet.no/service/rss"]
+    docs_url: https://www.bondebladet.no/
+    probe_url: https://www.bondebladet.no/service/rss
+    keywords: [bondebladet, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.bondebladet.no/service/rss"
+
+  - id: budstikka-rss
+    title: 'Budstikka: nyheter (RSS)'
+    title_en: 'Budstikka: news RSS feed'
+    description: >-
+      RSS-strøm fra Budstikka, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.budstikka.no/service/rss"]
+    docs_url: https://www.budstikka.no/
+    probe_url: https://www.budstikka.no/service/rss
+    keywords: [budstikka, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.budstikka.no/service/rss"
+
+  - id: eikerbladet-rss
+    title: 'Eikerbladet: nyheter (RSS)'
+    title_en: 'Eikerbladet: news RSS feed'
+    description: >-
+      RSS-strøm fra Eikerbladet, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.eikerbladet.no/service/rss"]
+    docs_url: https://www.eikerbladet.no/
+    probe_url: https://www.eikerbladet.no/service/rss
+    keywords: [eikerbladet, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.eikerbladet.no/service/rss"
+
+  - id: haugesunds-avis-rss
+    title: 'Haugesunds Avis: nyheter (RSS)'
+    title_en: 'Haugesunds Avis: news RSS feed'
+    description: >-
+      RSS-strøm fra Haugesunds Avis, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.h-avis.no/service/rss"]
+    docs_url: https://www.h-avis.no/
+    probe_url: https://www.h-avis.no/service/rss
+    keywords: [haugesunds avis, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.h-avis.no/service/rss"
+
+  - id: helgelendingen-rss
+    title: 'Helgelendingen: nyheter (RSS)'
+    title_en: 'Helgelendingen: news RSS feed'
+    description: >-
+      RSS-strøm fra Helgelendingen, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.helg.no/service/rss"]
+    docs_url: https://www.helg.no/
+    probe_url: https://www.helg.no/service/rss
+    keywords: [helgelendingen, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.helg.no/service/rss"
+
+  - id: hordaland-rss
+    title: 'Hordaland: nyheter (RSS)'
+    title_en: 'Hordaland: news RSS feed'
+    description: >-
+      RSS-strøm fra Hordaland, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.avisa-hordaland.no/service/rss"]
+    docs_url: https://www.avisa-hordaland.no/
+    probe_url: https://www.avisa-hordaland.no/service/rss
+    keywords: [hordaland, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.avisa-hordaland.no/service/rss"
+
+  - id: iharstad-rss
+    title: 'iHarstad: nyheter (RSS)'
+    title_en: 'iHarstad: news RSS feed'
+    description: >-
+      RSS-strøm fra iHarstad, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.iharstad.no/service/rss"]
+    docs_url: https://www.iharstad.no/
+    probe_url: https://www.iharstad.no/service/rss
+    keywords: [iharstad, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.iharstad.no/service/rss"
+
+  - id: isandnessjoen-rss
+    title: 'iSandnessjøen: nyheter (RSS)'
+    title_en: 'iSandnessjøen: news RSS feed'
+    description: >-
+      RSS-strøm fra iSandnessjøen, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.isandnessjoen.no/service/rss"]
+    docs_url: https://www.isandnessjoen.no/
+    probe_url: https://www.isandnessjoen.no/service/rss
+    keywords: [isandnessjøen, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.isandnessjoen.no/service/rss"
+
+  - id: karmoynytt-rss
+    title: 'Karmøynytt: nyheter (RSS)'
+    title_en: 'Karmøynytt: news RSS feed'
+    description: >-
+      RSS-strøm fra Karmøynytt, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.karmoynytt.no/service/rss"]
+    docs_url: https://www.karmoynytt.no/
+    probe_url: https://www.karmoynytt.no/service/rss
+    keywords: [karmøynytt, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.karmoynytt.no/service/rss"
+
+  - id: kragero-blad-vestmar-rss
+    title: 'Kragerø Blad Vestmar: nyheter (RSS)'
+    title_en: 'Kragerø Blad Vestmar: news RSS feed'
+    description: >-
+      RSS-strøm fra Kragerø Blad Vestmar, en av Amedias lokalaviser. Strømmen ligger på plattformstien
+      /service/rss som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med
+      tittel, lenke, ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og
+      stien kan endres uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.kv.no/service/rss"]
+    docs_url: https://www.kv.no/
+    probe_url: https://www.kv.no/service/rss
+    keywords: [kragerø blad vestmar, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.kv.no/service/rss"
+
+  - id: lofot-tidende-rss
+    title: 'Lofot-Tidende: nyheter (RSS)'
+    title_en: 'Lofot-Tidende: news RSS feed'
+    description: >-
+      RSS-strøm fra Lofot-Tidende, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.lofot-tidende.no/service/rss"]
+    docs_url: https://www.lofot-tidende.no/
+    probe_url: https://www.lofot-tidende.no/service/rss
+    keywords: [lofot-tidende, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.lofot-tidende.no/service/rss"
+
+  - id: nidaros-rss
+    title: 'Nidaros: nyheter (RSS)'
+    title_en: 'Nidaros: news RSS feed'
+    description: >-
+      RSS-strøm fra Nidaros, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.nidaros.no/service/rss"]
+    docs_url: https://www.nidaros.no/
+    probe_url: https://www.nidaros.no/service/rss
+    keywords: [nidaros, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.nidaros.no/service/rss"
+
+  - id: norsk-landbruk-rss
+    title: 'Norsk Landbruk: nyheter (RSS)'
+    title_en: 'Norsk Landbruk: news RSS feed'
+    description: >-
+      RSS-strøm fra Norsk Landbruk, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.norsklandbruk.no/service/rss"]
+    docs_url: https://www.norsklandbruk.no/
+    probe_url: https://www.norsklandbruk.no/service/rss
+    keywords: [norsk landbruk, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.norsklandbruk.no/service/rss"
+
+  - id: oyene-rss
+    title: 'Øyene: nyheter (RSS)'
+    title_en: 'Øyene: news RSS feed'
+    description: >-
+      RSS-strøm fra Øyene, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som alle
+      Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke, ingress
+      og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres uten
+      varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.oyene.no/service/rss"]
+    docs_url: https://www.oyene.no/
+    probe_url: https://www.oyene.no/service/rss
+    keywords: [øyene, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.oyene.no/service/rss"
+
+  - id: rana-no-rss
+    title: 'Rana No: nyheter (RSS)'
+    title_en: 'Rana No: news RSS feed'
+    description: >-
+      RSS-strøm fra Rana No, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.ranano.no/service/rss"]
+    docs_url: https://www.ranano.no/
+    probe_url: https://www.ranano.no/service/rss
+    keywords: [rana no, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.ranano.no/service/rss"
+
+  - id: ringsaker-blad-rss
+    title: 'Ringsaker Blad: nyheter (RSS)'
+    title_en: 'Ringsaker Blad: news RSS feed'
+    description: >-
+      RSS-strøm fra Ringsaker Blad, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.ringsaker-blad.no/service/rss"]
+    docs_url: https://www.ringsaker-blad.no/
+    probe_url: https://www.ringsaker-blad.no/service/rss
+    keywords: [ringsaker blad, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.ringsaker-blad.no/service/rss"
+
+  - id: smaalenenes-avis-rss
+    title: 'Smaalenenes Avis: nyheter (RSS)'
+    title_en: 'Smaalenenes Avis: news RSS feed'
+    description: >-
+      RSS-strøm fra Smaalenenes Avis, en av Amedias lokalaviser. Strømmen ligger på plattformstien
+      /service/rss som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med
+      tittel, lenke, ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og
+      stien kan endres uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.smaalenene.no/service/rss"]
+    docs_url: https://www.smaalenene.no/
+    probe_url: https://www.smaalenene.no/service/rss
+    keywords: [smaalenenes avis, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.smaalenene.no/service/rss"
+
+  - id: sogn-avis-rss
+    title: 'Sogn Avis: nyheter (RSS)'
+    title_en: 'Sogn Avis: news RSS feed'
+    description: >-
+      RSS-strøm fra Sogn Avis, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.sognavis.no/service/rss"]
+    docs_url: https://www.sognavis.no/
+    probe_url: https://www.sognavis.no/service/rss
+    keywords: [sogn avis, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.sognavis.no/service/rss"
+
+  - id: solungavisa-rss
+    title: 'Solungavisa: nyheter (RSS)'
+    title_en: 'Solungavisa: news RSS feed'
+    description: >-
+      RSS-strøm fra Solungavisa, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.solungavisa.no/service/rss"]
+    docs_url: https://www.solungavisa.no/
+    probe_url: https://www.solungavisa.no/service/rss
+    keywords: [solungavisa, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.solungavisa.no/service/rss"
+
+  - id: svelvikposten-rss
+    title: 'Svelvikposten: nyheter (RSS)'
+    title_en: 'Svelvikposten: news RSS feed'
+    description: >-
+      RSS-strøm fra Svelvikposten, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss
+      som alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.svelviksposten.no/service/rss"]
+    docs_url: https://www.svelviksposten.no/
+    probe_url: https://www.svelviksposten.no/service/rss
+    keywords: [svelvikposten, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.svelviksposten.no/service/rss"
+
+  - id: toten-idag-rss
+    title: 'Toten Idag: nyheter (RSS)'
+    title_en: 'Toten Idag: news RSS feed'
+    description: >-
+      RSS-strøm fra Toten Idag, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.totenidag.no/service/rss"]
+    docs_url: https://www.totenidag.no/
+    probe_url: https://www.totenidag.no/service/rss
+    keywords: [toten idag, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.totenidag.no/service/rss"
+
+  - id: varingen-rss
+    title: 'Varingen: nyheter (RSS)'
+    title_en: 'Varingen: news RSS feed'
+    description: >-
+      RSS-strøm fra Varingen, en av Amedias lokalaviser. Strømmen ligger på plattformstien /service/rss som
+      alle Amedias nettaviser deler; den er åpen uten nøkkel og gir de 15 siste sakene med tittel, lenke,
+      ingress og publiseringsdato. Dette er en plattformfunksjon, ikke et dokumentert API, og stien kan endres
+      uten varsel. Betalingsmurte-saker oppføres også, men innholdet krever abonnement.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://www.varingen.no/service/rss"]
+    docs_url: https://www.varingen.no/
+    probe_url: https://www.varingen.no/service/rss
+    keywords: [varingen, amedia, lokalavis, nyheter, rss]
+    tags: [no-auth, undocumented, rss, news]
+    caveats:
+      - Plattformsti (/service/rss) som Amedia kan endre eller stenge uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+      - Utgivende selskap ikke bekreftet mot Brreg; Amedia AS (konsernet) oppgitt
+    quick_start: |
+      curl -s "https://www.varingen.no/service/rss"

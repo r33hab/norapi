@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Nordfjord Miljøverk IKS
+  orgnr: "977549833"
+  sector: kommune
+apis:
+  - id: nordfjord-miljoverk-iks-rss
+    title: 'Nordfjord Miljøverk IKS: nyheter (RSS)'
+    title_en: 'Nordfjord Miljøverk IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Nordfjord Miljøverk IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://www.nomil.no/feed/"]
+    docs_url: https://www.nomil.no/
+    probe_url: https://www.nomil.no/feed/
+    keywords: [rss, nyheter, nordfjord miljøverk iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://www.nomil.no/feed/"

@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: Norges Fiskarlag
+  sector: privat
+apis:
+  - id: norges-fiskarlag-nyheter-rss
+    title: 'Norges Fiskarlag: nyheter (RSS)'
+    title_en: 'Norges Fiskarlag: RSS feed'
+    description: >-
+      Nyheter fra interesseorganisasjonen Norges Fiskarlag: RSS-strøm som nettstedet annonserer på forsiden.
+      Åpen og uten nøkkel; hver post har tittel, lenke, utdrag og publiseringsdato. Dette er en
+      nettstedsstrøm, ikke et dokumentert API, og kan endres uten varsel.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [RSS]
+    endpoints: ["https://fiskarlaget.no/feed/"]
+    docs_url: https://fiskarlaget.no
+    probe_url: https://fiskarlaget.no/feed/
+    keywords: [norges fiskarlag, rss, nyheter, feed]
+    tags: [no-auth, undocumented, rss]
+    caveats:
+      - Nettstedsstrøm uten dokumentert avtale; kan endres eller stenges uten varsel
+      - Sjekk vilkår for gjenbruk av innhold før videre publisering
+    quick_start: |
+      curl -s "https://fiskarlaget.no/feed/"

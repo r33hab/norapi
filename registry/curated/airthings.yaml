@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Airthings
   sector: privat
@@ -29,3 +29,22 @@ apis:
       curl -X POST "https://accounts-api.airthings.com/v1/token" -H "Content-Type: application/json" \
         -d '{"grant_type":"client_credentials","client_id":"<id>","client_secret":"<secret>","scope":["read:device"]}'
       curl "https://ext-api.airthings.com/v1/devices" -H "Authorization: Bearer $TOKEN"
+  - id: airthings-consumer-api
+    title: Airthings Consumer API (radon og inneklima for forbrukerprodukter)
+    title_en: Airthings Consumer API
+    description: >-
+      OAuth2-API for å hente sensordata (radon, CO2, temperatur, fuktighet, VOC) fra forbrukerenhetene Wave og
+      View. Atskilt fra Airthings for Business. Du oppretter en klient i Airthings Dashboard og bruker client
+      credentials.
+    category: natur-og-miljo
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints: ["https://consumer-api.airthings.com/v1/accounts"]
+    docs_url: https://developer.airthings.com/consumer-api-docs/
+    keywords: [airthings, radon, inneklima, co2, wave, view, sensor]
+    tags: [registration]
+    caveats:
+      - Krever Airthings-konto og egne enheter
+    quick_start: |
+      curl "https://consumer-api.airthings.com/v1/accounts" -H "Authorization: Bearer $TOKEN"

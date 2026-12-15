@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-15
 provider:
   name: Unleash
   sector: privat
@@ -24,3 +24,23 @@ apis:
       - Krever en Unleash-instans, det finnes ingen felles offentlig adresse. OpenAPI-filen hentes fra din instans på /docs/openapi.json.
     quick_start: |
       curl -H "Authorization: $UNLEASH_TOKEN" "https://$UNLEASH_HOST/api/admin/projects"
+
+  - id: unleash-frontend-api
+    title: Unleash Frontend API (feature-flagg for klientapper)
+    title_en: Unleash Frontend API
+    description: >-
+      API for nettleser- og mobilklienter som evaluerer feature-flagg mot Unleash uten å eksponere hele
+      konfigurasjonen. Brukes med en frontend-token mot din egen Unleash-instans (eller Unleash Edge/proxy).
+      Eget API, skilt fra Admin API som allerede er oppført.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://{din-unleash}/api/frontend"]
+    docs_url: https://docs.getunleash.io/concepts/front-end-api
+    keywords: [feature flag, feature-toggle, unleash, frontend]
+    tags: [registration]
+    caveats:
+      - Unleash er opprinnelig norsk; instansen er kundens egen eller hostet.
+    quick_start: |
+      curl -H "Authorization: <FRONTEND_TOKEN>" "https://<DIN-UNLEASH>/api/frontend"

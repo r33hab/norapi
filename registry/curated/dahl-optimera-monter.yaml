@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Dahl / Optimera (Montér)
+  sector: privat
+apis:
+  - id: monter-lagre-og-butikker
+    title: 'Montér: lagre og butikker (getwarehouses)'
+    title_en: 'Montér: warehouses and stores'
+    description: >-
+      Liste over Montér- og Optimera-lagre/butikker med lager-ID, navn, besøksadresse, koordinater og
+      klikk-og-hent-innstillinger, slik monter.no henter dem. Ingen nøkkel. Nyttig som butikkregister for
+      byggevarekjeden.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints: ["https://www.monter.no/api/warehouses/getwarehouses"]
+    docs_url: https://www.monter.no/
+    probe_url: https://www.monter.no/api/warehouses/getwarehouses
+    keywords: [monter, optimera, byggevarer, butikker, lager, stores, hardware]
+    tags: [undocumented, no-auth]
+    caveats:
+      - Ikke dokumentert; kan endres uten varsel.
+    quick_start: |
+      curl "https://www.monter.no/api/warehouses/getwarehouses"

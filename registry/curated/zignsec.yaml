@@ -1,0 +1,26 @@
+updated: 2026-12-15
+provider:
+  name: ZignSec
+  sector: privat
+apis:
+  - id: zignsec-bankid-norge-api
+    title: 'ZignSec: Norsk BankID-API (autentisering)'
+    title_en: ZignSec Norwegian BankID API
+    description: >-
+      REST-gateway for innlogging med norsk BankID via ZignSec (sessions/bankidno/auth). Dokumentert med
+      Swagger UI. Krever subscription key fra ZignSec support; fødselsnummer returneres bare der det er lovlig
+      og med rett scope.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://gateway.zignsec.com/api/v5/sessions/bankidno/"]
+    docs_url: https://docs.zignsec.com/eids/bankid-no/
+    probe_url: https://test-gateway.zignsec.com/api/v5/openapi/bankidno/
+    keywords: [bankid, innlogging, eid, zignsec, autentisering]
+    tags: [registration, swagger]
+    caveats:
+      - ZignSec er svensk; API-et er spesifikt for norsk BankID
+      - Behandling av fødselsnummer krever rettslig grunnlag
+    quick_start: |
+      curl -i "https://gateway.zignsec.com/api/v5/sessions/bankidno/auth/<SESSION_ID>"   # 401 uten subscription key

@@ -1,0 +1,30 @@
+updated: 2026-12-15
+provider:
+  name: Nordre Øyeren Fuglestasjon
+  orgnr: "975590364"
+  sector: privat
+apis:
+  - id: noef-iskart-api
+    title: NØ-Iskart API (isdekke i Nordre Øyeren siden 1975)
+    title_en: NØ-Iskart ice cover API (Nordre Øyeren)
+    description: >-
+      Åpent REST/JSON-API fra Nordre Øyeren Fuglestasjon med ukentlig isdekke i prosent for 26
+      lokalitetspolygoner i Nordre Øyeren og Sørumsneset naturreservater, fra 1975 og til i dag (ca. 65 000
+      observasjoner). Endepunkt velges med parameteren endpoint: ice-polygons (GeoJSON), total-icepercentage
+      og ice-raw-data, med filtre som startdate, enddate, source og localityid. Serveren avviser forespørsler
+      uten User-Agent og Accept.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints: ["https://noef.no/api/v1/?endpoint=total-icepercentage", "https://noef.no/api/v1/?endpoint=ice-raw-data", "https://noef.no/api/v1/?endpoint=ice-polygons"]
+    docs_url: https://www.noef.no/api/
+    probe_url: https://noef.no/api/v1/?endpoint=total-icepercentage&startdate=2024-01-01&enddate=2024-03-01
+    license: CC BY 4.0
+    keywords: [isdekke, Øyeren, is, satellitt, glommen, fuglestasjon, ice cover]
+    tags: [dataset, no-auth]
+    caveats:
+      - Krever User-Agent og Accept-header, ellers blokkeres kallet.
+      - Drives av en liten frivillig organisasjon; ingen SLA.
+    quick_start: |
+      curl -H "Accept: application/json" "https://noef.no/api/v1/?endpoint=total-icepercentage&startdate=2024-01-01&enddate=2024-03-01"

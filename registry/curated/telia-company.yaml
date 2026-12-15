@@ -1,0 +1,25 @@
+updated: 2026-12-15
+provider:
+  name: Telia Company
+  sector: privat
+apis:
+  - id: telia-bulk-messaging-sms-rest-api
+    title: Telia Bulk Messaging SMS REST API v2
+    title_en: Telia Bulk Messaging SMS REST API v2
+    description: >-
+      REST-API for å sende SMS (og motta svar og leveringsrapporter via en egen Callback-API) gjennom Telias
+      Bulk Messaging-plattform. Krever kundeavtale med Telia og API-legitimasjon opprettet i Bulk
+      Messaging-portalen; støtter Basic-auth eller Bearer-token (hentet via Basic eller mTLS).
+      OpenAPI-spesifikasjonene ligger i portalen under Documents.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints: ["https://api.messaging.teliacompany.com/sms/rest/v2"]
+    docs_url: https://cdn.messaging.telia.no/documents/developer/index.html
+    keywords: [sms, telia, bulk, meldinger]
+    tags: [registration, openapi]
+    caveats:
+      - Nummer i eksempelet er plassholder; eget sendeoppdrag koster penger.
+    quick_start: |
+      curl -u "<USER>:<PASSWORD>" -H "Content-Type: application/json" -d '{"from":"Test","to":["+47xxxxxxxx"],"text":"Hei"}' https://api.messaging.teliacompany.com/sms/rest/v2/messages

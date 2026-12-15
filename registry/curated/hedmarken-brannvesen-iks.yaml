@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Hedmarken Brannvesen IKS
+  orgnr: "932088371"
+  sector: kommune
+apis:
+  - id: hedmarken-brannvesen-iks-rss
+    title: 'Hedmarken Brannvesen IKS: nyheter (RSS)'
+    title_en: 'Hedmarken Brannvesen IKS: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Hedmarken Brannvesen IKS, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://hedmarken-brannvesen.no/feed/"]
+    docs_url: https://hedmarken-brannvesen.no/
+    probe_url: https://hedmarken-brannvesen.no/feed/
+    keywords: [rss, nyheter, hedmarken brannvesen iks, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://hedmarken-brannvesen.no/feed/"

@@ -1,0 +1,24 @@
+updated: 2026-12-15
+provider:
+  name: Konfliktrådet
+  orgnr: "986074465"
+  sector: stat
+apis:
+  - id: konfliktradet-rss
+    title: 'Konfliktrådet: nyheter (RSS)'
+    title_en: 'Konfliktrådet: news feed'
+    description: >-
+      Åpen RSS-strøm med nyheter fra Konfliktrådet, uten nøkkel. Strømmen har 10 poster om gangen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [RSS, XML]
+    endpoints: ["https://konfliktraadet.no/feed/"]
+    docs_url: https://www.konfliktraadet.no/
+    probe_url: https://konfliktraadet.no/feed/
+    keywords: [rss, nyheter, konfliktrådet, news feed]
+    tags: [no-auth, feed, rss]
+    caveats:
+      - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
+    quick_start: |
+      curl "https://konfliktraadet.no/feed/"
