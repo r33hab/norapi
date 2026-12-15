@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- The wordmark: red square + "norapi" in Geist Mono. Rendered to PNG by `make brand`;
+     ?dark gives light text for dark backgrounds. -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Geist Mono"; src: url(../assets/fonts/geist-mono.woff2); }
+  html, body { margin: 0; background: transparent; }
+  .logo { display: flex; align-items: center; gap: 28px; height: 240px; padding: 0 40px;
+          font: 500 128px/1 "Geist Mono"; letter-spacing: -0.02em; color: #1a1715; }
+  .dark .logo { color: #f7f5f0; }
+  .mark { width: 72px; height: 72px; background: #d32b2b; border-radius: 8px; flex: none; }
+</style>
+<body><div class="logo"><span class="mark"></span>norapi</div>
+<script>if (location.search.includes("dark")) document.body.className = "dark";</script>
+</body>

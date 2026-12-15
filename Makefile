@@ -1,6 +1,6 @@
 UV ?= uv
 
-.PHONY: setup lint test harvest build enrich check probe-auth samples refresh search site serve serve-app mcp clean
+.PHONY: setup lint test harvest build enrich check probe-auth samples refresh search site serve serve-app brand mcp clean
 
 setup:
 	$(UV) sync
@@ -44,6 +44,9 @@ serve: site       ## generate with a local base URL and serve on :8000
 serve-app: site   ## the hosted setup: site + MCP over HTTP (/mcp) on :8000
 	$(UV) run norapi site --out _site --base-url http://127.0.0.1:8000/
 	$(UV) run norapi serve --site _site
+
+brand:            ## render logo, icons and share image from site/brand/ (needs Chrome; CHROME=path)
+	python3 site/brand/render.py
 
 mcp:              ## run the MCP server over stdio (for a client to attach)
 	$(UV) run norapi-mcp

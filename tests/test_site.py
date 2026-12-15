@@ -1,4 +1,5 @@
 import json
+import re
 
 from norapi.build import write_registry
 from norapi.curated import load_curated, merge
@@ -223,3 +224,27 @@ def test_landing_pages_name_each_other_as_language_versions(tmp_path, fixtures, 
         assert '<link rel="alternate" hreflang="en" href="https://norapi.no/en/">' in html
         assert '<link rel="alternate" hreflang="x-default" href="https://norapi.no/">' in html
     assert "oversikt" in (out / "index.html").read_text()
+
+
+def test_icons_manifest_and_publisher_logo(tmp_path, fixtures, snapshot):
+    registry_dir = _registry_dir(tmp_path, fixtures, snapshot)
+    out = tmp_path / "_site"
+    generate_site(registry_dir, out, base_url="https://norapi.no/")
+
+    assert (out / "favicon.ico").read_bytes()[:4] == b"\x00\x00\x01\x00"
+    for icon in ("icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"):
+        assert (out / "assets" / icon).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    manifest = json.loads((out / "manifest.webmanifest").read_text())
+    assert manifest["start_url"] == "https://norapi.no/"
+    assert {i["sizes"] for i in manifest["icons"]} == {"192x192", "512x512"}
+
+    page = (out / "index.html").read_text()
+    assert '<link rel="manifest" href="https://norapi.no/manifest.webmanifest">' in page
+    assert '<link rel="apple-touch-icon"' in page
+    org = next(
+        json.loads(block)
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page)
+        if '"Organization"' in block
+    )
+    assert org["logo"]["url"] == "https://norapi.no/assets/icon-512.png"
+    assert '"publisher": {"@id": "https://norapi.no/#organization"}' in page
