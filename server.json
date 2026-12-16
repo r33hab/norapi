@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.r33hab/norapi",
+  "title": "norapi",
+  "description": "Find Norwegian public-sector APIs: access, auth, docs and OpenAPI operations. Read-only, no key.",
+  "version": "0.1.0",
+  "websiteUrl": "https://norapi.no",
+  "repository": {
+    "url": "https://github.com/r33hab/norapi",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://norapi.no/mcp"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows
 
 ## 2026-12-16
 ### Added
+- `server.json` for the official MCP Registry (`io.github.r33hab/norapi`, the hosted `https://norapi.no/mcp` endpoint), and a README section linking the Glama listing, where the tools can be tried in the browser.
 - Guide pages open with "Kort svar": the question each guide answers ("Hvilke norske API-er er gratis?", "Hva er Maskinporten?" and so on), answered in a sentence or two from the registry's own counts, also given as FAQPage structured data for search and answer engines.
 ### Changed
 - Provider pages are titled "<leverandør> API: n API-er, tilgang og dokumentasjon" (people search for "<name> api"), and a provider with one API no longer reads "1 API-er".
