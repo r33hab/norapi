@@ -696,7 +696,14 @@ class Site:
                 "name": "norapi registry",
                 "description": "Metadata om norske offentlige API-er: tilgang, autentisering, formater, dokumentasjon og endepunkter.",
                 "url": self.canonical,
-                "creator": {"@id": org_id},
+                # Each JSON-LD block is its own script, so a bare {"@id": org_id} does not resolve
+                # for Google's Dataset check, which then reports "creator" as missing.
+                "creator": {
+                    "@type": "Organization",
+                    "@id": org_id,
+                    "name": "norapi",
+                    "url": self.canonical,
+                },
                 "dateModified": self.generated,
                 "spatialCoverage": "Norge",
                 "license": "https://opensource.org/licenses/MIT",
@@ -740,6 +747,20 @@ class Site:
         if _API_WORD.search(api["title"]):
             return f"{api['title']} ({provider})"
         return f"{api['title']}: API fra {provider}"
+
+    @staticmethod
+    def provider_page_title(name: str, count: int) -> str:
+        """People search for "<provider> api": name it, before any parenthesis, unless it says API."""
+        if _API_WORD.search(name):
+            label = name
+        elif " (" in name:
+            head, rest = name.split(" (", 1)
+            label = f"{head} API ({rest}"
+        else:
+            label = f"{name} API"
+        if count == 1:
+            return f"{label}: tilgang og dokumentasjon"
+        return f"{label}: {count} API-er, tilgang og dokumentasjon"
 
     def api_page_description(self, api: dict[str, Any], limit: int = 300) -> str:
         """The summary, then the facts a searcher filters on: access, auth and formats."""
@@ -1044,7 +1065,7 @@ class Site:
         if provider.get("orgnr"):
             ld["identifier"] = provider["orgnr"]
         return self.layout(
-            title=f"{provider['name']}: {len(apis)} API-er",
+            title=self.provider_page_title(provider["name"], len(apis)),
             description=f"API-er fra {provider['name']} i norapi-registeret: {', '.join(a['title'] for a in apis[:5])}.",
             path=f"leverandor/{provider['slug']}/",
             body=body,
@@ -1196,9 +1217,72 @@ class Site:
             groups = [("alle", "Sortert etter antall endepunkter", len(apis), self._rows(apis))]
         else:
             raise KeyError(slug)
+        guide["answers"] = self._guide_answers(slug, apis)
         guide.update(slug=slug, apis=apis, groups=groups)
         self._guides[slug] = guide
         return guide
+
+    def _guide_answers(self, slug: str, apis: list[dict[str, Any]]) -> list[tuple[str, str]]:
+        """The question a guide answers, answered in a sentence or two from the registry's own numbers.
+
+        Shown first on the page and given as FAQPage data, so a searcher or an answer engine gets
+        the answer without reading the list.
+        """
+        n = nb_int(len(apis))
+        names = [name for name, _ in self._provider_counts(apis)[:3]]
+        top = ", ".join(names[:-1]) + " og " + names[-1] if len(names) > 1 else "".join(names)
+        if slug == "apier-uten-nokkel":
+            return [
+                (
+                    "Hvilke norske API-er er gratis?",
+                    f"norapi har {n} norske API-er som svarer uten API-nøkkel, avtale eller innlogging. "
+                    f"Flest kommer fra {top}. De er gratis å kalle, men hvert API har egne vilkår og bruksgrenser.",
+                ),
+                (
+                    "Trenger jeg en API-nøkkel for å bruke dem?",
+                    "Nei. Disse API-ene svarer på et vanlig kall, så du kan prøve dem rett fra terminalen "
+                    "med curl. Noen ber om en User-Agent som sier hvem du er.",
+                ),
+            ]
+        if slug == "maskinporten":
+            return [
+                (
+                    "Hva er Maskinporten?",
+                    "Maskinporten er Digitaliseringsdirektoratets tjeneste for maskin-til-maskin-tilgang "
+                    "mellom virksomheter. Systemet ditt henter et kortlivet tilgangstoken i stedet for å "
+                    f"bruke en API-nøkkel. {n} API-er i norapi bruker Maskinporten, flest fra {top}.",
+                ),
+                (
+                    "Kan privatpersoner bruke Maskinporten?",
+                    "Nei. Maskinporten er for virksomheter med norsk organisasjonsnummer, og API-eieren må "
+                    "gi virksomheten tilgang til scopet.",
+                ),
+            ]
+        if slug == "api-nokkel":
+            return [
+                (
+                    "Hvordan får jeg en API-nøkkel til et norsk API?",
+                    "Du registrerer deg hos leverandøren, ofte i en egen utviklerportal. Lenken under "
+                    "«Dokumentasjon» på hver API-side i norapi går dit.",
+                ),
+                (
+                    "Hvor mange norske API-er krever API-nøkkel?",
+                    f"norapi har {n} norske API-er som krever en API-nøkkel, flest fra {top}.",
+                ),
+            ]
+        if slug == "openapi":
+            titles = [a["title"] for a in apis[:3]]
+            most = (
+                ", ".join(titles[:-1]) + " og " + titles[-1] if len(titles) > 1 else "".join(titles)
+            )
+            return [
+                (
+                    "Hvilke norske API-er har OpenAPI-spesifikasjon?",
+                    f"norapi har hentet OpenAPI- eller Swagger-dokumentet for {n} norske API-er og indeksert "
+                    f"{nb_int(self.op_count)} endepunkter. Flest endepunkter har {most}.",
+                ),
+            ]
+        return []
 
     def _rows(self, apis: list[dict[str, Any]]) -> str:
         return f'<ol class="list">{"".join(self.row_html(a) for a in apis)}</ol>'
@@ -1263,11 +1347,19 @@ class Site:
             for o in GUIDES
             if o["slug"] != slug
         )
+        answers = (
+            '<section class="text guide-answers" aria-labelledby="answers-h">'
+            '<h2 id="answers-h">Kort svar</h2>'
+            + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in g["answers"])
+            + "</section>"
+            if g["answers"]
+            else ""
+        )
         body = f"""
 <main class="wrap page">
 {crumbs}
 <header class="head-hang"><p class="eyebrow"><span class="eyebrow__n">Guide</span><span>{e(g["eyebrow"])}</span></p><h1>{e(g["h1"])}</h1><p class="meta">{nb_int(len(g["apis"]))} API-er · oppdatert {e(self.generated)}</p></header>
-<div class="text guide-intro">{g["intro"]}</div>
+{answers}<div class="text guide-intro">{g["intro"]}</div>
 {toc}
 {groups}
 <section class="guide-group" aria-labelledby="more-h"><h2 id="more-h">Andre guider</h2><ul class="related">{others}</ul></section>
@@ -1293,8 +1385,27 @@ class Site:
             description=g["description"],
             path=f"guide/{slug}/",
             body=body,
-            jsonld=[item_list, crumbs_ld],
+            jsonld=[item_list, crumbs_ld, *self._faq_ld(g["answers"])],
         )
+
+    @staticmethod
+    def _faq_ld(answers: list[tuple[str, str]]) -> list[dict[str, Any]]:
+        if not answers:
+            return []
+        return [
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in answers
+                ],
+            }
+        ]
 
     def page_en(self) -> str:
         crumbs, crumbs_ld = self.breadcrumbs([("norapi", ""), ("In English", None)])
@@ -1741,4 +1852,3 @@ def generate_site(
         encoding="utf-8",
     )
     return written
-

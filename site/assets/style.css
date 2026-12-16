@@ -499,6 +499,8 @@ details.ops-more summary { cursor: pointer; color: var(--fg-2); font-size: var(-
 
 /* guide pages: a jump list, then one titled list per group */
 .guide-intro { padding-bottom: var(--space-xl); }
+.guide-answers { gap: var(--space-xs); padding-bottom: var(--space-lg); }
+.guide-answers h3 { padding-top: var(--space-sm); }
 .guide-toc ul { list-style: none; margin: 0 0 var(--space-xl); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--text-sm); }
 .guide-toc a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
 .guide-toc a:hover { text-decoration-color: var(--accent); }
