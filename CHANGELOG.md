@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com), newest first, grouped by date.
 
+## 2026-12-16
+### Added
+- Guide pages open with "Kort svar": the question each guide answers ("Hvilke norske API-er er gratis?", "Hva er Maskinporten?" and so on), answered in a sentence or two from the registry's own counts, also given as FAQPage structured data for search and answer engines.
+### Changed
+- Provider pages are titled "<leverandør> API: n API-er, tilgang og dokumentasjon" (people search for "<name> api"), and a provider with one API no longer reads "1 API-er".
+### Fixed
+- Dataset structured data: `creator` is a full Organization (type, name, url) instead of a bare `@id` in another script block, which Google reported as a missing field.
+
 ## 2026-12-15
 ### Added
 - Logo and icon set from the red-square mark: `favicon.ico` (16, 32, 48 px) at the site root, apple-touch icon, 192 and 512 px app icons plus a maskable one, `manifest.webmanifest`, and the wordmark as `logo.png`/`logo-dark.png`. Sources live in `site/brand/` and `make brand` renders them with headless Chrome.
