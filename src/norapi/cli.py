@@ -118,6 +118,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("providers", help="providers with API counts")
     commands.add_parser("categories", help="categories with API counts")
     commands.add_parser("stats", help="registry summary")
+    commands.add_parser("readme-stats", help="write the registry's counts into the README's table")
     return parser
 
 
@@ -332,6 +333,22 @@ def cmd_site(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_readme_stats(args: argparse.Namespace) -> int:
+    from norapi.stats import registry_stats, update_readme
+
+    registry = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
+    operations_file = REGISTRY_DIR / "operations.json"
+    operation_count = (
+        len(json.loads(operations_file.read_text(encoding="utf-8")).get("operations", []))
+        if operations_file.exists()
+        else 0
+    )
+    readme = REGISTRY_DIR.parent / "README.md"
+    changed = update_readme(readme, registry_stats(registry, operation_count))
+    print(f"readme: {'updated' if changed else 'unchanged'} -> {readme}")
+    return 0
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     from norapi.serve import run
 
@@ -376,6 +393,7 @@ def main(argv: list[str] | None = None) -> int:
         "ops": cmd_ops,
         "show": cmd_show,
         "site": cmd_site,
+        "readme-stats": cmd_readme_stats,
         "serve": cmd_serve,
         "providers": cmd_providers,
         "categories": cmd_categories,

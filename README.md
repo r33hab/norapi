@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://norapi.no/"><img alt="Live site" src="https://img.shields.io/badge/live-norapi.no-1d5fd6"></a>
-  <a href="https://norapi.no/registry.json"><img alt="APIs in the registry" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnorapi.no%2Fregistry.json&query=%24.count&label=API-er&color=1d5fd6"></a>
+  <a href="https://norapi.no/registry.json"><img alt="APIs in the registry" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnorapi.no%2Fstats.json&query=%24.apis&label=API-er&color=1d5fd6"></a>
   <a href="https://norapi.no/operations.json"><img alt="Operations indexed" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fnorapi.no%2Foperations.json&query=%24.count&label=endepunkter&color=1d5fd6"></a>
   <a href="https://github.com/r33hab/norapi/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/r33hab/norapi/ci.yml?label=ci"></a>
   <a href="https://github.com/r33hab/norapi/actions/workflows/harvest.yml"><img alt="Weekly harvest" src="https://img.shields.io/github/actions/workflow/status/r33hab/norapi/harvest.yml?label=weekly%20harvest"></a>
@@ -80,6 +80,7 @@ uv run norapi build                  # curated + harvested (+ cached specs) -> r
 uv run norapi enrich                 # OpenAPI documents -> specs.json + operations.json
 uv run norapi check --curated-only   # probe docs, spec and endpoint URLs, record the verdicts
 uv run norapi samples                # run the front page's five example calls, keep the answers -> samples.json
+uv run norapi readme-stats           # the counts in the table under "What is inside"
 uv run norapi site --out _site       # the static site
 ```
 
@@ -112,12 +113,16 @@ tools, see the server's quality score and try it in the browser with the
 
 ## What is inside
 
+<!-- stats:start -->
 | Source | Entries | Notes |
 |---|---|---|
-| Felles datakatalog (Digdir) | about 960 | Everything agencies have registered as a data service, with endpoints, specs, licences and keywords pulled over SPARQL |
-| Curated YAML in `registry/curated/` | 708 | Brønnøysundregistrene, SSB, Entur, MET, Kartverket, Nav, Skatteetaten, Digdir, Altinn, Vegvesen, Norges Bank, Stortinget, NVE, Udir, FHI, Helsedirektoratet, Lovdata, Elhub, Sikt, NDLA, Nasjonalmuseet, Norid, bank and payment APIs (SpareBank 1, Vipps MobilePay, BankID, open banking aggregators), Tolletaten, Fiskeridirektoratet, Finanstilsynet, Vinmonopolet, Luftfartstilsynet, county and municipal map servers and more, each with access, auth, formats, docs and a `quick_start` that was run before it was committed |
-| OpenAPI documents | 340 specs, 7 416 operations | Resolved behind `spec_url`, Swagger UI pages, springdoc configs and the catalogue's other description links; the Petstore sample that unconfigured Swagger UIs ship is filtered out |
-| Auth from an anonymous call | 747 harvested entries | Felles datakatalog has no auth field; `norapi probe-auth` sets `none` where one anonymous call returns the service's own content (`registry/auth-review.yaml`). 248 entries still say `unknown` |
+| Felles datakatalog (Digdir) | 1 099 | Everything agencies have registered as a data service, with endpoints, specs, licences and keywords pulled over SPARQL. 89 of them also have a curated entry, and 13 more are kept after leaving the catalogue |
+| Curated YAML in `registry/curated/` | 2 529 | Brønnøysundregistrene, SSB, Entur, MET, Kartverket, Nav, Skatteetaten, Digdir, Altinn, Vegvesen, Norges Bank, Stortinget, NVE, Udir, FHI, Helsedirektoratet, Lovdata, Elhub, Sikt, NDLA, Nasjonalmuseet, Norid, bank and payment APIs (SpareBank 1, Vipps MobilePay, BankID, open banking aggregators), Tolletaten, Fiskeridirektoratet, Finanstilsynet, Vinmonopolet, Luftfartstilsynet, county and municipal map servers and more, each with access, auth, formats, docs and a `quick_start` that was run before it was committed |
+| OpenAPI documents | 517 APIs, 11 408 operations | Resolved behind `spec_url`, Swagger UI pages, springdoc configs and the catalogue's other description links; the Petstore sample that unconfigured Swagger UIs ship is filtered out |
+| Auth from an anonymous call | 755 harvested entries | Felles datakatalog has no auth field; `norapi probe-auth` sets `none` where one anonymous call returns the service's own content (`registry/auth-review.yaml`). 293 harvested entries still say `unknown` |
+
+3 552 APIs from 1 371 providers in all, 2 544 of them open with no key. Counted from the registry of 2026-12-15 by `norapi readme-stats`.
+<!-- stats:end -->
 
 Every curated entry is link-checked (`ok`, `answers`, `missing`) and the verdict is shown on its page.
 
