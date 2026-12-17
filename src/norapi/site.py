@@ -20,6 +20,7 @@ from typing import Any
 
 from norapi import __version__
 from norapi.model import CATEGORIES, slugify
+from norapi.stats import registry_stats
 
 ASSETS = Path(__file__).resolve().parents[2] / "site" / "assets"
 REPO = "https://github.com/r33hab/norapi"
@@ -1833,6 +1834,7 @@ def generate_site(
         json.dumps(site.search_index(), ensure_ascii=False, separators=(",", ":")),
     )
     put("ops-index.json", json.dumps(site.ops_index(), ensure_ascii=False, separators=(",", ":")))
+    put("stats.json", json.dumps(registry_stats(registry, len(operations)), indent=1))
     put(".nojekyll", "")
     put("manifest.webmanifest", site.manifest())
 

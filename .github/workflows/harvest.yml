@@ -22,9 +22,10 @@ jobs:
           uv run norapi enrich --workers 6
           uv run norapi check --curated-only
           uv run norapi samples
+          uv run norapi readme-stats
       - name: Commit the new registry if it changed
         run: |
-          if git diff --quiet -- registry/; then
+          if git diff --quiet -- registry/ README.md; then
             echo "registry unchanged"; exit 0
           fi
           git -c user.name=r33hab -c user.email=48438582+r33hab@users.noreply.github.com \

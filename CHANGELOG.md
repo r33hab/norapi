@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com), newest first, grouped by date.
 
+## 2026-12-17
+### Added
+- `stats.json` on the site: the registry's headline numbers (APIs, curated, from Felles datakatalog, with OpenAPI, operations, providers, open with no key, the registry's date) in a file of a few hundred bytes, so other pages can show current counts without fetching the 8.7 MB `registry.json`. r33hab.com reads it.
+- `norapi readme-stats` writes the same numbers into the README's "What is inside" table, between `<!-- stats:start -->` and `<!-- stats:end -->`; the weekly harvest runs it and commits the README with the registry. The table had drifted (it said 708 curated and 7 416 operations; the registry has 2 529 and 11 408).
+### Changed
+- The README's API-count badge reads `stats.json` instead of the whole `registry.json`.
+
 ## 2026-12-16
 ### Added
 - `server.json` for the official MCP Registry (`io.github.r33hab/norapi`, the hosted `https://norapi.no/mcp` endpoint), and a README section linking the Glama listing, where the tools can be tried in the browser.
