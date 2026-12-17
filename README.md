@@ -102,6 +102,14 @@ claude mcp add norapi -- uv run --directory /path/to/norapi norapi-mcp
 `norapi serve` runs the hosted setup on your own machine: the generated site plus `/mcp`
 (`make serve-app`). The tools only read the registry; they never call the APIs they describe.
 
+[![norapi MCP server](https://glama.ai/mcp/servers/r33hab/norapi/badges/card.svg)](https://glama.ai/mcp/servers/r33hab/norapi)
+
+norapi is listed on [Glama](https://glama.ai/mcp/servers/r33hab/norapi), where you can browse the
+tools, see the server's quality score and try it in the browser with the
+[MCP Inspector](https://glama.ai/mcp/inspector) before adding it. It is also in the
+[official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.r33hab/norapi`;
+`server.json` is the entry it was published from.
+
 ## What is inside
 
 | Source | Entries | Notes |
