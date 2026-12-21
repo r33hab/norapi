@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Digitaliseringsdirektoratet
   orgnr: "991825827"
@@ -742,3 +742,72 @@ apis:
       - Svaret er RDF/XML, ikke JSON. Hele katalogen kommer i store sider; bruk resumptionToken. Distribusjons-URL-en i katalogen for begreper og datasett peker også på GitHub Pages-sider som gir 404; bruk union-graphs-adressene.
     quick_start: |
       curl "https://resource.api.fellesdatakatalog.digdir.no/v1/union-graphs/ea654341-b155-423f-97e6-e64946187d34/oai-pmh?verb=ListRecords&metadataPrefix=rdfxml"
+  - id: digdir-datahotellet-besokstal
+    title: Besøkstall for datahotellet (arkiv)
+    title_en: Visit statistics for the data hotel (archive)
+    description: >-
+      CSV med sidevisninger per datasett i det nedlagte datahotellet, fordelt på år og format (JSON, JSONP, XML,
+      YAML, CSV og full nedlasting), med omtrentlig trafikk i byte. Tallene kommer fra webserverstatistikk og er
+      semikolonseparerte. Utgiveren oppgir at tall før 2017 er upålitelige på grunn av manglende trafikkdata.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/difi/datahotell/sidevisninger-pr-datasett/dataset.csv
+    docs_url: https://data.norge.no/nb/search/datasets
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/datahotell/sidevisninger-pr-datasett/dataset.csv
+    license: CC0 1.0
+    keywords: [datahotell, sidevisninger, besøkstall, trafikk, statistikk]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filen er en arkivkopi av et nedlagt datahotell og oppdateres ikke lenger.
+      - Statistikk før 2017 er ifølge utgiveren feil.
+    quick_start: |
+      curl -s -r 0-2000 "https://datahotellet.github.io/dataset-archive/datasets/difi/datahotell/sidevisninger-pr-datasett/dataset.csv"
+  - id: digdir-datahotellet-norge-no-tjenester
+    title: Norge.no, digitale tjenester fra det offentlige (arkiv, 2023)
+    title_en: Norge.no, digital public services (archive, 2023)
+    description: >-
+      CSV-liste over selvbetjeningstjenester registrert på Norge.no, med id, tittel, mediatekst og referanser
+      til tjenesteeier og emneord. Eier- og emneordkolonnene er kun id-er, så oppslagstabellene må hentes
+      separat. Filen er semikolonseparert.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/difi/norgeno/tjeneste/dataset.csv
+    docs_url: https://data.norge.no/nb/search/datasets
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/norgeno/tjeneste/dataset.csv
+    license: NLOD 2.0
+    keywords: [norge.no, digitale tjenester, selvbetjening, tjenesteeier, offentlige tjenester]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filen er en arkivkopi av et nedlagt datahotell og oppdateres ikke lenger.
+      - Tjenesteeier og emneord er bare id-er i denne filen.
+    quick_start: |
+      curl -s -r 0-2000 "https://datahotellet.github.io/dataset-archive/datasets/difi/norgeno/tjeneste/dataset.csv"
+  - id: digdir-datahotellet-tidstyver-2014
+    title: Tidstyver i forvaltningen (arkiv, 2014)
+    title_en: Time thieves in public administration (archive, 2014)
+    description: >-
+      Innspill fra statlige virksomheter om regelverk, rutiner og rapporteringskrav som tar unødig tid, samlet
+      av Kommunal- og moderniseringsdepartementet. CSV med departement, organisasjon, tittel, beskrivelser av
+      opplevelsen for egen virksomhet og brukere, omfang og foreslåtte tiltak. Filen er semikolonseparert og
+      dekker 2014.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/difi/tidstyv/2014/dataset.csv
+    docs_url: https://data.norge.no/nb/search/datasets
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/difi/tidstyv/2014/dataset.csv
+    license: NLOD 2.0
+    keywords: [tidstyver, forenkling, regelverk, rapporteringskrav, statlige virksomheter, '2014']
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filen er en arkivkopi av et nedlagt datahotell og oppdateres ikke lenger.
+    quick_start: |
+      curl -s -r 0-2000 "https://datahotellet.github.io/dataset-archive/datasets/difi/tidstyv/2014/dataset.csv"

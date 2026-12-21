@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Entur
   orgnr: "917422575"
@@ -1027,3 +1027,25 @@ apis:
       - Enkelte stier (stop-place-distances) svarte HTTP 502 under test.
     quick_start: |
       curl -L -H "ET-Client-Name: norapi-research" "https://api.entur.io/distance/netex/groups-of-tariff-zones"
+  - id: entur-invoices-b2b
+    title: Invoices (B2B-fakturering)
+    title_en: Invoices API (B2B billing)
+    description: >-
+      Partner-API for å opprette og hente B2B-fakturaer og samlefakturaer fra Enturs salgsplattform, laste ned
+      faktura som PDF og kjøre kredittsjekk på organisasjonsnummer. Krever partneravtale og OAuth2 client
+      credentials. Uten gyldig token får du ikke data, og endepunktene svarer 404 på anonyme kall.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://api.entur.io/sales/v1/b2b/invoices
+    docs_url: https://developer.entur.no/apis/invoice-partner
+    spec_url: https://developer.entur.no/apis/invoice-partner/latest/openapi.json
+    keywords: [faktura, b2b, samlefaktura, kredittsjekk, billett, bedriftskunde, invoices]
+    tags: [agreement, oauth2, openapi]
+    caveats:
+      - Krever partneravtale med Entur.
+    quick_start: |
+      # token fra https://partner.entur.org/oauth/token (client_credentials, audience https://api.entur.io)
+      curl -H "Authorization: Bearer $TOKEN" -H "ET-Client-Name: firma-app" "https://api.entur.io/sales/v1/b2b/invoices"

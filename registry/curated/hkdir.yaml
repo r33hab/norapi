@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Direktoratet for høyere utdanning og kompetanse
   orgnr: "974788985"
@@ -100,3 +100,251 @@ apis:
     tags: [dataset, no-auth]
     quick_start: |
       curl "https://utdanning.no/api/v1/data_norge--utdanningsbeskrivelse/u_sprak_vesteuropeisk"
+  - id: hkdir-utdanning-no-finn-larebedrift
+    title: Finn lærebedrift, statistikk og søk
+    title_en: Find apprenticeship companies, statistics and search
+    description: >-
+      Datagrunnlaget bak Finn lærebedrift på utdanning.no: godkjente lærebedrifter, lærlinger per næring og fag,
+      lærlingtetthet og lister over fag og næringskoder. Åpent uten nøkkel. Bedriftssøket
+      (/finnlarebedrift/bedrift) krever parameteren sporring_type, og statistikkendepunktene svarer uten
+      parametre.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/finnlarebedrift/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/finnlarebedrift/statistikk/naringer
+    keywords: [lærebedrift, lærlinger, fagbrev, næringskode, læreplass]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+      - Rolle-endepunktet (/finnlarebedrift/roller/{orgnr}) viser registrerte rollehavere og er ikke tatt med her.
+    quick_start: |
+      curl "https://api.utdanning.no/finnlarebedrift/statistikk/naringer"
+      curl "https://api.utdanning.no/finnlarebedrift/fagvelger"
+  - id: hkdir-utdanning-no-arbeidsmarkedskart
+    title: Arbeidsmarkedskart, yrker og arbeidsmarked per sted
+    title_en: Labour market map, occupations by location
+    description: >-
+      Tall om arbeidsmarkedet for yrker per kommune og fylke: endring i antall ansatte, tidsserier og campus per
+      yrke, brukt i Arbeidsmarkedskartet på utdanning.no. Hent stedsvelgeren først for å finne kommune- og
+      fylkesnummer. Svarer med JSON, noen endepunkter i Hydra-format med sideinndeling.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/arbeidsmarkedskart/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/arbeidsmarkedskart/endring_arbeidsmarked
+    keywords: [arbeidsmarked, yrker, sysselsetting, kommune, fylke, tidsserie]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/arbeidsmarkedskart/stedsvelger"
+      curl "https://api.utdanning.no/arbeidsmarkedskart/endring_arbeidsmarked"
+  - id: hkdir-utdanning-no-regionalkompetanse
+    title: Regional kompetanse, arbeidsstyrke og utdanningsnivå
+    title_en: Regional competence data
+    description: >-
+      Indikatorer for regional kompetanse fra utdanning.no: arbeidsstyrken, kompetansetilgang, videreutdanning
+      og tilknytning til arbeidsmarkedet per region, kommune og fylke. Endepunktene er nummerert etter indikator
+      (i1, i2 og så videre), og svaret inneholder fasetter med tall. Stedsvelgeren gir regionkoder.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/regionalkompetanse/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/regionalkompetanse/stedsvelger
+    keywords: [regional kompetanse, arbeidsstyrke, indikatorer, region, kommune]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+      - Indikatorendepunktene kan svare med tom data-liste uten filtre; bruk fasettene i svaret til å velge filter.
+    quick_start: |
+      curl "https://api.utdanning.no/regionalkompetanse/stedsvelger"
+      curl "https://api.utdanning.no/regionalkompetanse/arbeidsstyrken/i1"
+  - id: hkdir-utdanning-no-sammenligning
+    title: Sammenligning av yrker og utdanninger
+    title_en: Occupation and education comparison
+    description: >-
+      Data bak sammenligningsverktøyet på utdanning.no: lønn, arbeidsmarked, entreprenørskap og interesser per
+      yrke, og koblinger mellom yrker og utdanninger. Bruk /sammenligning/suggest for å søke opp et yrke og få
+      uno_id, og slå opp videre med uno_id. Lønnstallene har dato for siste kildeoppdatering.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/sammenligning/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/sammenligning/suggest?q=lege
+    keywords: [yrker, lønn, utdanning, sammenligning, arbeidsmarked, styrk08]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/sammenligning/suggest?q=lege"
+      curl "https://api.utdanning.no/sammenligning/lonn"
+  - id: hkdir-utdanning-no-videregaende-skoler
+    title: Videregående skoler og utdanningsløp
+    title_en: Upper secondary schools and education pathways
+    description: >-
+      Liste over videregående skoler med skolenummer, sektor, kontaktdata for skolen, studieplasser og
+      koordinater, samt programområder og utdanningsløp (Vg1 til Vg3) fra vilbli-dataene. Filtrer på fylkenr,
+      kommunenr, sektor eller programområdekode. Åpent uten nøkkel.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/vgs/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/vgs/skole
+    keywords: [videregående skole, vgs, programområde, utdanningsløp, vilbli, skoleliste]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/vgs/skole?fylkenr=03"
+      curl "https://api.utdanning.no/vgs/programomrade_info"
+  - id: hkdir-utdanning-no-kategorisystemer
+    title: Kategorisystemer, NUS og STYRK
+    title_en: Classification systems, NUS and STYRK
+    description: >-
+      Kodelister fra utdanning.no for Norsk standard for utdanningsgruppering (NUS) og yrkesklassifiseringene
+      STYRK-08 og STYRK-98, med navn på bokmål, nynorsk og engelsk. STYRK-listene har i tillegg antall personer
+      i yrket. Praktisk som oppslagsdata når du kobler utdanning og yrker.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/kategorisystemer/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/kategorisystemer/nus
+    keywords: [NUS, STYRK, kodeliste, yrkesklassifisering, utdanningsgruppering]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/kategorisystemer/nus"
+      curl "https://api.utdanning.no/kategorisystemer/styrk08"
+  - id: hkdir-utdanning-no-veien-til-fagbrev
+    title: Veien til fagbrev
+    title_en: Path to trade certificate
+    description: >-
+      Fagene og de mulige veiene til fagbrev: ordinær læretid, praksiskandidat, påbygg og andre løp, med lenker
+      til utdanningsbeskrivelser og yrkesbeskrivelser på utdanning.no. Endepunktet /veientilfagbrev/veier/1.3
+      gir veier, og /veientilfagbrev/fag lister fagene.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/veientilfagbrev/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/veientilfagbrev/fag
+    keywords: [fagbrev, lærling, praksiskandidat, yrkesfag, fag]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/veientilfagbrev/fag"
+      curl "https://api.utdanning.no/veientilfagbrev/fag_gruppe"
+  - id: hkdir-utdanning-no-jobbkompasset-onet
+    title: Jobbkompasset og O*NET-data for norske yrker
+    title_en: Job compass and O*NET data for Norwegian occupations
+    description: >-
+      Interesser, yrker og utdanninger fra Jobbkompasset, og O*NET-egenskaper (evner, kunnskap, ferdigheter)
+      knyttet til norske yrker og interesser. Brukes av karriereveiledningsverktøy på utdanning.no. Svarer som
+      JSON, noen endepunkter som Hydra-samling. Beskrivelsene av O*NET-elementer er på engelsk.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/jobbkompasset/
+      - https://api.utdanning.no/onet/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/jobbkompasset/v2/interesser
+    keywords: [jobbkompasset, onet, interesser, yrker, karriereveiledning]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/jobbkompasset/v2/interesser"
+      curl "https://api.utdanning.no/onet/onet_types"
+  - id: hkdir-utdanning-no-studievelgeren
+    title: Studievelgeren, søk i studietilbud og innhold
+    title_en: Study chooser, search in study offerings
+    description: >-
+      Søk i studietilbud og innhold på utdanning.no: studievelgeren gir studietilbud fra universiteter og
+      høyskoler med nivå, studietempo og sted, og /search/result/v2 er det generelle søket over alle
+      innholdstyper. Filtrer med fasetter, og bruk utdanningsdata-endepunktene for fylker, regioner og
+      undervisningssteder.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/studievelgeren/
+      - https://api.utdanning.no/search/
+      - https://api.utdanning.no/utdanningsdata/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/studievelgeren/result?q=sykepleie&per_page=1
+    keywords: [studietilbud, studievelger, søk, universitet, høyskole, undervisningssted]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+    quick_start: |
+      curl "https://api.utdanning.no/studievelgeren/result?q=sykepleie&per_page=1"
+      curl "https://api.utdanning.no/utdanningsdata/fylke"
+  - id: hkdir-utdanning-no-ovttas-samiske-laeremidler
+    title: Ovttas, samiske læremidler
+    title_en: Ovttas, Sámi learning resources
+    description: >-
+      Søk i samiske læremidler og litteratur fra ovttas.no: bøker, digitale ressurser og annet etter språk
+      (nord-, lule- og sørsamisk), fag, nivå, emne og tilgjengelighet. Søket er Solr-basert, og parameteren rows
+      må være et multiplum av 20. Parameteren lang (for eksempel nb) er obligatorisk.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.utdanning.no/ovttas/
+    docs_url: https://api.utdanning.no/
+    spec_url: https://api.utdanning.no/openapi.json
+    probe_url: https://api.utdanning.no/ovttas/result?lang=nb&rows=20
+    keywords: [samisk, læremidler, nordsamisk, sørsamisk, lulesamisk, bøker]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - '{''Ikke dokumentert som stabilt API'': ''utdanning.no skriver at tjenestene er interne, uten versjonering, og kan endres uten forvarsel.''}'
+      - Endepunktene er laget for nettstedet utdanning.no, så felt og parametre kan endre seg.
+      - Parameteren lang er obligatorisk, og rows må være et multiplum av 20.
+    quick_start: |
+      curl "https://api.utdanning.no/ovttas/result?lang=nb&rows=20"
+      curl "https://api.utdanning.no/ovttas/language?lang=nb"

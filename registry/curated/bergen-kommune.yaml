@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Bergen kommune
   orgnr: "964338531"
@@ -10,7 +10,7 @@ apis:
     description: >-
       Rådmannens budsjettforslag og økonomiplan 2012-2015 og 2013-2016 (drift og investering) samt Dokart for
       Bergen sentrum og lekeplasser i Bergen kommune med koordinater. Statiske CSV-filer på GitHub Pages i
-      arkivet datahotellet/dataset- archive, åpent uten nøkkel. Semikolonseparert med BOM.
+      arkivet datahotellet/dataset-archive, åpent uten nøkkel. Semikolonseparert med BOM.
     category: offentlig-forvaltning
     access: open
     auth: none
@@ -47,3 +47,22 @@ apis:
       - Mange Bibliofil-installasjoner svarer 'Access denied' på OAI; dette endepunktet er åpent nå, men kan lukkes.
     quick_start: |
       curl "http://brgbib.bib.no/cgi-bin/oai?verb=Identify"
+  - id: bergen-kommune-kommuneplan-2018-arealdel-nedlasting
+    title: Kommuneplanens arealdel 2018 (nedlasting)
+    title_en: Municipal land-use plan 2018 (download)
+    description: >-
+      Kommuneplanens arealdel 2018 til 2030 for Bergen som plankart, med rammer for fremtidig arealbruk.
+      Datasettet lastes ned som én zip-fil med SOSI-fil (KPA2018_20210317.sos) direkte fra en fast adresse, uten
+      innlogging.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [SOSI, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/f5f9c3ce-bd6e-4d4a-83f8-7025c5d9b910.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/f5f9c3ce-bd6e-4d4a-83f8-7025c5d9b910
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/f5f9c3ce-bd6e-4d4a-83f8-7025c5d9b910.zip
+    keywords: [kommuneplan, arealdel, plankart, Bergen, arealbruk]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/f5f9c3ce-bd6e-4d4a-83f8-7025c5d9b910.zip"

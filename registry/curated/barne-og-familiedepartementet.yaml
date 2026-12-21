@@ -1,0 +1,25 @@
+updated: 2026-12-21
+provider:
+  name: Barne- og familiedepartementet
+  sector: stat
+apis:
+  - id: bfd-kirkebygg-forenklet-nedlasting
+    title: Kirkebygg, forenklet (nedlasting)
+    title_en: Church buildings, simplified (download)
+    description: >-
+      Forenklet uttrekk fra Kirkebyggdatabasen: kirker etter kirkeloven og bygninger vigslet til kirkelig bruk,
+      som kapell. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KirkebyggEnkel_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/eea87664-d936-478e-897a-c38ca7c478a0
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KirkebyggEnkel_AtomFeedGML.xml
+    keywords: [kirker, kirkebygg, kapell, kirkebyggdatabasen, bygninger]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KirkebyggEnkel_AtomFeedGML.xml" | head -30

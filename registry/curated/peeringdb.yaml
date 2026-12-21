@@ -1,0 +1,27 @@
+updated: 2026-12-21
+provider:
+  name: PeeringDB
+  sector: privat
+apis:
+  - id: peeringdb-norske-internettknutepunkter
+    title: PeeringDB, norske internettknutepunkter (NIX m.fl.)
+    title_en: PeeringDB, Norwegian internet exchanges (NIX and others)
+    description: >-
+      PeeringDB sitt ix-endepunkt med country=NO lister norske internettknutepunkter som NIX1, NIX2, BIX Bergen,
+      TIX Tromsø, SIX Stavanger, TRDIX Trondheim, DE-CIX Oslo og Netnod Oslo. Hvert knutepunkt har id, by,
+      medietype og protokollstøtte, og id-en kan brukes mot netixlan for å se tilkoblede nettverk. API-et er
+      globalt og drives av community, Norge er et filter.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://www.peeringdb.com/api/ix?country=NO
+    docs_url: https://docs.peeringdb.com/api_specs/
+    probe_url: https://www.peeringdb.com/api/ix?country=NO
+    keywords: [peeringdb, nix, internettknutepunkt, ixp, peering, bix, tix, trdix, six, de-cix]
+    tags: [no-auth, community, rate-limited]
+    caveats:
+      - Anonyme kall har lavere rate-grense enn innloggede.
+    quick_start: |
+      curl "https://www.peeringdb.com/api/ix?country=NO"

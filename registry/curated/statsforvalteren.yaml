@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Statsforvalteren
   sector: stat
@@ -51,3 +51,22 @@ apis:
     quick_start: |
       curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2011/dataset.csv" | head -5
       curl -s "https://datahotellet.github.io/dataset-archive/datasets/kmd/partistotte/2012/dataset.csv" | head -5
+  - id: statsforvalteren-barmarksloyper-finnmark-nedlasting
+    title: Barmarksløyper i Finnmark, nedlasting
+    title_en: Summer off-road vehicle routes in Finnmark, download
+    description: >-
+      Vedtatte, lovlige ruter for terrengkjøretøy sommerstid i Finnmark, etter lov om motorferdsel i utmark.
+      Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format, i flere
+      koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barmarksloyper_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d80faca7-2a0d-47de-b58b-5007a2afdc74
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barmarksloyper_AtomFeedGML.xml
+    keywords: [barmarksløyper, motorferdsel i utmark, Finnmark, terrengkjøretøy, løyper]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barmarksloyper_AtomFeedGML.xml" | head -c 1500

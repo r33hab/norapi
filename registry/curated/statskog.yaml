@@ -1,0 +1,25 @@
+updated: 2026-12-21
+provider:
+  name: Statskog
+  sector: statlig-selskap
+apis:
+  - id: statskog-storviltjaktfelt-nedlasting
+    title: Storviltjaktfelt, nedlasting
+    title_en: Big game hunting areas, download
+    description: >-
+      Statskogs inndeling av eiendommene i storviltjaktfelt. Leveres som en ZIP-fil med en ESRI File Geodatabase
+      (.gdb), så du trenger GDAL eller GIS-programvare for å lese den.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP, FileGDB]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/generell/c23c14c6-63c4-40f4-bae4-2d40198a2f40.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c23c14c6-63c4-40f4-bae4-2d40198a2f40
+    probe_url: https://nedlasting.geonorge.no/geonorge/generell/c23c14c6-63c4-40f4-bae4-2d40198a2f40.zip
+    keywords: [storviltjaktfelt, jakt, Statskog, elg, hjort]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filen er en File Geodatabase i ZIP, ikke GeoJSON eller GML.
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/generell/c23c14c6-63c4-40f4-bae4-2d40198a2f40.zip" -o /dev/null -w "%{http_code} %{content_type}\n"

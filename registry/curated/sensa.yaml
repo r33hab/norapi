@@ -1,0 +1,27 @@
+updated: 2026-12-21
+provider:
+  name: Sensa
+  sector: privat
+apis:
+  - id: sensa-havbruksindeksen
+    title: Havbruksindeksen (biomasse og lakselus per produksjonsområde)
+    title_en: Aquaculture Index (biomass and salmon lice per production area)
+    description: >-
+      Åpen JSON-fil bak Sensas havbruksindeks: biomasse per produksjonsområde (13 områder) for inneværende og
+      forrige måned, og lakselusnivå per uke med grenseverdi, forrige uke og samme uke i fjor. Dataene bygger på
+      tall fra offentlige kilder. Filen oppdateres jevnlig og har feltet hentet med dato for siste uthenting.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://www.sensa.no/havbruksindeksen/data.json
+    docs_url: https://www.sensa.no/en/aquaculture-index
+    probe_url: https://www.sensa.no/havbruksindeksen/data.json
+    keywords: [havbruk, oppdrett, lakselus, biomasse, produksjonsområde, laks, indeks]
+    tags: [no-auth, private-provider, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Filen er en sammenstilling fra en privat aktør, ikke en offisiell kilde. Sjekk mot Fiskeridirektoratet og BarentsWatch for offisielle tall.
+    quick_start: |
+      curl "https://www.sensa.no/havbruksindeksen/data.json"

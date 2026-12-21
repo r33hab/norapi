@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: NILU
   orgnr: "941705561"
@@ -115,3 +115,82 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NILU" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: nilu-thredds-ebas
+    title: EBAS, atmosfærisk sammensetning (NILU THREDDS)
+    title_en: EBAS atmospheric composition (NILU THREDDS)
+    description: >-
+      EBAS-databasen som THREDDS-katalog med måleserier for luft og nedbørkjemi fra stasjoner i Europa og
+      Arktis,. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nilu.no/thredds/catalog/ebas/catalog.xml
+    docs_url: https://thredds.nilu.no/thredds/catalog/ebas/catalog.html
+    probe_url: https://thredds.nilu.no/thredds/catalog/ebas/catalog.xml
+    keywords: [thredds, opendap, ebas, luftkjemi, klimagasser]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen er svært stor, over 7 MB som XML.
+      - Dekker også stasjoner utenfor Norge.
+    quick_start: |
+      curl "https://thredds.nilu.no/thredds/catalog/ebas/catalog.xml"
+  - id: nilu-thredds-ebas-doi
+    title: EBAS-datasett med DOI (NILU THREDDS)
+    title_en: EBAS datasets with DOI (NILU THREDDS)
+    description: >-
+      EBAS-datasett som er arkivert med DOI, som THREDDS-katalog. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nilu.no/thredds/catalog/ebas_doi/catalog.xml
+    docs_url: https://thredds.nilu.no/thredds/catalog/ebas_doi/catalog.html
+    probe_url: https://thredds.nilu.no/thredds/catalog/ebas_doi/catalog.xml
+    keywords: [thredds, opendap, ebas, doi, luftkjemi]
+    tags: [no-auth, opendap]
+    caveats:
+      - Dekker også stasjoner utenfor Norge.
+    quick_start: |
+      curl "https://thredds.nilu.no/thredds/catalog/ebas_doi/catalog.xml"
+  - id: nilu-thredds-actris-nrt
+    title: ACTRIS nær sanntid (NILU THREDDS)
+    title_en: ACTRIS near real time (NILU THREDDS)
+    description: >-
+      ACTRIS-data i nær sanntid som THREDDS-katalog hos NILU. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nilu.no/thredds/catalog/actris_nrt/catalog.xml
+    docs_url: https://thredds.nilu.no/thredds/catalog/actris_nrt/catalog.html
+    probe_url: https://thredds.nilu.no/thredds/catalog/actris_nrt/catalog.xml
+    keywords: [thredds, opendap, actris, aerosol, luft, sanntid]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nilu.no/thredds/catalog/actris_nrt/catalog.xml"
+  - id: nilu-thredds-flexpart
+    title: FLEXPART, spredningsberegninger (NILU THREDDS)
+    title_en: FLEXPART dispersion output (NILU THREDDS)
+    description: >-
+      Utdata fra partikkelspredningsmodellen FLEXPART som THREDDS-katalog. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nilu.no/thredds/catalog/flexpart/catalog.xml
+    docs_url: https://thredds.nilu.no/thredds/catalog/flexpart/catalog.html
+    probe_url: https://thredds.nilu.no/thredds/catalog/flexpart/catalog.xml
+    keywords: [thredds, opendap, flexpart, spredning, atmosfære]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nilu.no/thredds/catalog/flexpart/catalog.xml"

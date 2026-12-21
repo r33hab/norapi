@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Avinor
   orgnr: "985198292"
@@ -90,3 +90,42 @@ apis:
       - Krever eksplisitt godkjenning fra Avinor-kontakt.
     quick_start: |
       curl "https://asrv.avinor.no/XmlFeedScheduled/v1.0?airport=OSL&PeriodFrom=2026-12-16Z&PeriodTo=2026-12-17Z"
+  - id: avinor-lufthavner-punkt-nedlasting
+    title: Lufthavner som punkter (nedlasting)
+    title_en: Airports as points (download)
+    description: >-
+      Punktdata som viser Avinors lufthavner. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TransportnettLufthavn_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/22485273-dc0c-4484-a8be-357105d65689
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TransportnettLufthavn_AtomFeedGML.xml
+    keywords: [lufthavn, flyplass, Avinor, punkt, transportnett]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TransportnettLufthavn_AtomFeedGML.xml" | head -30
+  - id: avinor-stoysoner-lufthavner-nedlasting
+    title: Støysoner rundt Avinors lufthavner (nedlasting)
+    title_en: Noise zones around Avinor airports (download)
+    description: >-
+      Støy i innflyvningssoner og ved bakken ved Avinors flyplasser, behandlet etter retningslinje T-1442 for
+      støy i arealplanlegging. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og
+      per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever
+      ingen innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flystoydata_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/1489f7f8-40c8-4dc4-83b6-bcf277b56506
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flystoydata_AtomFeedGML.xml
+    keywords: [støysoner, flystøy, lufthavn, T-1442, arealplanlegging]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flystoydata_AtomFeedGML.xml" | head -30

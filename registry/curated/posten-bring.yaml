@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Posten Bring
   orgnr: "984661185"
@@ -459,3 +459,23 @@ apis:
       - Krever Mybring-bruker med API-nøkkel (X-MyBring-API-Uid og X-MyBring-API-Key).
     quick_start: |
       curl -H "X-MyBring-API-Uid: <EPOST>" -H "X-MyBring-API-Key: <API_NOEKKEL>" "https://api.bring.com/warehousing/api/v1/items/"
+  - id: bring-shipment
+    title: Bring Shipment API
+    title_en: Bring Shipment API
+    description: >-
+      Oppretter og sender forsendelser og kolli hos Bring, med oversikt over tjenester og tilleggstjenester.
+      Dokumentasjonen på Bring Developer beskriver kallene sendbooking og sendshipment. Krever Mybring-bruker
+      med API-nøkkel og kundenummer, og GET mot sendshipment svarer 405.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: api-key
+    formats: [JSON, XML]
+    endpoints:
+      - https://bapi.bring.com/shipment
+    docs_url: https://developer.bring.com/api/shipment/
+    keywords: [forsendelse, pakke, booking, sending, bring, frakt, logistikk]
+    tags: [registration, api-key]
+    caveats:
+      - Nøkkel og kundenummer hentes fra Mybring.
+    quick_start: |
+      curl -H "X-Mybring-API-Uid: $MYBRING_UID" -H "X-Mybring-API-Key: $MYBRING_KEY" "https://bapi.bring.com/shipment/sendshipment?shipmentId=ID&packageIds=ID"

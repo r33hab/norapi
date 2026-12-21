@@ -1,0 +1,53 @@
+updated: 2026-12-21
+provider:
+  name: Tikkio
+  sector: privat
+apis:
+  - id: tikkio-public-discovery-api
+    title: Tikkio Public Discovery API
+    title_en: Tikkio public event discovery API
+    description: >-
+      Åpent, skrivebeskyttet API for publiserte arrangementer som vises på Tikkios salgssider. Du kan liste
+      arrangementer med tidspunkt, sted, minstepris, arrangør og kategorier, hente ett arrangement, og filtrere
+      på kategori, sted eller arrangør. Svaret er paginert og oppgir totalt antall. Ingen nøkkel kreves.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://tikkio.com/api/public/v1
+    docs_url: https://tikkio.com/api/docs
+    spec_url: https://tikkio.com/api/public/v1/docs/openapi?public-discovery-api-docs.json
+    probe_url: https://tikkio.com/api/public/v1/events?per_page=1
+    keywords: [arrangement, billetter, event, tikkio, kategori, arrangør, venue]
+    tags: [no-auth, openapi, private-provider]
+    caveats:
+      - Dokumentert som eget API i OpenAPI-filen, men ikke omtalt i hjelpesentralen.
+    quick_start: |
+      curl "https://tikkio.com/api/public/v1/health"
+      curl "https://tikkio.com/api/public/v1/events?per_page=1"
+  - id: tikkio-api-v4
+    title: Tikkio Public API v4
+    title_en: Tikkio Public API v4
+    description: >-
+      REST-API for arrangører som vil hente arrangementer, billetter, deltakere og innsikt per arrangement inn i
+      egne systemer, for eksempel CRM, regnskap eller Zapier og Make. Autentisering skjer med et API-token som
+      arrangøren oppretter og administrerer i Tikkio. OpenAPI-filen er åpen, og kall uten token får 401.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://tikkio.com/api/v4
+    docs_url: https://tikkio.com/api/docs
+    spec_url: https://tikkio.com/api/v4/docs/openapi
+    probe_url: https://tikkio.com/api/v4/health
+    keywords: [arrangement, billetter, deltakere, tikkio, integrasjon, zapier, token]
+    tags: [registration, openapi, personal-data]
+    caveats:
+      - Deltakerendepunktene gir personopplysninger om billettkjøpere, så du trenger rettslig grunnlag.
+      - Bruk av API-et er knyttet til egne vilkår, og Tikkio gir ikke brukerstøtte på integrasjoner.
+    quick_start: |
+      curl "https://tikkio.com/api/v4/health"
+      curl "https://tikkio.com/api/v4/events"
+      # 401 TOKEN_REQUIRED uten token

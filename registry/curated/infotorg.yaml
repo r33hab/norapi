@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Infotorg
   sector: privat
@@ -27,3 +27,25 @@ apis:
       - Kun dokumentasjonen er verifisert anonymt; en 401-sti er ikke funnet.
     quick_start: |
       curl -s "https://infotorg.github.io/company/assets/openapi/company_openapi.json" | head -c 300
+  - id: infotorg-credit-api
+    title: Infotorg Credit API (kredittopplysninger)
+    title_en: Infotorg Credit API (credit reports)
+    description: >-
+      REST-API for kredittopplysninger om foretak: selskapsrapport, styre, regnskap, hendelser, eiendeler og
+      selskapssøk. Samme API har også endepunkter for privatpersoner. OpenAPI-filen og Swagger-siden er åpne,
+      men kallene krever OAuth 2.0 med klientlegitimasjon og kundeavtale med Infotorg.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://api.infotorg.no/credit/infotorg
+    docs_url: https://api.infotorg.no/credit/infotorg/swagger-ui
+    spec_url: https://api.infotorg.no/credit/infotorg/openapi/json
+    keywords: [kredittopplysning, kreditt, selskapsrapport, regnskap, styre, infotorg, kredittsjekk]
+    tags: [agreement, oauth2, openapi, personal-data]
+    caveats:
+      - Endepunktene for privatpersoner gir personopplysninger og krever rettslig grunnlag.
+      - Uten tilgang får du 422 med melding om manglende Accepted-Version-header, ikke 401.
+    quick_start: |
+      curl "https://api.infotorg.no/credit/infotorg/openapi/json" | head -c 300

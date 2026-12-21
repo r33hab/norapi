@@ -1,0 +1,28 @@
+updated: 2026-12-21
+provider:
+  name: Boligmappa
+  sector: privat
+apis:
+  - id: boligmappa-bedrifts-api
+    title: Boligmappa API for bedrifter
+    title_en: Boligmappa API for professionals
+    description: >-
+      REST-API for bedrifter som vil finne en eiendom i Boligmappa og laste opp dokumentasjon til den, for
+      eksempel håndverkere, takstmenn og eiendomsmeglere. Du registrerer deg for nøkler, viser løsningen din i
+      et oppstartsmøte, og får produksjonsnøkler etter at integrasjonsavtale er signert. Dokumentasjonen ligger
+      på en Stoplight-side.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://api.boligmappa.no
+    docs_url: https://boligmappa.no/for-bedrifter/for-utviklere
+    keywords: [boligmappa, eiendom, dokumentasjon, håndverker, takst, opplasting, byggesak]
+    tags: [agreement, api-key]
+    caveats:
+      - Krever søknad om tilgang, verifiseringsmøte og integrasjonsavtale.
+      - Verten svarer 403 Forbidden på rotstien uten nøkkel.
+    quick_start: |
+      curl -i "https://api.boligmappa.no/"
+      # 403 {"message":"Forbidden"}

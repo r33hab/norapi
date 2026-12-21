@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Norges vassdrags- og energidirektorat
   orgnr: "970205039"
@@ -347,3 +347,266 @@ apis:
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://mottak.dataplattform.nve.no/tilknytning/forespoersler"
       # åpent: curl https://mottak.dataplattform.nve.no/healthcheck
+  - id: nve-aktsomhetskart-jord-flomskred-nedlasting
+    title: Aktsomhetskart for jord- og flomskred (nedlasting)
+    title_en: Susceptibility map for debris flows and slides (download)
+    description: >-
+      NVEs aktsomhetskart som viser mulige utløpsområder for løsmasseskred. Kartet omfatter ikke
+      kvikkleireskred, grunne utglidninger i lave skråninger eller masseførende flom. Nedlastingen er en
+      Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035,
+      EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AktsomhetskartForJordOgFlomskred_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/30e1883e-70e9-4510-9e97-00edbdcddc02
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AktsomhetskartForJordOgFlomskred_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [aktsomhetskart, jordskred, flomskred, skredfare, NVE]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AktsomhetskartForJordOgFlomskred_AtomFeedGML.xml" | head -30
+  - id: nve-aktsomhetskart-kvikkleireskred-nedlasting
+    title: Aktsomhetskart for kvikkleireskred (nedlasting)
+    title_en: Susceptibility map for quick clay slides (download)
+    description: >-
+      NVEs aktsomhetskart for kvikkleireskred, som tar hensyn til både løsmasser og terreng og brukes i
+      utredning av områdeskredfare. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever
+      ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KvikkleireAktsomhetskart_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/dabd2a2c-36d5-4ed7-a4c9-d49808a2b848
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KvikkleireAktsomhetskart_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [aktsomhetskart, kvikkleire, kvikkleireskred, skredfare, NVE]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KvikkleireAktsomhetskart_AtomFeedGML.xml" | head -30
+  - id: nve-aktsomhetskart-snoskred-nedlasting
+    title: Aktsomhetskart for snøskred (nedlasting)
+    title_en: Susceptibility map for snow avalanches (download)
+    description: >-
+      Landsdekkende, GIS-generert oversikt over områder som kan være snøskredutsatt, ferdigstilt i 2023 med ny
+      metodikk. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per fylke, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SnoskredAktsomhetskart_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/54ada9d8-e6fc-48d6-82b0-5477166a4aaa
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SnoskredAktsomhetskart_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [aktsomhetskart, snøskred, skredfare, NVE, fjellskred]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SnoskredAktsomhetskart_AtomFeedGML.xml" | head -30
+  - id: nve-faresonekart-skred-bratt-terreng-nedlasting
+    title: Faresonekart for skred i bratt terreng (nedlasting)
+    title_en: Hazard zone maps for slides in steep terrain (download)
+    description: >-
+      Detaljerte skredfareutredninger som dokumenterer om et område oppfyller sikkerhetskravene i TEK17 § 7-3.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FaresonekartSkredBrattTerreng_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d4a61153-3a21-4593-900c-1587b5b1c42d
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FaresonekartSkredBrattTerreng_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [faresonekart, skredfare, bratt terreng, TEK17, NVE]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FaresonekartSkredBrattTerreng_AtomFeedGML.xml" | head -30
+  - id: nve-flom-aktsomhetsomrader-nedlasting
+    title: Flom, aktsomhetsområder (nedlasting)
+    title_en: Flood susceptibility areas (download)
+    description: >-
+      NVEs nasjonale aktsomhetskart for flom, som på oversiktsnivå viser polygoner for arealer som kan være
+      utsatt for flomfare. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per
+      fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FlomAktsomhetsomrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/60c5024f-bf93-4d7a-888a-5fe001427195
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FlomAktsomhetsomrader_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [flom, aktsomhetsområder, flomfare, aktsomhetskart, NVE]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FlomAktsomhetsomrader_AtomFeedGML.xml" | head -30
+  - id: nve-flomsoner-nedlasting
+    title: Flomsoner, nedlasting
+    title_en: Flood zones, download
+    description: >-
+      Flomsoner viser arealer som oversvømmes ved 20-, 200- og 1000-årsflom, og 200-årsflom med klimapåslag i
+      områder der vannføringen ventes å øke mer enn 20 prosent. Atom-feed som lister nedlastbare filer per
+      område (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flomsoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e95008fc-0945-4d66-8bc9-e50ab3f50401
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flomsoner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [flomsoner, flom, gjentaksintervall, samfunnssikkerhet, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Flomsoner_AtomFeedGML.xml" | head -c 1500
+  - id: nve-kvikkleire-nedlasting
+    title: Kvikkleire, nedlasting
+    title_en: Quick clay zones, download
+    description: >-
+      Faresoner (aktsomhetsområder) for større kvikkleireskred, avgrenset ut fra kvartærgeologi, topografi og
+      geotekniske undersøkelser. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke,
+      kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kvikkleire_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/a29b905c-6aaa-4283-ae2c-d167624c08a8
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kvikkleire_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [kvikkleire, kvikkleireskred, faresoner, skred, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kvikkleire_AtomFeedGML.xml" | head -c 1500
+  - id: nve-nettanlegg-nedlasting
+    title: Nettanlegg utbygd, nedlasting
+    title_en: Built grid facilities, download
+    description: >-
+      Luftledninger, sjøkabler, transformatorstasjoner og master i transmisjons- og regionalnettet med
+      spenningsnivå, nettnivå og konsesjonær. Distribusjonsnettet er ikke med. Atom-feed som lister nedlastbare
+      filer per område (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nettanlegg_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/9f71a24b-9997-409f-8e42-ce6f0c62e073
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nettanlegg_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [nettanlegg, kraftledninger, transformatorstasjoner, regionalnett, strømnett]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nettanlegg_AtomFeedGML.xml" | head -c 1500
+  - id: nve-skredhendelser-nedlasting
+    title: Skredhendelser (NSDB), nedlasting
+    title_en: Landslide events (NSDB), download
+    description: >-
+      Den nasjonale skredhendelsesdatabasen med over 100 000 registrerte skredhendelser samlet fra ulike kilder.
+      Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format, i flere
+      koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Skredhendelser_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/de19fbbf-3734-47a0-89f5-6c5769071cdd
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Skredhendelser_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [skredhendelser, skred, NSDB, snøskred, jordskred]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Skredhendelser_AtomFeedGML.xml" | head -c 1500
+  - id: nve-steinsprang-aktsomhet-nedlasting
+    title: Steinsprang, aktsomhetsområder, nedlasting
+    title_en: Rockfall susceptibility zones, download
+    description: >-
+      Nasjonal kartserie på oversiktsnivå som viser potensielle løsneområder og utløpsområder for steinsprang.
+      Egnet for oversikt, ikke for detaljert vurdering av enkelttomter. Atom-feed som lister nedlastbare filer
+      per område (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SteinsprangAktsomhetsomrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/02c6d51c-4e8c-4948-a620-dc046c8cb747
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SteinsprangAktsomhetsomrader_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [steinsprang, aktsomhetsområder, skred, fare]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SteinsprangAktsomhetsomrader_AtomFeedGML.xml" | head -c 1500
+  - id: nve-vannkraft-nedlasting
+    title: Vannkraft, utbygd og ikke utbygd, nedlasting
+    title_en: Hydropower, developed and undeveloped, download
+    description: >-
+      Vannkraftsystemet slik NVE forvalter det, med blant annet dammer, kraftverk og regulerte innsjøer, også
+      dammer til andre formål enn kraftproduksjon. Atom-feed som lister nedlastbare filer per område
+      (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Vannkraft_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/f587a15a-c72a-4b21-aae9-4132df1bdd27
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Vannkraft_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [vannkraft, dammer, kraftverk, regulerte innsjøer, vassdrag]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Vannkraft_AtomFeedGML.xml" | head -c 1500
+  - id: nve-verneplan-vassdrag-nedlasting
+    title: Verneplan for vassdrag, nedlasting
+    title_en: Protected watercourses plan, download
+    description: >-
+      Vassdrag som er vernet mot kraftutbygging, med verneplannavn, verneplannummer, dato for vern, areal og
+      vassdragsnummer. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og
+      format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VerneplanVassdrag_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/df5c70a1-e9cf-4b2c-bf9a-7dce453830cd
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VerneplanVassdrag_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [verneplan, vernede vassdrag, vassdrag, kraftutbygging]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VerneplanVassdrag_AtomFeedGML.xml" | head -c 1500
+  - id: nve-havvind-utredningsomrader-nedlasting
+    title: Havvind, utredningsområder (shapefil)
+    title_en: Offshore wind, assessment areas (shapefile)
+    description: >-
+      Kartlegging av arealbruksinteresser i de 15 utredningsområdene for havvind fra rapporten «Havvind, forslag
+      til utredningsområder». Én ZIP-fil på fast URL med shapefilen havvind.shp. Konsekvensutredningene er gjort
+      på overordnet nivå.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP, Shape]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/eebb5348-a2cf-44f2-a09f-7f715fcbdc08.zip
+    docs_url: https://kartkatalog.geonorge.no/metadata/eebb5348-a2cf-44f2-a09f-7f715fcbdc08
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/eebb5348-a2cf-44f2-a09f-7f715fcbdc08.zip
+    keywords: [havvind, utredningsområder, energi, shapefil, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/eebb5348-a2cf-44f2-a09f-7f715fcbdc08.zip"

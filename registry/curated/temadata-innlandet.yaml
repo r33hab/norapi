@@ -1,0 +1,29 @@
+updated: 2026-12-21
+provider:
+  name: Temadata Innlandet
+  sector: fylke
+apis:
+  - id: temadata-innlandet-poi-innlandet-nedlasting
+    title: POI i Innlandet, nedlasting
+    title_en: Points of interest in Innlandet (download)
+    description: >-
+      Felles base med interessepunkter (POI) i Innlandet, kategorisert i fire POI-typer og vedlikeholdt av
+      kommunene og partene i Temadata Innlandet. Capabilities-svaret oppgir at område og projeksjon kan velges,
+      ikke polygonutvalg. Formatet som tilbys er filgeodatabase. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FGDB]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/e59ec752-73e2-4062-a9ee-fff3fc9ef3c5
+    docs_url: https://kartkatalog.geonorge.no/metadata/e59ec752-73e2-4062-a9ee-fff3fc9ef3c5
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/e59ec752-73e2-4062-a9ee-fff3fc9ef3c5
+    keywords: [POI, interessepunkter, Innlandet, kommuner, nedlasting]
+    tags: [no-auth, dataset]
+    caveats:
+      - Dekningen avhenger av hva kommunene har registrert.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/e59ec752-73e2-4062-a9ee-fff3fc9ef3c5"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/e59ec752-73e2-4062-a9ee-fff3fc9ef3c5"

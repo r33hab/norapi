@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Nord Pool
   orgnr: "919585099"
@@ -50,3 +50,25 @@ apis:
       - Ingen lisens oppgitt i API-et
     quick_start: |
       curl "https://ummapi.nordpoolgroup.com/messages?limit=1"
+  - id: nordpool-dataportal-day-ahead-indekser
+    title: Nord Pool Data Portal, day-ahead prisindekser
+    title_en: Nord Pool Data Portal, day-ahead price indices
+    description: >-
+      Prisindekser for day-ahead-markedet per indeksnavn (for eksempel NO1 til NO5) og dato, i valgfri valuta
+      som NOK og med oppløsning på 60 eller 15 minutter. Åpent uten nøkkel, og er en egen ressurs ved siden av
+      DayAheadPrices. Svaret er JSON med indekser per tidsrom og status per område.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://dataportal-api.nordpoolgroup.com/api/DayAheadPriceIndices
+    docs_url: https://data.nordpoolgroup.com/auction/day-ahead/prices
+    probe_url: https://dataportal-api.nordpoolgroup.com/api/DayAheadPriceIndices?date=2026-12-20&market=DayAhead&indexNames=NO1&currency=NOK&resolutionInMinutes=60
+    keywords: [strømpris, spotpris, nord pool, indeks, day-ahead, prisområde, NO1]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren som åpent API, og kan endres uten forvarsel.
+      - Datoen må være en dag med publiserte priser.
+    quick_start: |
+      curl "https://dataportal-api.nordpoolgroup.com/api/DayAheadPriceIndices?date=2026-12-20&market=DayAhead&indexNames=NO1&currency=NOK&resolutionInMinutes=60"

@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Nansen senter for miljø og fjernmåling (NERSC)
   orgnr: "943432449"
@@ -141,3 +141,265 @@ apis:
       - Prosjektbasert; kataloger kan endres eller forsvinne
     quick_start: |
       curl "https://thredds.nersc.no/thredds/catalog/radarsat/radarsat.xml"
+  - id: nersc-thredds-arcticroos
+    title: Arctic ROOS iskonsentrasjon (NERSC THREDDS)
+    title_en: Arctic ROOS ice concentration (NERSC THREDDS)
+    description: >-
+      Aggregert iskonsentrasjon for Arktis fra Arctic ROOS, med OPeNDAP og WMS. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP, WMS]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/arcticroos/arcticroos.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/arcticroos/arcticroos.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/arcticroos/arcticroos.xml
+    keywords: [thredds, opendap, havis, iskonsentrasjon, arctic roos]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/arcticroos/arcticroos.xml"
+  - id: nersc-thredds-arcticdata
+    title: Arktiske data (NERSC THREDDS)
+    title_en: Arctic data (NERSC THREDDS)
+    description: >-
+      Samling med blant annet ESA CCI havisalder, SWARP-varsler, Framstredet, Polhavet og Nansen Nordic
+      Seas-databasen. Åpent uten nøkkel via OPeNDAP, HTTP og WMS.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP, WMS]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/arcticData/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/arcticData/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/arcticData/catalog.xml
+    keywords: [thredds, opendap, arktis, havis, framstredet, nordiske hav]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/arcticData/catalog.xml"
+  - id: nersc-thredds-sidarus
+    title: SIDARUS havis- og drivdata (NERSC THREDDS)
+    title_en: SIDARUS sea ice products (NERSC THREDDS)
+    description: >-
+      Produkter fra SIDARUS: TOPAZ havismodell og isdrift med deformasjon. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/sidarus/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/sidarus/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sidarus/catalog.xml
+    keywords: [thredds, opendap, havis, isdrift, topaz, deformasjon]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sidarus/catalog.xml"
+  - id: nersc-thredds-smart-ocean
+    title: SFI Smart Ocean, CTD i Bjørnafjorden (NERSC THREDDS)
+    title_en: SFI Smart Ocean CTD Bjørnafjorden (NERSC THREDDS)
+    description: >-
+      CTD-målinger fra Bjørnafjorden i 2022 fra SFI Smart Ocean. Samme mappe har kataloger for 2021, forankring
+      i Stokksund og PAR-data. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2022/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2022/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2022/catalog.xml
+    keywords: [thredds, opendap, ctd, bjørnafjorden, fjord, hydrografi]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2022/catalog.xml"
+  - id: nersc-thredds-tardis
+    title: TARDIS havistykkelse (NERSC THREDDS)
+    title_en: TARDIS sea ice thickness (NERSC THREDDS)
+    description: >-
+      Havistykkelse (SIT) fra TOPAZ4-ML i TARDIS-katalogen, tilgjengelig som filer. Åpent uten nøkkel via HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/TARDIS/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/TARDIS/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/TARDIS/catalog.xml
+    keywords: [thredds, havis, istykkelse, topaz]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/TARDIS/catalog.xml"
+  - id: nersc-thredds-gecco
+    title: GECCO, havsyntese for Polhavet 2007 til 2016 (NERSC THREDDS)
+    title_en: GECCO Arctic Ocean synthesis (NERSC THREDDS)
+    description: >-
+      Ti års havsyntese (2007 til 2016) der observasjoner av havis og hav er assimilert i GECCO-modellen, fra
+      INTAROS. Katalogen krever at kilden oppgis ved bruk. Åpent uten nøkkel via OPeNDAP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/gecco/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/gecco/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/gecco/catalog.xml
+    keywords: [thredds, opendap, gecco, polhavet, intaros]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen krever at INTAROS og Nansensenteret oppgis ved bruk av dataene.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/gecco/catalog.xml"
+  - id: nersc-thredds-greenseas
+    title: GreenSeas, arktiske modell- og satellittdata (NERSC THREDDS)
+    title_en: GreenSeas Arctic data (NERSC THREDDS)
+    description: >-
+      GreenSeas Arctic-katalog med TOPAZ-modelldata, CMCC-modeller for fosfat, klorofyll a og havisandel, og
+      jordobservasjonsdata. Åpent uten nøkkel via OPeNDAP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/greenseas/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/greenseas/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/greenseas/catalog.xml
+    keywords: [thredds, opendap, greenseas, topaz, klorofyll]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/greenseas/catalog.xml"
+  - id: nersc-thredds-ponant-xbt
+    title: PONANT, XBT-målinger nord for Svalbard (NERSC THREDDS)
+    title_en: PONANT XBT stations north of Svalbard (NERSC THREDDS)
+    description: >-
+      XBT-stasjoner innsamlet nord for Svalbard i 2021, fra INTAROS og CAATEX. Profildata via OPeNDAP, åpent
+      uten nøkkel. Katalogen krever kildehenvisning.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/ponant/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/ponant/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/ponant/catalog.xml
+    keywords: [thredds, opendap, xbt, svalbard, intaros, caatex]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen krever at datasettets kildehenvisning oppgis ved bruk.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/ponant/catalog.xml"
+  - id: nersc-thredds-nextgeoss-isdrift
+    title: NextGEOSS, isdrift i Arktis (NERSC THREDDS)
+    title_en: NextGEOSS Arctic sea ice drift (NERSC THREDDS)
+    description: >-
+      Gjennomsnittlig havisdrift i Arktis for feltforsøkene INTAROS 2018 og CAATEX 2019, som rutenettdata. Åpent
+      uten nøkkel via OPeNDAP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/nextgeoss/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/nextgeoss/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/nextgeoss/catalog.xml
+    keywords: [thredds, opendap, isdrift, havis, intaros, caatex]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/nextgeoss/catalog.xml"
+  - id: nersc-thredds-netmar-iskonsentrasjon
+    title: NETMAR, iskonsentrasjon i Arktis (NERSC THREDDS)
+    title_en: NETMAR Arctic ice concentration (NERSC THREDDS)
+    description: >-
+      Katalogen arcticIceConcentration fra NETMAR, med en aggregert tidsserie. Åpent uten nøkkel via OPeNDAP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/netmar/netmar.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/netmar/netmar.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/netmar/netmar.xml
+    keywords: [thredds, opendap, netmar, iskonsentrasjon, havis]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/netmar/netmar.xml"
+  - id: nersc-thredds-smartocean-bjornafjorden-2021
+    title: SFI Smart Ocean, CTD i Bjørnafjorden 2021 (NERSC THREDDS)
+    title_en: SFI Smart Ocean CTD Bjørnafjorden 2021 (NERSC THREDDS)
+    description: >-
+      CTD-profiler fra et tokt med KV Tor i Bjørnafjorden og Langenuen i 2021. Åpent uten nøkkel via OPeNDAP.
+      Katalogen krever kildehenvisning.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2021/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2021/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2021/catalog.xml
+    keywords: [thredds, opendap, ctd, bjørnafjorden, smart ocean]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen krever at kildehenvisningen oppgis ved bruk.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/bfjord_ctd_2021/catalog.xml"
+  - id: nersc-thredds-smartocean-stokksundet-2022
+    title: SFI Smart Ocean, fortøyning i Stokksundet 2022 (NERSC THREDDS)
+    title_en: SFI Smart Ocean Stokksundet mooring 2022 (NERSC THREDDS)
+    description: >-
+      Temperatur, konduktivitet, trykk og strøm samt hydrofonmålinger fra en fortøyning ved et matfiskanlegg i
+      Stokksundet, mars til april 2022. Åpent uten nøkkel via OPeNDAP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/stokksund_mooring_2022/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/stokksund_mooring_2022/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/stokksund_mooring_2022/catalog.xml
+    keywords: [thredds, opendap, stokksundet, fortøyning, hydrofon, akvakultur]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen krever at kildehenvisningen oppgis ved bruk.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/stokksund_mooring_2022/catalog.xml"
+  - id: nersc-thredds-smartocean-par
+    title: SFI Smart Ocean, lysmålinger i vannsøylen (NERSC THREDDS)
+    title_en: SFI Smart Ocean solar irradiance in the water column (NERSC THREDDS)
+    description: >-
+      Observasjoner av solinnstråling (PAR) i vannsøylen fra bøyer, del av SFI Smart Ocean. Åpent uten nøkkel
+      via OPeNDAP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/SMARTOCEAN_PAR_DATA/catalog.xml
+    docs_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/SMARTOCEAN_PAR_DATA/catalog.html
+    probe_url: https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/SMARTOCEAN_PAR_DATA/catalog.xml
+    keywords: [thredds, opendap, par, lys, smart ocean]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen krever at kildehenvisningen oppgis ved bruk.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.nersc.no/thredds/catalog/sfi_smart_ocean/SMARTOCEAN_PAR_DATA/catalog.xml"

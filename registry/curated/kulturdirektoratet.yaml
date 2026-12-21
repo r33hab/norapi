@@ -1,0 +1,32 @@
+updated: 2026-12-21
+provider:
+  name: Kulturdirektoratet
+  sector: stat
+apis:
+  - id: kulturdirektoratet-tilskudd-api
+    title: Kulturdirektoratets tilskudds-API
+    title_en: Norwegian Directorate for Culture grants API
+    description: >-
+      Tilskuddsdata fra Kulturdirektoratet: ordninger, utlysninger (også åpne), publiserte vedtak med filtre på
+      ordning, frist, fylke og fritekst, aggregerte nøkkeltall per søknadsrunde, samt råd, styrer og utvalg med
+      møter. Dataene oppdateres daglig. Alle endepunkter krever Basic Auth, og påloggingen deles ut på
+      forespørsel fra Kulturdirektoratet. Avviste og trukne søknader er ikke med, og datagrunnlaget dekker bare
+      de siste årene.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: unknown
+    formats: [JSON, CSV]
+    endpoints:
+      - https://data.kulturdirektoratet.no/tilskudd
+    docs_url: https://data.kulturdirektoratet.no/docs
+    spec_url: https://data.kulturdirektoratet.no/openapi.json
+    probe_url: https://data.kulturdirektoratet.no/openapi.json
+    keywords: [tilskudd, kulturstøtte, vedtak, utlysninger, søknadsrunder, kulturfond, nøkkeltall, utvalg]
+    tags: [openapi, registration, personal-data]
+    caveats:
+      - Basic Auth, med legitimasjon som deles ut på forespørsel. Uten påloggingen svarer API-et 401.
+      - Vedtakslisten kan inneholde navn på søkere, så vurder personvern ved videre bruk.
+    quick_start: |
+      curl "https://data.kulturdirektoratet.no/tilskudd/ordninger"
+      # svarer 401 {"detail":"Not authenticated"} uten Basic Auth
+      curl -u "<BRUKER>:<PASSORD>" "https://data.kulturdirektoratet.no/tilskudd/ordninger"

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Kystverket
   orgnr: "874783242"
@@ -104,3 +104,108 @@ apis:
       - Ingen lisens oppgitt på selve tjenesten.
     quick_start: |
       curl "https://maps.kystverket.cloudgis.no/enterprise/rest/services/PROD?f=json"
+  - id: kystverket-ankringsomrader-nedlasting
+    title: Ankringsområder (nedlasting)
+    title_en: Anchorage areas (download)
+    description: >-
+      Ankringsområder med tre objekttyper og tilhørende informasjon, rettet mot kystsoneforvaltning og
+      kystsoneplanlegging. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankringsomrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d6a20e09-fa68-4d57-ab43-c22e755ff60a
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankringsomrader_AtomFeedGML.xml
+    license: NLOD 2.0
+    keywords: [ankringsområder, kystsone, skipsfart, kystsoneplanlegging, ankring]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankringsomrader_AtomFeedGML.xml" | head -30
+  - id: kystverket-hovedled-biled-nedlasting
+    title: Hovedled og biled (nedlasting)
+    title_en: Main and secondary fairways (download)
+    description: >-
+      Farledsnettverket langs hele kysten med standardiserte farledskategorier, gitt av forskrift om farleder
+      fra 2019. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per fylke, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiled_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8ff1538a-a93c-4391-8d6f-3555fc37819c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiled_AtomFeedGML.xml
+    license: NLOD 2.0
+    keywords: [farleder, hovedled, biled, skipsfart, farledsforskriften]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiled_AtomFeedGML.xml" | head -30
+  - id: kystverket-hovedled-biled-arealavgrensning-nedlasting
+    title: Hovedled og biled, arealavgrensning (nedlasting)
+    title_en: Main and secondary fairways, area boundaries (download)
+    description: >-
+      Arealavgrensningen til hovedled og biled etter farledsforskriften, som flater i tillegg til linjene i
+      datasettet for selve farledene. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035. Feeden er åpen og
+      krever ingen innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiledArealavgrensning_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/1e8d7811-87ea-429a-8d97-4ea6bbf6e010
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiledArealavgrensning_AtomFeedGML.xml
+    license: NLOD 2.0
+    keywords: [farleder, arealavgrensning, hovedled, biled, skipsfart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/HovedledBiledArealavgrensning_AtomFeedGML.xml" | head -30
+  - id: kystverket-nodhavner-nedlasting
+    title: Nødhavner (nedlasting)
+    title_en: Emergency harbours (download)
+    description: >-
+      Kystverkets forhåndsevaluerte nødhavner i beredskapsplanverket, de stedene som er mest aktuelle for å
+      anbringe fartøy i nød. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og
+      per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever
+      ingen innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nodhavner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7d76ca2a-31c7-482c-8557-e477c9ac12a2
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nodhavner_AtomFeedGML.xml
+    license: NLOD 2.0
+    keywords: [nødhavner, beredskap, havarerte fartøy, kystverket, skipsfart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Nodhavner_AtomFeedGML.xml" | head -30
+  - id: kystverket-inspire-transport-network-water-nedlasting
+    title: Farled og biled etter INSPIRE Transport Network, nedlasting
+    title_en: Fairways and secondary fairways, INSPIRE Transport Network (download)
+    description: >-
+      Farled og biled langs kysten modellert etter den europeiske INSPIRE-spesifikasjonen for transportnettverk
+      (vann). Capabilities-svaret viser at område og projeksjon kan velges, men ikke polygonutvalg. Formatet som
+      tilbys er GML. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd
+      her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker
+      til.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/f2c0561c-3c4f-4ec8-8a57-f2a27526c5e9
+    docs_url: https://kartkatalog.geonorge.no/metadata/f2c0561c-3c4f-4ec8-8a57-f2a27526c5e9
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/f2c0561c-3c4f-4ec8-8a57-f2a27526c5e9
+    keywords: [farled, biled, INSPIRE, sjøtransport, GML]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/f2c0561c-3c4f-4ec8-8a57-f2a27526c5e9"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/f2c0561c-3c4f-4ec8-8a57-f2a27526c5e9"

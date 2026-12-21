@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Nesodden kommune
   sector: kommune
@@ -25,3 +25,22 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://nesodden.quria.axiell.com/integrations/oai-repository/df34adeb-8d6e-4767-bc1c-c04c15d68730/NO-2021600?verb=ListRecords&metadataPrefix=marc21_marcxchange"
+  - id: nesodden-kommune-flom-aktsomhetsomrader-nedlasting
+    title: Flom, aktsomhetsområder i Nesodden (nedlasting)
+    title_en: Flood susceptibility areas in Nesodden (download)
+    description: >-
+      Flomaktsomhetsområder for Nesodden basert på lokal terrengmodell (1 x 1 m) fra laserskanning i 2014, uten
+      områder under 0,2 dekar. Datasettet lastes ned som én zip-fil i SOSI-format direkte fra en fast adresse,
+      uten innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [SOSI, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/6ddc78c0-4c3f-419c-aeef-ba4a06b8e7eb.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/6ddc78c0-4c3f-419c-aeef-ba4a06b8e7eb
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/6ddc78c0-4c3f-419c-aeef-ba4a06b8e7eb.zip
+    keywords: [flom, aktsomhetsområder, Nesodden, flomfare, terrengmodell]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/6ddc78c0-4c3f-419c-aeef-ba4a06b8e7eb.zip"

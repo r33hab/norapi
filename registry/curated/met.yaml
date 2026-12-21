@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Meteorologisk institutt
   orgnr: "971274042"
@@ -1262,3 +1262,968 @@ apis:
       - NorDataNet bruker en nesten identisk katalog på egen adresse
     quick_start: |
       curl "https://adc.csw.met.no/collections/metadata:main/items?f=json&limit=1"
+  - id: met-thredds-remotesensingarchive
+    title: Fjernmålingsarkiv (MET THREDDS)
+    title_en: Remote sensing archive (MET THREDDS)
+    description: >-
+      Arkiv med ceilometer, HF-radar, nedbørsradar for Norge og Norden, radiosonde, satellitt og ENVISAT ASAR
+      Doppler. Katalog som XML, datasett via OPeNDAP og HTTP-nedlasting. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/remotesensingarchive.xml
+    docs_url: https://thredds.met.no/thredds/catalog/remotesensingarchive.html
+    probe_url: https://thredds.met.no/thredds/catalog/remotesensingarchive.xml
+    keywords: [thredds, opendap, radar, radiosonde, ceilometer, satellitt, hf-radar]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/remotesensingarchive.xml"
+  - id: met-thredds-cryo
+    title: CRYO, snø- og isdata (MET THREDDS)
+    title_en: CRYO project data (MET THREDDS)
+    description: >-
+      Datasett fra prosjektet CRYO, med filer og et aggregert datasett. Katalog som XML, data via OPeNDAP og
+      HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/cryo.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/cryo.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/cryo.xml
+    keywords: [thredds, opendap, cryo, snø, is, netcdf]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/cryo.xml"
+  - id: met-thredds-acciberg
+    title: ACCIBERG, Topaz-ensembler (MET THREDDS)
+    title_en: ACCIBERG Topaz ensembles (MET THREDDS)
+    description: >-
+      Ensembledata fra havmodellen Topaz 4.2 og Topaz 5 brukt i prosjektet ACCIBERG om isfjell i Arktis. Katalog
+      som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/acciberg.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/acciberg.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/acciberg.xml
+    keywords: [thredds, opendap, topaz, isfjell, hav, arktis, ensemble]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/acciberg.xml"
+  - id: met-thredds-barents25
+    title: Barents-2.5 km havis- og havmodell (MET THREDDS)
+    title_en: Barents-2.5 km sea ice and ocean model (MET THREDDS)
+    description: >-
+      Utdata fra havismodellen CICE i Barents-2.5 km-oppsettet fra Arktis2030, som filer og som timesvise,
+      daglige og hurtiglagrede aggregeringer. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/barents25.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/barents25.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/barents25.xml
+    keywords: [thredds, opendap, barentshavet, havis, cice, modell]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen oppgir lisensen CC BY 3.0.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/barents25.xml"
+  - id: met-thredds-fjordos
+    title: FjordOs, fjordmodell (MET THREDDS)
+    title_en: FjordOs fjord model (MET THREDDS)
+    description: >-
+      Netcdf-filer og daglig aggregert tidsserie fra FjordOs-prosjektet (operasjonelt arkiv). Åpent uten nøkkel
+      via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/fjordos.xml
+    docs_url: https://thredds.met.no/thredds/catalog/fjordos.html
+    probe_url: https://thredds.met.no/thredds/catalog/fjordos.xml
+    keywords: [thredds, opendap, fjord, hav, strøm, modell]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/fjordos.xml"
+  - id: met-thredds-nansen-legacy
+    title: Nansen LEGACY, SVIM-reanalyse (MET THREDDS)
+    title_en: Nansen LEGACY SVIM hindcast (MET THREDDS)
+    description: >-
+      Hav-reanalysen SVIM for Nordiske hav som daglige og månedlige middel, også med AK-varianter, fra Nansen
+      LEGACY. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/nansen-legacy.xml
+    docs_url: https://thredds.met.no/thredds/catalog/nansen-legacy.html
+    probe_url: https://thredds.met.no/thredds/catalog/nansen-legacy.xml
+    keywords: [thredds, opendap, svim, reanalyse, nordiske hav, hav]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/nansen-legacy.xml"
+  - id: met-thredds-newnorkyst
+    title: New NorKyst 800 m, kysthavmodell (MET THREDDS)
+    title_en: New NorKyst 800 m coastal ocean model (MET THREDDS)
+    description: >-
+      ROMS-modellen New NorKyst på 800 m for norskekysten, som filer og som timesvise og daglige aggregeringer.
+      Katalogen merker den som demonstrasjonsmodus. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/newnorkyst.xml
+    docs_url: https://thredds.met.no/thredds/catalog/newnorkyst.html
+    probe_url: https://thredds.met.no/thredds/catalog/newnorkyst.xml
+    keywords: [thredds, opendap, norkyst, roms, kyst, hav, strøm]
+    tags: [no-auth, opendap]
+    caveats:
+      - Katalogen merker datasettet som demonstrasjon.
+      - Katalogen oppgir lisensen CC BY 3.0.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/newnorkyst.xml"
+  - id: met-thredds-romshindcast
+    title: ROMS-hindcastarkiv (MET THREDDS)
+    title_en: ROMS hindcast archive (MET THREDDS)
+    description: >-
+      Arkiv med filer fra ROMS-hindcast, tilgjengelig som katalog med filer. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/romshindcast.xml
+    docs_url: https://thredds.met.no/thredds/catalog/romshindcast.html
+    probe_url: https://thredds.met.no/thredds/catalog/romshindcast.xml
+    keywords: [thredds, opendap, roms, hindcast, hav, kyst]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/romshindcast.xml"
+  - id: met-thredds-archivestormsurge
+    title: ROMS operasjonelt arkiv, stormflo (MET THREDDS)
+    title_en: ROMS operational archive, storm surge (MET THREDDS)
+    description: >-
+      Operasjonelt ROMS-arkiv fra stormflo-prosjektet. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/archivestormsurge.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/archivestormsurge.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/archivestormsurge.xml
+    keywords: [thredds, opendap, stormflo, vannstand, roms, hav]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/archivestormsurge.xml"
+  - id: met-thredds-icerisk
+    title: IceRisk, isvarsel (MET THREDDS)
+    title_en: IceRisk ice forecast (MET THREDDS)
+    description: >-
+      Varselprodukter fra prosjektet IceRisk (IceRiskForecast og ForecastArea). Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/icerisk.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/icerisk.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/icerisk.xml
+    keywords: [thredds, opendap, is, varsel, icerisk]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/icerisk.xml"
+  - id: met-thredds-vesselicing
+    title: Ising på fartøy (MET THREDDS)
+    title_en: Vessel icing (MET THREDDS)
+    description: >-
+      Siste og arkiverte beregninger av ising på fartøy (Latest_vesselicing og vesselicing). Åpent uten nøkkel
+      via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/vesselicing.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/vesselicing.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/vesselicing.xml
+    keywords: [thredds, opendap, ising, fartøy, sjø, varsel]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/vesselicing.xml"
+  - id: met-thredds-windsurfer
+    title: Windsurfer, MyWaveWam 3 km hindcast (MET THREDDS)
+    title_en: Windsurfer MyWaveWam 3 km hindcast (MET THREDDS)
+    description: >-
+      Bølgehindcast fra MyWaveWam på 3 km, som rutenettfiler, aggregert rutenett og spektrefiler. Åpent uten
+      nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/projects/windsurfer.xml
+    docs_url: https://thredds.met.no/thredds/catalog/projects/windsurfer.html
+    probe_url: https://thredds.met.no/thredds/catalog/projects/windsurfer.xml
+    keywords: [thredds, opendap, bølger, hindcast, wam, spektre]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/projects/windsurfer.xml"
+  - id: met-thredds-iceforecasts
+    title: Sammenslått iskonsentrasjonsvarsel, Topaz4 og Barents-2.5 (MET THREDDS)
+    title_en: Merged sea ice concentration forecast (MET THREDDS)
+    description: >-
+      Daglig sammenslått varsel for iskonsentrasjon fra Topaz4 og Barents-2.5. Åpent uten nøkkel via OPeNDAP og
+      HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/arcticdata/iceforecasts.xml
+    docs_url: https://thredds.met.no/thredds/catalog/arcticdata/iceforecasts.html
+    probe_url: https://thredds.met.no/thredds/catalog/arcticdata/iceforecasts.xml
+    keywords: [thredds, opendap, havis, iskonsentrasjon, varsel, arktis]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/arcticdata/iceforecasts.xml"
+  - id: met-thredds-sios-data
+    title: SIOS-data på Svalbard (MET THREDDS)
+    title_en: SIOS datasets from Svalbard (MET THREDDS)
+    description: >-
+      Svalbard-datasett levert gjennom SIOS-prosjekter, blant annet snødybde, jordtemperatur i Adventdalen,
+      solstråling i Longyearbyen, havisdeformasjon og droneprodukter. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/arcticdata/sios.xml
+    docs_url: https://thredds.met.no/thredds/catalog/arcticdata/sios.html
+    probe_url: https://thredds.met.no/thredds/catalog/arcticdata/sios.xml
+    keywords: [thredds, opendap, svalbard, sios, snø, jordtemperatur, arktis]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/arcticdata/sios.xml"
+  - id: met-thredds-infranor
+    title: InfraNOR, Svalbard-datasett (MET THREDDS)
+    title_en: InfraNOR datasets (MET THREDDS)
+    description: >-
+      Datasett fra SIOS InfraNOR, finansiert av Forskningsrådet, blant annet snøindekser, vegetasjonskart og
+      NDVI fra NORCE. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/arcticdata/infraNOR.xml
+    docs_url: https://thredds.met.no/thredds/catalog/arcticdata/infraNOR.html
+    probe_url: https://thredds.met.no/thredds/catalog/arcticdata/infraNOR.xml
+    keywords: [thredds, opendap, svalbard, sios, ndvi, snø, vegetasjon]
+    tags: [no-auth, opendap]
+    caveats:
+      - Stor katalog med mange små datasett, hent katalogen i stedet for å gjette stier.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/arcticdata/infraNOR.xml"
+  - id: met-thredds-obssynop
+    title: SYNOP-observasjoner som NetCDF (MET THREDDS)
+    title_en: SYNOP observations as NetCDF (MET THREDDS)
+    description: >-
+      Aggregerte SYNOP-stasjonsserier, hentet fra WMO GTS og konvertert til CF-NetCDF, blant annet for Jan
+      Mayen. Katalogen sier at det ikke er gjort ekstra kvalitetskontroll. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/arcticdata/obssynop.xml
+    docs_url: https://thredds.met.no/thredds/catalog/arcticdata/obssynop.html
+    probe_url: https://thredds.met.no/thredds/catalog/arcticdata/obssynop.xml
+    keywords: [thredds, opendap, synop, observasjoner, wmo, jan mayen]
+    tags: [no-auth, opendap, bulk-file]
+    caveats:
+      - Ingen ekstra kvalitetskontroll ifølge katalogen.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/arcticdata/obssynop.xml"
+  - id: met-thredds-vulkansk-aske
+    title: Vulkansk aske, VOLCASH (MET THREDDS)
+    title_en: Volcanic ash VOLCASH (MET THREDDS)
+    description: >-
+      Modellresultater for spredning av vulkansk aske. Katalogen har en offentlig resultatmappe som er merket
+      TEST. Åpent uten nøkkel via OPeNDAP og HTTP.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/fou-kl/ash.xml
+    docs_url: https://thredds.met.no/thredds/catalog/fou-kl/ash.html
+    probe_url: https://thredds.met.no/thredds/catalog/fou-kl/ash.xml
+    keywords: [thredds, opendap, vulkan, aske, spredning]
+    tags: [no-auth, opendap]
+    caveats:
+      - Mappen for offentlige resultater er merket TEST i katalogen.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/fou-kl/ash.xml"
+  - id: met-thredds-kss
+    title: KSS, klimaservicesenteret (MET THREDDS)
+    title_en: KSS climate service centre data (MET THREDDS)
+    description: >-
+      Data fra Klimaservicesenteret: klima på Svalbard, rutenettede klimanormaler 1991-2020 og Klima i Norge.
+      Katalog som XML, filer via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/KSS/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/KSS/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/KSS/catalog.xml
+    keywords: [thredds, opendap, klimanormaler, klima i norge, svalbard]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/KSS/catalog.xml"
+  - id: met-thredds-northernforest
+    title: Northern Forest, skog og klima (MET THREDDS)
+    title_en: Northern Forest (MET THREDDS)
+    description: >-
+      Datasett fra prosjektene Northern Forest og Arctic Forest Futures, blant annet seNorge 2018 i 100 m
+      oppløsning fordelt på ruter. Katalog som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/Northern_Forest/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/Northern_Forest/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/Northern_Forest/catalog.xml
+    keywords: [thredds, opendap, skog, senorge, 100 m]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/Northern_Forest/catalog.xml"
+  - id: met-thredds-aerocom
+    title: Aerocom, aerosolmodeller (MET THREDDS)
+    title_en: Aerocom aerosol model data (MET THREDDS)
+    description: >-
+      Modellutdata fra AEROCOM fase III (2019) og verktøyet pyaerocom, som filer i katalogen. Data via OPeNDAP
+      og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/aerocom/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/aerocom/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/aerocom/catalog.xml
+    keywords: [thredds, opendap, aerosoler, aerocom, pyaerocom]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/aerocom/catalog.xml"
+  - id: met-thredds-alertness
+    title: Alertness, AROME-Arctic og EPS (MET THREDDS)
+    title_en: Alertness AROME-Arctic and EPS (MET THREDDS)
+    description: >-
+      Prosjektdata fra Alertness med AROME-Arctic (preoperasjonell), EPS og IGP_IGB. Katalog som XML, data via
+      OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/alertness/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/alertness/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/alertness/catalog.xml
+    keywords: [thredds, opendap, arome-arctic, eps, værvarsel]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/alertness/catalog.xml"
+  - id: met-thredds-avinor-simra
+    title: Avinor Simra, årlige filer (MET THREDDS)
+    title_en: Avinor Simra dataset (MET THREDDS)
+    description: >-
+      Datasettet Avinor Simra, ordnet i mapper per år fra 2007. Katalog som XML, data via OPeNDAP og HTTP. Åpent
+      uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/avinorsimra/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/avinorsimra/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/avinorsimra/catalog.xml
+    keywords: [thredds, opendap, avinor, simra, vind]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/avinorsimra/catalog.xml"
+  - id: met-thredds-carra-sic
+    title: CARRA SIC og CARRA2 SIC (MET THREDDS)
+    title_en: CARRA SIC and CARRA2 SIC (MET THREDDS)
+    description: >-
+      To kataloger med SIC-data fra CARRA og CARRA2, ordnet i mapper per år (CARRA fra 2017, CARRA2 fra 2021).
+      Data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/carrasic/catalog.xml
+      - https://thredds.met.no/thredds/catalog/carra2sic/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/carrasic/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/carrasic/catalog.xml
+    keywords: [thredds, opendap, carra, sic, arktis]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/carrasic/catalog.xml"
+  - id: met-thredds-cimr
+    title: CIMR, satellittalgoritmer (MET THREDDS)
+    title_en: CIMR (MET THREDDS)
+    description: >-
+      Filer fra CIMR-prosjektet, delt i DEVALGO, L1CPROD og L2PAD. Katalog som XML, data via OPeNDAP og HTTP.
+      Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/cimr/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/cimr/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/cimr/catalog.xml
+    keywords: [thredds, opendap, cimr, satellitt, mikrobølge]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/cimr/catalog.xml"
+  - id: met-thredds-cirfa
+    title: CIRFA, klassifisering av havis (MET THREDDS)
+    title_en: CIRFA sea ice classification (MET THREDDS)
+    description: >-
+      NetCDF-filer for sammenligning av havisklassifisering på Sentinel-1-scener fra 2023 (CIRFA). Katalog som
+      XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/cirfa/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/cirfa/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/cirfa/catalog.xml
+    keywords: [thredds, opendap, havis, sentinel-1, klassifisering]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/cirfa/catalog.xml"
+  - id: met-thredds-cosi
+    title: COSI, havisprodukter (MET THREDDS)
+    title_en: COSI sea ice products (MET THREDDS)
+    description: >-
+      Havisdata fra COSI: AICE, AMSR2_SIC og IceCastNet. Katalog som XML, data via OPeNDAP og HTTP. Åpent uten
+      nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/cosi/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/cosi/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/cosi/catalog.xml
+    keywords: [thredds, opendap, havis, amsr2, icecastnet]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/cosi/catalog.xml"
+  - id: met-thredds-e39-modeller
+    title: E39, modelldata (MET THREDDS)
+    title_en: E39 model data (MET THREDDS)
+    description: >-
+      Modellutdata for E39-prosjektet: ROMS160, SIMRA100 og SWAN250. Katalog som XML, data via OPeNDAP og HTTP.
+      Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/e39_models/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/e39_models/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/e39_models/catalog.xml
+    keywords: [thredds, opendap, e39, roms, swan, simra]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/e39_models/catalog.xml"
+  - id: met-thredds-finis
+    title: FINIS, værdata for fjorder på Svalbard (MET THREDDS)
+    title_en: FINIS NWP data for Svalbard fjords (MET THREDDS)
+    description: >-
+      NWP-data fra prosjektet Fjord Interaction Network In Svalbard, med AS-GOTM, AS-GOTM-REF og UNIS-2024.
+      Katalog som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/finis/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/finis/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/finis/catalog.xml
+    keywords: [thredds, opendap, svalbard, fjord, nwp]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/finis/catalog.xml"
+  - id: met-thredds-foccus
+    title: FOCCUS, havmodellfiler (MET THREDDS)
+    title_en: FOCCUS ocean model files (MET THREDDS)
+    description: >-
+      NetCDF-filer fra FOCCUS, blant annet NorShelf-analyser og årsmiddel i dybdenivåer. Katalog som XML, data
+      via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/foccus/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/foccus/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/foccus/catalog.xml
+    keywords: [thredds, opendap, foccus, norshelf, hav]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/foccus/catalog.xml"
+  - id: met-thredds-force
+    title: FORCE, MEPS og AROME-MetCoOp (MET THREDDS)
+    title_en: FORCE MEPS and AROME-MetCoOp (MET THREDDS)
+    description: >-
+      Data fra FORCE: MEPS- og AROME-MetCoOp-felt i lcc-projeksjon og avledede produkter som MET Nordic analyse.
+      Data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/force_MEPSpp_lcc_MEPS/catalog.xml
+      - https://thredds.met.no/thredds/catalog/force_derived_products/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/force_MEPSpp_lcc_MEPS/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/force_MEPSpp_lcc_MEPS/catalog.xml
+    keywords: [thredds, opendap, meps, arome-metcoop, met nordic]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/force_MEPSpp_lcc_MEPS/catalog.xml"
+  - id: met-thredds-fsiwt
+    title: FSI-WT, koblede modeller (MET THREDDS)
+    title_en: FSI-WT coupled model runs (MET THREDDS)
+    description: >-
+      NetCDF-filer fra prosjektet FSI-WT: koblede kjøringer (AM25 og WAM) for 2015. Katalog som XML, data via
+      OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/fsiwt/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/fsiwt/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/fsiwt/catalog.xml
+    keywords: [thredds, opendap, fsi-wt, bølger, koblet modell]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/fsiwt/catalog.xml"
+  - id: met-thredds-fwi
+    title: FWI, skogbrannfareindeks (MET THREDDS)
+    title_en: FWI forest fire danger index (MET THREDDS)
+    description: >-
+      Skogbrannfareindeksen FWI som analyse, varsel og siste kjøring. Katalog som XML, data via OPeNDAP og HTTP.
+      Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/fwi/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/fwi/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/fwi/catalog.xml
+    keywords: [thredds, opendap, skogbrann, fwi, brannfare]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/fwi/catalog.xml"
+  - id: met-thredds-gpuocean
+    title: GPU Ocean, havvarsler (MET THREDDS)
+    title_en: GPU Ocean forecasts (MET THREDDS)
+    description: >-
+      Daglige NetCDF-filer fra GPU Ocean (fra januar 2022). Katalog som XML, data via OPeNDAP og HTTP. Åpent
+      uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/gpuocean/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/gpuocean/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/gpuocean/catalog.xml
+    keywords: [thredds, opendap, gpuocean, havmodell, netcdf]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/gpuocean/catalog.xml"
+  - id: met-thredds-greenroad
+    title: Greenroad, klimarutenett (MET THREDDS)
+    title_en: Greenroad climate grids (MET THREDDS)
+    description: >-
+      Klimarutenett fra Greenroad: historisk arkiv og fremskrivninger, også i 1 km. Katalog som XML, data via
+      OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/greenroad/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/greenroad/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/greenroad/catalog.xml
+    keywords: [thredds, opendap, greenroad, klimafremskrivning, rutenett]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/greenroad/catalog.xml"
+  - id: met-thredds-havvind
+    title: Havvind, atmosfære og hav (MET THREDDS)
+    title_en: Offshore wind data (MET THREDDS)
+    description: >-
+      Havvind-datasett delt i atmosphere, ocean og structure_mixing. Katalog som XML, data via OPeNDAP og HTTP.
+      Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/havvind/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/havvind/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/havvind/catalog.xml
+    keywords: [thredds, opendap, havvind, vind, hav]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/havvind/catalog.xml"
+  - id: met-thredds-kortprog
+    title: KORTPROG, MEPS-data for dynamiske strømgrenser (MET THREDDS)
+    title_en: KORTPROG MEPS data for dynamic line ratings (MET THREDDS)
+    description: >-
+      MEPS-data som brukes til å beregne dynamiske strømgrenser for kraftnettet, med AROME500, data og repo.
+      Katalog som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/kortprog/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/kortprog/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/kortprog/catalog.xml
+    keywords: [thredds, opendap, meps, kraftnett, strømgrenser]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/kortprog/catalog.xml"
+  - id: met-thredds-nora10ei-wind
+    title: NORA10EI, vindhastighet (MET THREDDS)
+    title_en: NORA10EI wind speed (MET THREDDS)
+    description: >-
+      NORA10EI vindhastighet i 30, 50, 80, 150 og 200 m høyde, som NcML-aggregeringer og årlige filer. Katalog
+      som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/nora10ei_wind/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/nora10ei_wind/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/nora10ei_wind/catalog.xml
+    keywords: [thredds, opendap, nora10, vind, reanalyse]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/nora10ei_wind/catalog.xml"
+  - id: met-thredds-nora3-utvalg
+    title: NORA3, utvalg for atmosfære, bølger og hav (MET THREDDS)
+    title_en: NORA3 subsets (MET THREDDS)
+    description: >-
+      Delutvalg av NORA3: atmosfære (timesvis og 3-timers), bølger, hav (NorShelf), havnivå og statistikk. Data
+      via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/nora3_subset_atmos/catalog.xml
+      - https://thredds.met.no/thredds/catalog/nora3_subset_wave/catalog.xml
+      - https://thredds.met.no/thredds/catalog/nora3_subset_ocean/catalog.xml
+      - https://thredds.met.no/thredds/catalog/nora3_subset_sealevel/catalog.xml
+      - https://thredds.met.no/thredds/catalog/nora3_subset_stats/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/nora3_subset_atmos/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/nora3_subset_atmos/catalog.xml
+    keywords: [thredds, opendap, nora3, bølger, havnivå, atmosfære]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/nora3_subset_atmos/catalog.xml"
+  - id: met-thredds-pcch-arctic
+    title: PCCH-Arctic, HCLIM-kjøringer for Svalbard (MET THREDDS)
+    title_en: PCCH-Arctic HCLIM runs for Svalbard (MET THREDDS)
+    description: >-
+      HCLIM43-AROME-kjøringer (SV25) drevet av ERA5, MPI-ESM1.2-LR og NorESM2-MM. Katalog som XML, data via
+      OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/pcch-arctic/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/pcch-arctic/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/pcch-arctic/catalog.xml
+    keywords: [thredds, opendap, hclim, svalbard, klimamodell]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/pcch-arctic/catalog.xml"
+  - id: met-thredds-retrospect
+    title: Retrospect, havreanalyse (MET THREDDS)
+    title_en: Retrospect ocean reanalysis (MET THREDDS)
+    description: >-
+      NetCDF-filer fra Retrospect: avg-, his- og qck-utdata og et reanalysearkiv (norshelf fwd). Katalog som
+      XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/retrospect/catalog.xml
+      - https://thredds.met.no/thredds/catalog/retrospect_reanalysis_archive/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/retrospect/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/retrospect/catalog.xml
+    keywords: [thredds, opendap, retrospect, norshelf, reanalyse]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/retrospect/catalog.xml"
+  - id: met-thredds-roti
+    title: ROTI, romvær (MET THREDDS)
+    title_en: ROTI space weather (MET THREDDS)
+    description: >-
+      ROTI-filer (pPosErr, 15 minutters oppløsning) og to aggregeringer (0 m og 350 km) for romvær. Katalog som
+      XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/roti_files/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/roti_files/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/roti_files/catalog.xml
+    keywords: [thredds, opendap, romvær, roti, gnss]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/roti_files/catalog.xml"
+  - id: met-thredds-sarwind
+    title: SAR-Wind, vind fra radarsatellitt (MET THREDDS)
+    title_en: SAR-Wind (MET THREDDS)
+    description: >-
+      SAR-Wind-filer ordnet per år (2023 og 2024). Katalog som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/sarwind/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/sarwind/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/sarwind/catalog.xml
+    keywords: [thredds, opendap, sar, vind, sentinel-1]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/sarwind/catalog.xml"
+  - id: met-thredds-snowpi
+    title: SnowPI, snødata for Svalbard (MET THREDDS)
+    title_en: SnowPI Svalbard snow data (MET THREDDS)
+    description: >-
+      Katalogen SnowPI med mappen svalbard. Katalog som XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/snowpi/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/snowpi/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/snowpi/catalog.xml
+    keywords: [thredds, opendap, snø, svalbard, snowpi]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/snowpi/catalog.xml"
+  - id: met-thredds-stormrisk
+    title: StormRisk, vannstand fra NORA3/ERA5 (MET THREDDS)
+    title_en: StormRisk water level (MET THREDDS)
+    description: >-
+      Årlige filer med zeta (vannstand) fra NORA3/ERA5-kjøringer, fra 1960. Katalog som XML, data via OPeNDAP og
+      HTTP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/stormrisk/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/stormrisk/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/stormrisk/catalog.xml
+    keywords: [thredds, opendap, stormflo, vannstand, nora3]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/stormrisk/catalog.xml"
+  - id: met-thredds-supermodop
+    title: SupermodOp, modelldata og assimilasjonsforsøk (MET THREDDS)
+    title_en: SupermodOp model data (MET THREDDS)
+    description: >-
+      Modelldata og dataassimilasjonsforsøk fra SupermodOp, med kjøringene COMB1, COMB2 og CTRL. Katalog som
+      XML, data via OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/supermodop/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/supermodop/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/supermodop/catalog.xml
+    keywords: [thredds, opendap, supermodop, assimilasjon, modell]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/supermodop/catalog.xml"
+  - id: met-thredds-topaz6-freerun
+    title: Topaz6 free run, ett år (MET THREDDS)
+    title_en: Topaz6 free run (MET THREDDS)
+    description: >-
+      Ett års resultater fra en fri Topaz6-kjøring, ordnet per år (2024 til 2026). Katalog som XML, data via
+      OPeNDAP og HTTP. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/topaz6freerun/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/topaz6freerun/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/topaz6freerun/catalog.xml
+    keywords: [thredds, opendap, topaz, hav, havis]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/topaz6freerun/catalog.xml"
+  - id: met-thredds-wavewatch3
+    title: Wavewatch3, Isfjorden (MET THREDDS)
+    title_en: Wavewatch3 Isfjorden (MET THREDDS)
+    description: >-
+      Wavewatch3-datasett for Isfjorden på Svalbard. Katalog som XML, data via OPeNDAP og HTTP. Åpent uten
+      nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/wavewatch3/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/wavewatch3/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/wavewatch3/catalog.xml
+    keywords: [thredds, opendap, bølger, wavewatch, isfjorden]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/wavewatch3/catalog.xml"
+  - id: met-thredds-wisline
+    title: WISLINE, HCLIM25 og NorA-BC25 (MET THREDDS)
+    title_en: WISLINE (MET THREDDS)
+    description: >-
+      NetCDF-filer fra WISLINE med HCLIM25 og NoraBC25. Katalog som XML, data via OPeNDAP og HTTP. Åpent uten
+      nøkkel.
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP]
+    endpoints:
+      - https://thredds.met.no/thredds/catalog/wisline/catalog.xml
+    docs_url: https://thredds.met.no/thredds/catalog/wisline/catalog.html
+    probe_url: https://thredds.met.no/thredds/catalog/wisline/catalog.xml
+    keywords: [thredds, opendap, wisline, hclim, klima]
+    tags: [no-auth, opendap]
+    caveats:
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.met.no/thredds/catalog/wisline/catalog.xml"

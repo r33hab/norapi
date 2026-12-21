@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Direktoratet for samfunnssikkerhet og beredskap (DSB)
   sector: stat
@@ -51,3 +51,25 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://asp.bibliotekservice.no/dsb/oai.aspx?verb=ListRecords&metadataPrefix=oai_dc&from=2026-01-01"
+  - id: dsb-data-api-offentlige-tilfluktsrom
+    title: Offentlige tilfluktsrom (DSB Data API)
+    title_en: Public shelters (DSB Data API)
+    description: >-
+      Liste over offentlige tilfluktsrom som GeoJSON, med id, gateadresse og kapasitet (antall plasser) per
+      tilfluktsrom og punktkoordinater. Åpent uten nøkkel som en del av DSBs Data API. Svaret er hele samlingen
+      i én fil, rundt 110 kB, og tjenesten oppgir ingen sidering for dette datasettet.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [GeoJSON]
+    endpoints:
+      - https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/public_shelters
+    docs_url: https://data-api.dsb.no/docs
+    spec_url: https://data-api.dsb.no/openapi.json
+    probe_url: https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/public_shelters
+    keywords: [tilfluktsrom, sivilforsvaret, beredskap, kapasitet, shelter]
+    tags: [no-auth, openapi, dataset]
+    caveats:
+      - Ingen lisens oppgitt i tjenesten.
+    quick_start: |
+      curl -s "https://data-api.dsb.no/api/v1/datasets/sivilforsvaret/public_shelters" | head -c 400

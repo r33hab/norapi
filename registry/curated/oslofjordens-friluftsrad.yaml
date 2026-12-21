@@ -1,0 +1,32 @@
+updated: 2026-12-21
+provider:
+  name: Oslofjordens friluftsråd
+  sector: privat
+apis:
+  - id: oslofjorden-friluftsliv-hytter-og-aktiviteter
+    title: 'Oslofjorden friluftsliv: hytter, bøyer og fasiliteter'
+    title_en: Oslofjord outdoor life, cabins, buoys and facilities
+    description: >-
+      JSON bak bookingsiden friluftsliv.oslofjorden.org: friluftshytter (/api/cabin og /api/cabin/map), områder,
+      fasiliteter og kategorier, og aktiviteter som oppankringsbøyer (/api/activity/map) med posisjon, dybde og
+      antall plasser. Leseendepunktene svarer anonymt, mens booking og betaling går via innlogging. /api/cabin
+      er over 2 MB, så bruk /api/cabin/map for oversikt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.oslofjorden.org/api/cabin/map
+      - https://api.oslofjorden.org/api/cabin
+      - https://api.oslofjorden.org/api/activity/map
+      - https://api.oslofjorden.org/api/area/
+      - https://api.oslofjorden.org/api/facilities/getall/
+    docs_url: https://friluftsliv.oslofjorden.org/friluft
+    probe_url: https://api.oslofjorden.org/api/area/
+    keywords: [friluftshytter, hytter, bøyer, oslofjorden, båtliv, overnatting, kystliv, fasiliteter]
+    tags: [no-auth, undocumented, private-provider]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Hyttene har felt med tilsynspersoner som ID-er. Ikke koble dem mot personer.
+    quick_start: |
+      curl "https://api.oslofjorden.org/api/area/"

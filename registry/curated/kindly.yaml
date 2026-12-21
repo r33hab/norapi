@@ -1,0 +1,26 @@
+updated: 2026-12-21
+provider:
+  name: Kindly
+  sector: privat
+apis:
+  - id: kindly-application-api
+    title: Kindly Application API (chatbot)
+    title_en: Kindly Application API (chatbot)
+    description: >-
+      REST-API for å sende meldinger til en chatbot bygget i Kindly uten å bruke Kindlys egen widget, og få
+      svarene tilbake på en webhook. Du oppretter en applikasjon i botens dashbord og får en API-nøkkel som
+      bearer-token. Kindly har også egne API-er for overlevering til menneske, transkripsjoner og statistikk.
+    category: annet
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://bot.kindly.ai/api/v1
+    docs_url: https://docs.kindly.ai/api/application
+    keywords: [chatbot, kundeservice, samtale, webhook, kindly, dialog]
+    tags: [registration, api-key]
+    caveats:
+      - Krever en Kindly-bot og en applikasjon opprettet i dashbordet.
+    quick_start: |
+      curl -i "https://bot.kindly.ai/api/v1/send"
+      # 401 {"error":"Authorization was not provided."}

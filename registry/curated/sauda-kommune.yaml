@@ -1,0 +1,26 @@
+updated: 2026-12-21
+provider:
+  name: Sauda kommune
+  sector: kommune
+apis:
+  - id: sauda-investeringsbudsjett-2013
+    title: Investeringsbudsjett 2013 for Sauda kommune (arkiv)
+    title_en: Investment budget 2013 for Sauda municipality (archive)
+    description: >-
+      CSV-fil med Sauda kommunes investeringsbudsjett for 2013 per tiltak, ansvar og funksjonsområde, med beløp
+      i kroner. Semikolonseparert med BOM.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/sauda/budsjett-2013/investeringsbudsjett/dataset.csv
+    docs_url: https://github.com/datahotellet/dataset-archive
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/sauda/budsjett-2013/investeringsbudsjett/dataset.csv
+    license: NLOD 2.0
+    keywords: [budsjett, investering, kommuneøkonomi, Sauda, KOSTRA-funksjon]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - 'Arkivkopi av et nedlagt datahotell: filen oppdateres ikke lenger.'
+    quick_start: |
+      curl -s -r 0-1000 "https://datahotellet.github.io/dataset-archive/datasets/sauda/budsjett-2013/investeringsbudsjett/dataset.csv"

@@ -1,0 +1,28 @@
+updated: 2026-12-21
+provider:
+  name: Norges Ishockeyforbund
+  sector: privat
+apis:
+  - id: hockey-terminlister
+    title: Terminlister for ishockey (kamper, tabeller og lag)
+    title_en: Ice hockey fixtures, standings and teams
+    description: >-
+      Mellomtjeneste bak live.hockey.no som videreformidler turneringsdata fra idrettens
+      turneringsadministrasjon (TA): sesonger, turneringer, kamper med arena og klokkeslett, lag og tabeller.
+      Svarer anonymt med JSON, men bare for ishockey (sportId 152). Andre idretter gir 403. Svarene kan være
+      gzip-pakket.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://sf34-terminlister-prod-app.azurewebsites.net/ta/
+    docs_url: https://live.hockey.no/
+    probe_url: https://sf34-terminlister-prod-app.azurewebsites.net/ta/Seasons/?sportId=152&year=2026
+    keywords: [ishockey, terminliste, kamper, tabeller, sesong, turnering, hockey]
+    tags: [no-auth, undocumented, private-provider]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Kampene kan ha dommere og i noen tilfeller ungdomsserier. Bruk lagnivå, ikke enkeltpersoner.
+    quick_start: |
+      curl --compressed "https://sf34-terminlister-prod-app.azurewebsites.net/ta/Seasons/?sportId=152&year=2026"

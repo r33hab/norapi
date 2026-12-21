@@ -1,0 +1,29 @@
+updated: 2026-12-21
+provider:
+  name: Nordisk ministerråd (Nordic Statistics)
+  sector: stat
+apis:
+  - id: nordic-statistics-pxweb
+    title: Nordic Statistics, statistikkbank for Norden
+    title_en: Nordic Statistics database (PxWeb API)
+    description: >-
+      Sammenlignbar statistikk for de nordiske landene, Norge inkludert, om demografi, økonomi, utdanning,
+      arbeidsmarked, miljø og energi, helse, kultur og valg. API-et er en PxWeb-installasjon med tabeller i
+      JSON-stat, CSV og PX-format. Åpent uten nøkkel, og tabellene har landdimensjon der Norge er ett av
+      landene.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON, JSON-stat, CSV]
+    endpoints:
+      - https://pxweb.nordicstatistics.org/api/v1/en/Nordic%20Statistics
+    docs_url: https://pxweb.nordicstatistics.org/
+    probe_url: https://pxweb.nordicstatistics.org/api/v1/en/Nordic%20Statistics
+    keywords: [Norden, nordisk statistikk, PxWeb, befolkning, sammenligning, Norge, Sverige, Danmark, Finland, Island]
+    tags: [no-auth, dataset]
+    caveats:
+      - Tabellene dekker alle nordiske land, så filtrer på Norge (NO) i landdimensjonen.
+      - Databasen heter «Nordic Statistics» i URL-en, og mellomrommet må kodes som %20.
+    quick_start: |
+      curl "https://pxweb.nordicstatistics.org/api/v1/en/Nordic%20Statistics/Demography/Population%20size"
+      curl "https://pxweb.nordicstatistics.org/api/v1/en/Nordic%20Statistics/Demography/Population%20size/POPU01.px"

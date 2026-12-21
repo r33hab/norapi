@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Arbeidstilsynet
   orgnr: "974761211"
@@ -66,3 +66,52 @@ apis:
       - Mottaker er normalt virksomhet, men enkeltpersonforetak kan forekomme
     quick_start: |
       curl "https://registerdata.arbeidstilsynet.no/arbeidstilsynets_arbeidstidsvedtak.xml" -o arbeidstidsvedtak.xml
+  - id: arbeidstilsynet-statistikk-arbeidskadedodsfall
+    title: Statistikk over arbeidsskadedødsfall (CSV)
+    title_en: Fatal occupational injury statistics (CSV)
+    description: >-
+      Syv CSV-filer med antall dødsfall som følge av arbeidsulykker, fordelt på år, fylke, kjønn, måned, næring,
+      statsborgerskap og ulykkestype fra 2021. Filene ligger på faste adresser under
+      registerdata.arbeidstilsynet.no, bruker semikolon som skilletegn og starter med BOM. Ingen innlogging, men
+      heller ingen søkegrensesnitt.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Arbeidskadedodsfall_ar.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Arbeidskadedodsfall_fylke.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Arbeidskadedodsfall_naring.csv
+    docs_url: https://registerdata.arbeidstilsynet.no/
+    probe_url: https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Arbeidskadedodsfall_ar.csv
+    keywords: [arbeidsulykker, dødsulykker, arbeidsskade, HMS, statistikk, arbeidstilsynet]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Aggregerte tall uten enkeltpersoner. Filene bruker semikolon og har BOM først.
+    quick_start: |
+      curl "https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Arbeidskadedodsfall_ar.csv"
+  - id: arbeidstilsynet-statistikk-tilsyn
+    title: Tilsynsstatistikk (CSV)
+    title_en: Inspection statistics (CSV)
+    description: >-
+      CSV-filer med antall tilsyn, tilsyn med reaksjon og antall reaksjoner, fordelt på år, fylke, næring og
+      virksomhetsstørrelse, samt hvilke vedtak som ble fattet (pålegg, stans, tvangsmulkt, overtredelsesgebyr).
+      Fra 2021. Faste adresser, semikolon som skilletegn. Næringsfilen er over 3 MB.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_ar.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_fylke.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_naring.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_vedtak.csv
+      - https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_virksomhetsstorrelse.csv
+    docs_url: https://registerdata.arbeidstilsynet.no/
+    probe_url: https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_ar.csv
+    keywords: [tilsyn, reaksjoner, pålegg, tvangsmulkt, overtredelsesgebyr, næring, statistikk]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Aggregerte tall per næring og fylke, ikke enkeltvirksomheter.
+    quick_start: |
+      curl "https://registerdata.arbeidstilsynet.no/statistikk/Statistikk_Tilsyn_ar.csv"

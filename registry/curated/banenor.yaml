@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Bane NOR
   orgnr: "917082308"
@@ -52,3 +52,68 @@ apis:
       - Hjelpesidene er en SPA og ikke bekreftet lesbare uten pålogging
     quick_start: |
       curl -si -G --data-urlencode "query=SELECT * WHERE {?s ?p ?o} LIMIT 2" https://data.banenor.no/sparql | head -5
+  - id: banenor-banenettverk-nedlasting
+    title: Jernbane, banenettverk (nedlasting)
+    title_en: Railway network (download)
+    description: >-
+      Referanselinjer for jernbanestrekninger i statens jernbaneinfrastruktur og museumsbaner, med linjegeometri
+      og noder i et topologisk nettverk og kilometrering etter Bane NORs modell for lineære referanser.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per fylke, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Banenettverk_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c3da3591-cded-4584-a4b1-bc61b7d1f4f2
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Banenettverk_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [jernbane, banenettverk, banelenke, banenode, kilometrering]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Banenettverk_AtomFeedGML.xml" | head -30
+  - id: banenor-stoysoner-jernbane-nedlasting
+    title: Støysoner for jernbanenettet (nedlasting)
+    title_en: Noise zones for the railway network (download)
+    description: >-
+      Beregnede støysoner for Bane NORs jernbanenett etter T-1442, med rød sone (Lden over 68 dB) og gul sone
+      (Lden over 58 dB). Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per
+      fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerJernbanenett_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/47234f63-a9d1-43c7-b91c-db90c92d5008
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerJernbanenett_AtomFeedGML.xml
+    keywords: [støysoner, jernbane, togstøy, T-1442, Lden]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerJernbanenett_AtomFeedGML.xml" | head -30
+  - id: banenor-banenettverk-lineaere-referanser-nedlasting
+    title: Banenettverk med lineære referanser, nedlasting
+    title_en: Rail network with linear references, download
+    description: >-
+      Referanselinjer for jernbanestrekninger i statens infrastruktur og museumsbaner, med linjegeometri og
+      noder i et topologisk nettverk. Verdiene følger Bane NORs modell for lineære referanser (kilometrering).
+      Capabilities-svaret oppgir at polygonutvalg ikke støttes, mens område og projeksjon kan velges. Formatet
+      som tilbys er filgeodatabase. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, FGDB]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/dc4b671f-f354-4e1f-a23b-dd717ae48e1b
+    docs_url: https://kartkatalog.geonorge.no/metadata/dc4b671f-f354-4e1f-a23b-dd717ae48e1b
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/dc4b671f-f354-4e1f-a23b-dd717ae48e1b
+    keywords: [jernbane, banenettverk, kilometrering, lineære referanser, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/dc4b671f-f354-4e1f-a23b-dd717ae48e1b"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/dc4b671f-f354-4e1f-a23b-dd717ae48e1b"

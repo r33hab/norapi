@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Norsk Polarinstitutt
   orgnr: "971022264"
@@ -110,3 +110,296 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NPOLAR" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: norsk-polarinstitutt-svalbard-s100-kartdata-nedlasting
+    title: Svalbard, S100 Kartdata (nedlasting)
+    title_en: Svalbard S100 map data (download)
+    description: >-
+      S100 er den mest detaljerte, heldekkende kartdatasamlingen for landarealet på Svalbard, med innhold som
+      tilsvarer kartserien 1:100 000 og detaljering som passer også for større målestokker. Filene bestilles med
+      et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og
+      projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/bd6050e8-7182-459b-9989-66c4ecbae874
+    docs_url: https://kartkatalog.geonorge.no/metadata/bd6050e8-7182-459b-9989-66c4ecbae874
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/bd6050e8-7182-459b-9989-66c4ecbae874
+    keywords: [Svalbard, kartdata, S100, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/bd6050e8-7182-459b-9989-66c4ecbae874"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/bd6050e8-7182-459b-9989-66c4ecbae874"
+  - id: norsk-polarinstitutt-svalbard-s250-kartdata-nedlasting
+    title: Svalbard, S250 Kartdata (nedlasting)
+    title_en: Svalbard S250 map data (download)
+    description: >-
+      S250 er en generalisering av S100 Kartdata, kartografisk tilpasset målestokkområdet 1:100 000 til 1:300
+      000. Produktet dekker landarealet på Svalbard. Filene bestilles med et POST-kall til bestillingstjenesten
+      (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/4bccbc7b-f808-4e12-bf5f-38ad496fe9ca
+    docs_url: https://kartkatalog.geonorge.no/metadata/4bccbc7b-f808-4e12-bf5f-38ad496fe9ca
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/4bccbc7b-f808-4e12-bf5f-38ad496fe9ca
+    keywords: [Svalbard, kartdata, S250, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/4bccbc7b-f808-4e12-bf5f-38ad496fe9ca"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/4bccbc7b-f808-4e12-bf5f-38ad496fe9ca"
+  - id: norsk-polarinstitutt-svalbard-s1000-kartdata-nedlasting
+    title: Svalbard, S1000 Kartdata (nedlasting)
+    title_en: Svalbard S1000 map data (download)
+    description: >-
+      S1000 er en generalisering av S250 Kartdata, kartografisk tilpasset målestokkområdet 1:700 000 til 1:1 500
+      000. Produktet dekker landarealet på Svalbard. Filene bestilles med et POST-kall til bestillingstjenesten
+      (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/335e3bc0-8a04-4b6f-9b88-58f174a59e12
+    docs_url: https://kartkatalog.geonorge.no/metadata/335e3bc0-8a04-4b6f-9b88-58f174a59e12
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/335e3bc0-8a04-4b6f-9b88-58f174a59e12
+    keywords: [Svalbard, kartdata, S1000, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/335e3bc0-8a04-4b6f-9b88-58f174a59e12"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/335e3bc0-8a04-4b6f-9b88-58f174a59e12"
+  - id: norsk-polarinstitutt-svalbard-s0-stedsnavn-nedlasting
+    title: Svalbard, S0 Stedsnavn (nedlasting)
+    title_en: Svalbard S0 place names (download)
+    description: >-
+      S0 Stedsnavn inneholder alle offisielle stedsnavn for Svalbard. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/46660b69-b4e4-4c1c-a1c5-204b7ed02187
+    docs_url: https://kartkatalog.geonorge.no/metadata/46660b69-b4e4-4c1c-a1c5-204b7ed02187
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/46660b69-b4e4-4c1c-a1c5-204b7ed02187
+    keywords: [Svalbard, stedsnavn, S0, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/46660b69-b4e4-4c1c-a1c5-204b7ed02187"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/46660b69-b4e4-4c1c-a1c5-204b7ed02187"
+  - id: norsk-polarinstitutt-svalbard-dtm-nedlasting
+    title: Svalbard, digitale terrengmodeller (DTM 5, 20 og 50), nedlasting
+    title_en: Svalbard digital terrain models (DTM 5, 20, 50), download
+    description: >-
+      Digitale terrengmodeller for Svalbard i tre oppløsninger av samme produkt: DTM 5 (5 meter, 2 meter for
+      Bjørnøya, bare deler av Svalbard og vokser med ny kartlegging), DTM 20 og DTM 50 (hele landarealet).
+      Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/010bfb4a-65aa-4d30-aba9-7d090a432df7
+      - https://nedlasting.geonorge.no/api/capabilities/9d118d31-182c-495b-b7be-d819cc7444b1
+      - https://nedlasting.geonorge.no/api/capabilities/3a83e0a7-113e-4850-8fed-1646838acb02
+    docs_url: https://kartkatalog.geonorge.no/metadata/010bfb4a-65aa-4d30-aba9-7d090a432df7
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/010bfb4a-65aa-4d30-aba9-7d090a432df7
+    keywords: [Svalbard, terrengmodell, DTM, høydedata]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/010bfb4a-65aa-4d30-aba9-7d090a432df7"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/010bfb4a-65aa-4d30-aba9-7d090a432df7"
+  - id: norsk-polarinstitutt-jan-mayen-j50-kartdata-nedlasting
+    title: Jan Mayen, J50 Kartdata (nedlasting)
+    title_en: Jan Mayen J50 map data (download)
+    description: >-
+      J50 er den mest detaljerte, heldekkende kartdatasamlingen for landarealet på Jan Mayen, med innhold som
+      tilsvarer kartserien 1:50 000. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/3832caa3-6e5d-450c-9041-35f68852b0c9
+    docs_url: https://kartkatalog.geonorge.no/metadata/3832caa3-6e5d-450c-9041-35f68852b0c9
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/3832caa3-6e5d-450c-9041-35f68852b0c9
+    keywords: [Jan Mayen, kartdata, J50, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/3832caa3-6e5d-450c-9041-35f68852b0c9"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/3832caa3-6e5d-450c-9041-35f68852b0c9"
+  - id: norsk-polarinstitutt-jan-mayen-j1000-kartdata-nedlasting
+    title: Jan Mayen, J1000 Kartdata (nedlasting)
+    title_en: Jan Mayen J1000 map data (download)
+    description: >-
+      J1000 er en generalisering av J50 Kartdata, kartografisk tilpasset målestokkområdet 1:700 000 til 1:1 500
+      000. Produktet dekker landarealet på Jan Mayen. Filene bestilles med et POST-kall til bestillingstjenesten
+      (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/0b57598e-768c-46cf-8af9-a04267fe833f
+    docs_url: https://kartkatalog.geonorge.no/metadata/0b57598e-768c-46cf-8af9-a04267fe833f
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/0b57598e-768c-46cf-8af9-a04267fe833f
+    keywords: [Jan Mayen, kartdata, J1000, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/0b57598e-768c-46cf-8af9-a04267fe833f"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/0b57598e-768c-46cf-8af9-a04267fe833f"
+  - id: norsk-polarinstitutt-bouvetoya-b20-kartdata-nedlasting
+    title: Bouvetøya, B20 Kartdata (nedlasting)
+    title_en: Bouvet Island B20 map data (download)
+    description: >-
+      B20 er den mest detaljerte, heldekkende kartdatasamlingen for landarealet på Bouvetøya, med innhold som
+      tilsvarer kartet 1:20 000. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649
+    docs_url: https://kartkatalog.geonorge.no/metadata/687232b8-a662-4c68-8868-005034c30649
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649
+    keywords: [Bouvetøya, kartdata, B20, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/687232b8-a662-4c68-8868-005034c30649"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/687232b8-a662-4c68-8868-005034c30649"
+  - id: norsk-polarinstitutt-bouvetoya-b0-stedsnavn-nedlasting
+    title: Bouvetøya, B0 Stedsnavn (nedlasting)
+    title_en: Bouvet Island B0 place names (download)
+    description: >-
+      B0 Stedsnavn inneholder alle offisielle stedsnavn for Bouvetøya. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/ff76986a-4f8f-42fb-b68d-0e1275460c14
+    docs_url: https://kartkatalog.geonorge.no/metadata/ff76986a-4f8f-42fb-b68d-0e1275460c14
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/ff76986a-4f8f-42fb-b68d-0e1275460c14
+    keywords: [Bouvetøya, stedsnavn, B0, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/ff76986a-4f8f-42fb-b68d-0e1275460c14"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/ff76986a-4f8f-42fb-b68d-0e1275460c14"
+  - id: norsk-polarinstitutt-peter-i-oy-p50-kartdata-nedlasting
+    title: Peter I Øy, P50 Kartdata (nedlasting)
+    title_en: Peter I Island P50 map data (download)
+    description: >-
+      P50 er den mest detaljerte, heldekkende kartdatasamlingen for landarealet på Peter I Øy, med innhold som
+      tilsvarer kartet 1:50 000. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/4e8e4064-9e50-4dc7-af6c-7c82f1b27be3
+    docs_url: https://kartkatalog.geonorge.no/metadata/4e8e4064-9e50-4dc7-af6c-7c82f1b27be3
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/4e8e4064-9e50-4dc7-af6c-7c82f1b27be3
+    keywords: [Peter I Øy, kartdata, P50, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/4e8e4064-9e50-4dc7-af6c-7c82f1b27be3"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/4e8e4064-9e50-4dc7-af6c-7c82f1b27be3"
+  - id: norsk-polarinstitutt-peter-i-oy-p0-stedsnavn-nedlasting
+    title: Peter I Øy, P0 Stedsnavn (nedlasting)
+    title_en: Peter I Island P0 place names (download)
+    description: >-
+      P0 Stedsnavn inneholder alle offisielle stedsnavn for Peter I Øy. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/7e5e0982-7b0c-4e36-a3f3-4a71c36b0c07
+    docs_url: https://kartkatalog.geonorge.no/metadata/7e5e0982-7b0c-4e36-a3f3-4a71c36b0c07
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/7e5e0982-7b0c-4e36-a3f3-4a71c36b0c07
+    keywords: [Peter I Øy, stedsnavn, P0, SOSI]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/7e5e0982-7b0c-4e36-a3f3-4a71c36b0c07"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/7e5e0982-7b0c-4e36-a3f3-4a71c36b0c07"
+  - id: norsk-polarinstitutt-jan-mayen-dtm5-nedlasting
+    title: Jan Mayen, DTM 5 terrengmodell (nedlasting)
+    title_en: Jan Mayen DTM 5 terrain model (download)
+    description: >-
+      Terrengmodell for Jan Mayen med høyder i rutenett på 5 meter. Produktet omtales som Terrengmodell Jan
+      Mayen 5m i J0 Terrengmodell i Norsk Polarinstitutts datasenter. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/731a0602-d262-483d-aaa6-474cef68e82a
+    docs_url: https://kartkatalog.geonorge.no/metadata/731a0602-d262-483d-aaa6-474cef68e82a
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/731a0602-d262-483d-aaa6-474cef68e82a
+    keywords: [Jan Mayen, terrengmodell, DTM, høydedata]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/731a0602-d262-483d-aaa6-474cef68e82a"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/731a0602-d262-483d-aaa6-474cef68e82a"
+  - id: norsk-polarinstitutt-bouvetoya-dtm20-nedlasting
+    title: Bouvetøya, DTM 20 terrengmodell (nedlasting)
+    title_en: Bouvet Island DTM 20 terrain model (download)
+    description: >-
+      Digital terrengmodell for Bouvetøya med høyder i rutenett på 20 x 20 meter, basert på B20 Kartdata.
+      Produktet dekker landarealet. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/0cfe0ce1-603a-4692-a3c3-5f6427f63a19
+    docs_url: https://kartkatalog.geonorge.no/metadata/0cfe0ce1-603a-4692-a3c3-5f6427f63a19
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/0cfe0ce1-603a-4692-a3c3-5f6427f63a19
+    keywords: [Bouvetøya, terrengmodell, DTM, høydedata]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/0cfe0ce1-603a-4692-a3c3-5f6427f63a19"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/0cfe0ce1-603a-4692-a3c3-5f6427f63a19"
+  - id: norsk-polarinstitutt-peter-i-oy-dtm20-nedlasting
+    title: Peter I Øy, DTM 20 terrengmodell (nedlasting)
+    title_en: Peter I Island DTM 20 terrain model (download)
+    description: >-
+      Digital terrengmodell for Peter I Øy med høyder i rutenett på 20 x 20 meter, basert på P50 Kartdata.
+      Produktet dekker landarealet. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/2aeb93a8-1015-4d8c-bf93-5a10bf613dc8
+    docs_url: https://kartkatalog.geonorge.no/metadata/2aeb93a8-1015-4d8c-bf93-5a10bf613dc8
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/2aeb93a8-1015-4d8c-bf93-5a10bf613dc8
+    keywords: [Peter I Øy, terrengmodell, DTM, høydedata]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/2aeb93a8-1015-4d8c-bf93-5a10bf613dc8"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/2aeb93a8-1015-4d8c-bf93-5a10bf613dc8"

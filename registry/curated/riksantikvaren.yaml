@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Riksantikvaren
   orgnr: "974760819"
@@ -128,3 +128,101 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_RIKSANT" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: riksantikvaren-brannvern-nedlasting
+    title: Kulturminner, brannvern, nedlasting
+    title_en: Cultural heritage, fire protection, download
+    description: >-
+      Tette trehusmiljøer og brannsmitteområder rundt dem der det må tas særlige brannvernhensyn. Atom-feed som
+      lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannvern_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/68f6a2e5-8c8a-4976-870c-670add90fff6
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannvern_AtomFeedGML.xml
+    keywords: [brannvern, trehusmiljø, brannsmitte, kulturminner]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannvern_AtomFeedGML.xml" | head -c 1500
+  - id: riksantikvaren-freda-bygninger-nedlasting
+    title: Kulturminner, freda bygninger, nedlasting
+    title_en: Cultural heritage, protected buildings, download
+    description: >-
+      Bygninger og kirker som er fredet etter kulturminneloven (automatisk, vedtaks-, forskrifts- eller
+      midlertidig fredet) og listeførte kirker. Atom-feed som lister nedlastbare filer per område
+      (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fredabygninger_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/a4bfd879-120f-490e-9907-68ba870664b1
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fredabygninger_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [fredete bygninger, kirker, fredning, kulturminner]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fredabygninger_AtomFeedGML.xml" | head -c 1500
+  - id: riksantikvaren-kulturmiljoer-nedlasting
+    title: Kulturminner, kulturmiljøer, nedlasting
+    title_en: Cultural heritage, cultural environments, download
+    description: >-
+      Freda kulturmiljøer, kulturmiljø og landskap av nasjonal, regional og lokal interesse, og
+      verdensarvområder. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og
+      format, i flere koordinatsystemer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturmiljoer_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/17adbcac-bbb2-4efc-ab51-756573c8f178
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturmiljoer_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [kulturmiljø, verdensarv, landskap, kulturminner]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturmiljoer_AtomFeedGML.xml" | head -c 1500
+  - id: riksantikvaren-lokaliteter-nedlasting
+    title: Kulturminner, lokaliteter, enkeltminner og sikringssoner, nedlasting
+    title_en: Cultural heritage, sites, single monuments and protection zones, download
+    description: >-
+      Alle kulturminner på fastlands-Norge og Svalbard som er registrert i Askeladden, unntatt de med begrenset
+      offentlighet. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format,
+      i flere koordinatsystemer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturminner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c72906a0-2bc2-41d7-bea2-c92d368e3c49
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturminner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [kulturminner, askeladden, lokaliteter, sikringssoner, fornminner]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Kulturminner_AtomFeedGML.xml" | head -c 1500
+  - id: riksantikvaren-sefrak-nedlasting
+    title: Kulturminner, SEFRAK-bygninger, nedlasting
+    title_en: Cultural heritage, SEFRAK buildings, download
+    description: >-
+      Det landsdekkende SEFRAK-registeret over eldre bygninger og andre faste kulturminner, i dag forvaltet av
+      Riksantikvaren. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og
+      format, i flere koordinatsystemer.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sefrakbygninger_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/93f06149-037c-48cf-b294-d166f65b6838
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sefrakbygninger_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [SEFRAK, eldre bygninger, kulturminner, bygningsregister]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sefrakbygninger_AtomFeedGML.xml" | head -c 1500

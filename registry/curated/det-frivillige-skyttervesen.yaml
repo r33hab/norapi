@@ -1,0 +1,24 @@
+updated: 2026-12-21
+provider:
+  name: Det frivillige Skyttervesen
+  sector: privat
+apis:
+  - id: dfs-skyteanlegg-nedlasting
+    title: Skyteanlegg og skytebaner (nedlasting)
+    title_en: Shooting ranges (download)
+    description: >-
+      Skyteanlegg og skytebaner fra registeret til Det frivillige Skyttervesen. Nedlastingen er en Atom-feed som
+      lister GML 3.2.1-filer som zip, landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833,
+      EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkytebanerDFS_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/9be47766-9d42-4054-9c04-0a91ab34f7c5
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkytebanerDFS_AtomFeedGML.xml
+    keywords: [skyteanlegg, skytebane, skyttervesen, skytterlag, idrettsanlegg]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkytebanerDFS_AtomFeedGML.xml" | head -30

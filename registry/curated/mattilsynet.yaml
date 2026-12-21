@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Mattilsynet
   orgnr: "985399077"
@@ -214,3 +214,99 @@ apis:
       - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
     quick_start: |
       curl "https://www.mattilsynet.no/rss/subscription"
+  - id: mattilsynet-mki-api
+    title: Matkjedeinformasjon (MKI) for slakteribransjen
+    title_en: Food chain information (MKI) for slaughterhouses
+    description: >-
+      API for slakterier og andre som leverer og henter matkjedeinformasjon: leveranser, individer på
+      leveranser, kommende leveranser, risikovurdering og prøveplanlegging i Mattilsynets kjøttkontrollsystem.
+      Tilgang krever Maskinporten-token med riktig scope og bearer-token i kallene. Uten token svarer tjenesten
+      401. OpenAPI 3.1 og Swagger-side er åpne.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.ekstern.kjottkontroll.mattilsynet.io/v2/leveranser
+    docs_url: https://api.ekstern.kjottkontroll.mattilsynet.io/swagger-ui/index.html
+    spec_url: https://api.ekstern.kjottkontroll.mattilsynet.io/v3/api-docs
+    keywords: [matkjedeinformasjon, mki, slakteri, leveranse, kjøttkontroll, individ, risikovurdering]
+    tags: [maskinporten, agreement, openapi]
+    caveats:
+      - Krever at virksomheten er registrert hos Mattilsynet og har Maskinporten-integrasjon med scope fra dem.
+      - Svar fra tjenesten kan inneholde dyreidentifikasjon fra produsenter; behandle dataene deretter.
+    quick_start: |
+      # uten token, forventet 401
+      curl -i "https://api.ekstern.kjottkontroll.mattilsynet.io/v2/leveranser"
+  - id: mattilsynet-provetaking-lab-api
+    title: Laboratorieintegrasjon for prøvetaking
+    title_en: Laboratory integration for sampling
+    description: >-
+      API for akkrediterte laboratorier som mottar rekvisisjoner fra Mattilsynet og melder tilbake mottak av
+      prøve, analysestatus og analyseresultater med vedlegg. Autentisering er Maskinporten med scopet
+      mattilsynet:provetaking.provesvar, og organisasjonsnummeret må kobles til riktig laboratorium hos
+      Mattilsynet. Veiledning og Swagger er åpne; selve API-et svarer 401 uten token. Det finnes et eget
+      testmiljø med syntetiske data.
+    category: offentlig-forvaltning
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://sample.sample.mattilsynet.io/requisitions
+    docs_url: https://github.com/Mattilsynet/provetaking-labintegration
+    keywords: [prøvetaking, laboratorium, rekvisisjon, analyseresultat, mattilsynet, maskinporten]
+    tags: [maskinporten, agreement]
+    caveats:
+      - Bare for laboratorier som Mattilsynet har koblet til organisasjonsnummeret.
+      - Testmiljøet ligger på sample.sample-dev.mattilsynet.io og er ikke prøvd her.
+    quick_start: |
+      # uten token, forventet 401
+      curl -i "https://sample.sample.mattilsynet.io/requisitions"
+  - id: mattilsynet-godkjente-virksomheter
+    title: Godkjente virksomheter og produkter (CSV-lister)
+    title_en: Approved establishments and products (CSV lists)
+    description: >-
+      Mattilsynets lister over godkjente virksomheter, blant annet anlegg for animalske biprodukter (seksjon I
+      til XII, for eksempel kompostering, biogass og dyrefôr). Hver oversikt er en CSV-fil med fylke, kommune,
+      godkjenningsnummer, virksomhetsnavn, aktiviteter, produkttyper og godkjenningsperiode. Filene hentes fra
+      lenkene på hver underside, og adressene inneholder en versjonsnøkkel som endres når filen byttes.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://www.mattilsynet.no/godkjente-produkter-og-virksomheter
+    docs_url: https://www.mattilsynet.no/godkjente-produkter-og-virksomheter
+    probe_url: https://mattilsynet-xp7prod.enonic.cloud/_/attachment/inline/81e82740-dddf-4ba7-9e23-f9bd33a30171:1a62771ce0b59e373ab0b839117e02abc6d93c37/v_virklist_b_10208.csv
+    keywords: [godkjente virksomheter, godkjenningsnummer, animalske biprodukter, fôr, anlegg, tilsyn]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Filadressene er ikke stabile. De har en versjonsnøkkel, så finn gjeldende lenke på undersiden før du henter.
+      - Én fil per kategori. Bare petfood-listen (seksjon VIII) er prøvd.
+      - Virksomhetsnavn kan i enkelte tilfeller være enkeltpersonforetak; ikke kontrollert.
+    quick_start: |
+      curl -s "https://mattilsynet-xp7prod.enonic.cloud/_/attachment/inline/81e82740-dddf-4ba7-9e23-f9bd33a30171:1a62771ce0b59e373ab0b839117e02abc6d93c37/v_virklist_b_10208.csv" | head -1
+  - id: mattilsynet-husdyrregisteret-storfe
+    title: Husdyrregisteret, uttrekk av registrerte storfe (CSV)
+    title_en: Livestock register, extract of registered cattle (CSV)
+    description: >-
+      Åpent uttrekk fra Husdyrregisteret med ett rad per registrert storfeindivid: opprinnelsesmerke og land,
+      individmerke, status, fødselsdato, kjønn, rase, morsmerke, produsentnummer, foretaksnummer og
+      kalvingsdato. Filen er semikolonseparert, rundt 190 MB, og oppdateres jevnlig av Mattilsynet. Utgiveren
+      understreker at tallene gjenspeiler det som er rapportert inn, og kan avvike fra virkeligheten.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://data.mattilsynet.no/husdyrregisteret.csv
+    docs_url: https://www.mattilsynet.no/dyr_og_dyrehold/produksjonsdyr/merking_og_registrering_av_produksjonsdyr/informasjonark_om_husdyrregisteret.2540/binary/Informasjonark%20om%20husdyrregisteret
+    probe_url: https://data.mattilsynet.no/husdyrregisteret.csv
+    license: NLOD 2.0
+    keywords: [husdyrregisteret, storfe, kyr, individmerke, produsentnummer, foretaksnummer, dyrehold]
+    tags: [no-auth, dataset, bulk-file, personal-data]
+    caveats:
+      - Radene gjelder dyr og foretak, men produsentnummer og foretaksnummer kan knytte dyr til enkeltpersonforetak, og enkelte merkefelt inneholder navn på produsent. Vurder personvern før du viderebruker.
+      - Stor fil. Bruk Range-forespørsel eller head for å teste.
+    quick_start: |
+      curl -s -r 0-2000 "https://data.mattilsynet.no/husdyrregisteret.csv"

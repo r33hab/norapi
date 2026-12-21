@@ -1,0 +1,28 @@
+updated: 2026-12-21
+provider:
+  name: Norges Råfisklag
+  sector: privat
+apis:
+  - id: norges-rafisklag-statistikk
+    title: Omsetningsstatistikk fra Råfisklaget
+    title_en: Sales statistics from the Norwegian Fishermen's Sales Organisation
+    description: >-
+      JSON-endepunktet bak statistikksiden til Råfisklaget gir omsetning per år for inneværende og tre tidligere
+      år: verdi (norske og utenlandske fartøy), vekt, antall sluttsedler, fiskefartøy, fritidsfartøy, kjøpere og
+      mottaksstasjoner, også akkumulert til dags dato. Åpent uten nøkkel. Tjenesten har flere søsterendepunkter
+      (art og redskap) som ikke er prøvd.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://www.rafisklaget.no/umbraco/Surface/Statistic/GetStatisticData/
+    docs_url: https://www.rafisklaget.no/statistikk
+    probe_url: https://www.rafisklaget.no/umbraco/Surface/Statistic/GetStatisticData/
+    keywords: [råfisk, fiskesalslag, omsetning, sluttseddel, fangstverdi, fiskeristatistikk, første hånds verdi]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Endepunktet er funnet i JavaScript-koden til statistikksiden. Tilsvarende GetFishStatisticData og GetGearStatistic tar fiske-ID og år og er ikke prøvd.
+    quick_start: |
+      curl "https://www.rafisklaget.no/umbraco/Surface/Statistic/GetStatisticData/"

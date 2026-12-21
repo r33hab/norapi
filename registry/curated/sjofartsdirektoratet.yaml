@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Sjøfartsdirektoratet
   orgnr: "974761262"
@@ -165,3 +165,117 @@ apis:
     tags: [maskinporten, api-key]
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-personalcertificate-external/v1/personalcertificatereports/FPVS"
+  - id: sdir-assessor-api
+    title: Bedømmelse-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer assessment API (Maskinporten)
+    description: >-
+      API for å registrere og hente bedømmelser av sjøfolk, som opprette flere bedømmelser samlet, liste
+      registrerte bedømmelser og hente kodeliste. Krever Maskinporten-token med scope
+      sdir:seafarer.assessment.write og abonnementsnøkkel. Anonyme kall får 404 fra API-gatewayen.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/aps-assessor-external/v1/codes
+    docs_url: https://developer.sdir.no/api-reference/assessor/
+    spec_url: https://developer.sdir.no/api-specs/assessor.json
+    keywords: [bedømmelse, sjøfolk, assessment, maskinporten, 'sdir:seafarer.assessment.write']
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-assessor-external/v1/codes"
+  - id: sdir-ecertificate-api
+    title: E-sertifikat for fartøy (forsikringssertifikat, Maskinporten)
+    title_en: Directorate of Shipping vessel e-certificate API (Maskinporten)
+    description: >-
+      API for forsikringsselskaper som bestiller elektroniske CLB- og CLC-sertifikater for fartøy og sjekker
+      status på bestillingen. Krever Maskinporten-token med scope sdir:vessel.ecertificate.write og
+      abonnementsnøkkel. Anonyme kall får 404 fra API-gatewayen.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/los-ecertificate-external/api/Status
+    docs_url: https://developer.sdir.no/api-reference/ecertificate/
+    spec_url: https://developer.sdir.no/api-specs/ecertificate.json
+    keywords: [e-sertifikat, forsikringssertifikat, fartøy, CLB, CLC, maskinporten]
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/los-ecertificate-external/api/Status"
+  - id: sdir-endorsement-api
+    title: Påtegning-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer endorsement API (Maskinporten)
+    description: >-
+      API for systemleverandører som sender søknader om påtegning for sjøfolk, med oppslag på nasjonaliteter,
+      sertifikatmyndigheter, vedlegg og søknadsstatus. Krever Maskinporten-token og abonnementsnøkkel, og scope
+      oppgis av Sjøfartsdirektoratet ved tilgang. Anonyme kall får 404 fra API-gatewayen.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/aps-endorsement-external/v1/nationalities
+    docs_url: https://developer.sdir.no/api-reference/endorsement/
+    spec_url: https://developer.sdir.no/api-specs/endorsement.json
+    keywords: [påtegning, sjøfolk, endorsement, sertifikatmyndighet, maskinporten]
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-endorsement-external/v1/nationalities"
+  - id: sdir-health-api
+    title: Helse-API for sjøfolk (Maskinporten)
+    title_en: Directorate of Shipping seafarer health API (Maskinporten)
+    description: >-
+      API som gir siste gyldige helseerklæring for sjøfolk som har samtykket til deling. Krever
+      Maskinporten-token og abonnementsnøkkel, og scope oppgis av Sjøfartsdirektoratet ved tilgang. Anonyme kall
+      får 404 fra API-gatewayen.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/aps-health-external/v1/healthservice/shared-competence/all-seafarers
+    docs_url: https://developer.sdir.no/api-reference/health/
+    spec_url: https://developer.sdir.no/api-specs/health.json
+    keywords: [helseerklæring, sjøfolk, helsesertifikat, samtykke, maskinporten]
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/aps-health-external/v1/healthservice/shared-competence/all-seafarers"
+  - id: sdir-radiolicense-api
+    title: Radiolisens for fartøy (Maskinporten)
+    title_en: Directorate of Shipping vessel radio licence API (Maskinporten)
+    description: >-
+      API for radiolisens for fartøy: validere lisens, søke om ny lisens for registrert fartøy, hente utstedt
+      lisens som PDF og sjekke om fartøysnavn er ledig. Krever Maskinporten-token og abonnementsnøkkel, og scope
+      oppgis av Sjøfartsdirektoratet ved tilgang. Anonyme kall får 404 fra API-gatewayen.
+    category: transport-og-samferdsel
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/los-radiolicense-external/v1/license/validate
+    docs_url: https://developer.sdir.no/api-reference/radiolicense/
+    spec_url: https://developer.sdir.no/api-specs/radiolicense.json
+    keywords: [radiolisens, fartøy, lisens, kallesignal, maskinporten]
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/los-radiolicense-external/v1/license/validate"
+  - id: sdir-seafarerstatement-api
+    title: Sjømannserklæring for tilskudd (Maskinporten)
+    title_en: Directorate of Shipping seafarer statement grants API (Maskinporten)
+    description: >-
+      API for rederier som sender inn sjømannserklæringer til tilskuddsordningen for sjøfolk. Krever
+      Maskinporten-token med scope sdir:grants.seafarerstatement.write og abonnementsnøkkel. Anonyme kall får
+      404 fra API-gatewayen.
+    category: arbeid-og-velferd
+    access: restricted
+    auth: maskinporten
+    formats: [JSON]
+    endpoints:
+      - https://api.sdir.no/grants-seafarerstatement-external/v1/seafarerstatements
+    docs_url: https://developer.sdir.no/api-reference/seafarerstatement/
+    spec_url: https://developer.sdir.no/api-specs/seafarerstatement.json
+    keywords: [sjømannserklæring, tilskudd, rederi, nettolønn, maskinporten, 'sdir:grants.seafarerstatement.write']
+    tags: [maskinporten, api-key, openapi]
+    quick_start: |
+      curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" -H "Ocp-Apim-Subscription-Key: $SDIR_KEY" "https://api.sdir.no/grants-seafarerstatement-external/v1/seafarerstatements"

@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Nasjonalbiblioteket
   orgnr: "976029100"
@@ -573,3 +573,235 @@ apis:
     quick_start: |
       curl -O "https://www.nb.no/sbfil/samisk_ocr/README_eng.pdf"
       curl -O "https://www.nb.no/sbfil/verktoy/nofa/NoFA-1_0.tar.gz"   # 26 MB
+  - id: nasjonalbiblioteket-sprakbanken-nbdigital-fritt-tilgjengelige-tekster
+    title: Fritt tilgjengelige tekster fra NBdigital (korpus)
+    title_en: Freely available texts from NBdigital (corpus)
+    description: >-
+      Korpus med rundt 26 000 bøker og annet skriftlig materiale uten opphavsrett fra Nasjonalbibliotekets
+      nettsamling, av rundt 10 800 forfattere og institusjoner. Teksten leveres som to store tar.gz-arkiver, én
+      med HTML og én med ren tekst, i UTF-8, og en lesmeg-fil beskriver innholdet. Kvaliteten varierer med
+      OCR-en, og samlingen har også tekster på andre språk enn bokmål og nynorsk.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [TXT, HTML, tar.gz]
+    endpoints:
+      - https://www.nb.no/sbfil/tekst/20150526_nbdig_txt01.tar.gz
+      - https://www.nb.no/sbfil/tekst/20150526_nbdig_html01.tar.gz
+      - https://www.nb.no/sbfil/dok/20150526_nbdig_lesmeg.txt
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-34/
+    probe_url: https://www.nb.no/sbfil/dok/20150526_nbdig_lesmeg.txt
+    license: CC0 1.0
+    keywords: [korpus, tekstkorpus, bøker, språkteknologi, språkbanken, OCR, fritt tilgjengelig]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Tekstarkivet er rundt 2,9 GB. Lesmeg-filen er en liten fil du kan hente først.
+      - Utgitt i 2015 og oppdateres ikke.
+    quick_start: |
+      curl -s "https://www.nb.no/sbfil/dok/20150526_nbdig_lesmeg.txt" | head -c 1500
+  - id: nasjonalbiblioteket-sprakbanken-ngram-aviskorpus-bokmal
+    title: N-grammer fra bokmålsaviser (Norsk aviskorpus)
+    title_en: N-grams from Bokmål newspapers (Norwegian newspaper corpus)
+    description: >-
+      N-grammer fra 1 til 6 ord, sortert etter frekvens, hentet fra 665 millioner ord i norske nettaviser på
+      bokmål. Det er et fullt arkiv (tar.gz) og et lite utvalg med de 1000 hyppigste n-grammene av hver type som
+      ZIP, som egner seg til å teste. Laget av Uni Research for Nasjonalbiblioteket.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, tar.gz]
+    endpoints:
+      - https://www.nb.no/sbfil/tekst/ngram_nob_avis_1000.zip
+      - https://www.nb.no/sbfil/tekst/ngram_nob_avis.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-29/
+    probe_url: https://www.nb.no/sbfil/tekst/ngram_nob_avis_1000.zip
+    license: CC0 1.0
+    keywords: [n-grammer, ngram, aviskorpus, bokmål, frekvens, språkteknologi, språkbanken]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Eldre n-gramdata enn Nasjonalbibliotekets nyere NBdigital-uttrekk, og kun bokmål fra aviser.
+      - Begynn med den lille ZIP-filen med de 1000 hyppigste.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" "https://www.nb.no/sbfil/tekst/ngram_nob_avis_1000.zip"
+  - id: nasjonalbiblioteket-sprakbanken-ngram-nbdigital-2013
+    title: N-grammer fra NBdigital (uttrekk 2013, CSV og SQLite)
+    title_en: N-grams from NBdigital (2013 extract, CSV and SQLite)
+    description: >-
+      Uni-, bi- og trigrammer fra alle bøker (rundt 220 000) og aviser (rundt 540 000) som var digitalisert ved
+      Nasjonalbiblioteket til september 2013. Hver kombinasjon av bøker/aviser og n-gramlengde finnes som
+      CSV-arkiv og som indeksert SQLite-database i tar.gz, og totals.json gir totaler. Arkivene er store, opptil
+      flere gigabyte.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV, SQLite, JSON, tar.gz]
+    endpoints:
+      - https://www.nb.no/sbfil/ngram/totals.json
+      - https://www.nb.no/sbfil/ngram/20150604_uni-avis-csv.tar.gz
+      - https://www.nb.no/sbfil/ngram/20150604_uni-bok-csv.tar.gz
+      - https://www.nb.no/sbfil/ngram/20150604_bi-avis-csv.tar.gz
+      - https://www.nb.no/sbfil/ngram/20150604_bi-bok-csv.tar.gz
+      - https://www.nb.no/sbfil/ngram/20150604_tri-avis-csv.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-35/
+    probe_url: https://www.nb.no/sbfil/ngram/totals.json
+    license: CC0 1.0
+    keywords: [n-grammer, ngram, unigram, bigram, trigram, bøker, aviser, språkbanken, NB N-gram]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Eldre uttrekk. Nyere n-gram (2021 til 2026) finnes som egne filer og er oppført under det nyere NBdigital-uttrekket.
+      - Bare de seks første filene er listet her. Tilsvarende filer finnes for tri-bok og SQLite-variantene.
+      - Arkivene er opptil flere gigabyte (uni-avis-csv er rundt 4,5 GB).
+    quick_start: |
+      curl -s "https://www.nb.no/sbfil/ngram/totals.json" | head -c 600
+  - id: nasjonalbiblioteket-sprakbanken-fagseminar-2018
+    title: Lydopptak fra fagseminarer ved Nasjonalbiblioteket 2018
+    title_en: Sound recordings from seminars at the National Library of Norway, 2018
+    description: >-
+      Lydopptak (WAV) fra konferanser og seminarer holdt ved Nasjonalbiblioteket i 2018, ett tar.gz-arkiv per
+      arrangement med navn etter dato (for eksempel 20180912.tar.gz) og en PDF som beskriver opptakene. Talen er
+      norsk med mange dialekter, og kvaliteten varierer mellom rom og mikrofon. Hvert arkiv er på flere
+      gigabyte.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [WAV, tar.gz]
+    endpoints:
+      - https://www.nb.no/sbfil/nb_arr/20180912.tar.gz
+      - https://www.nb.no/sbfil/nb_arr/20180206.tar.gz
+      - https://www.nb.no/sbfil/nb_arr/20181116.tar.gz
+      - https://www.nb.no/sbfil/nb_arr/20180905.tar.gz
+      - https://www.nb.no/sbfil/nb_arr/20180426.tar.gz
+      - https://www.nb.no/sbfil/nb_arr/20180904.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-51/
+    probe_url: https://www.nb.no/sbfil/nb_arr/20180912.tar.gz
+    license: CC0 1.0
+    keywords: [lydopptak, tale, seminar, dialekter, talegjenkjenning, språkbanken, '2018']
+    tags: [no-auth, dataset, bulk-file, personal-data]
+    caveats:
+      - Opptakene inneholder stemmene til foredragsholdere og kan regnes som personopplysninger. Vurder behandlingsgrunnlag før bruk.
+      - Rundt 35 arrangementer finnes; bare seks er listet her. Oversikten ligger i PDF-en 2018_nb_arr.pdf og på dokumentasjonssiden.
+      - Svært store filer (den vi sjekket er rundt 2 GB). Bruk Range-forespørsel for å teste.
+    quick_start: |
+      curl -s -r 0-1000 -o /dev/null -w "%{http_code} %{size_download}\n" "https://www.nb.no/sbfil/nb_arr/20180912.tar.gz"
+  - id: nasjonalbiblioteket-sprakbanken-nst-talegjenkjenning
+    title: NST taledatabaser for talegjenkjenning (norsk, dansk og svensk, 16 kHz)
+    title_en: NST speech recognition databases (Norwegian, Danish and Swedish, 16 kHz)
+    description: >-
+      Opptak av opplest og spontan tale med transkripsjoner, laget av Nordisk språkteknologi som grunnlag for
+      talegjenkjenning og diktering. Hvert språk har sin egen mappe med lydfiler som delte tar.gz-arkiver,
+      metadata som CSV i en zip-fil (anonymisert, UTF-8) og et tilleggsarkiv. Arkivene er store, så les bare
+      begynnelsen eller bruk HEAD for å se størrelsen før nedlasting.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, CSV]
+    endpoints:
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/no_2020/metadata_no_csv.zip
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/dk_2020/metadata_dk_csv.zip
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/se_2020/metadata_se_csv.zip
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/no_2020/lydfiler_16_1_a.tar.gz
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/dk_2020/lydfiler_16_1.tar.gz
+      - https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/se_2020/lydfiler_16_1.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-54/
+    probe_url: https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/dk_2020/metadata_dk_csv.zip
+    keywords: [tale, talegjenkjenning, lydopptak, transkripsjon, språkteknologi, dansk, svensk, norsk]
+    tags: [no-auth, dataset, bulk-file, personal-data]
+    caveats:
+      - Norsk utgave har fire delarkiver per lydsett (a til d), og lydarkivene er store (et av dem er rundt 11 GB).
+      - Lydopptak av talere er personopplysninger selv om metadatafilene er anonymisert.
+      - Lisens er oppgitt ved en handle-lenke hos Språkbanken, ikke som standardkode; sjekk vilkårene på ressurssiden.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://www.nb.no/sbfil/talegjenkjenning/16kHz_2020/dk_2020/metadata_dk_csv.zip"
+  - id: nasjonalbiblioteket-sprakbanken-omsetjingsminne-amesto-npk-standard
+    title: Omsetjingsminne fra Amesto, Nynorsk pressekontor og Standard Norge
+    title_en: Translation memories from Amesto, Nynorsk pressekontor and Standard Norge
+    description: >-
+      Tre omsetjingsminne til maskinoversettelse og språkteknologi: Amesto Translations (omtrent 375 000
+      oversettelsesenheter, bokmål, nynorsk og engelsk i begge retninger), Nynorsk pressekontor/NTB (nyhetstekst
+      fra bokmål til nynorsk, 2011 til 2021, omtrent 700 000 setningspar i tmx og tsv) og Standard Norge
+      (omtrent 132 000 enheter fra engelsk til bokmål). Hver kilde er én nedlastbar zip- eller tar.gz-fil med
+      tmx-filer, og setningene er tilfeldig stokket.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, TMX, TSV]
+    endpoints:
+      - https://www.nb.no/sbfil/tekst/2020_2021_tm_npk_ntb.zip
+      - https://www.nb.no/sbfil/tekst/2019_tm_npk_ntb.zip
+      - https://www.nb.no/sbfil/tekst/2018_tm_amesto.tar.gz
+      - https://www.nb.no/sbfil/tekst/2018_tm_standard_norge.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-47/
+    probe_url: https://www.nb.no/sbfil/tekst/2020_2021_tm_npk_ntb.zip
+    keywords: [omsetjingsminne, tmx, maskinoversettelse, parallelltekst, nynorsk, bokmål]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - '{''Hver kilde har egen ressurside og eget vilkår'': ''Amesto (sbr-45), Standard Norge (sbr-46) og Nynorsk pressekontor (sbr-47) i Språkbankens ressurskatalog.''}'
+      - Ressursene er ikke oppdatert siden utgivelsen (2018 til 2021).
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://www.nb.no/sbfil/tekst/2020_2021_tm_npk_ntb.zip"
+  - id: nasjonalbiblioteket-sprakbanken-ordlister-sprakradet
+    title: Ordlister fra Språkrådet (språknavn, stater, geografiske navn og mer)
+    title_en: Word lists from the Language Council of Norway
+    description: >-
+      Språkrådets ordlister gjort om til en database av Språkbanken: språknavn, statsnavn, navn på statsorganer,
+      nynorske nyord, personnemningar til stadnamn, geografiske og historiske navn, administrativ ordliste og
+      forkortinger. Versjon 1 og 2 er tsv i tar.gz-arkiv, versjon 3 er én XML-fil.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML, TSV, ZIP]
+    endpoints:
+      - https://www.nb.no/sbfil/leksikalske_databaser/20141120_sprakradet.xml
+      - https://www.nb.no/sbfil/leksikalske_databaser/sprakradet_list.tar.gz
+      - https://www.nb.no/sbfil/leksikalske_databaser/20130628_sprakradet.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-6/
+    probe_url: https://www.nb.no/sbfil/leksikalske_databaser/20141120_sprakradet.xml
+    keywords: [ordliste, språknavn, stedsnavn, forkortelser, nynorsk, Språkrådet]
+    tags: [no-auth, dataset, bulk-file, reference-data]
+    caveats:
+      - Opphavsretten ligger hos Språkrådet, som skal krediteres ved bruk.
+      - XML-fila starter med BOM og har CRLF-linjeskift; sjekk tegnkodingen før parsing.
+    quick_start: |
+      curl -s -r 0-2000 "https://www.nb.no/sbfil/leksikalske_databaser/20141120_sprakradet.xml"
+  - id: nasjonalbiblioteket-sprakbanken-sakspapir-nynorskkommunar
+    title: Sakspapir fra nynorskkommuner (tekstkorpus)
+    title_en: Municipal case documents from Nynorsk municipalities (text corpus)
+    description: >-
+      Tekstkorpus på omtrent 127 millioner ord fra 50 000 dokumenter (saksdokumenter og møtereferater) hentet
+      fra nettsidene til nynorskkommuner og kjørt gjennom OCR. Alt ligger i ett tar.gz-arkiv. Rundt 88,5
+      millioner ord er nynorsk, resten hovedsakelig bokmål.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, TXT]
+    endpoints:
+      - https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-60/
+    probe_url: https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz
+    keywords: [korpus, sakspapir, kommunale dokumenter, nynorsk, OCR, språkteknologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Ressursen er stor; OCR-feil forekommer, og dokumentene kan inneholde navn som står i kommunale saksdokumenter.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://www.nb.no/sbfil/tekst/sakspapir_nno/sakspapir_nno_01.tar.gz"
+  - id: nasjonalbiblioteket-sprakbanken-tuva-taledatabase
+    title: Tuva taledatabase (testdata for norsk talegjenkjenning)
+    title_en: Tuva speech database (test data for Norwegian speech recognition)
+    description: >-
+      Omtrent 24 timer tale fra 40 talere (36 med dialekt nær bokmål og fire nærmere nynorsk), laget av Max
+      Manus for å teste og evaluere talegjenkjenning. Rundt 70 prosent er opplest manus, resten spontan tale, og
+      opptakene er transkribert. Alt ligger i ett tar.gz-arkiv.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP]
+    endpoints:
+      - https://www.nb.no/sbfil/talegjenkjenning/maxmanus/tuva.tar.gz
+    docs_url: https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-44/
+    probe_url: https://www.nb.no/sbfil/talegjenkjenning/maxmanus/tuva.tar.gz
+    keywords: [tale, talegjenkjenning, dialekter, transkripsjon, testdata]
+    tags: [no-auth, dataset, bulk-file, personal-data]
+    caveats:
+      - Lydopptak av enkeltpersoner er personopplysninger; bruk må ha eget grunnlag.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://www.nb.no/sbfil/talegjenkjenning/maxmanus/tuva.tar.gz"
