@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Sikt - Kunnskapssektorens tjenesteleverandør
   orgnr: "919477822"
@@ -369,3 +369,50 @@ apis:
     quick_start: |
       # Endepunktet godtar bare POST med gyldig token; GET gir 405
       curl -i "https://guardianapi.dataporten-api.no/guardian_students"
+  - id: sikt-feide-saml-metadata
+    title: Feide SAML-metadata
+    title_en: Feide SAML federation metadata
+    description: >-
+      Signert SAML 2.0-metadata for Feide-føderasjonen med alle identitetsleverandører og tjenester, som XML-fil
+      på en fast adresse. Filen feide-edugain-metadata.xml er rundt 330 kB, mens edugain-metadata.xml er over
+      100 MB. Brukes av SAML-tjenester som vil stole på Feide. Filen har validUntil og må hentes på nytt
+      jevnlig, og signaturen bør sjekkes mot det publiserte signeringssertifikatet.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://metadata.feide.no/feide-edugain-metadata.xml
+      - https://metadata.feide.no/edugain-metadata.xml
+    docs_url: https://metadata.feide.no/
+    probe_url: https://metadata.feide.no/feide-edugain-metadata.xml
+    keywords: [feide, saml, metadata, føderasjon, edugain, idp, signeringssertifikat]
+    tags: [no-auth, bulk-file, reference-data]
+    quick_start: |
+      curl -s "https://metadata.feide.no/feide-edugain-metadata.xml" | head -c 400
+  - id: sikt-forvaltningsdatabasen-api
+    title: Forvaltningsdatabasen API
+    title_en: Norwegian State Administration Database API
+    description: >-
+      Enheter i statsforvaltningen fra 1947 og fram til i dag: søk på navn, detaljer per enhet,
+      endringshistorikk med relasjoner og Stortingssaker, kodelister, COFOG-fordeling og samlet statistikk over
+      antall enheter og ansatte per fylke, land og etat. Oppslag og statistikk er åpne uten nøkkel.
+      Bulkeksportene (enheterkomplett, endringsrader og enheteraar) krever et Bearer-token som utstedes på
+      forespørsel fra Forvaltningsdatabasen.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://forvaltningsdatabasen-api.sikt.no/api/v1
+    docs_url: https://forvaltningsdatabasen.sikt.no/dokumentasjon/api
+    probe_url: https://forvaltningsdatabasen-api.sikt.no/api/v1/enheter/koder
+    keywords: [statsforvaltning, statlige virksomheter, direktorat, etat, organisasjonsendringer, ansatte, COFOG, forvaltningsorgan]
+    tags: [no-auth, reference-data]
+    caveats:
+      - Bulkeksportene under /api/v1/enheter/eval/ krever Bearer-token fra AWS Cognito (client credentials), utstedt av Forvaltningsdatabasen.
+      - Dokumentasjonen oppgir ingen lisens, så avklar gjenbruk med Sikt.
+    quick_start: |
+      curl "https://forvaltningsdatabasen-api.sikt.no/api/v1/enheter?q=difi"
+      curl "https://forvaltningsdatabasen-api.sikt.no/api/v1/enheter/40601"
+      curl "https://forvaltningsdatabasen-api.sikt.no/api/v1/statistikk/antall-enheter-endring"

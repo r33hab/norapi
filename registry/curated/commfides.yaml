@@ -1,0 +1,26 @@
+updated: 2026-12-21
+provider:
+  name: Commfides Norge
+  sector: privat
+apis:
+  - id: commfides-sperrelister-crl
+    title: Sperrelister (CRL) for Commfides-sertifikater
+    title_en: Commfides certificate revocation lists (CRL)
+    description: >-
+      Sperrelister i DER-format for Commfides sine CA-er, både den eldre SHA256-hierarkiet (Enterprise, Person,
+      Mobile, MISC og Root) og G3-hierarkiet (LegalPerson, NaturalPerson, MISC og Root). Hver CA har sin egen
+      fil på en fast adresse som sertifikatene peker til. Brukes til å sjekke om et Commfides-sertifikat er
+      sperret, og må hentes på nytt før nextUpdate.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [CRL]
+    endpoints:
+      - https://crl.commfides.com/G3/CommfidesLegalPersonCA-G3.crl
+      - https://crl1.commfides.com/CommfidesEnterprise-SHA256.crl
+    docs_url: https://www.commfides.com/crl/
+    probe_url: https://crl.commfides.com/G3/CommfidesLegalPersonCA-G3.crl
+    keywords: [commfides, crl, sperreliste, sertifikat, virksomhetssertifikat, pki, revokering]
+    tags: [no-auth, bulk-file, reference-data]
+    quick_start: |
+      curl -s "https://crl.commfides.com/G3/CommfidesLegalPersonCA-G3.crl" | openssl crl -inform DER -noout -issuer -nextupdate

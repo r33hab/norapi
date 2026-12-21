@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Norsk institutt for naturforskning (NINA)
   sector: privat
@@ -26,3 +26,24 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_NINA_DN" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: nina-apen-vatmark-sor-norge-nin-nedlasting
+    title: Åpen våtmark i Sør-Norge etter NiN, nedlasting
+    title_en: Open wetland in Southern Norway by NiN typology (download)
+    description: >-
+      Kart over åpen våtmark i Sør-Norge basert på typologien Natur i Norge (NiN). Capabilities-svaret viser at
+      område og projeksjon kan velges, men ikke polygonutvalg. Formatet som tilbys er GeoTIFF. Filene bestilles
+      med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og
+      projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/6b5a34f9-c23d-4cca-a51b-01251c217cb1
+    docs_url: https://kartkatalog.geonorge.no/metadata/6b5a34f9-c23d-4cca-a51b-01251c217cb1
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/6b5a34f9-c23d-4cca-a51b-01251c217cb1
+    keywords: [våtmark, NiN, naturtyper, raster, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/6b5a34f9-c23d-4cca-a51b-01251c217cb1"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/6b5a34f9-c23d-4cca-a51b-01251c217cb1"

@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Landbruksdirektoratet
   orgnr: "981544315"
@@ -116,3 +116,98 @@ apis:
     quick_start: |
       # innlogging via brukerauth (legitimasjon fra Hjorteviltregisteret/NINA)
       curl https://www.hjorteviltregisteret.no/swagger/Rapportgenerator/swagger.json
+  - id: landbruksdirektoratet-organisert-beitebruk
+    title: Organisert beitebruk 1992 til 2012
+    title_en: Organised grazing statistics 1992 to 2012
+    description: >-
+      CSV-fil med statistikk per beitelag og beiteår fra tilskuddsordningen Organisert beitebruk: beitekommune,
+      dato for beiteslipp og hovedsanking, og antall sau, lam, geit og storfe sluppet og tapt på beite. Én rad
+      er ett beitelag med organisasjonsnummer, ikke en person. Filen ligger på GitHub og dekker bare periodene
+      til og med 2012.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/organisert-beitebruk/dataset.csv
+    docs_url: https://github.com/LandbruksdirektoratetGIT/opendata/tree/main/datasets/organisert-beitebruk
+    probe_url: https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/organisert-beitebruk/dataset.csv
+    keywords: [beitebruk, beitelag, sau, lam, storfe, tap på beite, rovdyr, landbruk]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Dataene er fra 2016 og dekker 1992 til 2012; ikke oppdatert.
+      - Semikolonseparert CSV, ca. 1,4 MB. Feltbeskrivelser ligger i fields.csv i samme mappe.
+    quick_start: |
+      curl -s "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/organisert-beitebruk/dataset.csv" | head -3
+  - id: landbruksdirektoratet-pristilskudd-industriforetak
+    title: Pristilskudd til industriforetak (frakt, matkorn, prisnedskriving)
+    title_en: Price subsidies to industrial firms
+    description: >-
+      Årlige CSV-filer fra 2013 med utbetalt pristilskudd til industriforetak: frakttilskudd for egg, korn og
+      slakt, matkorntilskudd og prisnedskriving på korn, per foretak med organisasjonsnummer og navn. Filene
+      ligger i et åpent GitHub-arkiv, én mappe per år (industriforetak2013 til industriforetak2025). Bare
+      industriforetak er tatt med her; tilsvarende filer per gårdsbruk er ikke med.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/pristilskudd/industriforetak2024/dataset.csv
+    docs_url: https://github.com/LandbruksdirektoratetGIT/opendata/tree/main/datasets/pristilskudd
+    probe_url: https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/pristilskudd/industriforetak2024/dataset.csv
+    keywords: [pristilskudd, frakttilskudd, matkorn, prisnedskriving, industriforetak, landbruk, tilskudd]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Filen er semikolonseparert og kodet i ISO-8859-1, ikke UTF-8.
+      - Pristilskudd til jordbruksforetak (per gård) ligger i samme arkiv, men er utelatt her fordi radene er enkeltforetak.
+    quick_start: |
+      curl -s "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/main/datasets/pristilskudd/industriforetak2024/dataset.csv" | head -1
+  - id: landbruksdirektoratet-landbruksregisteret-foretak
+    title: 'Landbruksregisteret: foretak knyttet til landbrukseiendommer (CSV)'
+    title_en: 'Agricultural Register: enterprises linked to agricultural properties (CSV)'
+    description: >-
+      Uttrekk fra Landbruksregisteret med alle foretak i Norge som er knyttet til landbrukseiendommer, som én
+      CSV-fil. Hver rad kobler et organisasjonsnummer til kommune-, gårds-, bruks- og festenummer, med
+      koordinater (verdier for nord og øst) og koordinatsystemkode. Semikolonseparert med anførselstegn rundt
+      tekstfelt; filen ligger i Landbruksdirektoratets åpne GitHub-repo og hentes anonymt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/foretak/dataset.csv
+    docs_url: https://github.com/LandbruksdirektoratetGIT/opendata
+    probe_url: https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/foretak/dataset.csv
+    license: NLOD 2.0
+    keywords: [landbruksregisteret, foretak, organisasjonsnummer, gårdsnummer, bruksnummer, landbrukseiendom]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - '{''Uttrekk, ikke et spørre-API'': ''hent hele filen og filtrer selv.''}'
+      - Kolonnen KOORDSYS oppgir koordinatsystem per rad; sjekk den før koordinatene brukes.
+      - Foretakene kan omfatte enkeltpersonforetak, men filen har ingen navn, kun organisasjonsnummer.
+    quick_start: |
+      curl -s -r 0-2000 "https://raw.githubusercontent.com/LandbruksdirektoratetGIT/opendata/refs/heads/main/datasets/foretak/dataset.csv" | head -5
+  - id: landbruksdirektoratet-vernskog-nedlasting
+    title: Vernskog, nedlasting
+    title_en: Protection forest, download
+    description: >-
+      Skog som er vernskog etter skogbruksloven § 12, altså skog som verner annen skog eller gir vern mot
+      naturskader. Statsforvalterens landbruksavdeling har ansvar for grensene. Nedlastingen går gjennom NIBIOs
+      vertsmaskin for samme API og tilbyr shapefil, med valg av område og projeksjon. Filene bestilles med et
+      POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og
+      projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, Shape]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/7f854c3d-4c65-4581-ab94-087a76564ee2
+    docs_url: https://kartkatalog.geonorge.no/metadata/7f854c3d-4c65-4581-ab94-087a76564ee2
+    probe_url: https://kart8.nibio.no/api/capabilities/7f854c3d-4c65-4581-ab94-087a76564ee2
+    keywords: [vernskog, skogbruk, skogbruksloven, shapefil, nedlasting]
+    tags: [no-auth, dataset]
+    caveats:
+      - Capabilities-svaret oppgir varsling på e-post ved levering (deliveryNotificationByEmail), så bestillingen kan kreve e-postadresse.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/7f854c3d-4c65-4581-ab94-087a76564ee2"
+      curl -s "https://kart8.nibio.no/api/codelists/format/7f854c3d-4c65-4581-ab94-087a76564ee2"

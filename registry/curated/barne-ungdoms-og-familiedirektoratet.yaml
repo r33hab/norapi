@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Barne-, ungdoms- og familiedirektoratet
   orgnr: "986128433"
@@ -32,7 +32,7 @@ apis:
     description: >-
       Enkel CSV (semikolon, UTF-8) som kobler kommuner i interkommunale barnevernssamarbeid: kommunenavn,
       kommunenummer og fylke, utarbeidet av Bufdir med statsforvalterne. Gjelder status for 2023 og er en
-      engangs- fil, ikke en løpende serie. Kommunenummerne er før eventuelle senere sammenslåinger.
+      engangs-fil, ikke en løpende serie. Kommunenummerne er før eventuelle senere sammenslåinger.
     category: offentlig-forvaltning
     access: open
     auth: none
@@ -47,3 +47,28 @@ apis:
       - Statisk 2023-fil; ingen oppdateringsfrekvens oppgitt.
     quick_start: |
       curl "https://app-content-prod.azurewebsites.net/uploads/5d56746aab5144eaa3ed19f01e336a0c.csv"
+  - id: bufdir-datatjenester-katalog
+    title: Bufdirs katalog over datatjenester
+    title_en: Bufdir data services catalogue
+    description: >-
+      JSON-API bak data.bufdir.no som lister Bufdirs datasett og datatjenester innen barnevern: begreper,
+      meldingsformater, innrapportering fra barneverntjenester, interkommunale samarbeid og mer. Hver oppføring
+      har beskrivelse, kontaktadresse og lenker til nedlastbare filer under /uploads/. Katalogen er liten, syv
+      oppføringer ved sjekk, og tilbyr ikke selve statistikken.
+    category: arbeid-og-velferd
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://app-content-prod.azurewebsites.net/data-entries
+      - https://app-content-prod.azurewebsites.net/data-entries/{id}
+      - https://app-content-prod.azurewebsites.net/products
+    docs_url: https://data.bufdir.no/
+    probe_url: https://app-content-prod.azurewebsites.net/data-entries
+    keywords: [barnevern, bufdir, datasett, katalog, begreper, innrapportering]
+    tags: [no-auth, undocumented, dataset]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Nettstedet data.bufdir.no henter innholdet herfra, men adressen er en generell innholdsserver i Azure.
+    quick_start: |
+      curl "https://app-content-prod.azurewebsites.net/data-entries/8"

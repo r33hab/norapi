@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Statistisk sentralbyrå
   orgnr: "971526920"
@@ -116,3 +116,75 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_SSB" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: ssb-befolkning-pa-rutenett-nedlasting
+    title: Befolkning på rutenett, nedlasting
+    title_en: Population on grid, download
+    description: >-
+      Bosatte summert til ruter på 250 m, 1000 m og 5000 m, utledet fra folkeregistrert befolkning knyttet til
+      adressepunkter i Matrikkelen. Hver rutestørrelse og hvert år har sin egen Atom-feed med nedlastbare filer
+      per område og format; det finnes utgaver fra 2016 til 2026, og feedene for 2026 og 2025 står først.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett1km2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett250m2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett5km2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett1km2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett250m2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett5km2025_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/25c70158-5841-4801-8bf3-fc3c5adf5329
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett1km2026_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [befolkning, rutenett, ruter, bosatte, demografi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - 'Én feed per rutestørrelse og år: bytt 2026 mot ønsket år i URL-en (2016 til 2026).'
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningsstatistikkRutenett1km2026_AtomFeedGML.xml" | head -c 1500
+  - id: ssb-statistisk-rutenett-nedlasting
+    title: Statistisk rutenett, nedlasting
+    title_en: Statistical grid, download
+    description: >-
+      SSBs faste rutenett som brukes i offisiell statistikk, uavhengig av administrative inndelinger.
+      Rutenett-ID gjør at rutestatistikk kan knyttes til kart. Tre feeder for 250 m, 1 km og 5 km, hver med
+      nedlastbare filer per område og format. Rutene er geometri og ID, ikke befolkningstall.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StatistiskRutenett250m_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StatistiskRutenett1km_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StatistiskRutenett5km_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d8346ab9-05ba-4f48-b33a-b7270b433c2d
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StatistiskRutenett250m_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [rutenett, statistisk rutenett, rutenett-ID, grid, geometri]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StatistiskRutenett250m_AtomFeedGML.xml" | head -c 1500
+  - id: ssb-tettsteder-nedlasting
+    title: Tettsteder, nedlasting
+    title_en: Urban settlements, download
+    description: >-
+      Tettsteders avgrensning per 1. januar, definert som hussamlinger med minst 200 bosatte og under 50 meter
+      mellom husene. Antall tettsteder og yttergrenser endrer seg over tid. Én Atom-feed per år (2015 til 2026)
+      med nedlastbare filer per område og format, feedene for 2026 og 2025 er listet.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tettsteder2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tettsteder2025_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0cebdeba-5cd2-4642-a485-6d7b09159337
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tettsteder2026_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [tettsteder, tettstedsavgrensning, bosetting, byområder, areal]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Bytt 2026 mot ønsket år i URL-en (2015 til 2026).
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tettsteder2026_AtomFeedGML.xml" | head -c 1500

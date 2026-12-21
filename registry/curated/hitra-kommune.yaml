@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Hitra kommune
   sector: kommune
@@ -51,3 +51,40 @@ apis:
     quick_start: |
       curl -s "https://www.hitra.kommune.no/wp-json/wp/v2/events?per_page=3&_fields=id,date,title,link"
       curl -s "https://www.hitra.kommune.no/wp-json/wp/v2/posts?per_page=3&_fields=id,date,title,link"
+  - id: hitra-kommune-prioriterte-beiteomrader-nedlasting
+    title: Prioriterte beiteområder i Hitra (nedlasting)
+    title_en: Priority grazing areas in Hitra (download)
+    description: >-
+      Verdifulle beiteområder i utmarka i Hitra kommune og dagens bruk av dem til beiting med husdyr. Datasettet
+      lastes ned som én zip-fil i SOSI-format direkte fra en fast adresse, uten innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [SOSI, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/7a79fbdc-8af9-4e2c-804f-72c7add2271a.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7a79fbdc-8af9-4e2c-804f-72c7add2271a
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/7a79fbdc-8af9-4e2c-804f-72c7add2271a.zip
+    keywords: [beiteområder, utmark, husdyr, Hitra, beite]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/7a79fbdc-8af9-4e2c-804f-72c7add2271a.zip"
+  - id: hitra-kommune-vald-nedlasting
+    title: Vald for hjorteviltjakt i Hitra (nedlasting)
+    title_en: Deer hunting units in Hitra (download)
+    description: >-
+      Inndelingen av vald for jakt på hjortevilt i Hitra kommune. Hvert vald er flere eiendommer som er slått
+      sammen til én enhet for tildeling av elg, hjort og rådyr. Datasettet lastes ned som én zip-fil med
+      SOSI-fil (Vald.sos) direkte fra en fast adresse, uten innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [SOSI, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/60c98ede-1daa-4055-8dd1-c70aae0a0ca1.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/60c98ede-1daa-4055-8dd1-c70aae0a0ca1
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/60c98ede-1daa-4055-8dd1-c70aae0a0ca1.zip
+    keywords: [vald, jakt, hjortevilt, Hitra, elg]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/60c98ede-1daa-4055-8dd1-c70aae0a0ca1.zip"

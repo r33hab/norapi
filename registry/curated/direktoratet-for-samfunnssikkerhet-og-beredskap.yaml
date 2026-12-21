@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Direktoratet for samfunnssikkerhet og beredskap
   orgnr: "974760983"
@@ -156,3 +156,104 @@ apis:
     tags: [maskinporten]
     quick_start: |
       curl -H "Authorization: Bearer $MASKINPORTEN_TOKEN" "https://data-api.dsb.no/api/v1/hazardous/hazardous_facilities"
+  - id: dsb-brannalarmsentraler-nedlasting
+    title: Brannalarmsentraler, 110-sentraler (nedlasting)
+    title_en: Fire alarm centres, 110 centres (download)
+    description: >-
+      Plasseringen av landets brannalarmsentraler (110-sentraler) med distriktene de dekker. Nedlastingen er en
+      Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25832, EPSG:25833,
+      EPSG:25835, EPSG:3035. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannalarmsentraler_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c4436a5f-1e22-461a-8209-786f7052acb5
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannalarmsentraler_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [brannalarmsentral, 110-sentral, brann, beredskap, nødsentral]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannalarmsentraler_AtomFeedGML.xml" | head -30
+  - id: dsb-brannstasjoner-nedlasting
+    title: Brannstasjoner (nedlasting)
+    title_en: Fire stations (download)
+    description: >-
+      Alle brannstasjoner og en del av brannvesenets depoter i Norge. Stedfestingen skal treffe riktig bygning,
+      men kvaliteten varierer. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannstasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0ccce81d-a72e-46ca-8bd9-57b362376485
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannstasjoner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [brannstasjon, brannvesen, depot, beredskap, brann]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Brannstasjoner_AtomFeedGML.xml" | head -30
+  - id: dsb-interkommunale-brannvesen-nedlasting
+    title: Interkommunale brannvesen (nedlasting)
+    title_en: Inter-municipal fire services (download)
+    description: >-
+      Områdeavgrensningen for landets interkommunale brannvesen. Områdene følger kommunegrensene. Nedlastingen
+      er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25832,
+      EPSG:25833, EPSG:25835, EPSG:3035. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/InterkommunaleBrannvesen_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5bbce535-f909-44b8-b89f-1c395dc92598
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/InterkommunaleBrannvesen_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [brannvesen, interkommunalt, brannområde, kommunegrenser, beredskap]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/InterkommunaleBrannvesen_AtomFeedGML.xml" | head -30
+  - id: dsb-sivilforsvarsdistrikter-nedlasting
+    title: Sivilforsvarsdistrikter (nedlasting)
+    title_en: Civil defence districts (download)
+    description: >-
+      Inndelingen av Sivilforsvaret i distrikter og plasseringen av distriktskontorene. Nedlastingen er en
+      Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25832, EPSG:25833,
+      EPSG:25835. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sivilforsvarsdistrikter_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/44ecfa66-3d7e-4ace-a10a-fccb6961301c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sivilforsvarsdistrikter_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [sivilforsvaret, distrikter, beredskap, samfunnssikkerhet, inndeling]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sivilforsvarsdistrikter_AtomFeedGML.xml" | head -30
+  - id: dsb-tilfluktsrom-offentlige-nedlasting
+    title: Offentlige tilfluktsrom (nedlasting)
+    title_en: Public shelters (download)
+    description: >-
+      Offentlige tilfluktsrom i byer og større tettsteder, bygget som permanente beskyttelsesrom for
+      befolkningen ved krigshandlinger. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833. Feeden er åpen og krever ingen
+      innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TilfluktsromOffentlige_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/dbae9aae-10e7-4b75-8d67-7f0e8828f3d8
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TilfluktsromOffentlige_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [tilfluktsrom, beskyttelsesrom, sivilforsvaret, beredskap, krig]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TilfluktsromOffentlige_AtomFeedGML.xml" | head -30

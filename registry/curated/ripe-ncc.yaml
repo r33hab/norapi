@@ -1,0 +1,25 @@
+updated: 2026-12-21
+provider:
+  name: RIPE NCC (RIPEstat)
+  sector: privat
+apis:
+  - id: ripestat-norske-nettressurser
+    title: RIPEstat, norske AS-nummer og IP-blokker
+    title_en: RIPEstat, Norwegian AS numbers and IP prefixes
+    description: >-
+      RIPEstat-kallet country-resource-list med resource=NO gir alle AS-numre, IPv4-blokker og IPv6-blokker som
+      er registrert til Norge. Svaret er JSON med tre lister og er nyttig for geofiltrering, nettverksanalyse og
+      oversikt over norsk internettinfrastruktur. API-et er globalt, Norge er bare en parameter. Oppgi sourceapp
+      ved jevn bruk.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://stat.ripe.net/data/country-resource-list/data.json
+    docs_url: https://stat.ripe.net/docs/data_api
+    probe_url: https://stat.ripe.net/data/country-resource-list/data.json?resource=NO
+    keywords: [ripe, asn, ip-blokk, ipv4, ipv6, norge, nettverk, internett, country resource list]
+    tags: [no-auth, rate-limited]
+    quick_start: |
+      curl "https://stat.ripe.net/data/country-resource-list/data.json?resource=NO"

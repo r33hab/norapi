@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Norsk institutt for vannforskning (NIVA)
   sector: privat
@@ -103,3 +103,47 @@ apis:
       - Delkatalog under det listede NIVA THREDDS; eget innhold og egen nytte
     quick_start: |
       curl "https://thredds.niva.no/thredds/catalog/subcatalogs/archive.xml"
+  - id: niva-aquamonitor-aquaservices
+    title: AquaServices (AquaMonitor)
+    title_en: AquaServices web API (AquaMonitor)
+    description: >-
+      REST-API for NIVAs AquaMonitor med vannkjemi, plankton, begroing, vannprøver, stasjoner og prosjekter.
+      Dokumentasjonssiden er åpen, men kall uten bruker svarer 401 på norsk. Krever AquaMonitor-bruker, enten
+      med innloggingscookie eller Basic-autentisering.
+    category: natur-og-miljo
+    access: restricted
+    auth: unknown
+    formats: [JSON]
+    endpoints:
+      - https://aquamonitor.niva.no/AquaServices/api
+    docs_url: https://aquamonitor.niva.no/AquaServices/help
+    probe_url: https://aquamonitor.niva.no/AquaServices/help
+    keywords: [aquamonitor, niva, vannkjemi, plankton, begroing, vannprøver]
+    tags: [registration]
+    caveats:
+      - Uklart hvordan en ekstern bruker får tilgang, kontakt NIVA.
+      - Dokumentasjonen nevner både cookie og Basic-autentisering.
+    quick_start: |
+      curl -i "https://aquamonitor.niva.no/AquaServices/api/biogrouptypes"
+      # svarer 401: {"Message":"Bruker er ikke satt."}
+  - id: niva-thredds-models
+    title: Modeller (NIVA THREDDS)
+    title_en: Models (NIVA THREDDS)
+    description: >-
+      Modellkatalogen hos NIVA: forventet biomasse av grønn kråkebolle (Strongylocentrotus droebachiensis) fra
+      RefArktis og en undermappe kalt ocean-staging. Data via OPeNDAP og WMS. Åpent uten nøkkel.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [XML, NetCDF, OPeNDAP, WMS]
+    endpoints:
+      - https://thredds.niva.no/thredds/catalog/subcatalogs/models.xml
+    docs_url: https://thredds.niva.no/thredds/catalog/subcatalogs/models.html
+    probe_url: https://thredds.niva.no/thredds/catalog/subcatalogs/models.xml
+    keywords: [thredds, opendap, wms, niva, kråkebolle, biomasse]
+    tags: [no-auth, opendap]
+    caveats:
+      - Undermappen ocean-staging ser ut som et mellomlager, så innholdet kan endres.
+      - Ingen lisens oppgitt i katalogen, sjekk metadata for hvert datasett.
+    quick_start: |
+      curl "https://thredds.niva.no/thredds/catalog/subcatalogs/models.xml"

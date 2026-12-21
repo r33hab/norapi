@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Stavanger kommune
   orgnr: "964965226"
@@ -734,7 +734,7 @@ apis:
       Kommunale nøkkeltall fra SSBs statistikkbank (tabell 05458, KOSTRA-grunnlag) om avfall og renovasjon:
       mengder, sortering og gebyrer, for kommunene i Stavangerregionen. Tallene er historiske; sjekk periode i
       datasettbeskrivelsen. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs).
-      Publisert på Opencom.no, åpne data- portalen for Stavangerregionen.
+      Publisert på Opencom.no, åpne data-portalen for Stavangerregionen.
     category: statistikk
     access: open
     auth: none
@@ -1060,7 +1060,7 @@ apis:
     description: >-
       Kvartalsvise folketallsdata for Stavanger fra SSB (fødte, utvandring, innvandring, flytting, folkevekst)
       som JSON. Hentes uten nøkkel som fil fra Opencom (stabil nedlastings-URL per ressurs). Publisert på
-      Opencom.no, åpne data- portalen for Stavangerregionen.
+      Opencom.no, åpne data-portalen for Stavangerregionen.
     category: statistikk
     access: open
     auth: none
@@ -2758,3 +2758,50 @@ apis:
       - Statisk fil fra 2020; ikke oppdatert siden.
     quick_start: |
       curl "https://opencom.no/dataset/8c4b8bf5-736e-4555-8029-d9f6d6b74c73/resource/e97e1229-4666-4508-9a3e-80c47e18bab2/download/byggeskikk-stavanger.csv"
+  - id: datahotellet-stavanger-investeringsbudsjett-2016
+    title: Investeringsbudsjett 2016 for Stavanger kommune (arkivkopi)
+    title_en: Stavanger municipality investment budget 2016 (archive copy)
+    description: >-
+      Investeringsbudsjettet for 2016 som semikolonseparert CSV, både den vedtatte versjonen (bystyret
+      14.12.2015) og rådmannens forslag. Radene har art, ansvar, tjeneste og prosjekt med tekst og beløp per
+      virksomhetsområde. Filene er UTF-8 med BOM, og beløp i den vedtatte filen er skrevet med mellomrom som
+      tusenskille.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/stavanger/budsjett/2016/investering/dataset.csv
+      - https://datahotellet.github.io/dataset-archive/datasets/stavanger/investeringsbudsjett2016/dataset.csv
+    docs_url: https://datahotellet.github.io/dataset-archive/
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/stavanger/budsjett/2016/investering/dataset.csv
+    license: NLOD 2.0
+    keywords: [investeringsbudsjett, budsjett 2016, kommuneøkonomi, art, ansvar, tjeneste]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Arkivkopi av et nedlagt datahotell, ikke lenger oppdatert.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/stavanger/budsjett/2016/investering/dataset.csv" | head -5
+  - id: datahotellet-stavanger-kommunale-bygg-publikumstjenester
+    title: Kommunale bygg med publikumstjenester og åpningstider i Stavanger (arkivkopi)
+    title_en: Municipal public service buildings and opening hours in Stavanger (archive copy)
+    description: >-
+      To CSV-filer som hører sammen: bygg med adresse, koordinater og beskrivelse av tjenester, og åpningstider
+      per dato for 2016. Filene kobles på feltet byggnr. Semikolonseparert, UTF-8 med BOM.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/stavanger/kommunalebyggmedpublikumstjenester/bygg/dataset.csv
+      - https://datahotellet.github.io/dataset-archive/datasets/stavanger/kommunalebyggmedpublikumstjenester/aapningstider/dataset.csv
+    docs_url: https://datahotellet.github.io/dataset-archive/
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/stavanger/kommunalebyggmedpublikumstjenester/bygg/dataset.csv
+    license: NLOD 2.0
+    keywords: [kommunale bygg, åpningstider, publikumstjenester, servicetorg, byggnr]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Arkivkopi av et nedlagt datahotell, ikke lenger oppdatert; åpningstidene gjelder 2016.
+      - Nyere versjon av åpningstidene finnes på Opencom, med egen oppføring.
+    quick_start: |
+      curl -s "https://datahotellet.github.io/dataset-archive/datasets/stavanger/kommunalebyggmedpublikumstjenester/bygg/dataset.csv" | head -3

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: NIBIO - Norsk institutt for bioøkonomi
   orgnr: "988983837"
@@ -48,3 +48,893 @@ apis:
       - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
     quick_start: |
       curl "https://www.nibio.no/utils/nibio-rss"
+  - id: nibio-vips-coremanager
+    title: VIPS-modeller for plantevarsling (CoreManager)
+    title_en: VIPS pest and disease prediction models (CoreManager)
+    description: >-
+      Katalog over VIPS-modellene til NIBIO for varsling av plantesykdommer og skadedyr, blant annet kålflue,
+      gulrotflue, tørråte på potet og sykdommer i korn. GET gir modellliste, navn, beskrivelse, bruksanvisning,
+      lisens og et eksempel på konfigurasjon for hver modell, på norsk og engelsk. Selve kjøringen av en modell
+      er POST med vær-data i JSON, og eksempelkonfigurasjonen viser at kjøring krever innlogging; det er ikke
+      testet her.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, text]
+    endpoints:
+      - https://coremanager.vips.nibio.no/models/
+    docs_url: https://coremanager.vips.nibio.no/swagger/index.html
+    spec_url: https://coremanager.vips.nibio.no/openapi.json
+    probe_url: https://coremanager.vips.nibio.no/models/json
+    keywords: [vips, plantevern, plantesykdom, skadedyr, prognose, landbruk, modeller, nibio]
+    tags: [no-auth, openapi, reference-data]
+    caveats:
+      - Kjøring av modeller (POST) er ikke testet og ser ut til å kreve innlogging.
+      - Dokumentasjonen er en Swagger-side uten egen prosa, og beskrivelsene av modellene er på engelsk.
+    quick_start: |
+      curl "https://coremanager.vips.nibio.no/models/json"
+      curl "https://coremanager.vips.nibio.no/models/PSILARTEMP/description"
+  - id: nibio-vipslogic-rest
+    title: VIPSLogic REST-tjeneste (organismer, organisasjoner, varsler)
+    title_en: VIPSLogic REST service (organisms, organizations, forecasts)
+    description: >-
+      Åpne REST-endepunkter i VIPSLogic, systemet bak vips-landbruk.no: liste over skadegjørere og kulturer
+      (organism/list, organism/crop/list), organisasjoner med tilgang til systemet, prognosekonfigurasjoner per
+      organisasjon og værstasjoner/prognoselokasjoner per organisasjon. Svarer med JSON uten nøkkel.
+      Dokumentasjonen ligger i kildekoden på GitHub; siden som skulle ha REST-dokumentasjon på selve tjenesten
+      svarer ikke.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://logic.vips.nibio.no/rest/
+    docs_url: https://github.com/Norsk-institutt-for-biookonomi/vips-logic
+    probe_url: https://logic.vips.nibio.no/rest/organism/crop/list
+    keywords: [vips, vipslogic, skadegjører, kulturvekster, plantevern, prognose, værstasjon, nibio]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Stier er lest ut av kildekoden på GitHub, og bare noen få GET-endepunkter er prøvd.
+      - Noen endepunkter (brukere, innlogging, skriving) er ikke åpne og er ikke prøvd.
+    quick_start: |
+      curl "https://logic.vips.nibio.no/rest/organism/crop/list"
+      curl "https://logic.vips.nibio.no/rest/organization/"
+  - id: nibio-vips-weather-proxy
+    title: VIPS Weather Proxy (vær- og prognosedata til plantevarsling)
+    title_en: VIPS Weather Proxy (weather and forecast data for pest models)
+    description: >-
+      Tjeneste fra NIBIO som henter værdata fra mange kilder i ett felles VIPS-format: 9-dagers prognoser fra
+      MET Norway og Yr for et punkt (breddegrad, lengdegrad, høyde), observasjoner fra stasjonsnettverk og
+      rutenett fra Open-Meteo. Åpen JSON uten nøkkel, og med OpenAPI-beskrivelse. Enkelte endepunkter feiler
+      (for eksempel grid/openmeteo ga 500 ved én prøve).
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://weather.vips.nibio.no/rest/
+    docs_url: https://weather.vips.nibio.no/q/swagger-ui/
+    spec_url: https://weather.vips.nibio.no/q/openapi
+    probe_url: https://weather.vips.nibio.no/rest/forecasts/metnolocationforecast/reliable?latitude=59.67&longitude=10.76&altitude=100
+    keywords: [vips, værdata, prognose, landbruk, plantevern, timesverdier, nibio, locationforecast]
+    tags: [no-auth, openapi]
+    caveats:
+      - Flere endepunkter proxyer utenlandske eller eksterne kilder og krever stasjons-ID fra den leverandøren.
+      - Endepunktet metnolocationforecast med interpolasjon er merket som utgående; bruk hourly-interpolated eller reliable.
+      - Ingen lisens oppgitt av NIBIO; følg vilkårene til de underliggende kildene.
+    quick_start: |
+      curl "https://weather.vips.nibio.no/rest/forecasts/metnolocationforecast/reliable?latitude=59.67&longitude=10.76&altitude=100"
+  - id: nibio-ar50-nedlasting
+    title: Arealressurskart AR50 (nedlasting per kommune)
+    title_en: Land resource map AR50 (download per municipality)
+    description: >-
+      Landsdekkende arealressurskart i målestokk 1:20 000 til 1:100 000, generalisert fra FKB-AR5 med unntak for
+      områder over tregrensen. Atom-feed med ferdige filer per kommune som SOSI, GML og filgeodatabase i EUREF89
+      UTM.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/4bc2d1e0-f693-4bf2-820d-c11830d849a3
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/4bc2d1e0-f693-4bf2-820d-c11830d849a3
+    probe_url: https://kartkatalog.nibio.no/api/atom/4bc2d1e0-f693-4bf2-820d-c11830d849a3
+    license: NLOD 1.0
+    keywords: [AR50, arealressurs, arealtype, bonitet, jordbruk, skog]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/4bc2d1e0-f693-4bf2-820d-c11830d849a3" | head -c 1500
+  - id: nibio-corine-land-cover-norge
+    title: Corine Land Cover Norge (2000, 2006, 2012, 2018 og 2024)
+    title_en: Corine Land Cover Norway (2000, 2006, 2012, 2018 and 2024)
+    description: >-
+      Norges del av det europeiske arealdekkekartet CORINE i fem utgaver: 2000, 2006, 2012, 2018 og 2024. Fem
+      Atom-feeder, én per utgave, med filer per fylke eller landsdekkende som GeoPackage og GML. Alle utgavene
+      bruker det harmoniserte europeiske klassifikasjonssystemet.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, GeoPackage, GML]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/80e7a70c-3248-4668-83e7-ec1c25de2e3a
+      - https://kartkatalog.nibio.no/api/atom/abd3559d-e920-4c16-9766-8fcb565c85c8
+      - https://kartkatalog.nibio.no/api/atom/ab61e547-da05-4f4c-8828-9ad87bc20b0b
+      - https://kartkatalog.nibio.no/api/atom/25c8b126-62e0-4b7c-b5c4-dcc0e87666e0
+      - https://kartkatalog.nibio.no/api/atom/4dcb7fb4-a222-4b37-8a94-0404696f1f1d
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/80e7a70c-3248-4668-83e7-ec1c25de2e3a
+    probe_url: https://kartkatalog.nibio.no/api/atom/80e7a70c-3248-4668-83e7-ec1c25de2e3a
+    license: NLOD 1.0
+    keywords: [CORINE, arealdekke, land cover, arealbruk, satellitt]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+      - Utgavene har ulike koordinatsystem (EUREF89 UTM 32, 33 og 35 eller ETRS89).
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/80e7a70c-3248-4668-83e7-ec1c25de2e3a" | head -c 1500
+  - id: nibio-erosjonsrisiko-nedlasting
+    title: Erosjonsrisiko på jordbruksareal (nedlasting per kommune)
+    title_en: Erosion risk on farmland (download per municipality)
+    description: >-
+      Kart over samlet risiko for erosjon på jordoverflata og jordtap gjennom drensrør på fulldyrka og
+      overflatedyrka jord, utledet fra NIBIOs jordsmonnkartlegging. Atom-feed med filer per kommune som GML og
+      GeoPackage i EUREF89 UTM.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, GeoPackage, GML]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/0cb28e90-7ae9-4201-9303-ac6db0edfc6f
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0cb28e90-7ae9-4201-9303-ac6db0edfc6f
+    probe_url: https://kartkatalog.nibio.no/api/atom/0cb28e90-7ae9-4201-9303-ac6db0edfc6f
+    keywords: [erosjon, jordtap, jordbruk, jordsmonn, drenering]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+      - Lisens er ikke oppgitt som navngitt lisens (kun "ingen vilkår"); sjekk datasettets side.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/0cb28e90-7ae9-4201-9303-ac6db0edfc6f" | head -c 1500
+  - id: nibio-jordressurser-nedlasting
+    title: Jordressurser (nedlasting per kommune)
+    title_en: Soil resources (download per municipality)
+    description: >-
+      Kart som rangerer jordbruksareal i fire klasser etter naturlige betingelser for jordbruk: jordas
+      egenskaper, helling, fjell i dagen og stein- og blokkinnhold, uten hensyn til klima. Atom-feed med filer
+      per kommune som GeoPackage og GML.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, GeoPackage, GML]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/3690c283-a1f2-4e95-8cd4-2d6115eb28f7
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/3690c283-a1f2-4e95-8cd4-2d6115eb28f7
+    probe_url: https://kartkatalog.nibio.no/api/atom/3690c283-a1f2-4e95-8cd4-2d6115eb28f7
+    license: NLOD 1.0
+    keywords: [jordressurser, jordkvalitet, jordbruksareal, jordkartlegging]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/3690c283-a1f2-4e95-8cd4-2d6115eb28f7" | head -c 1500
+  - id: nibio-jordsmonn-nedlasting
+    title: Jordsmonn (nedlasting per kommune)
+    title_en: Soil types (download per municipality)
+    description: >-
+      Jordsmonnkart for fulldyrka og overflatedyrka jord, med seks temakart basert på standardisert
+      internasjonal metodikk. Atom-feed med filer per kommune som GeoPackage og GML i EUREF89 UTM.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, GeoPackage, GML]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/0b960bb3-d9af-499e-a204-72833a4bcaaa
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0b960bb3-d9af-499e-a204-72833a4bcaaa
+    probe_url: https://kartkatalog.nibio.no/api/atom/0b960bb3-d9af-499e-a204-72833a4bcaaa
+    license: NLOD 2.0
+    keywords: [jordsmonn, jordtype, jordegenskaper, jordbruk, temakart]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/0b960bb3-d9af-499e-a204-72833a4bcaaa" | head -c 1500
+  - id: nibio-reindrift-avtaleomrade
+    title: 'Reindrift: avtaleområde (nedlasting)'
+    title_en: 'Reindeer husbandry: agreement areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for områder uten reinbeiterett, der grunneier og reindriftsutøver har
+      avtalt reinbeite. Områdene kan ligge både innenfor og utenfor det samiske reinbeiteområdet, og utenfor
+      kreves særskilt tillatelse etter reindriftsloven § 8. Feeden lister landsdekkende filer som SOSI, GML,
+      shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/7f88f401-4e0e-4be6-9e12-265c7b23505d
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7f88f401-4e0e-4be6-9e12-265c7b23505d
+    probe_url: https://kartkatalog.nibio.no/api/atom/7f88f401-4e0e-4be6-9e12-265c7b23505d
+    license: NLOD 1.0
+    keywords: [reindrift, avtaleområde, reinbeite, reindriftsloven]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/7f88f401-4e0e-4be6-9e12-265c7b23505d" | head -c 1500
+  - id: nibio-reindrift-konsesjonsomrade
+    title: 'Reindrift: konsesjonsområde (nedlasting)'
+    title_en: 'Reindeer husbandry: licence areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for områder utenfor det samiske reinbeiteområdet der det er gitt særskilt
+      tillatelse til reindrift etter reindriftsloven § 8. Dette gjelder både samisk og ikke-samisk reindrift.
+      Datasettet avgrenser bare områdene og beskriver ikke driftsformen. Feeden lister landsdekkende filer som
+      SOSI, GML, shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/49efb2b2-93e3-4175-b10b-65b509d73c2a
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/49efb2b2-93e3-4175-b10b-65b509d73c2a
+    probe_url: https://kartkatalog.nibio.no/api/atom/49efb2b2-93e3-4175-b10b-65b509d73c2a
+    license: NLOD 1.0
+    keywords: [reindrift, konsesjonsområde, tamreinlag, reindriftsloven]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/49efb2b2-93e3-4175-b10b-65b509d73c2a" | head -c 1500
+  - id: nibio-reindrift-konvensjonsomrade
+    title: 'Reindrift: konvensjonsområde (nedlasting)'
+    title_en: 'Reindeer husbandry: convention areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for administrative grenser for svenske samebyers beiteområder i Norge,
+      fastsatt i forskrift om beiteområder for svensk rein. Anbefales brukt sammen med datasettene om
+      samebyrettsavgjørelser og samebyavtaler. Feeden lister landsdekkende filer som SOSI, GML, shape og
+      filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/5cb86063-3f66-4d7a-9799-0551e2e21a46
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5cb86063-3f66-4d7a-9799-0551e2e21a46
+    probe_url: https://kartkatalog.nibio.no/api/atom/5cb86063-3f66-4d7a-9799-0551e2e21a46
+    license: NLOD 1.0
+    keywords: [reindrift, konvensjonsområde, samebyer, svensk rein, grensereinbeiteloven]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/5cb86063-3f66-4d7a-9799-0551e2e21a46" | head -c 1500
+  - id: nibio-reindrift-reinbeiteomrade
+    title: 'Reindrift: reinbeiteområde (nedlasting)'
+    title_en: 'Reindeer husbandry: reindeer grazing areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for de seks reinbeiteområdene som til sammen utgjør det samiske
+      reinbeiteområdet. Retten til reindrift er eksklusiv for den samiske befolkningen innenfor områdene, og
+      Statsforvalteren er forvaltningsmyndighet. Feeden lister landsdekkende filer som SOSI, GML, shape og
+      filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/d02dc4bd-77d5-4b3b-a316-5a488b6fe811
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d02dc4bd-77d5-4b3b-a316-5a488b6fe811
+    probe_url: https://kartkatalog.nibio.no/api/atom/d02dc4bd-77d5-4b3b-a316-5a488b6fe811
+    license: NLOD 1.0
+    keywords: [reindrift, reinbeiteområde, samisk reinbeiteområde, Statsforvalteren]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/d02dc4bd-77d5-4b3b-a316-5a488b6fe811" | head -c 1500
+  - id: nibio-reindrift-restriksjonsomrade
+    title: 'Reindrift: restriksjonsområde (nedlasting)'
+    title_en: 'Reindeer husbandry: restriction areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for områder innenfor det samiske reinbeiteområdet der retten til reindrift
+      er begrenset av særlige rettsforhold. Datasettet er ikke fullstendig og revideres fortløpende, siden
+      reindriftens arealbruk er dynamisk. Feeden lister landsdekkende filer som SOSI, GML, shape og
+      filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/05a9cb73-639e-48ab-8533-bd80521a84bf
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/05a9cb73-639e-48ab-8533-bd80521a84bf
+    probe_url: https://kartkatalog.nibio.no/api/atom/05a9cb73-639e-48ab-8533-bd80521a84bf
+    keywords: [reindrift, restriksjonsområde, rettsforhold, reinbeitedistrikt]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+      - Datasettet har ingen navngitt lisens (kun «ingen vilkår»); sjekk datasettets side.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/05a9cb73-639e-48ab-8533-bd80521a84bf" | head -c 1500
+  - id: nibio-reindrift-siidaomrade
+    title: 'Reindrift: siidaområde (nedlasting)'
+    title_en: 'Reindeer husbandry: siida areas (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for avgrensing av siidaer i det samiske reinbeiteområdet. En siida er en
+      gruppe reineiere som driver sammen på bestemte arealer, og det finnes sommer- og vintersiidaer, omtrent
+      100 og 150 de siste årene. Feeden lister landsdekkende filer som SOSI, GML, shape og filgeodatabase i
+      EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/00828ff6-b1e4-4916-9d65-50199e293c1e
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/00828ff6-b1e4-4916-9d65-50199e293c1e
+    probe_url: https://kartkatalog.nibio.no/api/atom/00828ff6-b1e4-4916-9d65-50199e293c1e
+    license: NLOD 1.0
+    keywords: [reindrift, siida, sommersiida, vintersiida, siidaandel]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/00828ff6-b1e4-4916-9d65-50199e293c1e" | head -c 1500
+  - id: nibio-reindrift-beitehage
+    title: 'Reindrift: beitehage (nedlasting)'
+    title_en: 'Reindeer husbandry: paddocks (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for beitehager, områder som helt eller delvis er inngjerdet med
+      trådstengsel. Her samles flokken før kalvemerking, uttak av slaktedyr eller transport. Kartene er
+      veiledende illustrasjoner av hvordan næringen normalt bruker områdene. Feeden lister landsdekkende filer
+      som SOSI, GML, shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/df2db95d-adbc-4807-bb46-00b729caed7c
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/df2db95d-adbc-4807-bb46-00b729caed7c
+    probe_url: https://kartkatalog.nibio.no/api/atom/df2db95d-adbc-4807-bb46-00b729caed7c
+    license: NLOD 1.0
+    keywords: [reindrift, beitehage, gjerder, kalvemerking]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/df2db95d-adbc-4807-bb46-00b729caed7c" | head -c 1500
+  - id: nibio-reindrift-flyttlei
+    title: 'Reindrift: flyttlei (nedlasting)'
+    title_en: 'Reindeer husbandry: herding routes (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for flyttleier, lengre traséer i terrenget der reinen drives, ledes eller
+      trekker mellom årstidsbeitene, også svømmeleier. Utvidelser på leia markerer beitelommer og
+      overnattingsbeiter. Dataene er veiledende illustrasjoner av dagens bruk. Feeden lister landsdekkende filer
+      som SOSI, GML, shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/f9c1e228-892f-4f1a-9e4e-b6d6149f373c
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/f9c1e228-892f-4f1a-9e4e-b6d6149f373c
+    probe_url: https://kartkatalog.nibio.no/api/atom/f9c1e228-892f-4f1a-9e4e-b6d6149f373c
+    license: NLOD 1.0
+    keywords: [reindrift, flyttlei, svømmelei, beitelomme, årstidsbeite]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/f9c1e228-892f-4f1a-9e4e-b6d6149f373c" | head -c 1500
+  - id: nibio-reindrift-trekklei
+    title: 'Reindrift: trekklei (nedlasting)'
+    title_en: 'Reindeer husbandry: migration routes (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for trekkleier, viktige naturlige trekk mellom beiteområder og forbi
+      passasjer der reinen trekker av seg selv, enkeltvis eller i flokk. Datasettet viser dagens arealbruk og er
+      en veiledende illustrasjon. Feeden lister landsdekkende filer som SOSI, GML, shape og filgeodatabase i
+      EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/95b0d396-a6fe-462b-8753-120efd0b60f3
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/95b0d396-a6fe-462b-8753-120efd0b60f3
+    probe_url: https://kartkatalog.nibio.no/api/atom/95b0d396-a6fe-462b-8753-120efd0b60f3
+    license: NLOD 1.0
+    keywords: [reindrift, trekklei, trekk, beiteområder]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/95b0d396-a6fe-462b-8753-120efd0b60f3" | head -c 1500
+  - id: nibio-reindrift-anlegg
+    title: 'Reindrift: reindriftsanlegg (nedlasting)'
+    title_en: 'Reindeer husbandry: facilities (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for reindriftsanlegg: ulike typer gjerder, gjeterhytter og anlegg som
+      hører til reindriften, som både linjer og punkter. Datasettet illustrerer hvor slike gjerder og anlegg er
+      plassert, etter reindriftsloven §§ 21 og 24. Feeden lister landsdekkende filer som SOSI, GML, shape og
+      filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/8dfa67c5-3099-4353-9ce0-72f9ebd44a2c
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8dfa67c5-3099-4353-9ce0-72f9ebd44a2c
+    probe_url: https://kartkatalog.nibio.no/api/atom/8dfa67c5-3099-4353-9ce0-72f9ebd44a2c
+    license: NLOD 1.0
+    keywords: [reindrift, reindriftsanlegg, gjerder, gjeterhytter]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/8dfa67c5-3099-4353-9ce0-72f9ebd44a2c" | head -c 1500
+  - id: nibio-reindrift-arstidsbeite-var
+    title: 'Reindrift: årstidsbeite, vårbeite (nedlasting)'
+    title_en: 'Reindeer husbandry: seasonal pastures, spring pasture (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for vårbeite, ett av fem datasett som til sammen beskriver reindriftens
+      årstidsbeiter. Vårbeite har to typer: kalvingsland, som beites tidligst og brukes før, under og etter
+      kalving, og oksebeiteland, der okserein, fjorårskalver og simler uten kalv oppholder seg i kalvingstida.
+      Feeden lister landsdekkende filer som SOSI, GML, shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/fa02a652-cd6d-4828-9fb5-7bd4515aa6d0
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fa02a652-cd6d-4828-9fb5-7bd4515aa6d0
+    probe_url: https://kartkatalog.nibio.no/api/atom/fa02a652-cd6d-4828-9fb5-7bd4515aa6d0
+    license: NLOD 1.0
+    keywords: [reindrift, årstidsbeite, vårbeite, kalvingsland, oksebeiteland]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/fa02a652-cd6d-4828-9fb5-7bd4515aa6d0" | head -c 1500
+  - id: nibio-reindrift-arstidsbeite-sommer
+    title: 'Reindrift: årstidsbeite, sommerbeite (nedlasting)'
+    title_en: 'Reindeer husbandry: seasonal pastures, summer pasture (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for sommerbeite, ett av fem datasett som til sammen beskriver reindriftens
+      årstidsbeiter. Sommerbeite skiller mellom høysommerland, der reinen søker ro, kjøling og færre insekter,
+      og lavereliggende sommerland i tilknytning til dette. Feeden lister landsdekkende filer som SOSI, GML,
+      shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/d5d1e2d4-7dc0-47ce-8776-ff64b07d788e
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d5d1e2d4-7dc0-47ce-8776-ff64b07d788e
+    probe_url: https://kartkatalog.nibio.no/api/atom/d5d1e2d4-7dc0-47ce-8776-ff64b07d788e
+    license: NLOD 1.0
+    keywords: [reindrift, årstidsbeite, sommerbeite, høysommerland, sommerland]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/d5d1e2d4-7dc0-47ce-8776-ff64b07d788e" | head -c 1500
+  - id: nibio-reindrift-arstidsbeite-host
+    title: 'Reindrift: årstidsbeite, høstbeite (nedlasting)'
+    title_en: 'Reindeer husbandry: seasonal pastures, autumn pasture (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for høstbeite, ett av fem datasett som til sammen beskriver reindriftens
+      årstidsbeiter. Høstbeite skiller mellom tidlig høstland, der reinen spres på leting etter sopp, og
+      parringsland, som brukes i brunstperioden. Feeden lister landsdekkende filer som SOSI, GML, shape og
+      filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/6383f5a8-3a4d-48fc-8c67-f1eeec24fd8b
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/6383f5a8-3a4d-48fc-8c67-f1eeec24fd8b
+    probe_url: https://kartkatalog.nibio.no/api/atom/6383f5a8-3a4d-48fc-8c67-f1eeec24fd8b
+    license: NLOD 1.0
+    keywords: [reindrift, årstidsbeite, høstbeite, parringsland, tidlig høstland]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/6383f5a8-3a4d-48fc-8c67-f1eeec24fd8b" | head -c 1500
+  - id: nibio-reindrift-arstidsbeite-hostvinter
+    title: 'Reindrift: årstidsbeite, høstvinterbeite (nedlasting)'
+    title_en: 'Reindeer husbandry: seasonal pastures, autumn-winter pasture (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for høstvinterbeite, ett av fem datasett som til sammen beskriver
+      reindriftens årstidsbeiter. Høstvinterbeite skiller mellom tidlig høstvinterbeite, som ofte pakkes til med
+      snø utover vinteren, og spredt brukte høstvinterbeiter i tilknytning til dette. Feeden lister
+      landsdekkende filer som SOSI, GML, shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/85a4c5e3-25ab-427c-b664-bbac2d0c9e79
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/85a4c5e3-25ab-427c-b664-bbac2d0c9e79
+    probe_url: https://kartkatalog.nibio.no/api/atom/85a4c5e3-25ab-427c-b664-bbac2d0c9e79
+    license: NLOD 1.0
+    keywords: [reindrift, årstidsbeite, høstvinterbeite, nedising]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/85a4c5e3-25ab-427c-b664-bbac2d0c9e79" | head -c 1500
+  - id: nibio-reindrift-arstidsbeite-vinter
+    title: 'Reindrift: årstidsbeite, vinterbeite (nedlasting)'
+    title_en: 'Reindeer husbandry: seasonal pastures, winter pasture (download)'
+    description: >-
+      Atom-feed med nedlastingslenker for vinterbeite, ett av fem datasett som til sammen beskriver reindriftens
+      årstidsbeiter. Vinterbeite skiller mellom tidlig vinterland og senvinterland, som normalt er mest sikkert
+      mot store snømengder og nedising på midt- og senvinteren. Feeden lister landsdekkende filer som SOSI, GML,
+      shape og filgeodatabase i EUREF89 UTM 33.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, Shape, FileGDB]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/atom/63f655ef-f625-43cf-a512-bb8164bf53a4
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/63f655ef-f625-43cf-a512-bb8164bf53a4
+    probe_url: https://kartkatalog.nibio.no/api/atom/63f655ef-f625-43cf-a512-bb8164bf53a4
+    license: NLOD 1.0
+    keywords: [reindrift, årstidsbeite, vinterbeite, tidlig vinterland, senvinterland]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/atom/63f655ef-f625-43cf-a512-bb8164bf53a4" | head -c 1500
+  - id: nibio-beitebruk-dyreslag-nedlasting
+    title: 'Beitebruk: dyreslag (nedlasting)'
+    title_en: 'Grazing use: livestock types (download)'
+    description: >-
+      Kartlag fra Beitekart som viser hvilke dyreslag som brukes i beiteområdene til organiserte beitelag, i
+      målestokk 1:50 000 og koblet til registeret Organisert beitebruk (Statens landbruksforvaltning).
+      Attributtet heter DYRESLAG. Landsdekkende Shape i UTM sone 32 eller 33. Selve filene bestilles med et
+      POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/dffe4dfe-8fc7-408c-ac6d-a744c0512f05
+    docs_url: https://kartkatalog.geonorge.no/metadata/dffe4dfe-8fc7-408c-ac6d-a744c0512f05
+    probe_url: https://kart8.nibio.no/api/capabilities/dffe4dfe-8fc7-408c-ac6d-a744c0512f05
+    keywords: [beitebruk, beitelag, dyreslag, Beitekart]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/dffe4dfe-8fc7-408c-ac6d-a744c0512f05"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/dffe4dfe-8fc7-408c-ac6d-a744c0512f05" | head -c 800
+  - id: nibio-beitebruk-antall-nedlasting
+    title: 'Beitebruk: antall dyr sluppet på beite (nedlasting)'
+    title_en: 'Grazing use: number of animals released (download)'
+    description: >-
+      Fem kartlag fra Beitekart over antall dyr sluppet på beite i beiteområdene til organiserte beitelag: sau
+      og lam samlet, sau, lam, geit og storfe. Alle er i målestokk 1:50 000 og koblet til registeret Organisert
+      beitebruk, og har hvert sitt capabilities-dokument (attributtene ANTALL_SAU_LAM, ANTALL_SAU, ANTALL_LAM,
+      ANTALL_GEIT og ANTALL_STORFE). Landsdekkende Shape i UTM sone 32 eller 33. Selve filene bestilles med et
+      POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/3c4652a5-45d1-4704-bba7-07bc324534db
+      - https://kart8.nibio.no/api/capabilities/e4899b15-79e6-492d-b27b-308964fd8fcb
+      - https://kart8.nibio.no/api/capabilities/b7532a9f-af70-4cf2-abb2-205cc9f20c3a
+      - https://kart8.nibio.no/api/capabilities/ca0e5e6a-2eb1-42c0-b426-0ad79ad81d24
+      - https://kart8.nibio.no/api/capabilities/7605f390-4ecf-4cca-8e1f-0174135c3882
+    docs_url: https://kartkatalog.geonorge.no/metadata/3c4652a5-45d1-4704-bba7-07bc324534db
+    probe_url: https://kart8.nibio.no/api/capabilities/3c4652a5-45d1-4704-bba7-07bc324534db
+    keywords: [beitebruk, beitelag, sau, lam, geit, storfe]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/3c4652a5-45d1-4704-bba7-07bc324534db"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/3c4652a5-45d1-4704-bba7-07bc324534db" | head -c 800
+  - id: nibio-beitebruk-tapsprosent-nedlasting
+    title: 'Beitebruk: tapsprosent per dyreslag (nedlasting)'
+    title_en: 'Grazing use: loss rate per livestock type (download)'
+    description: >-
+      Fem kartlag fra Beitekart over tapsprosent på beite i beiteområdene til organiserte beitelag: sau, lam,
+      sau og lam samlet, geit og storfe. Alle er i målestokk 1:50 000 og koblet til registeret Organisert
+      beitebruk, og har hvert sitt capabilities-dokument (attributtene TAPSPROSENT_SAU, TAPSPROSENT_GEIT og så
+      videre). Landsdekkende Shape i UTM sone 32 eller 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/5f2f9e17-cad7-445d-bcfc-5d34ef03d905
+      - https://kart8.nibio.no/api/capabilities/594eda46-e1fd-4087-a082-8c5a3e1314bb
+      - https://kart8.nibio.no/api/capabilities/a646fab0-8e40-4e94-be4c-0cf985141144
+      - https://kart8.nibio.no/api/capabilities/1b6ec0dd-e4c6-4b86-b680-9e81a03ec894
+      - https://kart8.nibio.no/api/capabilities/7a28cf50-0830-4e5c-a404-eecf86120a2d
+    docs_url: https://kartkatalog.geonorge.no/metadata/5f2f9e17-cad7-445d-bcfc-5d34ef03d905
+    probe_url: https://kart8.nibio.no/api/capabilities/5f2f9e17-cad7-445d-bcfc-5d34ef03d905
+    keywords: [beitebruk, tapsprosent, beitelag, sau, lam, geit, storfe]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/5f2f9e17-cad7-445d-bcfc-5d34ef03d905"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/5f2f9e17-cad7-445d-bcfc-5d34ef03d905" | head -c 800
+  - id: nibio-beitebruk-sau-lam-per-km2-nedlasting
+    title: 'Beitebruk: sau og lam per km² tilgjengelig areal (nedlasting)'
+    title_en: 'Grazing use: sheep and lambs per km² of available area (download)'
+    description: >-
+      Kartlag fra Beitekart som viser tettheten av sau og lam i beiteområdene til organiserte beitelag, i
+      målestokk 1:50 000 og koblet til registeret Organisert beitebruk. Attributtet heter SAU_PER_KM2.
+      Landsdekkende Shape i UTM sone 32 eller 33. Selve filene bestilles med et POST-kall mot ordre-endepunktet
+      i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/9b1ca3cf-435d-41de-b989-2b5d5a4a8edc
+    docs_url: https://kartkatalog.geonorge.no/metadata/9b1ca3cf-435d-41de-b989-2b5d5a4a8edc
+    probe_url: https://kart8.nibio.no/api/capabilities/9b1ca3cf-435d-41de-b989-2b5d5a4a8edc
+    keywords: [beitebruk, beitetrykk, sau, lam, Beitekart]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/9b1ca3cf-435d-41de-b989-2b5d5a4a8edc"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/9b1ca3cf-435d-41de-b989-2b5d5a4a8edc" | head -c 800
+  - id: nibio-gjengroing-nedlasting
+    title: Gjengroing (nedlasting)
+    title_en: Reforestation risk (download)
+    description: >-
+      Modellert utmarksareal som kan gro igjen med skog; omtrent 16 prosent av landarealet kan bli tresatt.
+      Landsdekkende Shape i UTM 32, 33, 35 eller geografiske koordinater (ETRS89). Selve filene bestilles med et
+      POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/8834b320-e253-4095-8572-215c0305c332
+    docs_url: https://kartkatalog.geonorge.no/metadata/8834b320-e253-4095-8572-215c0305c332
+    probe_url: https://kart8.nibio.no/api/capabilities/8834b320-e253-4095-8572-215c0305c332
+    keywords: [gjengroing, skogutvikling, utmark, arealbruk]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/8834b320-e253-4095-8572-215c0305c332"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/8834b320-e253-4095-8572-215c0305c332" | head -c 800
+  - id: nibio-landskapsregioner-nedlasting
+    title: 'Landskapsregioner: jordbruksregioner, landskapsregioner og underregioner (nedlasting)'
+    title_en: 'Landscape regions: agricultural regions, landscape regions and subregions (download)'
+    description: >-
+      Landsdekkende inndeling av Norge i landskapsregioner på tre nivåer, hvert med eget capabilities-dokument:
+      10 jordbruksregioner, 45 landskapsregioner og 444 underregioner. Underregionene er bare kartfestet, ikke
+      beskrevet. Shape i UTM sone 32, 33 eller 35. Selve filene bestilles med et POST-kall mot ordre-endepunktet
+      i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/ea46cdee-fbe8-4dd4-9017-c8f85ebe2253
+      - https://kart8.nibio.no/api/capabilities/c6cd5ab4-6392-45b7-9d25-414821ebebb1
+      - https://kart8.nibio.no/api/capabilities/0d0decb1-3745-498d-8d3f-2947c5cd9020
+    docs_url: https://kartkatalog.geonorge.no/metadata/ea46cdee-fbe8-4dd4-9017-c8f85ebe2253
+    probe_url: https://kart8.nibio.no/api/capabilities/ea46cdee-fbe8-4dd4-9017-c8f85ebe2253
+    keywords: [landskap, landskapsregioner, jordbruksregioner, underregioner]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/ea46cdee-fbe8-4dd4-9017-c8f85ebe2253"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/ea46cdee-fbe8-4dd4-9017-c8f85ebe2253" | head -c 800
+  - id: nibio-landskap-ruter-nedlasting
+    title: Landskap i ruter (nedlasting)
+    title_en: Landscape in grid cells (download)
+    description: >-
+      Rutemodell for landskapsanalyser, der landskapsinformasjon er generalisert til et rutenett slik at lokale
+      detaljer nedprioriteres til fordel for de overordnede trendene. Egnet til å teste hypoteser om
+      landskapskarakter og landskapsendringer og til å gruppere ruter med like dataverdier. Landsdekkende Shape
+      i UTM sone 33. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i
+      bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/9235d441-5b28-470b-930b-b09f12adb16c
+    docs_url: https://kartkatalog.geonorge.no/metadata/9235d441-5b28-470b-930b-b09f12adb16c
+    probe_url: https://kart8.nibio.no/api/capabilities/9235d441-5b28-470b-930b-b09f12adb16c
+    keywords: [landskap, rutenett, landskapsanalyse, landskapskarakter]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/9235d441-5b28-470b-930b-b09f12adb16c"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/9235d441-5b28-470b-930b-b09f12adb16c" | head -c 800
+  - id: nibio-markfuktighet-dtw-nedlasting
+    title: Markfuktighet, depth to water (nedlasting)
+    title_en: Soil moisture, depth to water (download)
+    description: >-
+      Raster som viser høydeforskjellen i centimeter mellom et punkt og nærmeste vannmettede punkt, som mål på
+      sannsynlig markfuktighet. Fylkesvise rasterfiler i UTM 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, Raster]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/e8d01d77-af2a-431c-9fa5-5894b7a40074
+    docs_url: https://kartkatalog.geonorge.no/metadata/e8d01d77-af2a-431c-9fa5-5894b7a40074
+    probe_url: https://kart8.nibio.no/api/capabilities/e8d01d77-af2a-431c-9fa5-5894b7a40074
+    keywords: [markfuktighet, DTW, depth to water, terreng]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/e8d01d77-af2a-431c-9fa5-5894b7a40074"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/e8d01d77-af2a-431c-9fa5-5894b7a40074" | head -c 800
+  - id: nibio-sr16-skogressurskart-nedlasting
+    title: SR16 Skogressurskart 16 x 16 meter, raster og vektor (nedlasting)
+    title_en: SR16 forest resource map 16 x 16 m, raster and vector (download)
+    description: >-
+      Skogressurskartet SR16 med skogopplysninger i 16 x 16 meters ruter, som raster (fylkesvis eller
+      landsdekkende) og som vektor (373 områder, fylke og kommune, som filgeodatabase og SOSI). To
+      capabilities-dokumenter på kartkatalog.nibio.no. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, Raster, FileGDB, SOSI]
+    endpoints:
+      - https://kartkatalog.nibio.no/api/capabilities/5de45872-f534-4e97-840e-3cfd8db04398
+      - https://kartkatalog.nibio.no/api/capabilities/27206b9e-4830-4f71-810d-d04c0dc32b59
+    docs_url: https://kartkatalog.geonorge.no/metadata/5de45872-f534-4e97-840e-3cfd8db04398
+    probe_url: https://kartkatalog.nibio.no/api/capabilities/5de45872-f534-4e97-840e-3cfd8db04398
+    keywords: [SR16, skogressurser, skog, 16x16]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://kartkatalog.nibio.no/api/capabilities/5de45872-f534-4e97-840e-3cfd8db04398"
+      curl -s "https://kartkatalog.nibio.no/api/v2/codelists/area/5de45872-f534-4e97-840e-3cfd8db04398" | head -c 800
+  - id: nibio-vegetasjon-beite-egnethet-nedlasting
+    title: 'Vegetasjon: beiteegnethet for sau og storfe (nedlasting)'
+    title_en: 'Vegetation: grazing suitability for sheep and cattle (download)'
+    description: >-
+      Kommunevise kartlag fra vegetasjonskartleggingen som deler vegetasjonsdekket inn i tre beiteklasser, ett
+      kartlag for sau og ett for storfe. Inndelingen bygger på innholdet av beiteplanter i vegetasjonstypene og
+      dyrenes beitevaner (attributtene SAU_BESKRI og STORFE_BESKRI). Dekningen varierer, med omtrent 20 000 til
+      25 000 km2 kartlagt; Shape eller GML per kommune eller fylke. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/bb11056b-c019-4f42-8a4b-35606cc6b153
+      - https://kart8.nibio.no/api/capabilities/44a9aa68-bd02-4d1e-8ad3-462b21b64e6f
+    docs_url: https://kartkatalog.geonorge.no/metadata/bb11056b-c019-4f42-8a4b-35606cc6b153
+    probe_url: https://kart8.nibio.no/api/capabilities/bb11056b-c019-4f42-8a4b-35606cc6b153
+    keywords: [vegetasjon, beite, egnethet, sau, storfe]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/bb11056b-c019-4f42-8a4b-35606cc6b153"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/bb11056b-c019-4f42-8a4b-35606cc6b153" | head -c 800
+  - id: nibio-vegetasjon-beite-utforming-nedlasting
+    title: 'Vegetasjon: beiteutforming for sau og storfe (nedlasting)'
+    title_en: 'Vegetation: grazing design for sheep and cattle (download)'
+    description: >-
+      Kommunevise kartlag fra vegetasjonskartleggingen med beiteklasser for sau og storfe i attributtene
+      BEITESKRAV og BEITESKRAV1 (utforming), ett kartlag per dyreslag. Kartlagene er tilpasset målestokk 1:20
+      000 til 1:50 000. Dekningen varierer, med omtrent 25 000 km2 kartlagt; Shape eller GML per kommune eller
+      fylke. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk
+      her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret
+      lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/69f30af6-e3bc-4df4-b856-0619d1ba1823
+      - https://kart8.nibio.no/api/capabilities/e6d306bf-8de2-4405-bdf6-06e18c5f1cb0
+    docs_url: https://kartkatalog.geonorge.no/metadata/69f30af6-e3bc-4df4-b856-0619d1ba1823
+    probe_url: https://kart8.nibio.no/api/capabilities/69f30af6-e3bc-4df4-b856-0619d1ba1823
+    keywords: [vegetasjon, beite, utforming, sau, storfe]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/69f30af6-e3bc-4df4-b856-0619d1ba1823"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/69f30af6-e3bc-4df4-b856-0619d1ba1823" | head -c 800
+  - id: nibio-vegetasjon-hovedtyper-nedlasting
+    title: 'Vegetasjon: hovedtyper (nedlasting)'
+    title_en: 'Vegetation: main types (download)'
+    description: >-
+      Kommunevise kartlag fra vegetasjonskartleggingen som deler vegetasjonsdekket inn i ti hovedgrupper
+      (attributtet HOVUDTYPE). Tilpasset målestokk 1:20 000 til 1:50 000. Dekningen varierer, med omtrent 25 000
+      km2 kartlagt; Shape eller GML per kommune eller fylke. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/dabbee3c-b5ea-43e8-a9ce-bc1f91509108
+    docs_url: https://kartkatalog.geonorge.no/metadata/dabbee3c-b5ea-43e8-a9ce-bc1f91509108
+    probe_url: https://kart8.nibio.no/api/capabilities/dabbee3c-b5ea-43e8-a9ce-bc1f91509108
+    keywords: [vegetasjon, hovedtyper, utmark, vegetasjonskart]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/dabbee3c-b5ea-43e8-a9ce-bc1f91509108"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/dabbee3c-b5ea-43e8-a9ce-bc1f91509108" | head -c 800
+  - id: nibio-vegetasjon-naturtyper-nedlasting
+    title: 'Vegetasjon: naturtyper (nedlasting)'
+    title_en: 'Vegetation: nature types (download)'
+    description: >-
+      Kommunevise kartlag fra vegetasjonskartleggingen med naturtyper som er viktige for biologisk mangfold og
+      som helt eller delvis kan avledes fra vegetasjonskartet (attributtet TYPE1_BESK). Tilpasset målestokk 1:20
+      000 til 1:50 000. Dekningen varierer, med omtrent 25 000 km2 kartlagt; Shape eller GML per kommune eller
+      fylke. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk
+      her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret
+      lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/39d420fd-fe7b-46ae-ac2c-26c46c16d18f
+    docs_url: https://kartkatalog.geonorge.no/metadata/39d420fd-fe7b-46ae-ac2c-26c46c16d18f
+    probe_url: https://kart8.nibio.no/api/capabilities/39d420fd-fe7b-46ae-ac2c-26c46c16d18f
+    keywords: [vegetasjon, naturtyper, biologisk mangfold, utmark]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/39d420fd-fe7b-46ae-ac2c-26c46c16d18f"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/39d420fd-fe7b-46ae-ac2c-26c46c16d18f" | head -c 800
+  - id: nibio-vegetasjon-vegetasjonstyper-nedlasting
+    title: 'Vegetasjon: vegetasjonstyper (nedlasting)'
+    title_en: 'Vegetation: vegetation types (download)'
+    description: >-
+      Kommunevise kartlag fra vegetasjonskartleggingen som deler vegetasjonsdekket inn i karakteristiske
+      artssamfunn med like vekstvilkår, med informasjon om artsfordeling, økologiske forhold og egenskaper for
+      ressursbruk i utmark. Tilpasset målestokk 1:20 000 til 1:50 000. Dekningen varierer, med omtrent 25 000
+      km2 kartlagt; Shape eller GML per kommune eller fylke. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, SHAPE]
+    endpoints:
+      - https://kart8.nibio.no/api/capabilities/7469d461-0633-422b-a223-344f5a6ec555
+    docs_url: https://kartkatalog.geonorge.no/metadata/7469d461-0633-422b-a223-344f5a6ec555
+    probe_url: https://kart8.nibio.no/api/capabilities/7469d461-0633-422b-a223-344f5a6ec555
+    keywords: [vegetasjon, vegetasjonstyper, utmark, økologi]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://kart8.nibio.no/api/capabilities/7469d461-0633-422b-a223-344f5a6ec555"
+      curl -s "https://kart8.nibio.no/api/v2/codelists/area/7469d461-0633-422b-a223-344f5a6ec555" | head -c 800

@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Norges idrettsforbund
   sector: privat
@@ -25,3 +25,155 @@ apis:
       - Ingen lisens eller vilkår oppgitt for innholdet.
     quick_start: |
       curl "https://idrettsforbundet.no/feed/"
+  - id: nif-data-api-turnering-og-seriespill
+    title: 'NIF Data API: turnering og seriespill (TRT)'
+    title_en: NIF Data API, tournaments and league play
+    description: >-
+      Terminlister, kamper, tabeller, lag og sesonger fra idrettens turneringsadministrasjon (TA) under
+      /api/v1/ta/. Tilgangen er stengt: kall uten token gir 401, og tilgang bestilles hos NIF Digital via skjema
+      og gis som OpenID Connect med client credentials. OpenAPI-spesifikasjonen ligger åpent.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/ta/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/335249447/TRT+-+turnering+og+seriespill
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [turnering, seriespill, terminliste, kamper, tabeller, sesong, idrett, resultater]
+    tags: [agreement, openapi, personal-data]
+    caveats:
+      - Kamphendelser og dommere kan inneholde navn på utøvere og funksjonærer, og må behandles etter GDPR.
+      - Dokumentasjonen sier at tjenestene foreløpig ikke er i produksjon på alle områder, så sjekk status før bruk.
+    quick_start: |
+      # Uten token svarer tjenesten 401
+      curl -i "https://data.nif.no/api/v1/ta/Tournament?TournamentID=1"
+  - id: nif-data-api-anleggsregister
+    title: 'NIF Data API: anleggsregister (venues)'
+    title_en: NIF Data API, sports facility register
+    description: >-
+      Anlegg, haller, baner og flater for idrett fra NIFs eget anleggsregister under /api/v1/venues/, med tre
+      nivåer: Venue, VenueUnit og PhysicalArea. Registeret er nesten likt Kulturdepartementets anleggsregister,
+      men synkroniseres ikke med det. Kall uten token gir 401, og tilgang bestilles hos NIF Digital.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/venues/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/335249472/Anleggsregister+AR
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [anlegg, idrettsanlegg, hall, bane, anleggsregister, venue, idrett]
+    tags: [agreement, openapi]
+    quick_start: |
+      curl -i "https://data.nif.no/api/v1/venues/AllVenues"
+  - id: nif-data-api-organisasjon
+    title: 'NIF Data API: organisasjonstjenester (idrettslag og forbund)'
+    title_en: NIF Data API, organisation services
+    description: >-
+      Idrettslag, særforbund, kretser og klubbstruktur under /api/v1/org/, med referanseId som ny identifikator
+      og logo som base64. Kall uten token gir 401. Tilgang bestilles hos NIF Digital og kan begrenses til ett
+      særforbund eller ett idrettslag.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/org/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/519897091/Organisasjonstjenester+ORG
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [idrettslag, særforbund, idrettskrets, klubb, organisasjon, referanseId]
+    tags: [agreement, openapi, personal-data]
+    caveats:
+      - Endepunktet ContactPersons gir kontaktpersoner i idrettslag, som er personopplysninger.
+    quick_start: |
+      curl -i "https://data.nif.no/api/v1/org/AllClubs"
+  - id: nif-data-api-aktivitet-og-lisens
+    title: 'NIF Data API: aktivitetstjenester (arrangement og lisenssjekk)'
+    title_en: NIF Data API, activity services and licence check
+    description: >-
+      Arrangementer, deltakelse og lisenssjekk for konkurransepåmelding under /api/v1/activity/. Alle kall
+      krever Idrettens ID, og dataene er ment som ferskvare til bruk der og da. Kall uten token gir 401, og
+      tilgang bestilles hos NIF Digital.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/activity/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/506527745/Aktivitetstjenester+AT
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [lisens, lisenssjekk, arrangement, påmelding, konkurranse, idrettens id]
+    tags: [agreement, openapi, personal-data]
+    caveats:
+      - Tjenestene gir personopplysninger om utøvere, og behandlingsgrunnlaget faller bort når konkurransen er avsluttet.
+    quick_start: |
+      curl -i "https://data.nif.no/api/v1/activity/Events?eventId=1"
+  - id: nif-data-api-person-og-roller
+    title: 'NIF Data API: persontjenester og roller'
+    title_en: NIF Data API, person and role services
+    description: >-
+      Persondata, familierelasjoner, medlemskap og roller i idretten under /api/v1/person/ og /api/v1/roles/.
+      Det mest følsomme i idrettens data, så tilgangen er knyttet til Idrettens ID og en avtale med NIF Digital.
+      Kall uten token gir 401.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/person/
+      - https://data.nif.no/api/v1/roles/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/12288151/Eksterne+Medlemssystemer+EMS
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [medlemskap, person, roller, verv, medlemssystem, EMS]
+    tags: [agreement, openapi, personal-data]
+    caveats:
+      - Dokumentasjonen sier at nye integrasjoner mot dagens medlemssystem-API (EMS) ikke startes, og at nye API-er er planlagt for 2027.
+      - Inneholder personopplysninger om medlemmer, blant annet barn, og krever databehandleravtale.
+    quick_start: |
+      curl -i "https://data.nif.no/api/v1/person/PersonInfo?personId=1"
+  - id: nif-data-api-kampstatistikk
+    title: 'NIF Data API: kampstatistikk for håndball, ishockey, basket, innebandy og bandy'
+    title_en: NIF Data API, match statistics per sport
+    description: >-
+      Sportsspesifikk statistikk fra turneringsadministrasjonen: målscorere, utvisninger, tilskuertall, keepere,
+      spillere og lag. Ligger under /api/v1/handball/, icehockey/, basketball/, volleyball/, nbf/ og
+      corpsports/. Kall uten token gir 401, og tilgang gis av NIF Digital eller det enkelte særforbundet.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://data.nif.no/api/v1/handball/
+      - https://data.nif.no/api/v1/icehockey/
+      - https://data.nif.no/api/v1/basketball/
+      - https://data.nif.no/api/v1/volleyball/
+      - https://data.nif.no/api/v1/nbf/
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/335446020/TRT+-+kamp+og+kampinformasjon
+    spec_url: https://data.nif.no/swagger/v1/swagger.json
+    keywords: [kampstatistikk, målscorere, utvisninger, tilskuere, håndball, ishockey, basketball, innebandy, bandy]
+    tags: [agreement, openapi, personal-data]
+    caveats:
+      - Statistikken er knyttet til navngitte spillere, også i ungdomsklasser. Bruk bare det du trenger.
+    quick_start: |
+      curl -i "https://data.nif.no/api/v1/icehockey/Spectators/1"
+  - id: nif-idrettens-id
+    title: Idrettens ID (OpenID Connect)
+    title_en: Idrettens ID, NIF identity provider
+    description: >-
+      Innlogging og tokenutstedelse for NIFs API-er. Discovery-dokumentet er åpent, men tokenendepunktet krever
+      client id og secret som NIF Digital deler ut etter bestilling. Brukes med client credentials for tjenester
+      og med brukerinnlogging for apper som bruker Idrettens ID.
+    category: identitet-og-tilgang
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://id.nif.no/connect/token
+      - https://id.nif.no/connect/authorize
+    docs_url: https://idrettsforbundet.atlassian.net/wiki/spaces/DDTII/pages/335577089/API+tilgang+-+Autentisering+og+tilgangskontroll
+    probe_url: https://id.nif.no/.well-known/openid-configuration
+    keywords: [idrettens id, oidc, openid connect, innlogging, token, nif]
+    tags: [agreement, oauth2]
+    quick_start: |
+      curl "https://id.nif.no/.well-known/openid-configuration"

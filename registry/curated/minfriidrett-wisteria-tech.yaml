@@ -1,0 +1,29 @@
+updated: 2026-12-21
+provider:
+  name: MinFriidrett (Wisteria Tech AS)
+  sector: privat
+apis:
+  - id: minfriidrett-stevner-og-rekorder
+    title: 'MinFriidrett: stevnekalender og norgesrekorder'
+    title_en: MinFriidrett competition calendar and national records
+    description: >-
+      JSON bak minfriidrett.no: friidrettsstevner i Norge med sted, arrangør, datoer og frister
+      (/api/v1/competitions med from og to) og norgesrekorder per øvelse (/api/rekorder/ovelser og
+      /api/rekorder/ovelse/{slug}). Svarer anonymt. Det finnes ingen offentlig dokumentasjon, og openapi.json
+      returnerer bare HTML.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://minfriidrett.no/api/v1/competitions
+      - https://minfriidrett.no/api/rekorder/ovelser
+    docs_url: https://minfriidrett.no/
+    probe_url: https://minfriidrett.no/api/v1/competitions?from=2026-12-01&to=2027-03-01
+    keywords: [friidrett, stevner, terminliste, norgesrekorder, løping]
+    tags: [no-auth, undocumented, private-provider, personal-data]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Rekordene viser navn på utøvere med offisielle norgesrekorder.
+    quick_start: |
+      curl "https://minfriidrett.no/api/v1/competitions?from=2026-12-01&to=2027-03-01"

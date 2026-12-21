@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Sokkeldirektoratet
   orgnr: "870917732"
@@ -51,3 +51,26 @@ apis:
       - Svaret har BOM i starten av CSV-filen.
     quick_start: |
       curl "https://factpages.sodir.no/public?/Factpages/external/tableview/field&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=en&rs:Format=CSV"
+  - id: sodir-factpages-formfiler
+    title: Faktasider, formfiler (shapefil-nedlasting)
+    title_en: Factpages, shapefile downloads
+    description: >-
+      Faktasidenes kartobjekter som ZIP-filer med shapefil på en fast URL, for eksempel fclPoint.zip for
+      innretninger som punkter. Åpent uten nøkkel, og passer når du vil ha hele laget lokalt i GIS uten å
+      paginere gjennom FactMaps. Filnavnet bestemmer laget, og oversikten over lag står på faktasidenes
+      nedlastingsside.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Shapefile, ZIP]
+    endpoints:
+      - https://factpages.sodir.no/downloads/shape/fclPoint.zip
+    docs_url: https://factpages.sodir.no/
+    probe_url: https://factpages.sodir.no/downloads/shape/fclPoint.zip
+    keywords: [sokkel, petroleum, shapefil, innretninger, faktasider, bulk, nedlasting]
+    tags: [no-auth, bulk-file, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren som programmatisk grensesnitt, og kan endres uten forvarsel.
+      - Bare fclPoint.zip er kontrollert. Andre filnavn må du finne på faktasidene.
+    quick_start: |
+      curl -s -o fclPoint.zip "https://factpages.sodir.no/downloads/shape/fclPoint.zip" && unzip -l fclPoint.zip

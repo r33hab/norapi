@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Tolletaten
   orgnr: "974761343"
@@ -243,3 +243,27 @@ apis:
       - Filene har resource-ID i URLen; hent gjeldende lenker via CKAN package_show hvis de bytter ID ved ny publisering.
     quick_start: |
       curl "https://data.toll.no/dataset/cd26a96f-16d6-417e-8b05-d81153de1243/resource/a1d4c6e0-3202-4c43-8a16-644285f528c6/download/reference.json"
+  - id: tolletaten-datogyldighet-varenummer
+    title: Datogyldighet på varenummer
+    title_en: Date validity of tariff numbers
+    description: >-
+      Liste over varenummer i tolltariffen som endres, opprettes eller utgår, med status og dato de gjelder fra.
+      Filen finnes som JSON og XML, og en CSV beskriver feltene. Datasettet fjernes automatisk 1. januar hvert
+      år og erstattes av et nytt når informasjon om neste årgang foreligger, normalt i desember.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [JSON, XML, CSV]
+    endpoints:
+      - https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c/resource/008de801-1464-4fa1-9863-4bfc170ddd43/download/datogyldighetforvare.json
+      - https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c/resource/b9d878d9-aabf-4566-b7fe-135386b090e1/download/datogyldighetforvare.xml
+      - https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c/resource/59a0d76a-6736-41ef-bc24-25b85b09f272/download/feltbeskrivelse_datogyldighetforvare.csv
+    docs_url: https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c
+    probe_url: https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c/resource/008de801-1464-4fa1-9863-4bfc170ddd43/download/datogyldighetforvare.json
+    license: CC BY 4.0
+    keywords: [varenummer, tolltariff, datogyldighet, årgang, tollsatser]
+    tags: [no-auth, dataset, bulk-file, reference-data]
+    caveats:
+      - Datasettet forsvinner 1. januar hvert år, så lenken kan gi 404 en periode før neste årgang publiseres.
+    quick_start: |
+      curl -s -r 0-2000 "https://data.toll.no/dataset/f4327e3f-1383-4ac0-9881-faa51b775e7c/resource/008de801-1464-4fa1-9863-4bfc170ddd43/download/datogyldighetforvare.json"

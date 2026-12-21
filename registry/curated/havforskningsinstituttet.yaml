@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Havforskningsinstituttet
   orgnr: "971349077"
@@ -48,3 +48,788 @@ apis:
       - Ingen lisens eller bruksvilkår oppgitt for strømmen; følg eierens vilkår for gjenbruk av innholdet.
     quick_start: |
       curl "https://www.hi.no/hi/rss/nyheter.rss"
+  - id: havforskningsinstituttet-sjomatdata
+    title: Sjømatdata, næringsstoffer og forurensning i sjømat
+    title_en: Seafood data, nutrients and contaminants in seafood
+    description: >-
+      Åpent JSON-grensesnitt bak nettstedet sjømatdata.hi.no: 182 sjømatprodukter (art, vill eller oppdrett, del
+      av fisken) med analyseresultater for næringsstoffer og uønskede stoffer, komponentgrupper og -typer, og
+      produktgrupper. Navn finnes på norsk, engelsk og latin. Selve API-et ligger på en Azure-adresse, ikke
+      under hi.no.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://imr-seafood-db-pr-nwe-backend-api.azurewebsites.net/api/v1/products
+    docs_url: https://sjomatdata.hi.no/
+    probe_url: https://imr-seafood-db-pr-nwe-backend-api.azurewebsites.net/api/v1/products/groups
+    keywords: [sjømat, næringsinnhold, omega-3, forurensning, kvikksølv, fisk, skalldyr, sjomatdata, nifes]
+    tags: [no-auth, undocumented, reference-data]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Adressen er gitt i JavaScript-koden til sjømatdata.hi.no. Det finnes ingen OpenAPI-beskrivelse eller Swagger-side.
+      - Stiene /api/v1/admin og /api/v1/lims er interne og er ikke prøvd.
+    quick_start: |
+      curl "https://imr-seafood-db-pr-nwe-backend-api.azurewebsites.net/api/v1/products/groups"
+      curl "https://imr-seafood-db-pr-nwe-backend-api.azurewebsites.net/api/v1/products?page=1&pageSize=5"
+      curl "https://imr-seafood-db-pr-nwe-backend-api.azurewebsites.net/api/v1/products/240/analysis"
+  - id: havforskningsinstituttet-havvarsel-api
+    title: Havvarsel API (temperatur, strøm og vind fra havmodeller)
+    title_en: Havvarsel API (ocean temperature, current and wind forecasts)
+    description: >-
+      REST-API fra Havforskningsinstituttet med tidsserier og prognoser fra havmodellene som ligger bak
+      havvarsel.no: temperatur, saltholdighet og strøm på ulike dyp for et punkt (lengdegrad og breddegrad),
+      vind- og strømfelt for et rektangel, og lister over variabler, tidspunkter og dyp. Åpen JSON uten nøkkel,
+      dokumentert med Swagger (v2).
+    category: vaer-og-klima
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.havvarsel.no/apis/duapi/havvarsel/v2
+    docs_url: https://api.havvarsel.no/apis/duapi/havvarsel/v2/swagger-ui.html
+    spec_url: https://api.havvarsel.no/apis/duapi/havvarsel/v2/v2/api-docs?group=v2.0
+    probe_url: https://api.havvarsel.no/apis/duapi/havvarsel/v2/variables
+    keywords: [havvarsel, havtemperatur, strøm, saltholdighet, vind, havmodell, prognose, kyst]
+    tags: [no-auth, openapi]
+    caveats:
+      - Swagger 2.0-beskrivelsen ligger under en dobbel /v2-sti (…/v2/v2/api-docs?group=v2.0).
+      - Svaret fra /times har tidsverdier som ser ut som indekser (år 1970), så les tidspunkt fra svarene på dataendepunktene.
+      - Ingen lisens oppgitt i API-et.
+    quick_start: |
+      curl "https://api.havvarsel.no/apis/duapi/havvarsel/v2/variables"
+      curl "https://api.havvarsel.no/apis/duapi/havvarsel/v2/temperatureprojection/5.3/60.4"
+  - id: havforskningsinstituttet-ogc-api-coverages
+    title: OGC API Coverages (havmodeller og rasterdata)
+    title_en: OGC API Coverages (ocean model and raster data)
+    description: >-
+      OGC API Coverages hos Havforskningsinstituttet med 46 rasterlag, blant annet NorKyst-saltholdighet på
+      flere dyp, spredningssimuleringer for torsk og bakgrunnskart. Landingssiden, konformitetserklæringen og
+      lagoversikten svarer anonymt som JSON. Hvert lag er en coverage som kan hentes som rasterutsnitt.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://kart.hi.no/data/ogc/coverages/v1/
+    docs_url: https://kart.hi.no/datasett/
+    probe_url: https://kart.hi.no/data/ogc/coverages/v1/collections
+    keywords: [ogc api, coverages, raster, norkyst, saltholdighet, havmodell, spredningssimulering]
+    tags: [no-auth, dataset]
+    caveats:
+      - Uthenting av selve rasterdata er ikke prøvd; bare landingsside, konformitet og lagoversikt.
+      - Lagoversikten er stor (omtrent 0,5 MB).
+    quick_start: |
+      curl "https://kart.hi.no/data/ogc/coverages/v1/conformance"
+  - id: hi-mareano-videoobserverte-korallbunntyper-nedlasting
+    title: Mareano, videoobserverte korallbunntyper (nedlasting)
+    title_en: Mareano video-observed coral bottom types (download)
+    description: >-
+      Observasjoner av korallbunntyper (levende Lophelia, korallrester og død Lophelia) som er loggført under
+      videoundersøkelser av havbunnen. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VideoObsKorallbunntyper_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/851bfa1c-c48a-42a2-83c6-11a4662b6d1d
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VideoObsKorallbunntyper_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, korall, lophelia, videoobservasjon, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VideoObsKorallbunntyper_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-svampobservasjoner-videotransekt-nedlasting
+    title: Mareano, svampobservasjoner per videotransekt (nedlasting)
+    title_en: Mareano sponge observations per video transect (download)
+    description: >-
+      Antall svampobservasjoner per videotransekt, hentet fra videomateriale av havbunnsoverflaten samlet inn
+      med videorigg. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldSvampObsVideo_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0d1bf03d-f3fa-4ba5-bbff-52543f3d066d
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldSvampObsVideo_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, svamp, videotransekt, havbunn, artsmangfold]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldSvampObsVideo_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-videoobservasjoner-artsmangfold-nedlasting
+    title: Mareano, artsmangfold fra videoobservasjoner (nedlasting)
+    title_en: Mareano species diversity from video observations (download)
+    description: >-
+      Antall ulike arter observert per videotransekt, basert på videomateriale av havbunnsoverflaten fra
+      videorigg. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldVideoObs_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/ffb4ad9b-64d4-4387-a01a-1a8137f9dc84
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldVideoObs_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, artsmangfold, videotransekt, havbunn, arter]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ArtsmangfoldVideoObs_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-bentisk-sekundaerproduksjon-bomtral-nedlasting
+    title: Bentisk sekundærproduksjon fra bomtrål (nedlasting)
+    title_en: Benthic secondary production from beam trawl (download)
+    description: >-
+      Årlig produksjon av bunndyr med kolonidannende arter i kJ per kvadratmeter, fra bomtrålprøver i havområder
+      undersøkt av Mareano. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonBomtral_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e9755acf-108f-4cc8-93b0-9140bb664961
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonBomtral_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [mareano, bentisk, sekundærproduksjon, bomtrål, bunndyr]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonBomtral_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-bentisk-sekundaerproduksjon-grabb-nedlasting
+    title: Bentisk sekundærproduksjon fra grabb (nedlasting)
+    title_en: Benthic secondary production from grab (download)
+    description: >-
+      Årlig produksjon av bunndyr med kolonidannende arter i kJ per kvadratmeter, fra grabbprøver i havområder
+      undersøkt av Mareano. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonGrabb_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5f912a35-d9af-4324-b32a-9f4199fe0154
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonGrabb_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [mareano, bentisk, sekundærproduksjon, grabb, bunndyr]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BentiskSekundaerproduksjonGrabb_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-biotoper-observerte-forekomster-nedlasting
+    title: Biotoper, observerte forekomster for modellering (nedlasting)
+    title_en: Biotopes, observed occurrences for modelling (download)
+    description: >-
+      Observerte forekomster av biotoper i områder Mareano har kartlagt, fra videotransekter som er
+      kvalitetssikret i felt og reanalysert på land. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som
+      zip, landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BiotoperObsModellering_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5b044813-8f89-44fb-a85a-fe4e1d8f9d22
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BiotoperObsModellering_AtomFeedGML.xml
+    license: CC BY-NC 4.0
+    keywords: [mareano, biotoper, videotransekt, modellering, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BiotoperObsModellering_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-hornkoraller-nedlasting
+    title: Hornkoraller (nedlasting)
+    title_en: Gorgonian corals (download)
+    description: >-
+      Forekomster av hornkoraller, både bløtbunns- og hardbunnskorallskog, observert på Mareano-toktene.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Hornkoraller_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fa06de24-a6b9-464c-9c46-fbb33ebb1482
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Hornkoraller_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, hornkoraller, korallskog, tokt, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Hornkoraller_AtomFeedGML.xml" | head -30
+  - id: hi-korallrev-nedlasting
+    title: Korallrev (nedlasting)
+    title_en: Coral reefs (download)
+    description: >-
+      Dokumenterte og stedfestede korallrev av steinkorallen Lophelia pertusa, angitt som punkter og brukt som
+      beslutningsgrunnlag ved planlegging. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Korallrev_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/31edb985-138e-46a7-a910-a0c1cd9baf4c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Korallrev_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [korallrev, lophelia, steinkorall, marint vern, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Korallrev_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-bunnprover-linjer-nedlasting
+    title: Mareano, bunnprøver som linjer (nedlasting)
+    title_en: Mareano seabed samples as lines (download)
+    description: >-
+      Georefererte bunnprøvelinjer der Mareano har samlet inn prøver med taue redskaper som bomtrål, slede,
+      grabb og videorigg. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverLinjer_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/06aed811-f575-4fc8-99b3-3379f61e401c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverLinjer_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, bunnprøver, linjer, bomtrål, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverLinjer_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-bunnprover-punkt-nedlasting
+    title: Mareano, bunnprøver som punkter (nedlasting)
+    title_en: Mareano seabed samples as points (download)
+    description: >-
+      Georefererte bunnprøvepunkter der Mareano har samlet inn prøver med ikke-taue redskaper som van
+      Veen-grabb, multicorer, boxcorer og CTD. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverPunkt_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/ccff1ba4-898b-4b47-a4a8-ba5466922d20
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverPunkt_AtomFeedGML.xml
+    license: CC BY-NC 4.0
+    keywords: [mareano, bunnprøver, punkter, boxcorer, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnproverPunkt_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-bunnprovestasjoner-nedlasting
+    title: Mareano, bunnprøvestasjoner (nedlasting)
+    title_en: Mareano seabed sampling stations (download)
+    description: >-
+      Stasjoner der Mareano har tatt fysiske bunnprøver på tokt, ordnet per år. Nedlastingen er en Atom-feed som
+      lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258.
+      Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnprovestasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/1f9e17d4-bf56-4bf4-a2a8-7d17a0873761
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnprovestasjoner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, bunnprøvestasjoner, tokt, sediment, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoBunnprovestasjoner_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-kjemistasjoner-nedlasting
+    title: Mareano, kjemistasjoner (nedlasting)
+    title_en: Mareano chemistry stations (download)
+    description: >-
+      Posisjoner der det er samlet inn sedimentprøver til analyse av kjemisk sammensetning, fra Mareanos
+      kjemiprogram. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoKjemistasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7bc25711-fc24-4a99-9e12-abbfb5de56cc
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoKjemistasjoner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, kjemistasjoner, sediment, miljøgifter, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoKjemistasjoner_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-referansestasjoner-nedlasting
+    title: Mareano, referansestasjoner (nedlasting)
+    title_en: Mareano reference stations (download)
+    description: >-
+      Referansestasjoner der Mareano har samlet inn visuelle og fysiske bunnprøver med videorigg, bomtrål,
+      slede, grabb, boxcorer og multicorer. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoReferansestasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c0dd755e-bcbf-4ada-bd4b-386dfbc37c92
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoReferansestasjoner_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [mareano, referansestasjoner, bunnprøver, tokt, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoReferansestasjoner_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-videostasjoner-nedlasting
+    title: Mareano, videostasjoner (nedlasting)
+    title_en: Mareano video stations (download)
+    description: >-
+      Referansestasjoner der Mareano har filmet havbunnen med videorigg for å observere geologi og bunnfauna.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoVideostasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8bb5b637-51a8-4f0d-905a-378493ae2354
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoVideostasjoner_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, videostasjoner, videorigg, bunnfauna, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoVideostasjoner_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-prover-artsmangfold-biomasse-nedlasting
+    title: Mareanoprøver, artsmangfold, individer og biomasse (nedlasting)
+    title_en: Mareano samples, species diversity, individuals and biomass (download)
+    description: >-
+      Punkter med analyserte fysiske prøver fra grabb, slede og bomtrål, med artsmangfold, antall individer og
+      biomasse. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoproverArtsdata_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/58710d15-bad5-40e1-bcce-29c4b67cc787
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoproverArtsdata_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, artsmangfold, biomasse, individer, bunnprøver]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MareanoproverArtsdata_AtomFeedGML.xml" | head -30
+  - id: hi-marint-soppel-videotransekt-nedlasting
+    title: Marint søppel per videotransekt (nedlasting)
+    title_en: Marine litter per video transect (download)
+    description: >-
+      Antall menneskeskapte objekter større enn 5 cm på havbunnen, fra Marine grunnkart i kystsonen.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MarintSoppel_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/cadd7b67-892b-44cb-8d9c-9cdf92d6d92b
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MarintSoppel_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [marint søppel, videotransekt, kystsonen, marine grunnkart, forsøpling]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MarintSoppel_AtomFeedGML.xml" | head -30
+  - id: hi-tapte-fiskeredskaper-videotransekt-nedlasting
+    title: Tapte fiskeredskaper langs videotransekt (nedlasting)
+    title_en: Lost fishing gear along video transects (download)
+    description: >-
+      Antall observerte tapte fiskeredskaper på havbunnen, som tauverk, teiner og deler av ødelagte redskaper,
+      basert på videoanalyse fra Marine grunnkart i kystsonen. Nedlastingen er en Atom-feed som lister GML
+      3.2.1-filer som zip, landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:4258.
+      Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TapteFiskeredskaper_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d2d25fce-8fb6-4957-8fd9-95f5d79dcdd0
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TapteFiskeredskaper_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [tapte fiskeredskaper, teiner, videotransekt, kystsonen, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TapteFiskeredskaper_AtomFeedGML.xml" | head -30
+  - id: hi-tralspor-videotransekt-nedlasting
+    title: Trålspor per videotransekt (nedlasting)
+    title_en: Trawl marks per video transect (download)
+    description: >-
+      Antall observerte spor etter bunntrål på havbunnen i utvalgte kystområder, basert på videoanalyse fra
+      Marine grunnkart i kystsonen. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MenneskeligPavirkningTralspor_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/35869c89-6132-4183-8daa-6d0db92f4879
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MenneskeligPavirkningTralspor_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [trålspor, bunntrål, videotransekt, kystsonen, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MenneskeligPavirkningTralspor_AtomFeedGML.xml" | head -30
+  - id: hi-sarbare-marine-habitater-nedlasting
+    title: Naturtyper, sårbare marine habitater (nedlasting)
+    title_en: Nature types, vulnerable marine habitats (download)
+    description: >-
+      Forekomst av åtte habitater som regnes som sårbare, blant annet hardbunnskorallskog, dødt korallrev og
+      reirskjell, fra pilotprosjektet Marine grunnkart i kystsonen. Nedlastingen er en Atom-feed som lister GML
+      3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen
+      og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineHabitater_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0cf2edd0-10d7-4328-acbc-c45248787461
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineHabitater_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [sårbare habitater, marine naturtyper, korallskog, kystsonen, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineHabitater_AtomFeedGML.xml" | head -30
+  - id: hi-nin-saltvannsbunn-predikert-nedlasting
+    title: NiN grunntyper av saltvannssjøbunn, predikert (nedlasting)
+    title_en: NiN basic types of marine seabed, predicted (download)
+    description: >-
+      Modellert og predikert fordeling av NiN grunntyper og hovedtyper for saltvannssjøbunn. Dekker så langt
+      pilotområdene i Nye Stavanger, Giske og Ålesund. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer
+      som zip, landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever
+      ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SaltvannssjobunntyperPredikert_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e43e9a94-f1db-4629-8de5-908f0aaf7087
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SaltvannssjobunntyperPredikert_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [NiN, saltvannsbunn, predikert, grunntyper, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SaltvannssjobunntyperPredikert_AtomFeedGML.xml" | head -30
+  - id: hi-nin-saltvannsbunn-punktobservasjoner-nedlasting
+    title: NiN grunntyper av saltvannssjøbunn, punktobservasjoner (nedlasting)
+    title_en: NiN basic types of marine seabed, point observations (download)
+    description: >-
+      Observerte forekomster av grunn- og hovedtyper i saltvannsbunnsystemer, definert av Artsdatabanken, fra
+      Marine grunnkart i kystsonen. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Saltvannssjobunntyper_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/02f4d2fd-c803-4be1-9c93-866b68c013de
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Saltvannssjobunntyper_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [NiN, saltvannsbunn, punktobservasjoner, grunntyper, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Saltvannssjobunntyper_AtomFeedGML.xml" | head -30
+  - id: hi-organiske-miljogifter-sedimenter-nedlasting
+    title: Organiske miljøgifter i marine sedimenter (nedlasting)
+    title_en: Organic pollutants in marine sediments (download)
+    description: >-
+      Innhold av organiske miljøgifter i marine sedimenter, fra prøver tatt hovedsakelig i finkornete sedimenter
+      i åpne havområder og kystnære farvann. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/OrganiskeGifterSedimenter_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/f8fcb5a3-552b-40cc-a2d4-d3f0bf6a9f97
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/OrganiskeGifterSedimenter_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [miljøgifter, sediment, organiske miljøgifter, havmiljø, geokjemi]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/OrganiskeGifterSedimenter_AtomFeedGML.xml" | head -30
+  - id: hi-referansedata-videostasjoner-nedlasting
+    title: Referansedata, videostasjoner (nedlasting)
+    title_en: Reference data, video stations (download)
+    description: >-
+      Steder der Marine grunnkart i kystsonen har samlet inn videomateriale, med grunnlag for videoanalysene.
+      Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ReferansedataVideostasjoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d7e1a967-5baa-412b-894a-9376d17251ec
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ReferansedataVideostasjoner_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [videostasjoner, referansedata, kystsonen, marine grunnkart, video]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ReferansedataVideostasjoner_AtomFeedGML.xml" | head -30
+  - id: hi-sarbare-marine-bunndyr-observasjoner-nedlasting
+    title: Sårbare marine bunndyr, observasjonsdata (nedlasting)
+    title_en: Vulnerable marine benthic animals, observations (download)
+    description: >-
+      Relativ mengde av grupper av sårbare fastsittende dyr, regnet som antall observasjoner per videostasjon,
+      egnet til å sammenligne områder. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineBunndyrObs_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/add1fae5-7a89-4989-95cc-e893ecb4dbf5
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineBunndyrObs_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [sårbare bunndyr, videostasjon, observasjoner, fastsittende dyr, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SarbareMarineBunndyrObs_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-soppel-per-stasjon-nedlasting
+    title: Søppel per Mareano-stasjon (nedlasting)
+    title_en: Litter per Mareano station (download)
+    description: >-
+      Antall søppelobjekter større enn 5 cm observert på havbunnen per 100 meter på videostasjoner fra Mareano-
+      toktene. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SoppelMareanoStasjon_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/377df21d-86fe-42c1-a5af-5bf7986f44dc
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SoppelMareanoStasjon_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, søppel, marint søppel, videostasjon, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SoppelMareanoStasjon_AtomFeedGML.xml" | head -30
+  - id: hi-mareano-tralspor-nedlasting
+    title: Trålspor fra Mareano (nedlasting)
+    title_en: Trawl marks from Mareano (download)
+    description: >-
+      Antall trålspor observert på havbunnen per 100 meter på videostasjoner fra Mareano-toktene. Nedlastingen
+      er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25833,
+      EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tralspor_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/26b35642-bc09-4262-8ac6-b12550be7741
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tralspor_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [mareano, trålspor, bunntrål, videostasjon, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tralspor_AtomFeedGML.xml" | head -30
+  - id: havforskningsinstituttet-geonetwork-csw
+    title: Metadatakatalog (CSW) hos Havforskningsinstituttet
+    title_en: IMR metadata catalogue (CSW)
+    description: >-
+      GeoNetwork-katalog med metadata om havforskningsdata fra Havforskningsinstituttet, søkbar via CSW 2.0.2
+      (GetCapabilities og GetRecords). Åpent uten nøkkel, svar som XML.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://geonetwork.hi.no/geonetwork/srv/eng/csw
+    docs_url: https://geonetwork.hi.no/geonetwork/
+    probe_url: https://geonetwork.hi.no/geonetwork/srv/eng/csw?service=CSW&version=2.0.2&request=GetCapabilities
+    keywords: [csw, metadata, havforskning, geonetwork, katalog]
+    tags: [no-auth, reference-data]
+    caveats:
+      - Ingen lisens oppgitt for selve katalogen.
+    quick_start: |
+      curl "https://geonetwork.hi.no/geonetwork/srv/eng/csw?service=CSW&version=2.0.2&request=GetRecords&typeNames=csw:Record&resultType=results&maxRecords=1&elementSetName=brief"
+  - id: hi-sarbare-marine-biotoper-glassvampsamfunn-nedlasting
+    title: Sårbare marine biotoper, glassvampsamfunn (nedlasting)
+    title_en: Vulnerable marine biotopes, glass sponge communities (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Dette datasettet viser forekomsten av
+      glassvampsamfunn, en biotop Havforskningsinstituttet har definert som sårbar. Det bygger på videoanalyse
+      og dekker havområder der MAREANO har samlet video. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/88f960a6-8f8e-4ef2-8b49-e2bf16aa2f1d
+    docs_url: https://kartkatalog.geonorge.no/metadata/88f960a6-8f8e-4ef2-8b49-e2bf16aa2f1d
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/88f960a6-8f8e-4ef2-8b49-e2bf16aa2f1d
+    keywords: [glassvamp, marine biotoper, havbunn, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/88f960a6-8f8e-4ef2-8b49-e2bf16aa2f1d"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/88f960a6-8f8e-4ef2-8b49-e2bf16aa2f1d"
+  - id: hi-sarbare-marine-biotoper-hardbunnskorallskog-nedlasting
+    title: Sårbare marine biotoper, hardbunnskorallskog (nedlasting)
+    title_en: Vulnerable marine biotopes, hard-bottom coral forest (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Datasettet viser forventet tetthet av
+      hornkoraller av artene Paragorgia arborea og Primnoa resedaeformis. Det bygger på videoanalyse fra
+      MAREANO-områdene. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er
+      prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret
+      lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/4ff25cac-55f1-47ee-bb9f-bf48915bd60b
+    docs_url: https://kartkatalog.geonorge.no/metadata/4ff25cac-55f1-47ee-bb9f-bf48915bd60b
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/4ff25cac-55f1-47ee-bb9f-bf48915bd60b
+    keywords: [korall, hornkorall, hardbunnskorallskog, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/4ff25cac-55f1-47ee-bb9f-bf48915bd60b"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/4ff25cac-55f1-47ee-bb9f-bf48915bd60b"
+  - id: hi-sarbare-marine-biotoper-sjofjaersamfunn-nedlasting
+    title: Sårbare marine biotoper, sjøfjærsamfunn (nedlasting)
+    title_en: Vulnerable marine biotopes, sea pen communities (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Datasettet viser forventet fordeling av grunne
+      sjøfjærsamfunn, med Funiculina quadrangularis og Kophobelemnon stelliferum som indikatorarter. Filene
+      bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/e9d52416-9335-4d22-b44e-ff0cccdf7c7a
+    docs_url: https://kartkatalog.geonorge.no/metadata/e9d52416-9335-4d22-b44e-ff0cccdf7c7a
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/e9d52416-9335-4d22-b44e-ff0cccdf7c7a
+    keywords: [sjøfjær, sjøfjærsamfunn, marine biotoper, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/e9d52416-9335-4d22-b44e-ff0cccdf7c7a"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/e9d52416-9335-4d22-b44e-ff0cccdf7c7a"
+  - id: hi-sarbare-marine-biotoper-stylasteridhage-nedlasting
+    title: Sårbare marine biotoper, stylasteridhage (nedlasting)
+    title_en: Vulnerable marine biotopes, stylasterid gardens (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Datasettet viser forventet fordeling av
+      stylasteridhager, harde bunner med koraller i familien Stylasteridae. Filene bestilles med et POST-kall
+      til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som
+      tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/eb9a33a8-1c0b-4c57-b9a2-8bcfc922e8dc
+    docs_url: https://kartkatalog.geonorge.no/metadata/eb9a33a8-1c0b-4c57-b9a2-8bcfc922e8dc
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/eb9a33a8-1c0b-4c57-b9a2-8bcfc922e8dc
+    keywords: [stylasterid, hydrokorall, marine biotoper, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/eb9a33a8-1c0b-4c57-b9a2-8bcfc922e8dc"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/eb9a33a8-1c0b-4c57-b9a2-8bcfc922e8dc"
+  - id: hi-sarbare-marine-biotoper-svampskog-nedlasting
+    title: Sårbare marine biotoper, svampskog (nedlasting)
+    title_en: Vulnerable marine biotopes, sponge forest (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Datasettet viser forventet fordeling av
+      hardbunnssvampaggregasjoner med oppreiste svamper som Antho dichotoma, Axinella infundibuliformis og
+      Mycale lingua. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd
+      her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker
+      til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/6e254580-54aa-48d4-b000-18993b86d386
+    docs_url: https://kartkatalog.geonorge.no/metadata/6e254580-54aa-48d4-b000-18993b86d386
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/6e254580-54aa-48d4-b000-18993b86d386
+    keywords: [svamp, svampskog, marine biotoper, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/6e254580-54aa-48d4-b000-18993b86d386"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/6e254580-54aa-48d4-b000-18993b86d386"
+  - id: hi-sarbare-marine-biotoper-svampspikelbunn-nedlasting
+    title: Sårbare marine biotoper, svampspikelbunn (nedlasting)
+    title_en: Vulnerable marine biotopes, sponge spicule bottom (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Dette datasettet viser forekomsten av
+      svampspikelbunn, en biotop Havforskningsinstituttet har definert som sårbar. Det bygger på videoanalyse
+      fra MAREANO-områdene. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er
+      prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret
+      lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/e49753ea-b4ce-4317-910a-aa226002872f
+    docs_url: https://kartkatalog.geonorge.no/metadata/e49753ea-b4ce-4317-910a-aa226002872f
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/e49753ea-b4ce-4317-910a-aa226002872f
+    keywords: [svampspikelbunn, marine biotoper, havbunn, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/e49753ea-b4ce-4317-910a-aa226002872f"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/e49753ea-b4ce-4317-910a-aa226002872f"
+  - id: hi-sarbare-marine-biotoper-umbellula-nedlasting
+    title: Sårbare marine biotoper, Umbellula-bestander (nedlasting)
+    title_en: Vulnerable marine biotopes, Umbellula populations (download)
+    description: >-
+      Modellert utbredelse av sårbare marine biotoper, beregnet ut fra observasjoner fra MAREANO-tokt og
+      miljødata, som rasterkart med verdi i antall per 100 m2. Dette datasettet viser forekomsten av
+      dyphavssjøfjæren Umbellula encrinus, som står stedvis tett fra midtre kontinentalskråning (rundt 800
+      meters dyp) og nedover. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke
+      er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/a35cde28-ccb1-4310-a84d-7e6797de3e64
+    docs_url: https://kartkatalog.geonorge.no/metadata/a35cde28-ccb1-4310-a84d-7e6797de3e64
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/a35cde28-ccb1-4310-a84d-7e6797de3e64
+    keywords: [Umbellula, dyphavssjøfjær, marine biotoper, Mareano, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/a35cde28-ccb1-4310-a84d-7e6797de3e64"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/a35cde28-ccb1-4310-a84d-7e6797de3e64"

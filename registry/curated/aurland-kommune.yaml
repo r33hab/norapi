@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Aurland kommune
   sector: kommune
@@ -26,3 +26,30 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "https://catalogue.cicero-suite.com/getDocument/oaipmh/NO-2142100?verb=ListRecords&metadataPrefix=marcxml"
+  - id: aurland-kommune-budsjett-2014
+    title: Aurland kommune, budsjett 2014 (drift og investering)
+    title_en: Aurland municipality, budget 2014 (operations and investment)
+    description: >-
+      Kommunestyrets budsjett for 2014, vedtatt 19.12.2013, som to filer: driftsbudsjett og
+      investeringsbudsjett. Hver fil finnes som CSV og som Excel. CSV-filene er semikolonseparerte og kodet i
+      ISO-8859-1. Driftsbudsjettet har kolonnene ansvar, funksjon og art med tekst og beløp.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV, XLSX]
+    endpoints:
+      - http://img3.custompublish.com/getfile.php/2687114.1653.cefbdxpasw/Budsjett%20drift%202014.csv?return=aurland.custompublish.com
+      - http://img3.custompublish.com/getfile.php/2687119.1653.pyesawudbv/Budsjett%20investering%202014.csv?return=aurland.custompublish.com
+      - http://img3.custompublish.com/getfile.php/2687118.1653.eqtvfyysew/Budsjett%20drift%202014.xlsx?return=aurland.custompublish.com
+      - http://img3.custompublish.com/getfile.php/2687120.1653.btxcedywwb/Budsjett%20investering%202014.xlsx?return=aurland.custompublish.com
+    docs_url: https://www.aurland.kommune.no/
+    probe_url: http://img3.custompublish.com/getfile.php/2687114.1653.cefbdxpasw/Budsjett%20drift%202014.csv?return=aurland.custompublish.com
+    license: NLOD 2.0
+    keywords: [budsjett, kommunebudsjett, driftsbudsjett, investeringsbudsjett, kommuneøkonomi, '2014']
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Kun budsjettåret 2014, og filene oppdateres ikke.
+      - Filene ligger på et vanlig http-endepunkt (ikke https) hos kommunens publiseringsløsning, og lenkene kan flytte seg.
+      - CSV er ISO-8859-1, ikke UTF-8.
+    quick_start: |
+      curl -s -r 0-2000 "http://img3.custompublish.com/getfile.php/2687114.1653.cefbdxpasw/Budsjett%20drift%202014.csv?return=aurland.custompublish.com" | iconv -f latin1 -t utf8

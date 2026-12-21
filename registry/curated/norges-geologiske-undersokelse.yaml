@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-21
 provider:
   name: Norges geologiske undersøkelse
   orgnr: "970188290"
@@ -25,3 +25,1137 @@ apis:
       - Ingen lisens oppgitt; GetCapabilities oppgir bare opphavsrett til NGU.
     quick_start: |
       curl "https://geo.ngu.no/mapserver/NatursteinWMS3?service=WMS&version=1.3.0&request=GetMap&layers=Punkt_Naturstein&styles=&crs=EPSG:25833&bbox=200000,6500000,300000,6600000&width=256&height=256&format=image/png" -o naturstein.png
+  - id: ngu-marine-bunnsedimenter-kornstorrelse-detaljert
+    title: Bunnsedimenter, kornstørrelse, detaljert (NGU, nedlasting)
+    title_en: Seabed sediments, grain size, detailed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for kornstørrelsessammensetningen i havbunnens øverste sedimenter, i
+      detaljert målestokk fra NGUs marine grunnkart. Egenskapstabellen har kornstørrelsesklasser og benevnelser
+      som kan vises som egne temakart, for eksempel slaminnhold. Dekningen varierer med hvor det er kartlagt.
+      Feeden lister filer per fylke eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller
+      geografiske koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/79f0f17d-9f62-456d-b1a9-2a8c754c51c4
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/79f0f17d-9f62-456d-b1a9-2a8c754c51c4
+    probe_url: https://nedlasting.ngu.no/api/atom/79f0f17d-9f62-456d-b1a9-2a8c754c51c4
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, kornstørrelse, havbunn, marin geologi, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/79f0f17d-9f62-456d-b1a9-2a8c754c51c4" | head -c 1500
+  - id: ngu-marine-bunnsedimenter-kornstorrelse-regionalt
+    title: Bunnsedimenter, kornstørrelse, regionalt (NGU, nedlasting)
+    title_en: Seabed sediments, grain size, regional (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for kornstørrelsessammensetningen i havbunnens øverste sedimenter, i
+      regional målestokk fra NGUs marine grunnkart. Egenskapstabellen har kornstørrelsesklasser og benevnelser
+      som kan vises som egne temakart, for eksempel slaminnhold. Dekningen varierer med hvor det er kartlagt.
+      Feeden lister filer per fylke eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller
+      geografiske koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/c6738716-1954-4f88-aa5f-1be7eef36b25
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c6738716-1954-4f88-aa5f-1be7eef36b25
+    probe_url: https://nedlasting.ngu.no/api/atom/c6738716-1954-4f88-aa5f-1be7eef36b25
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, kornstørrelse, havbunn, marin geologi, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/c6738716-1954-4f88-aa5f-1be7eef36b25" | head -c 1500
+  - id: ngu-marine-bunnsedimenter-kornstorrelse-oversikt
+    title: Bunnsedimenter, kornstørrelse, oversikt (NGU, nedlasting)
+    title_en: Seabed sediments, grain size, overview (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for kornstørrelsessammensetningen i havbunnens øverste sedimenter, i
+      oversiktlig målestokk fra NGUs marine grunnkart. Egenskapstabellen har kornstørrelsesklasser og
+      benevnelser som kan vises som egne temakart, for eksempel slaminnhold. Dekningen varierer med hvor det er
+      kartlagt. Feeden lister filer per fylke eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33
+      eller geografiske koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/39c357fc-8c56-49e0-a6ba-3e434d62a585
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/39c357fc-8c56-49e0-a6ba-3e434d62a585
+    probe_url: https://nedlasting.ngu.no/api/atom/39c357fc-8c56-49e0-a6ba-3e434d62a585
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, kornstørrelse, havbunn, marin geologi, marine grunnkart]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/39c357fc-8c56-49e0-a6ba-3e434d62a585" | head -c 1500
+  - id: ngu-marine-bunnsedimenter-dannelse-detaljert
+    title: Bunnsedimenter, dannelse, detaljert (NGU, nedlasting)
+    title_en: Seabed sediments, genesis, detailed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for bunnsedimenter 1 til 2 meter under sjøbunnen, klassifisert etter
+      jordart (dannelsesmåte), som tilsvarer et kvartærgeologisk kart. Datasettet dekker kystnære områder med
+      detaljert maringeologisk kartlegging, og detaljeringsgraden varierer mellom prosjektene. Feeden lister
+      filer per fylke eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske
+      koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/8baa6e54-774e-4789-9e64-1c50f32098f4
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8baa6e54-774e-4789-9e64-1c50f32098f4
+    probe_url: https://nedlasting.ngu.no/api/atom/8baa6e54-774e-4789-9e64-1c50f32098f4
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, jordart, dannelse, kvartærgeologi, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/8baa6e54-774e-4789-9e64-1c50f32098f4" | head -c 1500
+  - id: ngu-marine-bunnsedimenter-dannelse-regionalt
+    title: Bunnsedimenter, dannelse, regionalt (NGU, nedlasting)
+    title_en: Seabed sediments, genesis, regional (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for bunnsedimenter 1 til 2 meter under sjøbunnen, klassifisert etter
+      jordart (dannelsesmåte). Dataene dekker deler av kontinentalsokkelen i Barentshavet, Norskehavet,
+      Nordsjøen og Skagerrak, digitalisert for målestokk 1:100 000 til 1:250 000. Feeden lister filer per fylke
+      eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/c7ee3b10-9383-49ef-a46c-087ddb1735bb
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c7ee3b10-9383-49ef-a46c-087ddb1735bb
+    probe_url: https://nedlasting.ngu.no/api/atom/c7ee3b10-9383-49ef-a46c-087ddb1735bb
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, jordart, dannelse, kvartærgeologi, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/c7ee3b10-9383-49ef-a46c-087ddb1735bb" | head -c 1500
+  - id: ngu-marine-bunnsedimenter-dannelse-oversikt
+    title: Bunnsedimenter, dannelse, oversikt (NGU, nedlasting)
+    title_en: Seabed sediments, genesis, overview (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for bunnsedimenter 1 til 2 meter under sjøbunnen, klassifisert etter
+      jordart (dannelsesmåte). Dataene dekker deler av kontinentalsokkelen i Norskehavet, Nordsjøen og
+      Skagerrak, digitalisert for målestokk 1:1 000 000 eller mindre. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/79b687ac-7eba-4432-97e2-04dcbc98ccd6
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/79b687ac-7eba-4432-97e2-04dcbc98ccd6
+    probe_url: https://nedlasting.ngu.no/api/atom/79b687ac-7eba-4432-97e2-04dcbc98ccd6
+    license: NLOD 1.0
+    keywords: [bunnsedimenter, jordart, dannelse, kvartærgeologi, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/79b687ac-7eba-4432-97e2-04dcbc98ccd6" | head -c 1500
+  - id: ngu-marine-grunn-gass-detaljert
+    title: Grunn gass, detaljert (NGU, nedlasting)
+    title_en: Shallow gas, detailed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for landformer og fenomener i og på havbunnen som skyldes naturgass, i
+      detaljert målestokk. Typiske landformer er pockmarks og diapirer, og gassen kan også vise seg som sterke
+      reflektorer (bright spots) eller gassblanking på seismiske profiler. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/40b986b6-aff3-47b6-8b01-d989332f83cf
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/40b986b6-aff3-47b6-8b01-d989332f83cf
+    probe_url: https://nedlasting.ngu.no/api/atom/40b986b6-aff3-47b6-8b01-d989332f83cf
+    license: NLOD 1.0
+    keywords: [grunn gass, pockmark, diapir, havbunn, marin geologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/40b986b6-aff3-47b6-8b01-d989332f83cf" | head -c 1500
+  - id: ngu-marine-grunn-gass-regionalt
+    title: Grunn gass, regionalt (NGU, nedlasting)
+    title_en: Shallow gas, regional (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for landformer og fenomener i og på havbunnen som skyldes naturgass, i
+      regional målestokk. Typiske landformer er pockmarks og diapirer, og gassen kan også vise seg som sterke
+      reflektorer (bright spots) eller gassblanking på seismiske profiler. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/5c11618a-6721-4af7-849e-557700bd97e2
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5c11618a-6721-4af7-849e-557700bd97e2
+    probe_url: https://nedlasting.ngu.no/api/atom/5c11618a-6721-4af7-849e-557700bd97e2
+    license: NLOD 1.0
+    keywords: [grunn gass, pockmark, diapir, havbunn, marin geologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/5c11618a-6721-4af7-849e-557700bd97e2" | head -c 1500
+  - id: ngu-marine-grunn-gass-oversikt
+    title: Grunn gass, oversikt (NGU, nedlasting)
+    title_en: Shallow gas, overview (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for landformer og fenomener i og på havbunnen som skyldes naturgass, i
+      oversiktlig målestokk. Typiske landformer er pockmarks og diapirer, og gassen kan også vise seg som sterke
+      reflektorer (bright spots) eller gassblanking på seismiske profiler. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/3ac23a63-1037-4347-99a7-e6aaa2895cc9
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/3ac23a63-1037-4347-99a7-e6aaa2895cc9
+    probe_url: https://nedlasting.ngu.no/api/atom/3ac23a63-1037-4347-99a7-e6aaa2895cc9
+    license: NLOD 1.0
+    keywords: [grunn gass, pockmark, diapir, havbunn, marin geologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/3ac23a63-1037-4347-99a7-e6aaa2895cc9" | head -c 1500
+  - id: ngu-marine-gassoppkommer
+    title: Gassoppkommer på havbunnen (NGU, nedlasting)
+    title_en: Gas seeps on the seabed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for gassoppkommer, steder på havbunnen der gass siver ut fra berggrunnen
+      eller sedimentene. Gassen kan ha biogen, termogen eller abiotisk opprinnelse og betyr mye for dyreliv,
+      stabilitet i havbunnen og klima. Feeden lister landsdekkende filer som SOSI, GML og filgeodatabase i UTM
+      33.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/0947f0ef-8c0e-472f-8652-b4e5108a213b
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0947f0ef-8c0e-472f-8652-b4e5108a213b
+    probe_url: https://nedlasting.ngu.no/api/atom/0947f0ef-8c0e-472f-8652-b4e5108a213b
+    license: NLOD 1.0
+    keywords: [gassoppkommer, gass, havbunn, marin geologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/0947f0ef-8c0e-472f-8652-b4e5108a213b" | head -c 1500
+  - id: ngu-marine-sedimentasjonsmiljo-regional
+    title: Marine sedimentasjonsmiljø, regional (NGU, nedlasting)
+    title_en: Marine sedimentation environments, regional (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for dominerende sedimentasjonsmiljø, en tolkning av prosessene som virker
+      på og nær havbunnen: avsetning, transport og utvasking av sedimenter. Produktet kommer fra
+      MAREANO-programmet og dekker kartlagte havområder på kontinentalsokkelen i Norskehavet og Barentshavet.
+      Feeden lister filer per fylke eller landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller
+      geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/7ddb1b9d-08f5-41d0-9d73-48a98d961a2e
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7ddb1b9d-08f5-41d0-9d73-48a98d961a2e
+    probe_url: https://nedlasting.ngu.no/api/atom/7ddb1b9d-08f5-41d0-9d73-48a98d961a2e
+    license: NLOD 1.0
+    keywords: [sedimentasjonsmiljø, MAREANO, havbunn, sedimenter]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/7ddb1b9d-08f5-41d0-9d73-48a98d961a2e" | head -c 1500
+  - id: ngu-marine-sedimentasjonsmiljo-detaljert
+    title: Marine sedimentasjonsmiljø, detaljert (NGU, nedlasting)
+    title_en: Marine sedimentation environments, detailed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for dominerende sedimentasjonsmiljø, tolket ut fra detaljert kartlegging i
+      fjorder og kystnære områder. Datasettet viser hvilke prosesser som styrer avsetning, transport og
+      utvasking av sedimenter nær havbunnen. Feeden lister filer per fylke eller landsdekkende som SOSI, GML og
+      filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/b395af79-5852-4b46-814c-24f4b7c605a2
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/b395af79-5852-4b46-814c-24f4b7c605a2
+    probe_url: https://nedlasting.ngu.no/api/atom/b395af79-5852-4b46-814c-24f4b7c605a2
+    license: NLOD 2.0
+    keywords: [sedimentasjonsmiljø, fjorder, kystsone, sedimenter]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/b395af79-5852-4b46-814c-24f4b7c605a2" | head -c 1500
+  - id: ngu-marine-landskap
+    title: Marine landskap (NGU, nedlasting)
+    title_en: Marine landscapes (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for en inndeling av havområdene i marine landskap, større områder med
+      enhetlig visuelt preg. Klassifiseringen bygger på Natur i Norge og på batymetri med 50 meters oppløsning.
+      Feeden lister landsdekkende filer som SOSI, GML og filgeodatabase i geografiske koordinater.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/9db56b4f-474a-4e79-bd87-a2f0e4e4728e
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/9db56b4f-474a-4e79-bd87-a2f0e4e4728e
+    probe_url: https://nedlasting.ngu.no/api/atom/9db56b4f-474a-4e79-bd87-a2f0e4e4728e
+    license: NLOD 1.0
+    keywords: [marine landskap, batymetri, Natur i Norge, havbunn]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/9db56b4f-474a-4e79-bd87-a2f0e4e4728e" | head -c 1500
+  - id: ngu-marine-marin-grense
+    title: Marin grense (NGU, nedlasting)
+    title_en: Marine limit (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for marin grense, det høyeste nivået havet nådde etter siste istid. Over
+      grensen kan problemstillinger med marine leirer, som kvikkleire, utelukkes, og det er viktig i offentlig
+      planarbeid. Feeden lister filer per fylke eller landsdekkende som SOSI, GML, shape og filgeodatabase.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB, Shape]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/cf8ccec7-9505-4d84-94a9-eac9c69971d3
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/cf8ccec7-9505-4d84-94a9-eac9c69971d3
+    probe_url: https://nedlasting.ngu.no/api/atom/cf8ccec7-9505-4d84-94a9-eac9c69971d3
+    license: NLOD 1.0
+    keywords: [marin grense, marine avsetninger, kvikkleire, istid, kvartærgeologi]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/cf8ccec7-9505-4d84-94a9-eac9c69971d3" | head -c 1500
+  - id: ngu-marine-ankringsforhold
+    title: Ankringsforhold (NGU, nedlasting)
+    title_en: Anchoring conditions (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for ankringsforhold på havbunnen i utvalgte kystområder, tolket ut fra
+      bunntype og dybde. Det skilles mellom ankring og forankring med bolter i fjell grunnere enn 30 meter.
+      Detaljnivået tilsier bruk i målestokk 1:10 000 til 1:50 000. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/af992d03-3861-47b9-b3e9-f0b985055a07
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/af992d03-3861-47b9-b3e9-f0b985055a07
+    probe_url: https://nedlasting.ngu.no/api/atom/af992d03-3861-47b9-b3e9-f0b985055a07
+    license: NLOD 1.0
+    keywords: [ankring, forankring, havbunn, kystsoneplanlegging]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/af992d03-3861-47b9-b3e9-f0b985055a07" | head -c 1500
+  - id: ngu-marine-gravbarhet
+    title: Gravbarhet (NGU, nedlasting)
+    title_en: Diggability of the seabed (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for gravbarhet, et tolket temakart som viser hvor lett det er å grave i
+      bunnen og hvor stabilt det utgravde området ventes å bli. Vurderingen bygger på sedimentfordelingen:
+      sandige sedimenter kollapser for eksempel raskere enn finkornige. Feeden lister filer per fylke eller
+      landsdekkende som SOSI, GML og filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/6f383993-592d-4c1f-bcaf-e4c905af6ddb
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/6f383993-592d-4c1f-bcaf-e4c905af6ddb
+    probe_url: https://nedlasting.ngu.no/api/atom/6f383993-592d-4c1f-bcaf-e4c905af6ddb
+    license: NLOD 1.0
+    keywords: [gravbarhet, sedimenter, graving, havbunn, kystsoneplanlegging]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/6f383993-592d-4c1f-bcaf-e4c905af6ddb" | head -c 1500
+  - id: ngu-marine-bunnfellingsomrader
+    title: Bunnfellingsområder (NGU, nedlasting)
+    title_en: Sedimentation basins (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for bunnfellingsområder, naturlige forsenkninger på sjøbunnen med svake
+      bunnstrømmer og fine sedimenter. Dårlig vannsirkulasjon kan gi opphoping av organisk materiale, for
+      eksempel fra oppdrett, og oksygensvikt. Feeden lister filer per fylke eller landsdekkende som SOSI, GML og
+      filgeodatabase, i UTM 33 eller geografiske koordinater (EUREF89).
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/901afb33-8897-40fb-80a5-f4e4e799ae68
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/901afb33-8897-40fb-80a5-f4e4e799ae68
+    probe_url: https://nedlasting.ngu.no/api/atom/901afb33-8897-40fb-80a5-f4e4e799ae68
+    license: NLOD 2.0
+    keywords: [bunnfelling, oksygensvikt, oppdrett, havbunn, sedimenter]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/901afb33-8897-40fb-80a5-f4e4e799ae68" | head -c 1500
+  - id: ngu-marine-skjellsand-omrader
+    title: Skjellsand, områder (NGU, nedlasting)
+    title_en: Shell sand, areas (NGU, download)
+    description: >-
+      Atom-feed med nedlastingslenker for områder i kystsonen med skjellsand på havbunnen, enten kartlagt i felt
+      eller modellert. Skjellsand er sedimenter med over 50 prosent kalsiumkarbonat fra hele eller knuste
+      kalkskall. Feeden lister landsdekkende filer som SOSI, GML og filgeodatabase.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/e4b36821-bd63-4b0b-93c1-0fc4eebfa41e
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e4b36821-bd63-4b0b-93c1-0fc4eebfa41e
+    probe_url: https://nedlasting.ngu.no/api/atom/e4b36821-bd63-4b0b-93c1-0fc4eebfa41e
+    license: NLOD 2.0
+    keywords: [skjellsand, skjellgrus, kalsiumkarbonat, havbunn, kystsone]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/e4b36821-bd63-4b0b-93c1-0fc4eebfa41e" | head -c 1500
+  - id: ngu-nadag-grunnundersokelser-nedlasting
+    title: 'NADAG: nasjonal database for grunnundersøkelser (nedlasting)'
+    title_en: 'NADAG: national database for ground investigations (download)'
+    description: >-
+      Atom-feed med ferdige nedlastingsfiler per kommune fra NADAG, den nasjonale databasen for geotekniske
+      grunnundersøkelser (boringer og sonderinger), som GML og filgeodatabase i UTM 33. Fra 2025 er det
+      lovpålagt å melde inn komplette grunnundersøkelser, så innholdet vokser.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, ZIP, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/atom/bf45a463-434d-4b4d-84dc-9325780ab5fb
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/bf45a463-434d-4b4d-84dc-9325780ab5fb
+    probe_url: https://nedlasting.ngu.no/api/atom/bf45a463-434d-4b4d-84dc-9325780ab5fb
+    license: NLOD 1.0
+    keywords: [NADAG, grunnundersøkelser, geoteknikk, boringer, grunnforhold]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Atom-feeden lister ferdige filer per fylke, kommune eller landsdekkende, i flere formater og koordinatsystemer; hver fil hentes fra lenken i feedens entry.
+      - Feeden oppdateres jevnlig og er stor (en fil per kommune).
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/atom/bf45a463-434d-4b4d-84dc-9325780ab5fb" | head -c 1500
+  - id: ngu-permafrost-jordtemperatur
+    title: 'Permafrost: jordtemperatur (NGU OGC API Features)'
+    title_en: Permafrost soil temperature (NGU OGC API Features)
+    description: >-
+      Målestasjoner, måleserier, observasjoner og snittverdier på 0,2, 2 og 20 m for jordtemperatur, høstet fra
+      Frost-API hos Meteorologisk institutt og publisert av NGU som OGC API Features. Åpent uten nøkkel,
+      GeoJSON.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints:
+      - https://geo.ngu.no/api/features/frostonline
+    docs_url: https://geo.ngu.no/api/features/frostonline
+    probe_url: https://geo.ngu.no/api/features/frostonline/collections/soil_temp_observations/items?f=json&limit=1
+    keywords: [permafrost, jordtemperatur, tidsserier, ngu, ogc api, geojson]
+    tags: [no-auth, dataset]
+    caveats:
+      - Dataene er høstet fra Frost-API hos Meteorologisk institutt, sjekk lisens der.
+    quick_start: |
+      curl "https://geo.ngu.no/api/features/frostonline/collections/soil_temp_observations/items?f=json&limit=1"
+  - id: ngu-marin-leire
+    title: 'Løsmasser: marin leire (NGU OGC API Features)'
+    title_en: Marine clay (NGU OGC API Features)
+    description: >-
+      Områder med mulig og tolket marin leire, som OGC API Features med to samlinger. Åpent uten nøkkel, GeoJSON
+      med sidevis uthenting.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoJSON]
+    endpoints:
+      - https://geo.ngu.no/api/features/marinleire
+    docs_url: https://geo.ngu.no/api/features/marinleire
+    probe_url: https://geo.ngu.no/api/features/marinleire/collections/muligmarinleireflate/items?f=json&limit=1
+    keywords: [marin leire, kvikkleire, løsmasser, ngu, ogc api, geojson]
+    tags: [no-auth, dataset]
+    caveats:
+      - Samlingen Mulig marin leire har over 200 000 objekter, bruk limit og offset.
+    quick_start: |
+      curl "https://geo.ngu.no/api/features/marinleire/collections/muligmarinleireflate/items?f=json&limit=1"
+  - id: ngu-berggrunn-n50-nedlasting
+    title: Berggrunn N50 (nedlasting)
+    title_en: Bedrock geology N50 (download)
+    description: >-
+      Berggrunnskart fra NGU i målestokk 1:50 000 som viser utbredelsen av bergarter og bergartsstrukturer.
+      Dataene bygger hovedsakelig på den trykte kartserien i 1:50 000, men har også med kart i samme målestokk
+      fra prosjektdefinerte områder. Kan bestilles per fylke eller landsdekkende som Shape, SOSI eller
+      filgeodatabase, og støtter utklipp med polygon. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, SHAPE, SOSI]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/a5c76d05-33bd-4a1d-b28b-81575092e468
+    docs_url: https://kartkatalog.geonorge.no/metadata/a5c76d05-33bd-4a1d-b28b-81575092e468
+    probe_url: https://nedlasting.ngu.no/api/capabilities/a5c76d05-33bd-4a1d-b28b-81575092e468
+    keywords: [berggrunn, bergarter, geologi, NGU, N50, '1:50 000']
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/a5c76d05-33bd-4a1d-b28b-81575092e468"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/a5c76d05-33bd-4a1d-b28b-81575092e468" | head -c 800
+  - id: ngu-berggrunn-n250-nedlasting
+    title: Berggrunn N250 (nedlasting)
+    title_en: Bedrock geology N250 (download)
+    description: >-
+      Berggrunnskart fra NGU i målestokk 1:250 000, basert på den landsdekkende trykte kartserien. Hele
+      datasettet er harmonisert over kartbladgrensene og oppdatert med nyere kartdata. Kan bestilles per fylke
+      eller landsdekkende som Shape, SOSI eller filgeodatabase, og støtter utklipp med polygon. Selve filene
+      bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige
+      områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, SHAPE, SOSI]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/7c39be66-77b6-4b74-b58d-53b6bee90067
+    docs_url: https://kartkatalog.geonorge.no/metadata/7c39be66-77b6-4b74-b58d-53b6bee90067
+    probe_url: https://nedlasting.ngu.no/api/capabilities/7c39be66-77b6-4b74-b58d-53b6bee90067
+    keywords: [berggrunn, bergarter, geologi, NGU, N250, '1:250 000']
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/7c39be66-77b6-4b74-b58d-53b6bee90067"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/7c39be66-77b6-4b74-b58d-53b6bee90067" | head -c 800
+  - id: ngu-berggrunn-n1350-nedlasting
+    title: Berggrunn N1350 (nedlasting)
+    title_en: Bedrock geology N1350 (download)
+    description: >-
+      Berggrunnsdata fra NGU i nasjonal målestokk 1:1 350 000, ment som en oversikt over bergarter, strukturer
+      og aldersforhold for hele landet. Dataene bygger hovedsakelig på de landsdekkende berggrunnskartene i
+      1:250 000. Bare landsdekkende fil som Shape, SOSI eller filgeodatabase, uten utklipp med polygon. Selve
+      filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her);
+      tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker
+      til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, SHAPE, SOSI]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/43dc3e09-3bac-49b1-9b34-62358482f58c
+    docs_url: https://kartkatalog.geonorge.no/metadata/43dc3e09-3bac-49b1-9b34-62358482f58c
+    probe_url: https://nedlasting.ngu.no/api/capabilities/43dc3e09-3bac-49b1-9b34-62358482f58c
+    keywords: [berggrunn, bergarter, geologi, NGU, N1350, '1:1 350 000']
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/43dc3e09-3bac-49b1-9b34-62358482f58c"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/43dc3e09-3bac-49b1-9b34-62358482f58c" | head -c 800
+  - id: ngu-losmasser-detaljert-nedlasting
+    title: Løsmasser detaljert (nedlasting)
+    title_en: Quaternary geology, detailed (download)
+    description: >-
+      Løsmassekart fra NGU for områder med kartlegging hovedsakelig i målestokk 1:10 000 til 1:20 000, noen
+      steder mer detaljert. Viser løsmassetyper (jordarter) klassifisert etter dannelsesmåte, med linje- og
+      punktsymboler for landformer og mindre forekomster. Filer per fylke eller landsdekkende som GeoPackage
+      eller filgeodatabase. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet
+      (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, GeoPackage]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/b8cf02c7-b01b-498f-8e90-1fc9bc46056b
+    docs_url: https://kartkatalog.geonorge.no/metadata/b8cf02c7-b01b-498f-8e90-1fc9bc46056b
+    probe_url: https://nedlasting.ngu.no/api/capabilities/b8cf02c7-b01b-498f-8e90-1fc9bc46056b
+    keywords: [løsmasser, jordarter, kvartærgeologi, NGU, detaljert]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/b8cf02c7-b01b-498f-8e90-1fc9bc46056b"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/b8cf02c7-b01b-498f-8e90-1fc9bc46056b" | head -c 800
+  - id: ngu-losmasser-lokalt-nedlasting
+    title: Løsmasser lokalt (nedlasting)
+    title_en: Quaternary geology, local (download)
+    description: >-
+      Løsmassekart fra NGU for områder med kartlegging hovedsakelig i målestokk 1:30 000 til 1:50 000. Viser
+      løsmassetyper (jordarter) klassifisert etter dannelsesmåte, med linje- og punktsymboler for landformer og
+      mindre forekomster. Filer per fylke eller landsdekkende som GeoPackage eller filgeodatabase. Selve filene
+      bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige
+      områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, GeoPackage]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/4d50a95c-e220-44c5-8bed-393c38fff6d4
+    docs_url: https://kartkatalog.geonorge.no/metadata/4d50a95c-e220-44c5-8bed-393c38fff6d4
+    probe_url: https://nedlasting.ngu.no/api/capabilities/4d50a95c-e220-44c5-8bed-393c38fff6d4
+    keywords: [løsmasser, jordarter, kvartærgeologi, NGU, lokalt]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/4d50a95c-e220-44c5-8bed-393c38fff6d4"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/4d50a95c-e220-44c5-8bed-393c38fff6d4" | head -c 800
+  - id: ngu-losmasser-regionalt-nedlasting
+    title: Løsmasser regionalt (nedlasting)
+    title_en: Quaternary geology, regional (download)
+    description: >-
+      Løsmassekart fra NGU for områder med kartlegging hovedsakelig i målestokk 1:100 000 til 1:500 000. Viser
+      løsmassetyper (jordarter) klassifisert etter dannelsesmåte, med linje- og punktsymboler for landformer og
+      mindre forekomster. Filer per fylke eller landsdekkende som GeoPackage eller filgeodatabase. Selve filene
+      bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige
+      områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, GeoPackage]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/e5847c27-0c30-44b6-9198-a797c177fa20
+    docs_url: https://kartkatalog.geonorge.no/metadata/e5847c27-0c30-44b6-9198-a797c177fa20
+    probe_url: https://nedlasting.ngu.no/api/capabilities/e5847c27-0c30-44b6-9198-a797c177fa20
+    keywords: [løsmasser, jordarter, kvartærgeologi, NGU, regionalt]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/e5847c27-0c30-44b6-9198-a797c177fa20"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/e5847c27-0c30-44b6-9198-a797c177fa20" | head -c 800
+  - id: ngu-karbon-akkumulasjonsrater-nedlasting
+    title: Akkumulasjonsrater for organisk karbon i havbunnen, Nordsjøen og Skagerrak (nedlasting)
+    title_en: Organic carbon accumulation rates in seabed sediments, North Sea and Skagerrak (download)
+    description: >-
+      Modellert raster over akkumulasjonsrater for organisk karbon i de øverste ti centimeterne av
+      havbunnssedimentene i Nordsjøen og Skagerrak. Verdiene er beregnet fra romlig modellering av
+      sedimentasjonsrater og karbonkonsentrasjon, og usikkerheten presenteres også. Leveres som GeoTIFF i UTM
+      sone 33. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk
+      her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret
+      lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/09c0ff4d-435b-43bc-b0d3-650716d3f1d1
+    docs_url: https://kartkatalog.geonorge.no/metadata/09c0ff4d-435b-43bc-b0d3-650716d3f1d1
+    probe_url: https://nedlasting.ngu.no/api/capabilities/09c0ff4d-435b-43bc-b0d3-650716d3f1d1
+    keywords: [organisk karbon, akkumulasjonsrater, havbunn, sedimenter, Nordsjøen, Skagerrak]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/09c0ff4d-435b-43bc-b0d3-650716d3f1d1"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/09c0ff4d-435b-43bc-b0d3-650716d3f1d1" | head -c 800
+  - id: ngu-karbon-konsentrasjon-nedlasting
+    title: Konsentrasjoner av organisk karbon i havbunnen, Nordsjøen og Skagerrak (nedlasting)
+    title_en: Organic carbon concentrations in seabed sediments, North Sea and Skagerrak (download)
+    description: >-
+      Modellert raster over konsentrasjonen av organisk karbon i de øverste ti centimeterne av
+      havbunnssedimentene i Nordsjøen og Skagerrak. Resultatene er estimert med romlige modelleringsmetoder, og
+      usikkerheten presenteres også. Leveres som GeoTIFF i UTM sone 33. Selve filene bestilles med et POST-kall
+      mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/22fbb6f3-fbb1-49aa-b99f-d679425b7187
+    docs_url: https://kartkatalog.geonorge.no/metadata/22fbb6f3-fbb1-49aa-b99f-d679425b7187
+    probe_url: https://nedlasting.ngu.no/api/capabilities/22fbb6f3-fbb1-49aa-b99f-d679425b7187
+    keywords: [organisk karbon, konsentrasjon, havbunn, sedimenter, Nordsjøen, Skagerrak]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/22fbb6f3-fbb1-49aa-b99f-d679425b7187"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/22fbb6f3-fbb1-49aa-b99f-d679425b7187" | head -c 800
+  - id: ngu-karbon-lager-nedlasting
+    title: Lager av organisk karbon i havbunnen, Nordsjøen og Skagerrak (nedlasting)
+    title_en: Organic carbon stock in seabed sediments, North Sea and Skagerrak (download)
+    description: >-
+      Modellert raster over lageret av organisk karbon i de øverste ti centimeterne av havbunnssedimentene i
+      Nordsjøen og Skagerrak, oppgitt i kilogram karbon per kvadratmeter. Verdiene er estimert med romlige
+      modelleringsmetoder. Leveres som GeoTIFF i UTM sone 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/c82729a3-9e96-49d6-9cd9-468b7e73f6ac
+    docs_url: https://kartkatalog.geonorge.no/metadata/c82729a3-9e96-49d6-9cd9-468b7e73f6ac
+    probe_url: https://nedlasting.ngu.no/api/capabilities/c82729a3-9e96-49d6-9cd9-468b7e73f6ac
+    keywords: [organisk karbon, karbonlager, havbunn, sedimenter, Nordsjøen, Skagerrak]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/c82729a3-9e96-49d6-9cd9-468b7e73f6ac"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/c82729a3-9e96-49d6-9cd9-468b7e73f6ac" | head -c 800
+  - id: ngu-sedimentasjonsrater-nedlasting
+    title: Sedimentasjonsrater i havbunnen, Nordsjøen og Skagerrak (nedlasting)
+    title_en: Sedimentation rates in seabed sediments, North Sea and Skagerrak (download)
+    description: >-
+      Modellert raster over sedimentasjonsrater i de øverste ti centimeterne av havbunnssedimentene i Nordsjøen
+      og Skagerrak. Resultatene er kvantitative og estimert med romlige modelleringsmetoder, og usikkerheten
+      presenteres også. Leveres som GeoTIFF i UTM sone 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/a7cb6545-b8ae-411b-b4e8-4808863dfa74
+    docs_url: https://kartkatalog.geonorge.no/metadata/a7cb6545-b8ae-411b-b4e8-4808863dfa74
+    probe_url: https://nedlasting.ngu.no/api/capabilities/a7cb6545-b8ae-411b-b4e8-4808863dfa74
+    keywords: [sedimentasjonsrater, havbunn, sedimenter, Nordsjøen, Skagerrak]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/a7cb6545-b8ae-411b-b4e8-4808863dfa74"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/a7cb6545-b8ae-411b-b4e8-4808863dfa74" | head -c 800
+  - id: ngu-biotoper-barentshavet-nedlasting
+    title: Biotoper i Barentshavet (nedlasting)
+    title_en: Marine biotopes in the Barents Sea (download)
+    description: >-
+      Modellert kart over marine biotoper, altså områder med særegne bunndyrsamfunn og likt fysisk miljø, for
+      hele Barentshavet. Laget ved modellering av artssammensetning, havbunnsgeologi og oseanografiske data i
+      samarbeid mellom norske og russiske forskningsinstitutter. Leveres som GeoTIFF i UTM sone 36. Selve filene
+      bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige
+      områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/efd21e7a-2aaa-4d43-87e5-41f84483aa86
+    docs_url: https://kartkatalog.geonorge.no/metadata/efd21e7a-2aaa-4d43-87e5-41f84483aa86
+    probe_url: https://nedlasting.ngu.no/api/capabilities/efd21e7a-2aaa-4d43-87e5-41f84483aa86
+    keywords: [biotoper, marin kartlegging, Barentshavet, bunndyr, GeoTIFF]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/efd21e7a-2aaa-4d43-87e5-41f84483aa86"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/efd21e7a-2aaa-4d43-87e5-41f84483aa86" | head -c 800
+  - id: ngu-biotoper-generelle-nedlasting
+    title: Generelle marine biotoper 2022 (nedlasting)
+    title_en: General marine biotopes 2022 (download)
+    description: >-
+      Modellert kart over generelle marine biotoper i områdene som kartleggingsprogrammet Mareano har undersøkt
+      med video frem til 2019. Biotoper er områder med særegne bunndyrsamfunn og likt fysisk miljø. Leveres som
+      GeoTIFF i UTM sone 33. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet
+      (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/6121ce08-156f-480a-a6e4-d1f664d6ab00
+    docs_url: https://kartkatalog.geonorge.no/metadata/6121ce08-156f-480a-a6e4-d1f664d6ab00
+    probe_url: https://nedlasting.ngu.no/api/capabilities/6121ce08-156f-480a-a6e4-d1f664d6ab00
+    keywords: [biotoper, marin kartlegging, Mareano, bunndyr, GeoTIFF]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+      - Katalogteksten oppgir at det finnes en nyere modellering av generelle marine biotoper fra 2026.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/6121ce08-156f-480a-a6e4-d1f664d6ab00"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/6121ce08-156f-480a-a6e4-d1f664d6ab00" | head -c 800
+  - id: ngu-biotoper-sor-troms-nedlasting
+    title: Marine biotoper i Sør-Troms (nedlasting)
+    title_en: Marine biotopes in South Troms (download)
+    description: >-
+      Kart over den mest sannsynlige utbredelsen av 12 marine biotopklasser i Astafjorden, Vågsfjorden og
+      Tranøyfjorden med sidefjorder. Modellert med multivariate statistiske metoder fra detaljerte dybdedata,
+      kornstørrelsesdata og bunnfauna fra video, og et av kartproduktene fra prosjektet Marine grunnkart i
+      Sør-Troms (2002 til 2012). Leveres som GeoTIFF i UTM sone 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/213ca4ab-7811-44fc-959a-bb7f83bdab55
+    docs_url: https://kartkatalog.geonorge.no/metadata/213ca4ab-7811-44fc-959a-bb7f83bdab55
+    probe_url: https://nedlasting.ngu.no/api/capabilities/213ca4ab-7811-44fc-959a-bb7f83bdab55
+    keywords: [biotoper, marin kartlegging, Sør-Troms, fjorder, GeoTIFF]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/213ca4ab-7811-44fc-959a-bb7f83bdab55"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/213ca4ab-7811-44fc-959a-bb7f83bdab55" | head -c 800
+  - id: ngu-sedimentmektighet-holosen-nedlasting
+    title: Mektighet av holosene sedimenter i Skagerrak og Norskerenna (nedlasting)
+    title_en: Thickness of Holocene sediments in Skagerrak and the Norwegian Trench (download)
+    description: >-
+      Kart over mektigheten av sedimenter avsatt etter siste istid i Skagerrak og Norskerenna sør for Stavanger,
+      fra 0 m til over 70 m. Leveres som Shape i UTM sone 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/857e50b0-5065-4f0d-823c-43a03ce6dbc0
+    docs_url: https://kartkatalog.geonorge.no/metadata/857e50b0-5065-4f0d-823c-43a03ce6dbc0
+    probe_url: https://nedlasting.ngu.no/api/capabilities/857e50b0-5065-4f0d-823c-43a03ce6dbc0
+    keywords: [sedimenter, mektighet, holosen, Skagerrak, Norskerenna]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/857e50b0-5065-4f0d-823c-43a03ce6dbc0"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/857e50b0-5065-4f0d-823c-43a03ce6dbc0" | head -c 800
+  - id: ngu-sedimentmektighet-kvartaer-nedlasting
+    title: Mektighet av kvartære sedimenter på norsk kontinentalsokkel (nedlasting)
+    title_en: Thickness of Quaternary sediments on the Norwegian continental shelf (download)
+    description: >-
+      Kart over den samlede mektigheten av sedimenter avsatt i kvartær (de siste 2,6 millioner årene) på
+      kontinentalsokkelen og skråningen sør og vest for Norge. Mektigheten er oppgitt i millisekunder to-veis
+      gangtid, fra 0 til 1800 ms (omtrent 0 til 1500 m). Leveres som GeoTIFF i UTM sone 33. Selve filene
+      bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige
+      områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/6e5c33bc-b0f9-48c7-8c8b-221d9f2b82c7
+    docs_url: https://kartkatalog.geonorge.no/metadata/6e5c33bc-b0f9-48c7-8c8b-221d9f2b82c7
+    probe_url: https://nedlasting.ngu.no/api/capabilities/6e5c33bc-b0f9-48c7-8c8b-221d9f2b82c7
+    keywords: [sedimenter, mektighet, kvartær, kontinentalsokkel, GeoTIFF]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/6e5c33bc-b0f9-48c7-8c8b-221d9f2b82c7"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/6e5c33bc-b0f9-48c7-8c8b-221d9f2b82c7" | head -c 800
+  - id: ngu-aktsomhet-radon-nedlasting
+    title: Aktsomhetskart for radon (nedlasting)
+    title_en: Radon susceptibility map (download)
+    description: >-
+      Modellert nasjonalt aktsomhetskart for radon som viser hvilke områder som kan være mer radonutsatt enn
+      andre, oppdatert versjon fra 2026. Modellen bygger på inneluftmålinger av radon, målinger av uran fra fly,
+      helikopter og bakke, og kunnskap om geologien. Filer per fylke eller landsdekkende som GeoPackage eller
+      filgeodatabase, med utklipp med polygon. Selve filene bestilles med et POST-kall mot ordre-endepunktet i
+      nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, GeoPackage]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/dc0605f3-2301-4abe-a91f-6da42464c281
+    docs_url: https://kartkatalog.geonorge.no/metadata/dc0605f3-2301-4abe-a91f-6da42464c281
+    probe_url: https://nedlasting.ngu.no/api/capabilities/dc0605f3-2301-4abe-a91f-6da42464c281
+    keywords: [radon, aktsomhetskart, stråling, uran, geologi]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå avviker fra områdelisten; bruk formatene og projeksjonene i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/dc0605f3-2301-4abe-a91f-6da42464c281"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/dc0605f3-2301-4abe-a91f-6da42464c281" | head -c 800
+  - id: ngu-aktsomhet-uran-nedlasting
+    title: Aktsomhetskart for uran (nedlasting)
+    title_en: Uranium susceptibility map (download)
+    description: >-
+      Nasjonalt aktsomhetskart for uran som viser områder med uranrike bergarter og eller løsmasser,
+      klassifisert etter urannivå (observert og modellert). Bygger på flybårne radiometriske målinger, geokjemi
+      fra steinprøver og berggrunnsgeologi. Filer per fylke eller landsdekkende som filgeodatabase, med utklipp
+      med polygon. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i
+      bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/66f7f33e-d5ba-4a22-83e6-cb5385ec284a
+    docs_url: https://kartkatalog.geonorge.no/metadata/66f7f33e-d5ba-4a22-83e6-cb5385ec284a
+    probe_url: https://nedlasting.ngu.no/api/capabilities/66f7f33e-d5ba-4a22-83e6-cb5385ec284a
+    keywords: [uran, aktsomhetskart, stråling, radiometri, geologi]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå avviker fra områdelisten; bruk formatene og projeksjonene i områdelisten (codelists/area) for hvert område. Kodelistene ligger under /api/v2/codelists/.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/66f7f33e-d5ba-4a22-83e6-cb5385ec284a"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/66f7f33e-d5ba-4a22-83e6-cb5385ec284a" | head -c 800
+  - id: ngu-aktsomhet-svakhetssoner-nedlasting
+    title: Aktsomhetskart for svakhetssoner i fjell (nedlasting)
+    title_en: Susceptibility map for rock weakness zones (download)
+    description: >-
+      Aktsomhetskart som viser hvor det er mer eller mindre sannsynlig med svakhetssoner i fjell forårsaket av
+      leiromvandling, i fire klasser. Utarbeidet ved å samtolke flybårne magnetiske data og digital
+      terrengmodell, som hjelpemiddel ved planlegging av tunneler og fjellhaller. Filer per fylke eller
+      landsdekkende som Shape eller filgeodatabase. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FileGDB, SHAPE]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/71240e94-f915-4da0-9225-7840625b6a17
+    docs_url: https://kartkatalog.geonorge.no/metadata/71240e94-f915-4da0-9225-7840625b6a17
+    probe_url: https://nedlasting.ngu.no/api/capabilities/71240e94-f915-4da0-9225-7840625b6a17
+    keywords: [svakhetssoner, aktsomhetskart, fjell, tunnel, leiromvandling]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formater og projeksjoner per område står i områdelisten (codelists/area). Kodelistene ligger under /api/v2/codelists/.
+      - 'Datasettet er ikke landsdekkende: det dekker kystområdene i Sør-Norge og store deler av Midt-Norge.'
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/71240e94-f915-4da0-9225-7840625b6a17"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/71240e94-f915-4da0-9225-7840625b6a17" | head -c 800
+  - id: ngu-dybdedata-oslofjorden-nedlasting
+    title: Dybdedata i Oslofjorden, terrengmodell 1 m (nedlasting)
+    title_en: Depth data in the Oslofjord, 1 m terrain model (download)
+    description: >-
+      Regulært batymetrigrid med 1 meters oppløsning for indre Oslofjord, bygget på sonar- og
+      multistråleekkolodddata. Leveres som GeoTIFF i UTM sone 32. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/80321d12-119e-4d0c-886b-4b087843b688
+    docs_url: https://kartkatalog.geonorge.no/metadata/80321d12-119e-4d0c-886b-4b087843b688
+    probe_url: https://nedlasting.ngu.no/api/capabilities/80321d12-119e-4d0c-886b-4b087843b688
+    keywords: [dybdedata, batymetri, Oslofjorden, terrengmodell]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/80321d12-119e-4d0c-886b-4b087843b688"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/80321d12-119e-4d0c-886b-4b087843b688" | head -c 800
+  - id: ngu-geologisk-arv-nedlasting
+    title: Geologisk arv (nedlasting)
+    title_en: Geological heritage (download)
+    description: >-
+      Geologiske lokaliteter (geosteder) med særlig verdi for undervisning, forskning og formidling, fra store
+      landskapsområder til enkeltlokaliteter. Filer per fylke eller landsdekkende som Shape, SOSI og
+      filgeodatabase. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i
+      bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE, SOSI, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/52a55a3c-bcd2-44d7-ac21-2f4550161937
+    docs_url: https://kartkatalog.geonorge.no/metadata/52a55a3c-bcd2-44d7-ac21-2f4550161937
+    probe_url: https://nedlasting.ngu.no/api/capabilities/52a55a3c-bcd2-44d7-ac21-2f4550161937
+    keywords: [geologisk arv, geosteder, geologi]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/52a55a3c-bcd2-44d7-ac21-2f4550161937"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/52a55a3c-bcd2-44d7-ac21-2f4550161937" | head -c 800
+  - id: ngu-grunnvannsborehull-nedlasting
+    title: Grunnvannsborehull (nedlasting)
+    title_en: Groundwater boreholes (download)
+    description: >-
+      Landsdekkende oversikt over borede grunnvannsbrønner, energibrønner og naturlige oppkommer, med
+      lokalisering samt tekniske, administrative og geologiske opplysninger. Filer per fylke eller landsdekkende
+      som Shape, SOSI, filgeodatabase eller Excel. Selve filene bestilles med et POST-kall mot ordre-endepunktet
+      i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE, SOSI, FileGDB, Excel]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/82cd33ef-52dd-4c83-b2d6-e55a0941b33b
+    docs_url: https://kartkatalog.geonorge.no/metadata/82cd33ef-52dd-4c83-b2d6-e55a0941b33b
+    probe_url: https://nedlasting.ngu.no/api/capabilities/82cd33ef-52dd-4c83-b2d6-e55a0941b33b
+    keywords: [grunnvann, brønner, energibrønner, borehull]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+      - Kolonnene er ikke sjekket; registeret kan inneholde administrative opplysninger om brønneier.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/82cd33ef-52dd-4c83-b2d6-e55a0941b33b"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/82cd33ef-52dd-4c83-b2d6-e55a0941b33b" | head -c 800
+  - id: ngu-grus-og-pukk-nedlasting
+    title: Grus og pukk (nedlasting)
+    title_en: Gravel and crushed rock (download)
+    description: >-
+      Forekomster og uttakssteder for grus og pukk i Norge som byggeråstoff, med arealbruk, volum, kvalitet og
+      ressursverdi. Filer per fylke eller landsdekkende som Shape, SOSI, filgeodatabase eller Excel. Selve
+      filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her);
+      tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker
+      til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE, SOSI, FileGDB, Excel]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/a26e57bc-15bd-46db-8504-6c6ed1e7c501
+    docs_url: https://kartkatalog.geonorge.no/metadata/a26e57bc-15bd-46db-8504-6c6ed1e7c501
+    probe_url: https://nedlasting.ngu.no/api/capabilities/a26e57bc-15bd-46db-8504-6c6ed1e7c501
+    keywords: [grus, pukk, byggeråstoff, forekomster]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/a26e57bc-15bd-46db-8504-6c6ed1e7c501"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/a26e57bc-15bd-46db-8504-6c6ed1e7c501" | head -c 800
+  - id: ngu-kalkinnhold-berggrunn-nedlasting
+    title: Kalkinnhold i berggrunn (nedlasting)
+    title_en: Lime content in bedrock (download)
+    description: >-
+      Berggrunnen plassert på en femtrinns skala for kalkinnhold, knyttet til Natur i Norge (NiN). Bare
+      landsdekkende fil som filgeodatabase i UTM sone 33. Selve filene bestilles med et POST-kall mot
+      ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/f5aeef1c-a080-40a9-b509-5e8a2f846928
+    docs_url: https://kartkatalog.geonorge.no/metadata/f5aeef1c-a080-40a9-b509-5e8a2f846928
+    probe_url: https://nedlasting.ngu.no/api/capabilities/f5aeef1c-a080-40a9-b509-5e8a2f846928
+    keywords: [kalkinnhold, berggrunn, NiN, økoklin]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/f5aeef1c-a080-40a9-b509-5e8a2f846928"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/f5aeef1c-a080-40a9-b509-5e8a2f846928" | head -c 800
+  - id: ngu-landformer-nedlasting
+    title: Landformer (nedlasting)
+    title_en: Landforms (download)
+    description: >-
+      Kartlagte landformer som linjer og polygoner, med geotopverdi og dekning; kartleggingen pågår og dekningen
+      varierer. Bestilles per kommune, fylke eller landsdekkende som GeoPackage eller filgeodatabase. Selve
+      filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her);
+      tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker
+      til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GeoPackage, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/7d220e23-5835-4f83-ba96-1156c154e566
+    docs_url: https://kartkatalog.geonorge.no/metadata/7d220e23-5835-4f83-ba96-1156c154e566
+    probe_url: https://nedlasting.ngu.no/api/capabilities/7d220e23-5835-4f83-ba96-1156c154e566
+    keywords: [landformer, geotopverdi, geologi]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/7d220e23-5835-4f83-ba96-1156c154e566"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/7d220e23-5835-4f83-ba96-1156c154e566" | head -c 800
+  - id: ngu-mineralressurser-nedlasting
+    title: 'Mineralressurser: industrimineral, naturstein og metaller (nedlasting)'
+    title_en: 'Mineral resources: industrial minerals, natural stone and metals (download)'
+    description: >-
+      Registrerte forekomster og prospektive områder for industrimineral, naturstein og metaller, som areal og
+      punkter. Filer per fylke eller landsdekkende som Shape, SOSI og filgeodatabase. Selve filene bestilles med
+      et POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater
+      og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE, SOSI, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/5a887d78-07ef-44c6-8941-cb8017c6328c
+    docs_url: https://kartkatalog.geonorge.no/metadata/5a887d78-07ef-44c6-8941-cb8017c6328c
+    probe_url: https://nedlasting.ngu.no/api/capabilities/5a887d78-07ef-44c6-8941-cb8017c6328c
+    keywords: [mineralressurser, industrimineral, naturstein, metaller]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/5a887d78-07ef-44c6-8941-cb8017c6328c"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/5a887d78-07ef-44c6-8941-cb8017c6328c" | head -c 800
+  - id: ngu-marin-leire-nedlasting
+    title: Mulighet for marin leire (nedlasting)
+    title_en: Likelihood of marine clay (download)
+    description: >-
+      Kart over hvor marin leire potensielt finnes, utledet fra løsmassekart og marin grense; gis bare der
+      løsmasser er kartlagt i 1:50 000 eller mer detaljert. Filer per fylke eller landsdekkende som Shape, SOSI,
+      GML og filgeodatabase. Selve filene bestilles med et POST-kall mot ordre-endepunktet i nedlastings-APIet
+      (ikke i bruk her); tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som
+      capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, SHAPE, SOSI, GML, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/641a81c2-9354-473b-b8f0-2b1e2ab3930a
+    docs_url: https://kartkatalog.geonorge.no/metadata/641a81c2-9354-473b-b8f0-2b1e2ab3930a
+    probe_url: https://nedlasting.ngu.no/api/capabilities/641a81c2-9354-473b-b8f0-2b1e2ab3930a
+    keywords: [marin leire, kvikkleire, løsmasser, marin grense]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/641a81c2-9354-473b-b8f0-2b1e2ab3930a"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/641a81c2-9354-473b-b8f0-2b1e2ab3930a" | head -c 800
+  - id: ngu-undersjoiske-fjell-nedlasting
+    title: Undersjøiske fjell (nedlasting)
+    title_en: Seamounts (download)
+    description: >-
+      Fjell på havbunnen i Barentshavet, Norskehavet og Nordsjøen: punkter for fjelltopper og polygoner for
+      forhøyet terreng i målestokk 1:2 000 000. Leveres som filgeodatabase. Selve filene bestilles med et
+      POST-kall mot ordre-endepunktet i nedlastings-APIet (ikke i bruk her); tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FileGDB]
+    endpoints:
+      - https://nedlasting.ngu.no/api/capabilities/88ad7639-885f-4415-aded-c261f59c0071
+    docs_url: https://kartkatalog.geonorge.no/metadata/88ad7639-885f-4415-aded-c261f59c0071
+    probe_url: https://nedlasting.ngu.no/api/capabilities/88ad7639-885f-4415-aded-c261f59c0071
+    keywords: [undersjøiske fjell, havbunn, seamounts]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten på toppnivå er tom; formater og projeksjoner står i områdelisten (codelists/area) for hvert område.
+    quick_start: |
+      curl -s "https://nedlasting.ngu.no/api/capabilities/88ad7639-885f-4415-aded-c261f59c0071"
+      curl -s "https://nedlasting.ngu.no/api/v2/codelists/area/88ad7639-885f-4415-aded-c261f59c0071" | head -c 800

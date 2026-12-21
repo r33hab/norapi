@@ -1,0 +1,29 @@
+updated: 2026-12-21
+provider:
+  name: Norsk Gjeldsinformasjon AS
+  sector: privat
+apis:
+  - id: norsk-gjeldsinformasjon-samtykke-api
+    title: Samtykkeløsning for gjeldsinformasjon
+    title_en: Debt information consent API
+    description: >-
+      OAuth 2.0 og OpenID Connect-basert løsning der finansinstitusjoner ber om samtykke fra en person og henter
+      usikret gjeld på det grunnlaget. Dokumentasjonen og OpenAPI-filen for samtykke-, gjelds- og hendelsesfeed
+      er åpne, og OpenID-konfigurasjonen svarer uten innlogging. Selve tilgangen krever at virksomheten er
+      finansinstitusjon med avtale, og tokens utstedes mot virksomhetssertifikat.
+    category: finans
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://access.norskgjeld.no
+    docs_url: https://norsk-gjeldsinformasjon.github.io/api-docs/
+    spec_url: https://norsk-gjeldsinformasjon.github.io/api-docs/reference/openapi.json
+    probe_url: https://access.norskgjeld.no/.well-known/openid-configuration
+    keywords: [gjeldsinformasjon, samtykke, kredittvurdering, usikret gjeld, forbrukslån, openid, bankid]
+    tags: [agreement, oauth2, openapi, personal-data]
+    caveats:
+      - API-et gir gjeldsopplysninger om enkeltpersoner og er forbeholdt finansinstitusjoner med lovhjemmel og samtykke.
+      - Bare OpenID-konfigurasjonen er åpen. Preprod finnes på access-preprod.norskgjeld.no.
+    quick_start: |
+      curl "https://access.norskgjeld.no/.well-known/openid-configuration"

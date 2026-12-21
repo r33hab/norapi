@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Artsdatabanken
   orgnr: "919666102"
@@ -63,3 +63,88 @@ apis:
     quick_start: |
       curl "https://nin-kode-api.artsdatabanken.no/versjoner"
       curl "https://nin-kode-api.artsdatabanken.no/v2.2/koder/allekoder"
+  - id: artsdatabanken-fremmedartlista
+    title: Fremmedartlista (nedlasting)
+    title_en: Alien species list (download)
+    description: >-
+      Stedfestede funn av fremmede arter i Norge med risikokategori etter Fremmedartslista, altså hvor stor
+      trussel arten er mot norsk natur. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fremmedartlista_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/53f55741-c9b3-419b-bb86-15bd2a2413e1
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fremmedartlista_AtomFeedGML.xml
+    keywords: [fremmede arter, fremmedartslista, invasive arter, artsforekomst, risikokategori]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fremmedartlista_AtomFeedGML.xml" | head -30
+  - id: artsdatabanken-naturtyper-landskap-nedlasting
+    title: Naturtyper i Norge, landskap (nedlasting)
+    title_en: Nature types in Norway, landscape (download)
+    description: >-
+      NiN landskap, Artsdatabankens inndeling av landskapsvariasjon i landskapstyper og landskapsgrenser som en
+      del av typesystemet Natur i Norge (NiN). Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NaturtyperINorgeLandskap_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/77512fbd-cfc5-497a-8c41-ebaf5f736ded
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NaturtyperINorgeLandskap_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [NiN, landskap, naturtyper, landskapstyper, Natur i Norge]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NaturtyperINorgeLandskap_AtomFeedGML.xml" | head -30
+  - id: artsdatabanken-rodlistearter-nedlasting
+    title: Rødlistearter, nedlasting
+    title_en: Red-listed species, download
+    description: >-
+      Norsk rødliste for arter som geodata: artsobservasjoner og utbredelse for arter vurdert som utdødd, truet
+      eller nær truet (kategoriene RE, CR, EN, VU, NT og DD). Capabilities-svaret sier at utvalg av område og
+      projeksjon støttes, og at du kan klippe med polygon (maxArea 999999). Formatene som tilbys er
+      filgeodatabase og PostGIS. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, FGDB, PostGIS]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/00b0ab63-de0b-4f12-ac40-655de5163b8d
+    docs_url: https://kartkatalog.geonorge.no/metadata/00b0ab63-de0b-4f12-ac40-655de5163b8d
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/00b0ab63-de0b-4f12-ac40-655de5163b8d
+    keywords: [rødliste, truede arter, artsdata, geodata, nedlasting]
+    tags: [no-auth, dataset]
+    caveats:
+      - Formatlisten har bare FGDB og PostGIS, ingen enkle tekstformater.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/00b0ab63-de0b-4f12-ac40-655de5163b8d"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/00b0ab63-de0b-4f12-ac40-655de5163b8d"
+  - id: artsdatabanken-kystlynghei-hovedutbredelse-nedlasting
+    title: Kystlyngheias hovedutbredelse (GML)
+    title_en: Main distribution of coastal heath (GML)
+    description: >-
+      Utbredelsesområdet for naturtypen kystlynghei (NA-TK03 i NiN 3.0), avgrenset ut fra bioklimatiske
+      seksjoner, kunnskap om landbrukshistorie og naturtypekartlegging. Én ZIP-fil på fast URL som inneholder
+      GML. Åpen uten nøkkel; filen er ikke versjonert i URL-en.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/generell/89033fb7-11f6-447f-b1e7-0b496d434d08.zip
+    docs_url: https://kartkatalog.geonorge.no/metadata/89033fb7-11f6-447f-b1e7-0b496d434d08
+    probe_url: https://nedlasting.geonorge.no/geonorge/generell/89033fb7-11f6-447f-b1e7-0b496d434d08.zip
+    keywords: [kystlynghei, naturtyper, NiN, utbredelse, GML]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/generell/89033fb7-11f6-447f-b1e7-0b496d434d08.zip"

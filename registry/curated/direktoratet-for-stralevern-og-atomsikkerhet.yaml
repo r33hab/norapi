@@ -1,0 +1,24 @@
+updated: 2026-12-21
+provider:
+  name: Direktoratet for strålevern og atomsikkerhet
+  sector: stat
+apis:
+  - id: dsa-radioaktivitet-marint-miljo-nedlasting
+    title: Radioaktivitet i marint miljø (nedlasting)
+    title_en: Radioactivity in the marine environment (download)
+    description: >-
+      Resultater fra overvåkingen av radioaktivitet i sjøvann, sedimenter og biota i norske havområder og langs
+      kysten. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RadioaktivitetMarintMiljo_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7704fe93-c609-4b3a-9d10-e5a7d08979a2
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RadioaktivitetMarintMiljo_AtomFeedGML.xml
+    keywords: [radioaktivitet, overvåking, sjøvann, sediment, havmiljø]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RadioaktivitetMarintMiljo_AtomFeedGML.xml" | head -30

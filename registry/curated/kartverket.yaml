@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Kartverket
   orgnr: "971040238"
@@ -407,3 +407,1765 @@ apis:
       - Statisk datasett fra 2024; sjekk Zenodo-posten for nyere versjoner.
     quick_start: |
       curl -L -o fenno_sea_level_proj_AR6.tar.gz "https://zenodo.org/api/records/10793963/files/fenno_sea_level_proj_AR6.tar.gz/content"
+  - id: kartverket-nedlasting-administrative-enheter-fylker
+    title: Administrative enheter fylker (nedlastingsfeed)
+    title_en: Administrative units, counties (download feed)
+    description: >-
+      Fylkesinndelingen med offisielle fylkesnummer og navn på norsk, samisk og kvensk, fra nasjonal
+      inndelingsbase i matrikkelen. Atom-feed som lister landsdekkende GML-filer (zip) i flere koordinatsystemer
+      (EPSG:25832, 25833, 4258 og 3035). Oppdateres årlig ved nyttår. Årlige historiske utgaver finnes for 2019
+      til 2024 (feed per år), og feeds merket 2025 og 2026 peker på 2024-utgaven.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker2021_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker2020_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/6093c8a8-fa80-11e6-bc64-92361f002671
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [fylker, fylkesgrenser, administrativ inndeling, fylkesnummer, grenser, historiske data]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-administrative-enheter-kommuner
+    title: Administrative enheter kommuner (nedlastingsfeed)
+    title_en: Administrative units, municipalities (download feed)
+    description: >-
+      Kommuneinndelingen med offisielle kommunenummer og navn på norsk, samisk og kvensk, fra nasjonal
+      inndelingsbase i matrikkelen. Atom-feed som lister landsdekkende GML-filer (zip) i flere koordinatsystemer
+      (EPSG:25832, 25833, 4258 og 3035). Oppdateres årlig ved nyttår, og ved grensejusteringer underveis.
+      Historiske årsutgaver finnes for 2019 til 2024 (feed per år), og feeds merket 2025 og 2026 peker på
+      2024-utgaven.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner2021_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner2020_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [kommuner, kommunegrenser, kommunenummer, administrativ inndeling, grenser, historiske data]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-ankerplasser
+    title: Ankerplasser (nedlastingsfeed)
+    title_en: Anchorages (download feed)
+    description: >-
+      Ankerplasser langs hele norskekysten og på Svalbard som punkter med status og ankringstype, også plasser
+      som er ute av bruk. Brukes til trygg ankring for fritidsbåter og til kyst- og arealplanlegging. Atom-feed
+      med landsdekkende GML-filer (zip) i flere koordinatsystemer.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankerplasser_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/de04136f-d739-4c31-9ae9-2961d1dfd0f9
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankerplasser_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [ankerplasser, ankring, sjøkart, kyst, båtliv]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feedens eget tittelfelt sier «Dumpefelt i sjø», men filene den lister er Ankerplasser.
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Ankerplasser_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-arbeidsgiveravgiftsoner
+    title: Arbeidsgiveravgiftsoner (nedlastingsfeed)
+    title_en: Employer's national insurance zones (download feed)
+    description: >-
+      Kartlag over sonene for arbeidsgiveravgift, som Stortinget fastsetter hvert år og som varierer etter
+      kommune. Atom-feed med landsdekkende GML-filer (zip) i EPSG:25833, 4258 og 3035.
+    category: skatt-og-avgift
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Arbeidsgiveravgiftsoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/e0ada454-7a5e-4b2f-840e-42ddfec21f79
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Arbeidsgiveravgiftsoner_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [arbeidsgiveravgift, avgiftssoner, folketrygden, kommuner]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Arbeidsgiveravgiftsoner_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-barnehager
+    title: Barnehager (nedlastingsfeed)
+    title_en: Kindergartens (download feed)
+    description: >-
+      Plassering av norske barnehager med kontaktinformasjon og noen opplysninger om hver barnehage, utledet fra
+      barnehagenes egen rapportering til Utdanningsdirektoratet. Atom-feed med landsdekkende GML-filer (zip) i
+      flere koordinatsystemer. Radene er virksomheter, ikke personer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barnehager_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/e229a364-0caa-4a24-8dbe-225b3d83e075
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barnehager_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [barnehager, barnehagefakta, oppvekst, utdanning]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Barnehager_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-grunnskoler
+    title: Grunnskoler (nedlastingsfeed)
+    title_en: Primary and lower secondary schools (download feed)
+    description: >-
+      Offentlige og private barne- og ungdomsskoler med beliggenhet og kontaktinformasjon for skolen, hentet fra
+      Nasjonalt skoleregister hos Utdanningsdirektoratet. Atom-feed med landsdekkende GML-filer (zip) i flere
+      koordinatsystemer. Posisjonsnøyaktigheten kan avvike for enkelte skoler.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnskoler_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/db4b872f-264d-434c-9574-57232f1e90d2
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnskoler_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [grunnskoler, skoler, barneskole, ungdomsskole, skoleregister]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnskoler_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-befolkning-grunnkretser
+    title: Befolkning på grunnkretsnivå (nedlastingsfeed)
+    title_en: Population by basic statistical unit (download feed)
+    description: >-
+      Grunnkretser koblet mot SSBs befolkningsstatistikk: totalbefolkning, menn, kvinner og femårs aldersgrupper
+      per grunnkrets. Atom-feed med landsdekkende GML-filer (zip) i flere koordinatsystemer. Én feed for
+      gjeldende utgave og én feed per år for 2016 til 2025, så hver utgave har sine egne grunnkretsgrenser.
+    category: statistikk
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/7eb907de-fdaa-4442-a8eb-e4bd06da9ca8
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2026_AtomFeedGML.xml
+    keywords: [befolkning, grunnkretser, aldersgrupper, statistiske enheter, ssb]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/BefolkningPaGrunnkretsniva2026_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-datakvalitet-dybdedata
+    title: Datakvalitet på dybdedata i navigasjonsproduktene (nedlastingsfeed)
+    title_en: Depth data quality in navigation products (download feed)
+    description: >-
+      Områder som viser kvaliteten på dybdedata i norske sjøkart og elektroniske sjøkart: målemetode,
+      posisjonering, dybdenøyaktighet og dekning i norske farvann. Atom-feed med landsdekkende GML-filer (zip) i
+      EPSG:25832, 25833, 25835 og 3035.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DybdedataKvalitet_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/ac668c06-43c8-4c31-9910-93139abd24b0
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DybdedataKvalitet_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [dybdedata, sjøkart, datakvalitet, hydrografi, farvann]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DybdedataKvalitet_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-dok-fullstendighetsdekning
+    title: DOK fullstendighetsdekningskart (nedlastingsfeed)
+    title_en: DOK completeness coverage maps (download feed)
+    description: >-
+      Dekningskart som viser hvor et DOK-datasett gir et fullstendig bilde, slik at man vet hvor datasettet kan
+      stoles på også der det ikke er registrert noe. Atom-feed med én landsdekkende GML-fil (zip) i EPSG:25833.
+      Datasettet er under oppbygging, så dekningen gjelder bare de DOK-datasettene som er ferdig vurdert.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DOKFullstendighetsdekningskart_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/5acae376-a6ed-46eb-880a-64ea27e08cef
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DOKFullstendighetsdekningskart_AtomFeedGML.xml
+    keywords: [DOK, fullstendighet, dekningskart, det offentlige kartgrunnlaget]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DOKFullstendighetsdekningskart_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-dumpefelt-i-sjo
+    title: Dumpefelt i sjø, forurenset sjøbunn (nedlastingsfeed)
+    title_en: Sea dumping grounds, contaminated seabed (download feed)
+    description: >-
+      Områder i sjøen avmerket i sjøkart der skadelig masse og avfall tidligere er dumpet, med status og type.
+      Brukes i kyst- og fiskeriforvaltning og arealplanlegging. Atom-feed med landsdekkende filer i GML (zip) og
+      som FGDB i en egen feed.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DumpefeltSjo_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DumpefeltSjo_AtomFeedFGDB.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/d1b5217b-871d-4591-9597-a76f5a5668fc
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DumpefeltSjo_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [dumpefelt, forurenset sjøbunn, sjøkart, kyst, miljø]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DumpefeltSjo_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-elgjaktfelt-finnmark
+    title: Elgjaktfelt i Finnmark (nedlasting)
+    title_en: Moose hunting areas in Finnmark (download)
+    description: >-
+      Grenser for elgjaktfelt i Finnmark, både feltgrensene og flatene med opplysninger om hvert jaktfelt. Én
+      zip-fil på fast adresse, uten feed rundt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/Elgjaktfelt_i_Finnmark.zip
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/0ad4fda9-f952-4105-a764-6003e86dd389
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/Elgjaktfelt_i_Finnmark.zip
+    keywords: [elgjakt, jaktfelt, Finnmark, vilt]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Zip-filen er ikke åpnet fullt ut, så filformat og koordinatsystem inni den er ikke sjekket.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/Generell/Elgjaktfelt_i_Finnmark.zip"
+  - id: kartverket-fastmerker-hoydefastmerker-nedlasting
+    title: Fastmerker, høydefastmerker (nedlasting)
+    title_en: Geodetic control points, height marks (download)
+    description: >-
+      Høydefastmerker er meget godt bestemt i høyde ved presisjonsnivellement, men grunnrisskoordinatene er i
+      mange tilfeller svært upresise. Mange høydefastmerker nær vei er gått tapt. Atom-feed med landsdekkende
+      GML-filer (zip) i EPSG:4258, 3035, 5972 og 5973, som oppdateres daglig.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasthoyde_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/43838cda-fa62-11e6-bc64-92361f002671
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasthoyde_AtomFeedGML.xml
+    keywords: [fastmerker, høydefastmerker, nivellement, geodesi]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasthoyde_AtomFeedGML.xml"
+  - id: kartverket-fastmerker-landsnett-stamnett-nedlasting
+    title: Fastmerker, landsnett og stamnett (nedlasting)
+    title_en: Geodetic control points, national and primary network (download)
+    description: >-
+      Stam- og landsnettpunkter er bestemt med GNSS og er de mest nøyaktige fastmerkene. De ligger som oftest i
+      rimelig avstand fra vei. Atom-feed med landsdekkende GML-filer (zip) i EPSG:4258, 3035, 5972 og 5973, som
+      oppdateres daglig.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fastlandstam_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/b0bea40a-2e4b-4ae0-8439-7037a3b60181
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fastlandstam_AtomFeedGML.xml
+    keywords: [fastmerker, landsnett, stamnett, GNSS, geodesi]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fastlandstam_AtomFeedGML.xml"
+  - id: kartverket-fastmerker-trekantpunkter-nedlasting
+    title: Fastmerker, trekantpunkter (nedlasting)
+    title_en: Geodetic control points, triangulation points (download)
+    description: >-
+      Trekantpunkter er bestemt ved eldre vinkel- og avstandsmålinger og er derfor mindre nøyaktige, så de
+      anbefales ikke ved høye krav til nøyaktighet. De finnes også langt fra vei, men mange i lavlandet er
+      uegnet for GNSS-måling. Atom-feed med landsdekkende GML-filer (zip) i EPSG:4258, 3035, 5972 og 5973, som
+      oppdateres daglig.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasttrekant_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/dc37b5b6-fa60-11e6-bc64-92361f002671
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasttrekant_AtomFeedGML.xml
+    keywords: [fastmerker, trekantpunkter, trigpunkter, geodesi]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fasttrekant_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-hoydereferansemodell
+    title: Høydereferansemodell NN2000 og NN1954 (nedlasting)
+    title_en: Height reference models NN2000 and NN1954 (download)
+    description: >-
+      Modeller som gir forskjellen mellom ellipsoidisk høyde i EUREF89 og høyde over havet i NN2000 (utgavene
+      HREF2025A og HREF2018B) eller i det gamle systemet NN1954. Tre zip-filer på faste adresser for
+      fastlands-Norge. HREF2018B skal ikke brukes i områdene som ble oppdatert i 2025, der HREF2025A er
+      anbefalt.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/generell/HREF2025A_NN2000_EUREF89.zip
+      - https://nedlasting.geonorge.no/geonorge/generell/HREF2018B_NN2000_EUREF89.zip
+      - https://nedlasting.geonorge.no/geonorge/generell/9219f396-b9e9-47e7-a8de-d7ea03e29e5e.zip
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/71a73064-59a5-4f03-a0b8-fa5c649c3fc9
+    probe_url: https://nedlasting.geonorge.no/geonorge/generell/HREF2025A_NN2000_EUREF89.zip
+    license: CC BY 4.0
+    keywords: [høydereferanse, geoide, NN2000, NN1954, EUREF89, høydesystem]
+    tags: [no-auth, dataset, bulk-file, reference-data]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/generell/HREF2025A_NN2000_EUREF89.zip"
+  - id: kartverket-nedlasting-hoydetransformasjonsmodell
+    title: Høydetransformasjonsmodell NNTrans (nedlasting)
+    title_en: Height transformation model NNTrans (download)
+    description: >-
+      Modell for å transformere mellom høydesystemene NN1954 og NN2000. NNTrans2025A er tilpasset NN2000:2025 og
+      gjelder hele fastlands-Norge, mens NNTrans2018B er den eldre utgaven som ikke er helt oppdatert i
+      kystfylkene fra Agder til Møre og Romsdal. To zip-filer på faste adresser.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/generell/NNTrans2025A.zip
+      - https://nedlasting.geonorge.no/geonorge/generell/NNTrans2018B.zip
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/297f2ab3-d327-414b-8d24-889ea83eb9f6
+    probe_url: https://nedlasting.geonorge.no/geonorge/generell/NNTrans2025A.zip
+    keywords: [høydetransformasjon, NN1954, NN2000, geodesi]
+    tags: [no-auth, dataset, bulk-file, reference-data]
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://nedlasting.geonorge.no/geonorge/generell/NNTrans2025A.zip"
+  - id: kartverket-nedlasting-markagrensen
+    title: Markagrensen (nedlastingsfeed)
+    title_en: Marka boundary (download feed)
+    description: >-
+      Avgrensningen av virkeområdet til markaloven rundt Oslo og nærliggende kommuner, slik den er fastsatt i
+      forskrift og justert av Stortinget i 2019. Atom-feed med landsdekkende GML-filer (zip) i flere
+      koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Markagrensen_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/45e9ba77-388c-40eb-87df-e34e9d9ab300
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Markagrensen_AtomFeedGML.xml
+    keywords: [marka, markaloven, Oslo, grenser, friluftsliv]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Markagrensen_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-matrikkelen-adresse
+    title: Matrikkelen Adresse (nedlastingsfeed)
+    title_en: Cadastre addresses (download feed)
+    description: >-
+      Alle offisielle adresser i matrikkelen, både vegadresser og matrikkeladresser, med tilhørighet til post-,
+      valg-, sokn- og tettstedskretser. Atom-feed med landsdekkende GML-filer (zip) i flere koordinatsystemer.
+      Årsutgaver finnes for 2019 til 2025 (feed per år, kun omdøpte filer), og feeden for 2026 peker på
+      2025-utgaven.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/f7df7a18-b30f-4745-bd64-d0863812350c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [adresser, matrikkelen, vegadresse, matrikkeladresse, historiske data]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse_AtomFeedGML.xml"
+  - id: kartverket-nedlasting-matrikkelen-adresse-leilighetsniva
+    title: Matrikkelen Adresse på leilighetsnivå (nedlastingsfeed)
+    title_en: Cadastre addresses at apartment level (download feed)
+    description: >-
+      Offisielle adresser fra matrikkelen med bruksenhetsnummer (for eksempel H0102), slik at en bygning med ti
+      leiligheter gir ti adresseobjekter. Atom-feed med landsdekkende GML-filer (zip) i flere koordinatsystemer.
+      Årsutgaver finnes for 2019 til 2025 (feed per år), og feeden for 2026 peker på 2025-utgaven.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/no/metadata/365b0591-b536-42a6-a20d-22e404fbfe55
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [adresser, bruksenhet, leilighet, matrikkelen, historiske data]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s -r 0-2000 "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva_AtomFeedGML.xml"
+  - id: kartverket-matrikkelen-bygningspunkt-nedlasting
+    title: Matrikkelen Bygningspunkt, historiske årsutgaver (nedlasting)
+    title_en: Cadastre building points, yearly archive editions (download)
+    description: >-
+      Bygningspunkter fra Matrikkelen med representasjonspunkt, bygningstype, bygningsnummer, status og
+      koblingsnøkkel mot Riksantikvarens registre. Det finnes en årsutgave for hvert år fra 2019 til 2026, og
+      hver utgave har en egen Atom-feed med landsdekkende GML-fil. Feeden lister filene med lenker, og det er
+      bare zip-filene som er omdøpt per år. Utgåtte bygninger og bygningsendringer som påbygg og tilbygg er ikke
+      med.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/62798d65-34dc-40fc-bdbe-9dd56ca1f7eb
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2026_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [matrikkelen, bygning, bygningspunkt, bygningsnummer, eiendom, historiske data, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Årsutgavene er omdøpte kopier av samme produkt. Velg år etter hvilken tilstand du trenger.
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenBygning2026_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-matrikkelen-eiendomskart-teig-nedlasting
+    title: Matrikkelen Eiendomskart Teig, historiske årsutgaver (nedlasting)
+    title_en: Cadastre property parcel map, yearly archive editions (download)
+    description: >-
+      Eiendomsteiger fra Matrikkelens eiendomskart som GML-filer, delt per kommune. Det finnes årsutgaver fra
+      2019 til 2026, hver med en Atom-feed som lister filene med nedlastingslenker. Utgavene fra 2019 og 2020
+      har en annen lisens enn de nyere (CC BY-NC 4.0), så sjekk lisensen per utgave.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2026_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/49e2cff7-3725-4a07-a677-e1a42ebec391
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2026_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [matrikkelen, eiendomskart, teig, eiendomsgrenser, kommune, historiske data, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Utgavene 2019 og 2020 er lisensiert CC BY-NC 4.0, de nyere CC BY 4.0.
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenEiendomskartTeig2026_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n100-kartdata-nedlasting
+    title: N100 Kartdata, nedlasting og historiske årsutgaver
+    title_en: N100 Map Data, download and yearly archive editions
+    description: >-
+      N100 Kartdata er kartografisk tilpasset målestokk 1:100 000 og dekker fastlands-Norge. Løpende utgave og
+      historiske årsutgaver (2020 til 2026) ligger som egne Atom-feeder som lister GML-filer per fylke. Utgaven
+      kalt 2026 peker fortsatt på en feed med 2025 i filnavnet.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/11a70876-5b21-4cc6-8229-902266c4968f
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n100, kartdata, topografi, 'målestokk 1:100000', basis geodata, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N100Kartdata_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n50-kartdata-nedlasting
+    title: N50 Kartdata, nedlasting og historiske årsutgaver
+    title_en: N50 Map Data, download and yearly archive editions
+    description: >-
+      N50 Kartdata er Norges topografiske hovedkartserie i målestokk 1:50 000 og dekker fastlands-Norge. Løpende
+      utgave og historiske årsutgaver (2018 og 2020 til 2026, ingen for 2019) ligger som egne Atom-feeder som
+      lister GML-filer per kommune. Utgaven kalt 2026 peker fortsatt på en feed med 2025 i filnavnet.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/ea192681-d039-42ec-b1bc-f3ce04c189ac
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n50, kartdata, topografi, basis geodata, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n250-kartdata-nedlasting
+    title: N250 Kartdata, nedlasting og historiske årsutgaver
+    title_en: N250 Map Data, download and yearly archive editions
+    description: >-
+      N250 Kartdata er en generalisering av N50 Kartdata, tilpasset målestokk 1:100 000 til 1:300 000, og dekker
+      fastlands-Norge. Løpende utgave og historiske årsutgaver (2019 til 2026) ligger som egne Atom-feeder som
+      lister GML-filer, både landsdekkende og per fylke. Utgaven kalt 2026 peker fortsatt på en feed med 2025 i
+      filnavnet.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/442cae64-b447-478d-b384-545bc1d9ab48
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n250, kartdata, topografi, basis geodata, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N250Kartdata_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n1000-kartdata-nedlasting
+    title: N1000 Kartdata, nedlasting og historiske årsutgaver
+    title_en: N1000 Map Data, download and yearly archive editions
+    description: >-
+      N1000 Kartdata er tilpasset målestokk 1:700 000 til 1:1 500 000 og er en generalisering av N500. Løpende
+      utgave (ajourføres kontinuerlig og distribueres ukentlig) og historiske årsutgaver (2019 til 2026) ligger
+      som egne Atom-feeder med landsdekkende GML-fil. Utgaven kalt 2026 peker fortsatt på en feed med 2025 i
+      filnavnet.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/aee42bb6-d0e9-4d70-86fe-6ea76c381055
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n1000, kartdata, topografi, basis geodata, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N1000Kartdata_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n2000-kartdata-nedlasting
+    title: N2000 Kartdata, nedlasting og historiske årsutgaver
+    title_en: N2000 Map Data, download and yearly archive editions
+    description: >-
+      N2000 Kartdata er tilpasset målestokk 1:1 500 000 til 1:3 000 000, generalisert fra N1000 og redigert for
+      1:2 000 000. Løpende utgave og historiske årsutgaver (2019 til 2026) ligger som egne Atom-feeder med
+      landsdekkende GML-fil. Utgaven kalt 2026 peker fortsatt på en feed med 2025 i filnavnet.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [GML, XML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8d52075d-6ef6-4120-8041-d0c0901f21f7
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n2000, kartdata, topografi, basis geodata, atom, gml]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N2000Kartdata_AtomFeedGML.xml | head -c 2000
+  - id: kartverket-n500-kartdata-nedlasting
+    title: N500 Kartdata, nedlasting (Atom)
+    title_en: N500 Kartdata, download feed (Atom)
+    description: >-
+      N500 Kartdata er generalisert kartdatabase for målestokk 1:300 000 til 1:700 000 over fastlands- Norge.
+      Atom-feeden lister ZIP-filer med GML 3.2.1, landsdekkende og per fylke, i EPSG:25832, 25833 og 25835.
+      Dataene oppdateres kontinuerlig og distribueres ukentlig. Egne feeder med historiske årsutgaver finnes for
+      2019 til 2025.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/58e0dbf8-0d47-47c8-8086-107a3fa2dfa4
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n500, kartdata, 'målestokk 1:500 000', basis geodata, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feedene for 2019 og 2020 finnes også (N500KartdataHistoriskeData2019_AtomFeedGML.xml og 2020), men er ikke listet her.
+      - Lisensen er oppgitt med en skrivefeil i kilden; CC BY 4.0 er det som er ment.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N500Kartdata_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-n5000-kartdata-nedlasting
+    title: N5000 Kartdata, nedlasting (Atom)
+    title_en: N5000 Kartdata, download feed (Atom)
+    description: >-
+      N5000 Kartdata er generalisert kartdatabase for målestokk 1:3 000 000 til 1:7 000 000 over
+      fastlands-Norge. Atom-feeden peker på landsdekkende ZIP-filer med GML 3.2.1 i flere koordinatsystemer
+      (blant annet EPSG:25833, 3035 og 4258). Dataene oppdateres kontinuerlig. Historiske årsutgaver fra 2019
+      til 2025 har egne feeder med samme oppbygging.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000Kartdata_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000KartdataHistoriskeData2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000KartdataHistoriskeData2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000KartdataHistoriskeData2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000KartdataHistoriskeData2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000KartdataHistoriskeData2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c777d53d-8916-4d9d-bae4-6d5140e0c569
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000Kartdata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [n5000, kartdata, 'målestokk 1:5 000 000', basis geodata, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feedene for 2019 og 2020 har bare tre filer (EPSG:25832, 25833 og 25835).
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N5000Kartdata_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-norges-maritime-grenser-nedlasting
+    title: Norges maritime grenser, nedlasting (Atom)
+    title_en: Norway maritime boundaries, download feed (Atom)
+    description: >-
+      Offisielt vektordatasett med grenser og soner i havområdene som inngår i norsk lovverk, for
+      fastlands-Norge, Jan Mayen, Svalbard og Bouvetøya. Atom-feeden lister landsdekkende ZIP-filer med GML
+      3.2.1 i EPSG:25833, 3035 og 4258.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NorgesMaritimeGrenser_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e106adf4-c9d8-4fce-a9b5-7886a4126d23
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NorgesMaritimeGrenser_AtomFeedGML.xml
+    license: CC BY 3.0 NO
+    keywords: [maritime grenser, territorialfarvann, økonomisk sone, havområder, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NorgesMaritimeGrenser_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-nvdb-vegnett-pluss-nedlasting
+    title: NVDB Vegnett Pluss, nedlasting (Atom)
+    title_en: NVDB Road Network Plus, download feed (Atom)
+    description: >-
+      Kvalitetssikret vegnett fra Nasjonal vegdatabank, utvidet for kommunal forvaltning: kjørbare veger over 50
+      meter eller del av nettverk, samt gang- og sykkelveger, som veglenkegeometri. Atom-feeden er stor, med
+      ZIP-filer med GML 3.2.1 per kommune i EPSG:5973 (ca. 370 oppføringer).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NVDB-VegnettPluss_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/97e6a869-8dd4-4379-bf39-f7d7dbf94863
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NVDB-VegnettPluss_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [nvdb, vegnett, veglenke, gang- og sykkelveg, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden er over 400 kB. Filtrer på fylke eller kommune i klienten, og ikke last hele listen gjentatte ganger.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/NVDB-VegnettPluss_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-farlige-bolger-nedlasting
+    title: Områder med farlige bølger, nedlasting (Atom)
+    title_en: Areas with dangerous waves, download feed (Atom)
+    description: >-
+      Flater langs norskekysten med varselstekst om farlige bølger, for sjøfarende: områder med fare for
+      styrtbrenninger og refraksjon ved bestemte vindretninger. Atom-feeden lister landsdekkende ZIP-filer med
+      GML 3.2.1 i EPSG:25832, 25833, 25835, 3035 og 4258.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FarligeBolger_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/1cdf2c9d-f9b5-4a66-8563-62c7600db245
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FarligeBolger_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [farlige bølger, sjøfarende, kyst, navigasjon, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FarligeBolger_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-politisoner-og-distrikter-nedlasting
+    title: Politisoner og -distrikter, nedlasting (Atom)
+    title_en: Police zones and districts, download feed (Atom)
+    description: >-
+      Inndelingen av landet i politidistrikter, hovedpolitisoner og politisoner som polygoner. Atom-feeden
+      lister landsdekkende ZIP-filer med GML 3.2.1 i fem koordinatsystemer (EPSG:25832, 25833, 25835, 3035 og
+      4258).
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/PolitiSonerDistrikter_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/cf2f458c-8648-45cd-b106-d63a72686f95
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/PolitiSonerDistrikter_AtomFeedGML.xml
+    license: CC0 1.0
+    keywords: [politi, politidistrikt, politisone, inndeling, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/PolitiSonerDistrikter_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-postnummeromrader-nedlasting
+    title: Postnummerområder, nedlasting (Atom)
+    title_en: Postal code areas, download feed (Atom)
+    description: >-
+      Utstrekningen til de offisielle postnummerne som polygoner. Postnummer for postboksanlegg er ikke med.
+      Grensene oppdateres i slutten av hver måned, unntatt juli og desember. Atom-feeden lister ZIP-filer med
+      GML 3.2.1 landsdekkende, per fylke og per kommune, i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Postnummeromrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/462a5297-33ef-438a-82a5-07fff5799be3
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Postnummeromrader_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [postnummer, postnummerområde, posten, inndeling, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden er over 700 kB, med ca. 680 oppføringer.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Postnummeromrader_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-sjokart-dybdedata-nedlasting
+    title: Sjøkart dybdedata, nedlasting (Atom)
+    title_en: Nautical chart depth data, download feed (Atom)
+    description: >-
+      Ugraderte, vektoriserte dybdedata fra sjøkartene til fri bruk. Dybder er referert til sjøkartnull
+      (EPSG:9672), mens kystkontur, konstruert kyst og skjær er referert til middelhøyvann. Gjelder bare
+      saltvann. Atom-feeden lister ZIP-filer med GML 3.2.1 per fylke i EPSG:25832, 25833 og 25835.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Dybdedata_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/2751aacf-5472-4850-a208-3532a51c529a
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Dybdedata_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [dybdedata, sjøkart, bathymetri, kystkontur, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Dataene er ikke ment til navigasjon. Feeden er over 400 kB.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Dybdedata_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-grunnkretser-nedlasting
+    title: Grunnkretser, nedlasting (Atom)
+    title_en: Basic statistical units (grunnkretser), download feed (Atom)
+    description: >-
+      Grunnkretsinndelingen i Norge: stabile statistiske enheter som kommunene og SSB opprettet rundt 1980.
+      Atom-feeden lister ZIP-filer med GML 3.2.1 landsdekkende, per fylke og per kommune, i fem
+      koordinatsystemer. Historiske årsutgaver for 2017 til 2025 har egne feeder med samme oppbygging.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser2025_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser2024_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser2023_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser2022_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser2021_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/51d279f8-e2be-4f5e-9f72-1a53f7535ec1
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [grunnkrets, statistiske enheter, kretsinndeling, ssb, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden for 2020 heter GrunnkretserHistoriskeData2020_AtomFeedGML.xml; 2017 til 2019 følger mønsteret Grunnkretser<år>_AtomFeedGML.xml.
+      - Feeden er over 700 kB, med ca. 680 oppføringer.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Grunnkretser_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-strandsone-planretningslinjer-nedlasting
+    title: Statlige planretningslinjer for strandsonen, nedlasting (Atom)
+    title_en: State planning guidelines for the shoreline, download feed (Atom)
+    description: >-
+      Kart over hvor strengt forbudet mot tiltak gjelder i 100-metersbeltet innenfor kystkonturen, etter de
+      statlige planretningslinjene for differensiert forvaltning av strandsonen langs sjøen. Atom-feeden lister
+      ZIP-filer med GML 3.2.1 landsdekkende og per kommune i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sprstrandsoner_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/f50f228a-9482-4821-97df-41166c1f5a9b
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sprstrandsoner_AtomFeedGML.xml
+    keywords: [strandsone, 100-metersbeltet, planretningslinjer, arealplanlegging, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Sprstrandsoner_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-stedsnavn-nedlasting
+    title: Stedsnavn, nedlasting (Atom)
+    title_en: Place names, download feed (Atom)
+    description: >-
+      Stedsnavn fra Sentralt stedsnavnregister (SSR) med språkform, koordinater, kommunetilhørighet, navnetype
+      og vedtaksopplysninger. Dette er utvalget basert på 1:50 000-kartene, økonomisk kartverk, sjøkart og
+      navnevedtak. Atom-feeden lister ZIP-filer med GML 3.2.1 landsdekkende, per fylke og per kommune. En egen
+      feed gir komplett SSR som én landsdekkende fil i EPSG:4258.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stedsnavn_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StedsnavnKomplettSSR_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/30caed2f-454e-44be-b5cc-26bb5c0110ca
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stedsnavn_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [stedsnavn, ssr, navn, toponymer, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden for komplett SSR (andre endepunkt) har bare én fil.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stedsnavn_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-stemmekretser-nedlasting
+    title: Stemmekretser, nedlasting (Atom)
+    title_en: Polling districts, download feed (Atom)
+    description: >-
+      Kommunenes inndeling i stemmekretser, til kobling mot valgresultater. Nyeste feed gjelder stortings- og
+      sametingsvalget 2025; historiske feeder dekker kommunestyre- og fylkestingsvalget 2023, valget 2021 og
+      valget 2019. Hver feed lister ZIP-filer med GML 3.2.1 landsdekkende, og for de to nyeste også per fylke og
+      per kommune, i EPSG:25832, 25833, 25835 og 4258.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stemmekretser_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StemmekretserMed2024Inndeling_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StemmekretserHistoriskeData2021_AtomFeedGML.xml
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ValgkretserHistoriskeData2019_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/67d89aa2-ee97-43b2-bcf0-b044ac3b5844
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stemmekretser_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [stemmekrets, valgkrets, valg, stortingsvalg, kommunevalg, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden for 2023 bruker kommune- og fylkesnummer fra 2024-inndelingen.
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stemmekretser_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-stormflo-og-havniva-nedlasting
+    title: Stormflo og havnivå, nedlasting (Atom)
+    title_en: Storm surge and sea level, download feed (Atom)
+    description: >-
+      Flater som viser områder som kan oversvømmes ved stormflo og havnivåstigning, etter veilederen fra DSB
+      (oppdatert juli 2024, forbedret januar 2025). Atom-feeden lister ZIP-filer med GML 3.2.1 landsdekkende,
+      per fylke og per kommune i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StormfloHavniva_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fbb95c67-623f-430a-9fa5-9cfcea8366b3
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StormfloHavniva_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [stormflo, havnivå, flom, oversvømmelse, samfunnssikkerhet, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StormfloHavniva_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-tilgjengelighet-nedlasting
+    title: Tilgjengelighet, nedlasting (Atom)
+    title_en: Accessibility mapping, download feed (Atom)
+    description: >-
+      Kartverkets registreringer av universell utforming og tilgjengelighet i byer, tettsteder og
+      friluftsområder, for personer med nedsatt bevegelighet og syn. Atom-feeden lister ZIP-filer med GML 3.2.1
+      landsdekkende, per fylke og per kommune i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tilgjengelighet_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/843ab449-888c-4b08-bd66-d8b3efc0e529
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tilgjengelighet_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [tilgjengelighet, universell utforming, friluftsområde, kartlegging, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tilgjengelighet_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-turrutebasen-nedlasting
+    title: Turrutebasen, nedlasting (Atom)
+    title_en: National trail database, download feed (Atom)
+    description: >-
+      Landsdekkende datasett over fotruter, skiløyper, sykkelruter, andre turruter og tilretteleggingstiltak i
+      friluftslivsområder. Atom-feeden lister ZIP-filer med GML 3.2.1 landsdekkende, per fylke og per kommune i
+      fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TurOgFriluftsruter_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d1422d17-6d95-4ef1-96ab-8af31744dd63
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TurOgFriluftsruter_AtomFeedGML.xml
+    keywords: [turrute, tursti, skiløype, friluftsliv, sykkelrute, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/TurOgFriluftsruter_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-videregaende-skoler-nedlasting
+    title: Videregående skoler, nedlasting (Atom)
+    title_en: Upper secondary schools, download feed (Atom)
+    description: >-
+      Offentlige og private videregående skoler i Norge som punkter, med kontaktopplysninger og skolefakta fra
+      Nasjonalt skoleregister (Utdanningsdirektoratet). Posisjonen kan avvike for enkelte skoler. Atom-feeden
+      lister ZIP-filer med GML 3.2.1 landsdekkende, per fylke og per kommune i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Videregaendeskoler_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c8acfd4f-c285-45a6-9a9b-3ab8d7d3af19
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Videregaendeskoler_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [videregående skole, skoleregister, utdanning, skolepunkt, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Videregaendeskoler_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-vrak-og-hefter-sjokart-nedlasting
+    title: Vrak og hefter i sjøkart, nedlasting (Atom)
+    title_en: Wrecks and obstructions in nautical charts, download feed (Atom)
+    description: >-
+      Posisjoner for vrak og hefter (uren bunn) i sjøkartene langs kysten, i havområdene og på Svalbard, med
+      opplysning om vraket er farlig for navigasjon. Atom-feeden lister ZIP-filer med GML 3.2.1 landsdekkende,
+      per fylke og per kommune i fem koordinatsystemer.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VrakogHefterSjokart_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/a5821b74-096d-4923-aa3c-387cfa0e6218
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VrakogHefterSjokart_AtomFeedGML.xml
+    license: CC BY 4.0
+    keywords: [vrak, hefter, sjøkart, navigasjon, gml, nedlasting]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/VrakogHefterSjokart_AtomFeedGML.xml" | head -n 30
+  - id: kartverket-kommunenummer-kodeliste
+    title: Kommunenummer, kodeliste (XML)
+    title_en: Municipality numbers, code list (XML)
+    description: >-
+      Kodeliste over norske kommunenummer med status (gyldig, utgått eller fremtidig) fra Geonorges register,
+      med ca. 886 elementer. Listen er dynamisk og oppdateres ved endringer i kommunestrukturen. Filen hentes
+      som XML, og den gamle adressen omdirigeres (302) til register.geonorge.no/api, så klienten må følge
+      redirect.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [XML]
+    endpoints:
+      - https://register.geonorge.no/api/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer.xml
+    docs_url: https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer
+    probe_url: https://register.geonorge.no/api/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer.xml
+    license: NLOD 2.0
+    keywords: [kommunenummer, kommune, kodeliste, inndeling, ssb]
+    tags: [no-auth, dataset, bulk-file, reference-data]
+    caveats:
+      - Filen er over 500 kB og serveren ignorerer Range-forespørsler.
+    quick_start: |
+      curl -s "https://register.geonorge.no/api/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer.xml" | head -c 1500
+  - id: kartverket-arealstatistikk-nedlasting
+    title: Arealstatistikk for Norge, nedlasting
+    title_en: Land area statistics for Norway, download
+    description: >-
+      Areal i kvadratkilometer for fylker, kommuner og grunnkretser fordelt på arealtyper som havflate, innsjø,
+      skog, dyrket mark og tettbebyggelse, beregnet fra N50 Kartdata. Gjelder status 1. januar 2026 og leveres
+      som XLSX. Nedlastingen støtter områdevalg, men ikke utklipp med polygon. Filene bestilles med POST mot
+      ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater og projeksjoner står i
+      de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, XLSX]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/4fb7e181-4169-4ff5-a2d7-873681563062
+    docs_url: https://kartkatalog.geonorge.no/metadata/4fb7e181-4169-4ff5-a2d7-873681563062
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/4fb7e181-4169-4ff5-a2d7-873681563062
+    keywords: [arealstatistikk, areal, kommuner, grunnkretser, arealtyper]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/4fb7e181-4169-4ff5-a2d7-873681563062
+      curl https://nedlasting.geonorge.no/api/codelists/format/4fb7e181-4169-4ff5-a2d7-873681563062
+  - id: kartverket-flyfoto-dekningsoversikt-nedlasting
+    title: Dekningsoversikt for flyfoto, nedlasting
+    title_en: Aerial photo coverage overview, download
+    description: >-
+      Oversikt over hvor og når det er gjennomført fotooppdrag for flyfoto i det nasjonale sentralarkivet, fra
+      1935 til i dag, med noe informasjon om selve oppdraget. Datasettet viser ikke bildene, bare dekningen.
+      Leveres som GML og SOSI. Filene bestilles med POST mot ordrekallet i nedlastings-API-et (ikke via GET), og
+      tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret lenker
+      til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GML, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/9c6fd538-fde4-4764-864f-3d51308b717b
+    docs_url: https://kartkatalog.geonorge.no/metadata/9c6fd538-fde4-4764-864f-3d51308b717b
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/9c6fd538-fde4-4764-864f-3d51308b717b
+    keywords: [flyfoto, dekningsoversikt, fotooppdrag, arkiv]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/9c6fd538-fde4-4764-864f-3d51308b717b
+      curl https://nedlasting.geonorge.no/api/codelists/format/9c6fd538-fde4-4764-864f-3d51308b717b
+  - id: kartverket-dreneringslinjer-nedlasting
+    title: Dreneringslinjer (overvann), nedlasting
+    title_en: Drainage lines (surface water), download
+    description: >-
+      Kart for overvann som viser hvor i terrenget det dannes nye dreneringslinjer, og forsenkninger der vann
+      samler seg. Brukes til vurdering av flom og overvann ved planlegging. Leveres som SOSI og FGDB. Filene
+      bestilles med POST mot ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater
+      og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI, FGDB]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/52ae2a6f-cb80-40c2-823c-fa7b928fad15
+    docs_url: https://kartkatalog.geonorge.no/metadata/52ae2a6f-cb80-40c2-823c-fa7b928fad15
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/52ae2a6f-cb80-40c2-823c-fa7b928fad15
+    keywords: [overvann, dreneringslinjer, flom, terreng, forsenkninger]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/52ae2a6f-cb80-40c2-823c-fa7b928fad15
+      curl https://nedlasting.geonorge.no/api/codelists/format/52ae2a6f-cb80-40c2-823c-fa7b928fad15
+  - id: kartverket-dtm10-historisk-nedlasting
+    title: DTM 10 terrengmodell, historisk (2013), nedlasting
+    title_en: DTM 10 terrain model, historical (2013), download
+    description: >-
+      Historisk utgave av digital terrengmodell for fastlands-Norge med 10 x 10 meter rutenett, basert på data
+      fra 2013, med standardavvik i høyde på 2 til 3 meter. Finnes i tre soner, UTM32, UTM33 og UTM35, som hver
+      har eget datasett. Gjeldende DTM 10 hentes fra hoydedata.no, ikke herfra. Formatet er DEM. Filene
+      bestilles med POST mot ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater
+      og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, DEM]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/fd851873-f363-46f9-9fc6-bb1b403575df
+      - https://nedlasting.geonorge.no/api/capabilities/dddbb667-1303-4ac5-8640-7ec04c0e3918
+      - https://nedlasting.geonorge.no/api/capabilities/294c21ca-eb83-49b9-8861-bb1595ce8768
+    docs_url: https://kartkatalog.geonorge.no/metadata/fd851873-f363-46f9-9fc6-bb1b403575df
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/fd851873-f363-46f9-9fc6-bb1b403575df
+    keywords: [terrengmodell, dtm, høydedata, utm, historisk]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/fd851873-f363-46f9-9fc6-bb1b403575df
+      curl https://nedlasting.geonorge.no/api/codelists/format/fd851873-f363-46f9-9fc6-bb1b403575df
+  - id: kartverket-dtm50-historisk-nedlasting
+    title: DTM 50 terrengmodell, historisk, nedlasting
+    title_en: DTM 50 terrain model, historical, download
+    description: >-
+      Digital terrengmodell i 50 x 50 meter rutenett, laget hovedsakelig fra høydekurver, høydepunkt, trigpunkt,
+      kyst, innsjøer og veger i N50. Lagret i ruter på 100 x 100 km med navn etter UTM-koordinatene i nedre
+      venstre hjørne. Standardavvik i høyde er 4 til 6 meter. Leveres som DEM og TIFF. Filene bestilles med POST
+      mot ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater og projeksjoner
+      står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, DEM, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/e25d0104-0858-4d06-bba8-d154514c11d2
+    docs_url: https://kartkatalog.geonorge.no/metadata/e25d0104-0858-4d06-bba8-d154514c11d2
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/e25d0104-0858-4d06-bba8-d154514c11d2
+    keywords: [terrengmodell, dtm, høydemodell, n50, rutenett]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/e25d0104-0858-4d06-bba8-d154514c11d2
+      curl https://nedlasting.geonorge.no/api/codelists/format/e25d0104-0858-4d06-bba8-d154514c11d2
+  - id: kartverket-dybdedata-terrengmodeller-nedlasting
+    title: Dybdedata, terrengmodeller for havbunnen i 5, 25 og 50 meters grid (nedlasting)
+    title_en: Depth data, seabed terrain models in 5, 25 and 50 m grids (download)
+    description: >-
+      Terrengmodeller for havbunnen laget av innsamlede sjømålingsdata, i tre oppløsninger av samme produkt: 5,
+      25 og 50 meter. Dekningen følger MAREANO-kartleggingen utenfor Møre og Romsdal, Trøndelag, Nordland,
+      Troms, Finnmark og Barentshavet øst, og 50 meters modellen har i tillegg kystnær dekning. Dekningen
+      utvides etter hvert som nye områder kartlegges. Filene bestilles med et POST-kall til bestillingstjenesten
+      (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF, XYZ, ENH, NED]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/13b707ad-a379-4bf0-a707-da237d646f44
+      - https://nedlasting.geonorge.no/api/capabilities/39e022aa-c352-4351-b172-b980b03c578c
+      - https://nedlasting.geonorge.no/api/capabilities/67a3a191-49cc-45bc-baf0-eaaf7c513549
+    docs_url: https://kartkatalog.geonorge.no/metadata/13b707ad-a379-4bf0-a707-da237d646f44
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/13b707ad-a379-4bf0-a707-da237d646f44
+    keywords: [dybdedata, terrengmodell, havbunn, MAREANO]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/13b707ad-a379-4bf0-a707-da237d646f44"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/13b707ad-a379-4bf0-a707-da237d646f44"
+  - id: kartverket-dybdedata-terrengmodell-50m-landsdekkende-nedlasting
+    title: Dybdedata, terrengmodell 50 meters grid, landsdekkende (nedlasting)
+    title_en: Depth data, nationwide 50 m seabed terrain model (download)
+    description: >-
+      Grov terrengmodell for havbunnen i 50 meters oppløsning for norske sjø- og havområder. Modellen er
+      interpolert og har derfor varierende kvalitet i posisjon og dybde. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, XYZ]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/bbd687d0-d34f-4d95-9e60-27e330e0f76e
+    docs_url: https://kartkatalog.geonorge.no/metadata/bbd687d0-d34f-4d95-9e60-27e330e0f76e
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/bbd687d0-d34f-4d95-9e60-27e330e0f76e
+    keywords: [dybdedata, terrengmodell, havbunn, landsdekkende]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/bbd687d0-d34f-4d95-9e60-27e330e0f76e"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/bbd687d0-d34f-4d95-9e60-27e330e0f76e"
+  - id: kartverket-dybdedata-terrengmodell-sore-sunnmore-nedlasting
+    title: Dybdedata, terrengmodell 5 meters grid, Søre Sunnmøre (nedlasting)
+    title_en: Depth data, 5 m seabed terrain model, Søre Sunnmøre (download)
+    description: >-
+      Lokal terrengmodell for havbunnen i Søre Sunnmøre, laget av innsamlede sjømålingsdata av høy kvalitet.
+      Tilgjengelig som georeferert TIFF-fil med 5 meters oppløsning. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/eb2933a9-1699-40bf-b6b7-2adb66ccd714
+    docs_url: https://kartkatalog.geonorge.no/metadata/eb2933a9-1699-40bf-b6b7-2adb66ccd714
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/eb2933a9-1699-40bf-b6b7-2adb66ccd714
+    keywords: [dybdedata, terrengmodell, Søre Sunnmøre, havbunn]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/eb2933a9-1699-40bf-b6b7-2adb66ccd714"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/eb2933a9-1699-40bf-b6b7-2adb66ccd714"
+  - id: kartverket-dybdekurver-generaliserte-nedlasting
+    title: Dybdekurver, generaliserte, nedlasting
+    title_en: Depth contours, generalised, download
+    description: >-
+      Generaliserte dybdekurver for norske kyst- og havområder. Kurvene er grove og har varierende kvalitet og
+      nøyaktighet, så de egner seg til oversikt, ikke navigasjon. Leveres som S57, Shape og SOSI. Filene
+      bestilles med POST mot ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater
+      og projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, S57, Shape, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/871960a1-0f01-4c47-8f79-5d338b65197e
+    docs_url: https://kartkatalog.geonorge.no/metadata/871960a1-0f01-4c47-8f79-5d338b65197e
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/871960a1-0f01-4c47-8f79-5d338b65197e
+    keywords: [dybdekurver, dybdedata, kyst, hav, sjø]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/871960a1-0f01-4c47-8f79-5d338b65197e
+      curl https://nedlasting.geonorge.no/api/codelists/format/871960a1-0f01-4c47-8f79-5d338b65197e
+  - id: kartverket-hastighetsfelt-itrf2008-nedlasting
+    title: Hastighetsfelt for Norge ITRF2008, nedlasting
+    title_en: Velocity field for Norway ITRF2008, download
+    description: >-
+      Hastigheter for 150 permanente norske GPS-stasjoner, beregnet fra flere år lange tidsserier og gitt i den
+      globale referanserammen ITRF2008. Brukes til å beskrive hvordan stasjonene beveger seg i forhold til
+      referanserammen. Leveres som DAT. Filene bestilles med POST mot ordrekallet i nedlastings-API-et (ikke via
+      GET), og tilgjengelige områder, formater og projeksjoner står i de tre kodelistene som capabilities-svaret
+      lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, DAT]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/4adc9b7e-17ee-4d77-a748-f244d3655485
+    docs_url: https://kartkatalog.geonorge.no/metadata/4adc9b7e-17ee-4d77-a748-f244d3655485
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/4adc9b7e-17ee-4d77-a748-f244d3655485
+    keywords: [geodesi, gps, hastighetsfelt, itrf2008, referanseramme]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/4adc9b7e-17ee-4d77-a748-f244d3655485
+      curl https://nedlasting.geonorge.no/api/codelists/format/4adc9b7e-17ee-4d77-a748-f244d3655485
+  - id: kartverket-href-svalbard-nedlasting
+    title: Høydereferansemodell på Svalbard (HREF), nedlasting
+    title_en: Height reference model for Svalbard (HREF), download
+    description: >-
+      Modell for forskjellen mellom fysiske og ellipsoidiske høyder på Svalbard i et regulært geografisk grid på
+      0,0208 x 0,0883 grader, tilpasset geoidemodellen EGG2015 og høydegrunnlaget i Longyearbyen og Ny-Ålesund.
+      Den må ikke brukes sammen med høydesystemet SVD2006. Leveres som BIN, GDF, GRI og NetCDF. Filene bestilles
+      med POST mot ordrekallet i nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GDF, GRI, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/c551feb6-d833-4ba8-96bf-9566ed1c6548
+    docs_url: https://kartkatalog.geonorge.no/metadata/c551feb6-d833-4ba8-96bf-9566ed1c6548
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/c551feb6-d833-4ba8-96bf-9566ed1c6548
+    keywords: [svalbard, geoide, høydereferanse, href, egg2015]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/c551feb6-d833-4ba8-96bf-9566ed1c6548
+      curl https://nedlasting.geonorge.no/api/codelists/format/c551feb6-d833-4ba8-96bf-9566ed1c6548
+  - id: kartverket-konnekteringspunkter-grense-nedlasting
+    title: Konnekteringspunkter ved riksgrensen mot Sverige og Finland, nedlasting
+    title_en: Connection points at the border to Sweden and Finland, download
+    description: >-
+      Punkter der kraftlinjer, veger, jernbane, elver og innsjøkonturer krysser riksgrensen, slik at norske og
+      svenske eller finske kartdata kan settes sammen. Det er ett datasett for hvert naboland, og den svenske
+      versjonen dekker også stier og bygninger. Leveres som Shape. Filene bestilles med POST mot ordrekallet i
+      nedlastings-API-et (ikke via GET), og tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, Shape]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/04761a69-4b64-4aac-b975-f9e0dcc8526b
+      - https://nedlasting.geonorge.no/api/capabilities/738d7288-f990-498b-9136-a8e9b24e9a10
+    docs_url: https://kartkatalog.geonorge.no/metadata/04761a69-4b64-4aac-b975-f9e0dcc8526b
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/04761a69-4b64-4aac-b975-f9e0dcc8526b
+    keywords: [riksgrensen, konnektering, sverige, finland, grensekryssing]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl https://nedlasting.geonorge.no/api/capabilities/04761a69-4b64-4aac-b975-f9e0dcc8526b
+      curl https://nedlasting.geonorge.no/api/codelists/format/04761a69-4b64-4aac-b975-f9e0dcc8526b
+  - id: kartverket-vannstandsmodell-middelvann-ellipsoiden-nedlasting
+    title: 'Vannstandsmodell: middelvann over ellipsoiden (nedlasting)'
+    title_en: 'Water level model: mean water above the ellipsoid (download)'
+    description: >-
+      Høyden til middelvann over ellipsoiden (EUREF89) for kystområdene på fastlands-Norge. Middelvann er
+      gjennomsnittlig havnivå over 19 år. Modellen ligger på et regulært geografisk grid (0,005° x 0,01°) og
+      leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye versjoner publiseres når
+      datagrunnlaget blir bedre. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/e857e50c-fce4-49dc-abf5-a135bad8f727
+    docs_url: https://kartkatalog.geonorge.no/metadata/e857e50c-fce4-49dc-abf5-a135bad8f727
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/e857e50c-fce4-49dc-abf5-a135bad8f727
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, ellipsoide]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/e857e50c-fce4-49dc-abf5-a135bad8f727"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/e857e50c-fce4-49dc-abf5-a135bad8f727"
+  - id: kartverket-vannstandsmodell-middelvann-nn2000-nedlasting
+    title: 'Vannstandsmodell: middelvann over NN2000 (nedlasting)'
+    title_en: 'Water level model: mean water above NN2000 (download)'
+    description: >-
+      Høyden til middelvann over NN2000 for kystområdene på fastlands-Norge, laget ved å trekke HREF2025A fra
+      modellen for middelvann over ellipsoiden. Et estimat av standardavviket ligger som eget bånd i
+      GeoTIFF-filen. Modellen ligger på et regulært geografisk grid (0,005° x 0,01°) og leveres som BIN, GeoTIFF
+      og NetCDF. Gjeldende versjon er 2026b, og nye versjoner publiseres når datagrunnlaget blir bedre. Filene
+      bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/30a0fb0a-1d7d-4c62-9f28-8769a7ec9dcd
+    docs_url: https://kartkatalog.geonorge.no/metadata/30a0fb0a-1d7d-4c62-9f28-8769a7ec9dcd
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/30a0fb0a-1d7d-4c62-9f28-8769a7ec9dcd
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, NN2000]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/30a0fb0a-1d7d-4c62-9f28-8769a7ec9dcd"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/30a0fb0a-1d7d-4c62-9f28-8769a7ec9dcd"
+  - id: kartverket-vannstandsmodell-middelvann-geoiden-nedlasting
+    title: 'Vannstandsmodell: middelvann over geoiden (nedlasting)'
+    title_en: 'Water level model: mean water above the geoid (download)'
+    description: >-
+      Høyden til middelvann over geoiden for kystområdene på fastlands-Norge. Tidsperioden som definerer
+      middelvann er 1996 til 2014. Modellen ligger på et regulært geografisk grid (0,005° x 0,01°) og leveres
+      som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye versjoner publiseres når datagrunnlaget
+      blir bedre. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her.
+      Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/10bd8d30-65e0-46e1-a990-eeacb831f935
+    docs_url: https://kartkatalog.geonorge.no/metadata/10bd8d30-65e0-46e1-a990-eeacb831f935
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/10bd8d30-65e0-46e1-a990-eeacb831f935
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, geoide]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/10bd8d30-65e0-46e1-a990-eeacb831f935"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/10bd8d30-65e0-46e1-a990-eeacb831f935"
+  - id: kartverket-vannstandsmodell-middelvann-lat-nedlasting
+    title: 'Vannstandsmodell: middelvann over LAT (nedlasting)'
+    title_en: 'Water level model: mean water above LAT (download)'
+    description: >-
+      Høyden til middelvann over laveste astronomiske tidevann (LAT) for kystområdene på fastlands- Norge,
+      basert på harmonisk analyse av vannstandsmålinger langs kysten. Modellen ligger på et regulært geografisk
+      grid (0,005° x 0,01°) og leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye versjoner
+      publiseres når datagrunnlaget blir bedre. Filene bestilles med et POST-kall til bestillingstjenesten
+      (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/dd1c9967-86c4-479c-b7b4-fc326c5d8783
+    docs_url: https://kartkatalog.geonorge.no/metadata/dd1c9967-86c4-479c-b7b4-fc326c5d8783
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/dd1c9967-86c4-479c-b7b4-fc326c5d8783
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, LAT]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/dd1c9967-86c4-479c-b7b4-fc326c5d8783"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/dd1c9967-86c4-479c-b7b4-fc326c5d8783"
+  - id: kartverket-vannstandsmodell-middelvann-sjokartnull-nedlasting
+    title: 'Vannstandsmodell: middelvann over sjøkartnull (nedlasting)'
+    title_en: 'Water level model: mean water above chart datum (download)'
+    description: >-
+      Avstanden fra middelvann til sjøkartnull for kystområdene på fastlands-Norge. For det meste av kysten er
+      den lik middelvann over LAT, men fra Utsira til svenskegrensen ligger sjøkartnull 20 cm under LAT, og i
+      indre deler av Oslofjorden 30 cm under. Modellen ligger på et regulært geografisk grid (0,005° x 0,01°) og
+      leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye versjoner publiseres når
+      datagrunnlaget blir bedre. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som
+      ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som
+      capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/31b267a7-a6e8-4d04-83f4-131b2e90a3f8
+    docs_url: https://kartkatalog.geonorge.no/metadata/31b267a7-a6e8-4d04-83f4-131b2e90a3f8
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/31b267a7-a6e8-4d04-83f4-131b2e90a3f8
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, sjøkartnull]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/31b267a7-a6e8-4d04-83f4-131b2e90a3f8"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/31b267a7-a6e8-4d04-83f4-131b2e90a3f8"
+  - id: kartverket-vannstandsmodell-middelvann-sjokartnull-svalbard-nedlasting
+    title: 'Vannstandsmodell: middelvann over sjøkartnull, Svalbard (nedlasting)'
+    title_en: 'Water level model: mean water above chart datum, Svalbard (download)'
+    description: >-
+      Estimert høydeforskjell fra sjøkartnull til middelvann rundt Spitsbergen og de nærmeste øyene (ikke
+      Bjørnøya), laget ved kollokasjon av data fra en numerisk havmodell og relativt korte målerekker langs
+      kysten. Dette er en egen modell for Svalbard og ikke en del av fastlandsmodellene. Modellen ligger på et
+      regulært geografisk grid (0,005° x 0,01°) og leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er
+      2026b, og nye versjoner publiseres når datagrunnlaget blir bedre. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/b4f652c8-9478-4f65-8a22-c750cfd42ab3
+    docs_url: https://kartkatalog.geonorge.no/metadata/b4f652c8-9478-4f65-8a22-c750cfd42ab3
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/b4f652c8-9478-4f65-8a22-c750cfd42ab3
+    keywords: [vannstand, vannstandsmodell, kyst, middelvann, sjøkartnull, Svalbard]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/b4f652c8-9478-4f65-8a22-c750cfd42ab3"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/b4f652c8-9478-4f65-8a22-c750cfd42ab3"
+  - id: kartverket-vannstandsmodell-middel-hoyvann-ellipsoiden-nedlasting
+    title: 'Vannstandsmodell: middel høyvann over ellipsoiden (nedlasting)'
+    title_en: 'Water level model: mean high water above the ellipsoid (download)'
+    description: >-
+      Høyden til middel høyvann over ellipsoiden for kystområdene på fastlands-Norge. Middel høyvann er
+      tilnærmet som middelvann pluss amplituden til tidevannskomponenten M2. Modellen ligger på et regulært
+      geografisk grid (0,005° x 0,01°) og leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye
+      versjoner publiseres når datagrunnlaget blir bedre. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/ff1d42d4-907d-44bc-b17c-809dc9fb5a63
+    docs_url: https://kartkatalog.geonorge.no/metadata/ff1d42d4-907d-44bc-b17c-809dc9fb5a63
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/ff1d42d4-907d-44bc-b17c-809dc9fb5a63
+    keywords: [vannstand, vannstandsmodell, kyst, høyvann, ellipsoide]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/ff1d42d4-907d-44bc-b17c-809dc9fb5a63"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/ff1d42d4-907d-44bc-b17c-809dc9fb5a63"
+  - id: kartverket-vannstandsmodell-middel-hoyvann-nn2000-nedlasting
+    title: 'Vannstandsmodell: middel høyvann over NN2000 (nedlasting)'
+    title_en: 'Water level model: mean high water above NN2000 (download)'
+    description: >-
+      Høyden til middel høyvann over NN2000:2025 for kystområdene på fastlands-Norge. Middel høyvann er
+      tilnærmet som middelvann pluss amplituden til tidevannskomponenten M2. Modellen ligger på et regulært
+      geografisk grid (0,005° x 0,01°) og leveres som BIN, GeoTIFF og NetCDF. Gjeldende versjon er 2026b, og nye
+      versjoner publiseres når datagrunnlaget blir bedre. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, BIN, GeoTIFF, NetCDF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/66763109-0fef-4797-9ed0-f27e1a373b84
+    docs_url: https://kartkatalog.geonorge.no/metadata/66763109-0fef-4797-9ed0-f27e1a373b84
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/66763109-0fef-4797-9ed0-f27e1a373b84
+    keywords: [vannstand, vannstandsmodell, kyst, høyvann, NN2000]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/66763109-0fef-4797-9ed0-f27e1a373b84"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/66763109-0fef-4797-9ed0-f27e1a373b84"
+  - id: kartverket-n50-raster-nedlasting
+    title: N50 Raster, nedlasting
+    title_en: N50 Raster, download
+    description: >-
+      Ferdig tegnede rasterkart i målestokk 1:50 000 med samme presentasjon som papirkartserien Norge 1:50 000,
+      basert på N50 Kartdata og distribuert ukentlig. Det er tre soner (UTM32, UTM33 og UTM35) som hver har et
+      eget capabilities-endepunkt, i ruter på 20 x 20 km. Leveres som GeoTIFF med SOSI- og TFW-referansefiler.
+      Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/1a7d4919-fc5d-4278-9ae9-45ee23f26808
+      - https://nedlasting.geonorge.no/api/capabilities/bbe517ba-3b3a-4c96-a78e-104f6c4804d1
+      - https://nedlasting.geonorge.no/api/capabilities/7938fc49-4550-4502-a438-d36e0d12783c
+    docs_url: https://kartkatalog.geonorge.no/metadata/1a7d4919-fc5d-4278-9ae9-45ee23f26808
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/1a7d4919-fc5d-4278-9ae9-45ee23f26808
+    keywords: [raster, N50, '1:50 000', GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/1a7d4919-fc5d-4278-9ae9-45ee23f26808"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/1a7d4919-fc5d-4278-9ae9-45ee23f26808"
+  - id: kartverket-n100-raster-nedlasting
+    title: N100 Raster, nedlasting
+    title_en: N100 Raster, download
+    description: >-
+      Ferdig tegnede rasterkart kartografisk tilpasset målestokk 1:100 000 for fastlands-Norge, med presentasjon
+      så lik N50 Raster som mulig. Leveres som GeoTIFF i UTM33 og i ruter på 40 x 40 km. Filene bestilles med et
+      POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og
+      projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/d87fde8d-f151-4560-8aa1-7ecb6a5d90f4
+    docs_url: https://kartkatalog.geonorge.no/metadata/d87fde8d-f151-4560-8aa1-7ecb6a5d90f4
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/d87fde8d-f151-4560-8aa1-7ecb6a5d90f4
+    keywords: [raster, N100, '1:100 000', GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/d87fde8d-f151-4560-8aa1-7ecb6a5d90f4"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/d87fde8d-f151-4560-8aa1-7ecb6a5d90f4"
+  - id: kartverket-n250-raster-nedlasting
+    title: N250 Raster, nedlasting
+    title_en: N250 Raster, download
+    description: >-
+      Rasterkart av fastlands-Norge som gjengir temaene i N250 Kartdata, med presentasjon så lik N50 Raster som
+      mulig. Distribueres ukentlig, som GeoTIFF i ruter på 1 grad øst-vest og 0,5 grader nord-sør. Filene
+      bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/d2ae29bd-0692-40de-a173-833afcddfe22
+    docs_url: https://kartkatalog.geonorge.no/metadata/d2ae29bd-0692-40de-a173-833afcddfe22
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/d2ae29bd-0692-40de-a173-833afcddfe22
+    keywords: [raster, N250, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/d2ae29bd-0692-40de-a173-833afcddfe22"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/d2ae29bd-0692-40de-a173-833afcddfe22"
+  - id: kartverket-n500-raster-nedlasting
+    title: N500 Raster, nedlasting
+    title_en: N500 Raster, download
+    description: >-
+      Rasterkart av fastlands-Norge som gjengir temaene i N500 Kartdata, med presentasjon så lik N250 Raster som
+      mulig. Distribueres ukentlig, som GeoTIFF i ruter på 2 grader øst-vest og 1 grad nord-sør. Filene
+      bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene,
+      formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/b466d866-8e32-438b-bb58-80e52fe85ada
+    docs_url: https://kartkatalog.geonorge.no/metadata/b466d866-8e32-438b-bb58-80e52fe85ada
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/b466d866-8e32-438b-bb58-80e52fe85ada
+    keywords: [raster, N500, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/b466d866-8e32-438b-bb58-80e52fe85ada"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/b466d866-8e32-438b-bb58-80e52fe85ada"
+  - id: kartverket-n1000-raster-nedlasting
+    title: N1000 Raster, nedlasting
+    title_en: N1000 Raster, download
+    description: >-
+      Rasterkart av fastlands-Norge som gjengir temaene i N1000 Kartdata, med presentasjon så lik N500 Raster
+      som hensiktsmessig. Distribueres ukentlig, som GeoTIFF i ruter på 600 x 600 km. Filene bestilles med et
+      POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og
+      projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/6a21de44-5a66-49b3-89e9-88c8bd0b948f
+    docs_url: https://kartkatalog.geonorge.no/metadata/6a21de44-5a66-49b3-89e9-88c8bd0b948f
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/6a21de44-5a66-49b3-89e9-88c8bd0b948f
+    keywords: [raster, N1000, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/6a21de44-5a66-49b3-89e9-88c8bd0b948f"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/6a21de44-5a66-49b3-89e9-88c8bd0b948f"
+  - id: kartverket-n2000-raster-nedlasting
+    title: N2000 Raster, nedlasting
+    title_en: N2000 Raster, download
+    description: >-
+      Rasterkart av fastlands-Norge basert på N2000 Kartdata, tilpasset målestokk 1:1 500 000 til 1:3 000 000.
+      Distribueres ukentlig, som GeoTIFF i én landsdekkende fil. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/3a62a8dc-39ac-4309-a9e8-9e03ff1bfa87
+    docs_url: https://kartkatalog.geonorge.no/metadata/3a62a8dc-39ac-4309-a9e8-9e03ff1bfa87
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/3a62a8dc-39ac-4309-a9e8-9e03ff1bfa87
+    keywords: [raster, N2000, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/3a62a8dc-39ac-4309-a9e8-9e03ff1bfa87"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/3a62a8dc-39ac-4309-a9e8-9e03ff1bfa87"
+  - id: kartverket-n5000-raster-nedlasting
+    title: N5000 Raster, nedlasting
+    title_en: N5000 Raster, download
+    description: >-
+      Rasterkart av fastlands-Norge basert på N5000 Kartdata, med presentasjonsregler som passer små målestokker
+      som 1:5 mill. Distribueres ukentlig, som GeoTIFF i én landsdekkende fil. Filene bestilles med et POST-kall
+      til bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som
+      tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/7e1b827e-3ccd-48a8-91ce-cc8125d6e4c1
+    docs_url: https://kartkatalog.geonorge.no/metadata/7e1b827e-3ccd-48a8-91ce-cc8125d6e4c1
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/7e1b827e-3ccd-48a8-91ce-cc8125d6e4c1
+    keywords: [raster, N5000, GeoTIFF]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/7e1b827e-3ccd-48a8-91ce-cc8125d6e4c1"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/7e1b827e-3ccd-48a8-91ce-cc8125d6e4c1"
+  - id: kartverket-nn2000-over-sjokartnull-nedlasting
+    title: NN2000 over sjøkartnull, nedlasting
+    title_en: NN2000 above chart datum, download
+    description: >-
+      Modell som gir NN2000-høyden over sjøkartnull på et regulært grid (0,005° x 0,01°) langs kysten av
+      fastlands-Norge, og som kobler landkartenes høydesystem til sjøkartenes dybdenull. Standardavvik følger
+      som eget bånd i GeoTIFF, eller som egen fil i BIN. Capabilities-svaret oppgir formatene BIN, GeoTIFF og
+      NetCDF, med områdevalg men uten utklipp med polygon. Filene bestilles med order-kallet (POST) i samme API,
+      og tilgjengelige områder, formater og projeksjoner står i de tre kodelistene (area, format, projection)
+      som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF, NetCDF, BIN]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/8d122ce3-ff49-4617-93bd-2a4202defd9f
+    docs_url: https://kartkatalog.geonorge.no/metadata/8d122ce3-ff49-4617-93bd-2a4202defd9f
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/8d122ce3-ff49-4617-93bd-2a4202defd9f
+    keywords: [nn2000, sjøkartnull, høydemodell, geotiff, netcdf, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/8d122ce3-ff49-4617-93bd-2a4202defd9f"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/8d122ce3-ff49-4617-93bd-2a4202defd9f"
+  - id: kartverket-sjokartnull-over-ellipsoiden-nedlasting
+    title: Sjøkartnull over ellipsoiden, nedlasting
+    title_en: Chart datum above the ellipsoid, download
+    description: >-
+      Modeller som gir sjøkartnull (nullnivået for dybder i sjøkart, knyttet til laveste astronomiske tidevann)
+      som høyde over ellipsoiden EUREF89, på et regulært grid. Det er to datasett: fastlands-Norge (gjeldende
+      versjon 2026b) og Svalbard (versjon 2026a). Begge tilbyr BIN, GeoTIFF og NetCDF, med områdevalg men uten
+      utklipp med polygon. Filene bestilles med order-kallet (POST) i samme API, og tilgjengelige områder,
+      formater og projeksjoner står i de tre kodelistene (area, format, projection) som capabilities-svaret
+      lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, GeoTIFF, NetCDF, BIN]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/7e6d474f-337e-410a-9c19-d74fac9143e4
+      - https://nedlasting.geonorge.no/api/capabilities/cd467952-c2f6-4f30-acd2-c82fc2ea110d
+    docs_url: https://kartkatalog.geonorge.no/metadata/7e6d474f-337e-410a-9c19-d74fac9143e4
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/7e6d474f-337e-410a-9c19-d74fac9143e4
+    keywords: [sjøkartnull, ellipsoide, EUREF89, LAT, svalbard, høydemodell, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/7e6d474f-337e-410a-9c19-d74fac9143e4"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/7e6d474f-337e-410a-9c19-d74fac9143e4"
+  - id: kartverket-nvdb-rutedatasett-nedlasting
+    title: NVDB Rutedatasett 2.0, nedlasting
+    title_en: NVDB route dataset 2.0, download
+    description: >-
+      Vegnett fra NVDB tilrettelagt for navigasjon og ruteplanlegging, segmentert på relevante
+      strekningsegenskaper, med vegsperringer og svingerestriksjoner som egne objekter. Leveres fylkesvis som
+      SpatiaLite og oppdateres omtrent en gang i måneden, bortsett fra begynnelsen av januar og august. Filene
+      bestilles med order-kallet (POST) i samme API, og tilgjengelige områder, formater og projeksjoner står i
+      de tre kodelistene (area, format, projection) som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SpatiaLite]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/8c971626-e007-4b7d-9db1-425a72174ce7
+    docs_url: https://kartkatalog.geonorge.no/metadata/8c971626-e007-4b7d-9db1-425a72174ce7
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/8c971626-e007-4b7d-9db1-425a72174ce7
+    keywords: [nvdb, vegnett, ruteplanlegging, navigasjon, spatialite, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/8c971626-e007-4b7d-9db1-425a72174ce7"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/8c971626-e007-4b7d-9db1-425a72174ce7"
+  - id: kartverket-sentinel2-skyfritt-norge-nedlasting
+    title: Sentinel-2 skyfri mosaikk for Norge, nedlasting
+    title_en: Sentinel-2 cloud-free mosaic of Norway, download
+    description: >-
+      Skyfrie satellittmosaikker over Norge fra Sentinel-2, laget av Kartverket med MAJA (atmosfærekorreksjon og
+      skydeteksjon) og WASP (sammensetning), levert som TIFF i 16 bit. Det finnes helårsmosaikker (juni til
+      august) for 2018 til 2025, og kortere perioder (juni til juli og juli til august) for 2021 til 2026.
+      Listen i endpoints viser de nyeste; de eldre har egne capabilities-adresser i samme API. Filene bestilles
+      med order-kallet (POST) i samme API, og tilgjengelige områder, formater og projeksjoner står i de tre
+      kodelistene (area, format, projection) som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/6251b324-cbe0-48b7-a3b6-4e5d7ce3a3d5
+      - https://nedlasting.geonorge.no/api/capabilities/b893d724-489c-4575-800f-873635d34230
+      - https://nedlasting.geonorge.no/api/capabilities/60ecee84-bd74-430c-92dc-a1a01a05df9e
+      - https://nedlasting.geonorge.no/api/capabilities/d480f3f4-8da3-42e6-a469-6059348f38bc
+      - https://nedlasting.geonorge.no/api/capabilities/2cebd738-253f-49ef-8bc0-4714f4eff01e
+      - https://nedlasting.geonorge.no/api/capabilities/6a101658-fd3b-42f1-bb22-42832c88c540
+    docs_url: https://kartkatalog.geonorge.no/metadata/6251b324-cbe0-48b7-a3b6-4e5d7ce3a3d5
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/6251b324-cbe0-48b7-a3b6-4e5d7ce3a3d5
+    keywords: [sentinel-2, satellitt, mosaikk, skyfri, tiff, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/6251b324-cbe0-48b7-a3b6-4e5d7ce3a3d5"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/6251b324-cbe0-48b7-a3b6-4e5d7ce3a3d5"
+  - id: kartverket-sentinel2-skyfritt-opptak-nedlasting
+    title: Sentinel-2 skyfritt opptak for Norge, nedlasting
+    title_en: Sentinel-2 cloud-free coverage of Norway, download
+    description: >-
+      Skyfrie Sentinel-2-opptak for Norge, ett datasett per år fra 2015-2017 (samlet), 2018 og videre til 2025,
+      laget av Kartverket og levert som TIFF. Bestillingen bruker et rutenett med 100 km-ruter (UTM 33) som
+      områdevalg. Listen i endpoints viser de nyeste årene. Filene bestilles med order-kallet (POST) i samme
+      API, og tilgjengelige områder, formater og projeksjoner står i de tre kodelistene (area, format,
+      projection) som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, TIFF]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/a4b61196-c2a3-4b19-834a-07aef20377f2
+      - https://nedlasting.geonorge.no/api/capabilities/a20355ae-0f39-4b5d-985a-55e03da79290
+      - https://nedlasting.geonorge.no/api/capabilities/88f9723d-ea74-4b64-8014-8b1f71bb82c8
+      - https://nedlasting.geonorge.no/api/capabilities/2e996bf2-9b7b-4700-8a26-c1a8a274c136
+      - https://nedlasting.geonorge.no/api/capabilities/52f270a1-f649-4327-b0be-456ecfb9d81d
+      - https://nedlasting.geonorge.no/api/capabilities/4862615c-7704-4a07-8c93-7ea2f1fd34aa
+    docs_url: https://kartkatalog.geonorge.no/metadata/a4b61196-c2a3-4b19-834a-07aef20377f2
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/a4b61196-c2a3-4b19-834a-07aef20377f2
+    keywords: [sentinel-2, satellitt, skyfritt, opptak, tiff, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/a4b61196-c2a3-4b19-834a-07aef20377f2"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/a4b61196-c2a3-4b19-834a-07aef20377f2"
+  - id: kartverket-soknegrenser-nedlasting
+    title: Sokn og bispedømmer, nedlasting
+    title_en: Parishes and dioceses, download
+    description: >-
+      Oversikt over soknegrenser, sokn og bispedømmer som flater. Prostitilhørighet kan leses ut av soknekoden.
+      Oppdateres normalt en gang i året. Capabilities-svaret oppgir formatet SOSI, med valg av område og
+      projeksjon. Filene bestilles med order-kallet (POST) i samme API, og tilgjengelige områder, formater og
+      projeksjoner står i de tre kodelistene (area, format, projection) som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/289d459c-0390-4000-84f3-88982f2cdb0c
+    docs_url: https://kartkatalog.geonorge.no/metadata/289d459c-0390-4000-84f3-88982f2cdb0c
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/289d459c-0390-4000-84f3-88982f2cdb0c
+    keywords: [sokn, kirkesokn, bispedømme, prosti, grenser, sosi, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/289d459c-0390-4000-84f3-88982f2cdb0c"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/289d459c-0390-4000-84f3-88982f2cdb0c"
+  - id: kartverket-valgdistrikter-nedlasting
+    title: Valgdistrikter, nedlasting
+    title_en: Electoral districts, download
+    description: >-
+      Grenser for de 19 valgdistriktene brukt ved stortingsvalg, justert for kommunesammenslåinger og kommuner
+      som er flyttet mellom distrikter. Capabilities-svaret oppgir FGDB, GeoJSON, GML, PostGIS og SOSI, med valg
+      av område og projeksjon (blant annet EPSG:25832 og 25833). Filene bestilles med order-kallet (POST) i
+      samme API, og tilgjengelige områder, formater og projeksjoner står i de tre kodelistene (area, format,
+      projection) som capabilities-svaret lenker til.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON, FGDB, GeoJSON, GML, PostGIS, SOSI]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/c7b24720-6a75-4cb4-af3d-dc1fd4e7d32e
+    docs_url: https://kartkatalog.geonorge.no/metadata/c7b24720-6a75-4cb4-af3d-dc1fd4e7d32e
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/c7b24720-6a75-4cb4-af3d-dc1fd4e7d32e
+    keywords: [valgdistrikt, stortingsvalg, grenser, geojson, gml, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/c7b24720-6a75-4cb4-af3d-dc1fd4e7d32e"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/c7b24720-6a75-4cb4-af3d-dc1fd4e7d32e"

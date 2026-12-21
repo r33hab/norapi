@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-21
 provider:
   name: NRK
   orgnr: "976390512"
@@ -50,3 +50,25 @@ apis:
     quick_start: |
       curl "https://www.nrk.no/toppsaker.rss"
       curl "https://www.nrk.no/nyheter/siste.rss"
+  - id: nrk-norge-rundt-statistikkmoro
+    title: Norge Rundt statistikkmoro (arkiv)
+    title_en: Norge Rundt statistics (archive)
+    description: >-
+      CSV-fil der NRK-ansatte har loggført om lag 10 000 innslag fra Norge Rundt i anledning 40-årsjubileet i
+      2016: kommune, årstall, tittel, følelse, antall menn og kvinner og kryss for temaer som mat, dyr og natur.
+      Semikolonseparert med BOM.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/nrk/norge-rundt/dataset.csv
+    docs_url: https://github.com/datahotellet/dataset-archive
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/nrk/norge-rundt/dataset.csv
+    license: NLOD 2.0
+    keywords: [Norge Rundt, NRK, TV, innslag, kommune]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - 'Arkivkopi av et nedlagt datahotell: filen oppdateres ikke lenger.'
+    quick_start: |
+      curl -s -r 0-1500 "https://datahotellet.github.io/dataset-archive/datasets/nrk/norge-rundt/dataset.csv"

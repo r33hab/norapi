@@ -1,0 +1,27 @@
+updated: 2026-12-21
+provider:
+  name: NREC (Norwegian Research and Education Cloud)
+  sector: stat
+apis:
+  - id: nrec-openstack-api
+    title: NREC OpenStack-API
+    title_en: NREC OpenStack API
+    description: >-
+      Skyplattformen NREC for forskning og utdanning drives på OpenStack og har standard OpenStack-API-er for
+      blant annet Keystone (identitet), Nova, Neutron og Glance. Keystone svarer anonymt med versjonsdokument,
+      men alle andre kall krever et token fra en NREC-konto, som gis til ansatte og studenter ved norske
+      universiteter og høyskoler.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://api.nrec.no:5000/v3
+    docs_url: https://docs.nrec.no/api.html
+    probe_url: https://api.nrec.no:5000/v3
+    keywords: [nrec, openstack, sky, keystone, forskning, uh-sektoren, iaas]
+    tags: [registration]
+    caveats:
+      - Kun versjonsdokumentet er åpent, token kreves for resten.
+    quick_start: |
+      curl "https://api.nrec.no:5000/v3"

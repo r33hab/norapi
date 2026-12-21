@@ -1,0 +1,29 @@
+updated: 2026-12-21
+provider:
+  name: Buypass
+  orgnr: "983163327"
+  sector: statlig-selskap
+apis:
+  - id: buypass-sperrelister-crl
+    title: Sperrelister (CRL) for Buypass-sertifikater
+    title_en: Buypass certificate revocation lists (CRL)
+    description: >-
+      Sperrelister i DER-format for Buypass sine CA-er, blant annet Buypass Class 3 Root CA og Class 3 CA G2 ST
+      Business for virksomhetssertifikater. Filene ligger på faste adresser over vanlig HTTP og lenkes fra
+      sertifikatene. G2-listen fornyes daglig, så hent den på nytt etter nextUpdate. Den eldre Class 3 CA 3 har
+      en nextUpdate langt frem i tid og er ikke i aktiv bruk.
+    category: identitet-og-tilgang
+    access: open
+    auth: none
+    formats: [CRL]
+    endpoints:
+      - http://crl.buypass.no/crl/BPClass3RootCA.crl
+      - http://crl.buypassca.com/BPCl3CaG2STBS.crl
+    docs_url: https://www.buypass.com/ssl/resources/crl
+    probe_url: http://crl.buypassca.com/BPCl3CaG2STBS.crl
+    keywords: [buypass, crl, sperreliste, sertifikat, virksomhetssertifikat, pki, revokering]
+    tags: [no-auth, bulk-file, reference-data]
+    caveats:
+      - Adressene bruker http, ikke https, slik sertifikatene peker på dem.
+    quick_start: |
+      curl -s "http://crl.buypassca.com/BPCl3CaG2STBS.crl" | openssl crl -inform DER -noout -issuer -nextupdate

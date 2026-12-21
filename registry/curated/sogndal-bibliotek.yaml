@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Sogndal kommune
   sector: kommune
@@ -27,3 +27,26 @@ apis:
       - Ingen lisens oppgitt.
     quick_start: |
       curl "http://sdalbib.bib.no/cgi-bin/sru?version=1.2&operation=searchRetrieve&query=dc.title%3Dibsen&maximumRecords=1&recordSchema=dc"
+  - id: sogndal-budsjett-2013
+    title: Drifts- og investeringsbudsjett 2013 for Sogndal kommune (arkiv)
+    title_en: Operating and investment budget 2013 for Sogndal municipality (archive)
+    description: >-
+      To CSV-filer med vedtatt drifts- og investeringsbudsjett for 2013 i Sogndal kommune, fordelt på konto,
+      ansvar og tjeneste, med regnskap 2011 og budsjett 2012 og 2013. Semikolonseparert med BOM, og tall har
+      mellomrom som tusenskille.
+    category: finans
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://datahotellet.github.io/dataset-archive/datasets/sogndal/budsjett-2013/driftsbudsjett/dataset.csv
+      - https://datahotellet.github.io/dataset-archive/datasets/sogndal/budsjett-2013/investeringsbudsjett/dataset.csv
+    docs_url: https://github.com/datahotellet/dataset-archive
+    probe_url: https://datahotellet.github.io/dataset-archive/datasets/sogndal/budsjett-2013/driftsbudsjett/dataset.csv
+    license: NLOD 2.0
+    keywords: [budsjett, drift, investering, kommuneøkonomi, Sogndal]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - 'Arkivkopi av et nedlagt datahotell: filen oppdateres ikke lenger.'
+    quick_start: |
+      curl -s -r 0-1000 "https://datahotellet.github.io/dataset-archive/datasets/sogndal/budsjett-2013/driftsbudsjett/dataset.csv"

@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-21
 provider:
   name: BarentsWatch
   sector: stat
@@ -207,3 +207,47 @@ apis:
       - "Ingen lisens oppgitt."
     quick_start: |
       curl "https://geoserver.barentswatch.no/geoserver/ows?service=wfs&version=1.1.0&request=GetCapabilities"
+  - id: barentswatch-fiskinfo-reporting
+    title: FiskInfo rapportering av fiskeredskap
+    title_en: FishInfo fishing gear reporting API
+    description: >-
+      API for å melde utsatte, hentede og tapte fiskeredskap til FiskInfo, ment for FiskInfo-appen og
+      tredjeparter som kartplottere og mobilapper. Krever innlogget klient hos BarentsWatch med OAuth2 (client
+      credentials eller autorisasjonskode). Uten token svarer API-et 401.
+    category: natur-og-miljo
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://www.barentswatch.no/bwapi/v3/geodata/fishingfacilitychanges
+    docs_url: https://www.barentswatch.no/bwapi/openapi/index.html
+    spec_url: https://www.barentswatch.no/bwapi/openapi/fiskinfo-reporting/openapi.json
+    keywords: [fiskeredskap, fiskeri, tapte redskap, fiskinfo, rapportering, redskapsmerking]
+    tags: [registration, oauth2, openapi]
+    caveats:
+      - Du må registrere deg på barentswatch.no og opprette en API-klient for å få tilgang.
+    quick_start: |
+      # token fra https://id.barentswatch.no/connect/token (client_credentials, scope api)
+      curl -H "Authorization: Bearer $TOKEN" "https://www.barentswatch.no/bwapi/v3/geodata/fishingfacilitychanges"
+  - id: barentswatch-fiskinfo-buoys
+    title: FiskInfo sporingsbøyer
+    title_en: FishInfo tracking buoys API
+    description: >-
+      API for leverandører av sporingsbøyer som rapporterer bøyeposisjoner til kartlaget for fiskeredskapsbøyer
+      i FiskInfo, og for å knytte bøyer til brukere. Har også en lesedel for siste meldinger per bøye. Krever
+      OAuth2-token fra BarentsWatch, og uten token svarer API-et 401.
+    category: natur-og-miljo
+    access: restricted
+    auth: oauth2
+    formats: [JSON]
+    endpoints:
+      - https://www.barentswatch.no/bwapi/v1/trackingbuoys/messages/latest
+    docs_url: https://www.barentswatch.no/bwapi/openapi/index.html
+    spec_url: https://www.barentswatch.no/bwapi/openapi/fiskinfo-buoys/openapi.json
+    keywords: [sporingsbøye, fiskeredskap, posisjon, fiskinfo, bøyeleverandør]
+    tags: [registration, oauth2, openapi]
+    caveats:
+      - Du må registrere deg på barentswatch.no og opprette en API-klient for å få tilgang.
+    quick_start: |
+      # token fra https://id.barentswatch.no/connect/token (client_credentials, scope api)
+      curl -H "Authorization: Bearer $TOKEN" "https://www.barentswatch.no/bwapi/v1/trackingbuoys/messages/latest"

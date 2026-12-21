@@ -1,0 +1,106 @@
+updated: 2026-12-21
+provider:
+  name: Forsvarsbygg
+  sector: stat
+apis:
+  - id: forsvarsbygg-forbudsomrader-sjo-nedlasting
+    title: Forbudsområder i sjø (nedlasting)
+    title_en: Prohibited areas at sea (download)
+    description: >-
+      Områdene som følger av forskrift om forbudsområder i sjø, forvaltet av Forsvarsbygg for
+      Forsvarsdepartementet. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MilitereForbudsomraderSjo_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/35ef918f-ecb2-47ac-953b-1479dc5579c9
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MilitereForbudsomraderSjo_AtomFeedGML.xml
+    keywords: [forbudsområder, sjø, forsvaret, militære områder, ferdselsforbud]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MilitereForbudsomraderSjo_AtomFeedGML.xml" | head -30
+  - id: forsvarsbygg-skyte-ovingsfelt-sjo-nedlasting
+    title: Forsvarets skyte- og øvingsfelt i sjø (nedlasting)
+    title_en: Armed forces firing and training areas at sea (download)
+    description: >-
+      Skyte- og øvingsområder Forsvaret bruker til sjøs, tilrettelagt for skyting og trening. Nedlastingen er en
+      Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25832, EPSG:25833,
+      EPSG:25835, EPSG:3035. Feeden er åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjo_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/b7f89a26-75af-4ab8-9c78-8b232cfb4e5c
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjo_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [skytefelt, øvingsfelt, forsvaret, sjø, SØF]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjo_AtomFeedGML.xml" | head -30
+  - id: forsvarsbygg-skytefelt-sjo-anbefalt-avviklet-nedlasting
+    title: Forsvarets skytefelt i sjø, anbefalt avviklet (nedlasting)
+    title_en: Armed forces firing areas at sea, recommended closed (download)
+    description: >-
+      Skytefelt i sjø som har status anbefalt avviklet i høringsforslaget fra september 2021. Hører sammen med
+      datasettet for Forsvarets skyte- og øvingsfelt i sjø. Nedlastingen er en Atom-feed som lister GML
+      3.2.1-filer som zip, landsdekkende, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:25835. Feeden er
+      åpen og krever ingen innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjoAnbefaltAvviklet_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/70ac37d3-f9c2-450c-9f49-a1a5ecdddc3a
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjoAnbefaltAvviklet_AtomFeedGML.xml
+    keywords: [skytefelt, avviklet, forsvaret, sjø, høring]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/SkyteOvingsfeltSjoAnbefaltAvviklet_AtomFeedGML.xml" | head -30
+  - id: forsvarsbygg-stoysoner-flyplasser-nedlasting
+    title: Støysoner for Forsvarets flyplasser (nedlasting)
+    title_en: Noise zones for military airfields (download)
+    description: >-
+      Støysoner til bruk i kommunenes plan- og byggesaksarbeid: rød sone er sterkt støyberørt, gul sone noe
+      berørt. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerForsvaretsFlyplasser_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/ec1541d3-4a56-4095-9bf7-08dcfbb673d1
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerForsvaretsFlyplasser_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [støysoner, flyplass, forsvaret, flystøy, arealplanlegging]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerForsvaretsFlyplasser_AtomFeedGML.xml" | head -30
+  - id: forsvarsbygg-stoysoner-skyte-ovingsfelt-nedlasting
+    title: Støysoner for Forsvarets skyte- og øvingsfelt (nedlasting)
+    title_en: Noise zones for military firing and training areas (download)
+    description: >-
+      Støysoner rundt skyte- og øvingsfelt, i hovedsak beregnet etter retningslinje T-1442 for støy i
+      arealplanlegging. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerSkyteOvingsfelt_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/21d93ab2-868f-4ef9-986b-bf362746f4bd
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerSkyteOvingsfelt_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [støysoner, skytefelt, øvingsfelt, forsvaret, T-1442]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoysonerSkyteOvingsfelt_AtomFeedGML.xml" | head -30

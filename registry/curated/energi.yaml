@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Statnett
   orgnr: "962986633"
@@ -189,3 +189,68 @@ apis:
       - Tall som strenger med norsk desimaltegn.
     quick_start: |
       curl "https://driftsdata.statnett.no/restapi/Keyfigures"
+  - id: statnett-byggeforbudssoner-kraftledninger-nedlasting
+    title: Byggeforbudssoner kraftledninger, nedlasting
+    title_en: Building prohibition zones around power lines, download
+    description: >-
+      Arealer rundt Statnetts kraftledninger som er klausulert etter energiloven, ekspropriasjon eller minnelig
+      avtale, der det ikke er lov å bygge. Atom-feed som lister nedlastbare filer per område (landsdekkende,
+      fylke, kommune) og format, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ByggeforbudssonerKraftledninger_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7893680e-183b-4f22-9d43-876d51764675
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ByggeforbudssonerKraftledninger_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [byggeforbudssoner, kraftledninger, klausulering, Statnett, strømnett]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/ByggeforbudssonerKraftledninger_AtomFeedGML.xml" | head -c 1500
+  - id: statnett-fysisk-flyt-historikk
+    title: Fysisk kraftflyt, tidsserie (driftsdata)
+    title_en: Physical power flow, time series (operational data)
+    description: >-
+      Netto fysisk kraftutveksling mellom Norge og nabolandene som tidsserie, fra og med en dato du velger
+      (parameteren From). Svaret er JSON med verdier per land, start- og sluttidspunkt og tidssteg. Åpent uten
+      nøkkel fra Statnetts driftsdata. Utfyller kartvisningen som er oppført fra før.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://driftsdata.statnett.no/restapi/Physicalflow/GetData
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/Physicalflow/GetData?From=2026-12-19
+    keywords: [kraftflyt, utveksling, import, eksport, mellomlandsforbindelser, fysisk flyt, statnett]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Tidssteget følger perioden du ber om, så korte perioder gir finere oppløsning.
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Physicalflow/GetData?From=2026-12-19"
+  - id: statnett-rkom-reservemarked
+    title: RKOM, reservekapasitetsmarkedet (historiske uker)
+    title_en: RKOM reserve capacity market (historical weeks)
+    description: >-
+      Pris, produksjon og forbruk per område (NOA, NOB, NOC) og markedssegment fra Statnetts RKOM, delt opp per
+      uke og år. Metadata-endepunktet viser hvilke år som finnes, og dataene gjelder bare 2004 til 2014. Åpent
+      uten nøkkel, nyttig som historisk referanse, ikke for dagens marked.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://driftsdata.statnett.no/restapi/Rkom/MetaData
+      - https://driftsdata.statnett.no/restapi/Rkom/Year/2014
+    docs_url: https://driftsdata.statnett.no/restapi/
+    probe_url: https://driftsdata.statnett.no/restapi/Rkom/MetaData
+    keywords: [rkom, reservemarked, reservekapasitet, regulerkraft, statnett, historiske data]
+    tags: [no-auth, undocumented]
+    caveats:
+      - Ikke dokumentert av eieren, og kan endres uten forvarsel.
+      - Dataene stopper i 2014. Senere år gir tomme uker.
+    quick_start: |
+      curl "https://driftsdata.statnett.no/restapi/Rkom/MetaData"

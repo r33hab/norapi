@@ -1,4 +1,4 @@
-updated: 2026-10-19
+updated: 2026-12-21
 provider:
   name: Lovdata
   orgnr: "934282744"
@@ -24,3 +24,51 @@ apis:
     quick_start: |
       curl "https://api.lovdata.no/v1/publicData/list"
       curl -O "https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2"
+  - id: lovdata-lovtidend-arkiv-2001-2025
+    title: Norsk Lovtidend, samlet arkiv avdeling I og II fra 2001
+    title_en: Norsk Lovtidend, combined archive of parts I and II since 2001
+    description: >-
+      Alle kunngjøringer i Norsk Lovtidend siden 2001 som to pakker: avdeling I (lover, landsdekkende
+      forskrifter, ikrafttredelser og skatte-, avgifts- og tollvedtak) og avdeling II (lokale og regionale
+      forskrifter). Hver pakke er en tar.bz2 med XML-filer, og data for inneværende år ligger i en egen pakke.
+      Hentes uten bruker eller nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [XML, tar.bz2]
+    endpoints:
+      - https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2001-2025.tar.bz2
+      - https://api.lovdata.no/v1/publicData/get/lovtidend-avd2-2001-2025.tar.bz2
+    docs_url: https://api.lovdata.no/publicData
+    probe_url: https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2001-2025.tar.bz2
+    license: NLOD 2.0
+    keywords: [lovtidend, kunngjøringer, lover, forskrifter, lokale forskrifter, Lovdata]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filnavnet har årstall i seg og kan bytte navn ved årsskifte; hent gjeldende liste fra list-endepunktet.
+      - Store filer; test med byte-range før full nedlasting.
+    quick_start: |
+      curl -s -r 0-2000 "https://api.lovdata.no/v1/publicData/get/lovtidend-avd1-2001-2025.tar.bz2" | head -c 3; echo
+  - id: lovdata-api
+    title: Lovdata API (søk, dokumenter og strukturerte regler)
+    title_en: Lovdata API (search, documents and structured rules)
+    description: >-
+      Lovdatas API for fulltekstsøk, uthenting av lover, forskrifter og andre rettskilder, versjonshistorikk og
+      strukturerte regler. De fleste endepunkter krever en API-konto hos Lovdata, sendt som X-API-Key eller
+      Basic Auth. Kun pakkene med gjeldende lover og sentrale forskrifter er åpne uten konto.
+    category: kultur-og-kunnskap
+    access: restricted
+    auth: api-key
+    formats: [JSON, HTML]
+    endpoints:
+      - https://api.lovdata.no/v1
+    docs_url: https://api.lovdata.no/docs
+    spec_url: https://api.lovdata.no/swagger/api.json
+    probe_url: https://api.lovdata.no/ping
+    keywords: [lovdata, lover, forskrifter, rettskilder, søk, lovtekst]
+    tags: [registration, openapi]
+    caveats:
+      - Kontoen opprettes hos Lovdata, og kallgrensen per minutt vises i X-RateLimit-headere.
+      - Helsesjekken https://api.lovdata.no/ping svarer uten nøkkel.
+    quick_start: |
+      curl -i "https://api.lovdata.no/v1/legalSource/list"

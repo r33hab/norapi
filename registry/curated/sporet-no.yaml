@@ -1,0 +1,28 @@
+updated: 2026-12-21
+provider:
+  name: Sporet.no
+  sector: privat
+apis:
+  - id: sporet-loypeapi
+    title: Løype-API (skiløyper, turruter, hytter og løypemeldinger)
+    title_en: Trail API for ski tracks, routes and cabins
+    description: >-
+      API bak sporet.no, tidligere skisporet.no, med destinasjoner, skiløyper, turruter, hytter og preparering.
+      Under /publicfree/ svarer tekstsøk, avgrensning på bbox og detaljer for løyper anonymt som JSON. Under
+      /Public/ og /org/ kreves innlogging (401), og tjenesten har egen Swagger med OAuth2 mot login.sporet.no.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.sporet.no/loypeapi
+    docs_url: https://api.sporet.no/loypeapi/swagger/index.html
+    spec_url: https://api.sporet.no/loypeapi/swagger/v1/swagger.json
+    probe_url: https://api.sporet.no/loypeapi/publicfree/textsearch?searchTerm=nordmarka&maxResults=1
+    keywords: [skiløyper, skisporet, preparering, turruter, hytter, løypemelding, destinasjoner, langrenn]
+    tags: [no-auth, openapi, private-provider]
+    caveats:
+      - Bare stiene som starter med /publicfree/ svarer uten innlogging. Resten av Swagger-filen krever token.
+      - Ingen lisens eller vilkår oppgitt.
+    quick_start: |
+      curl "https://api.sporet.no/loypeapi/publicfree/textsearch?searchTerm=nordmarka&maxResults=1"

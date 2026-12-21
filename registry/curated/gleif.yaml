@@ -1,0 +1,28 @@
+updated: 2026-12-21
+provider:
+  name: GLEIF (Global Legal Entity Identifier Foundation)
+  sector: privat
+apis:
+  - id: gleif-lei-records-api
+    title: LEI-oppslag for norske juridiske enheter
+    title_en: LEI lookup API (filter on Norwegian entities)
+    description: >-
+      Åpent JSON:API-grensesnitt til den globale LEI-databasen. Med filteret entity.legalAddress.country=NO får
+      du norske enheter med LEI-kode, juridisk navn, organisasjonsnummer fra registrerende myndighet, adresser,
+      status og eierrelasjoner. Ingen nøkkel kreves. Tjenesten er global og ikke laget for Norge, men filteret
+      gjør den brukbar som oppslag mot norske foretak og for å koble LEI mot organisasjonsnummer.
+    category: bedrift-og-organisasjon
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://api.gleif.org/api/v1/lei-records
+    docs_url: https://www.gleif.org/en/lei-data/gleif-api
+    probe_url: https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=NO&page[size]=1
+    keywords: [lei, legal entity identifier, juridisk enhet, organisasjonsnummer, foretak, finansmarked, gleif]
+    tags: [no-auth, reference-data]
+    caveats:
+      - Globalt API. Bruk filteret for land for å begrense treffene til Norge.
+      - Bare enheter som har kjøpt en LEI-kode finnes i registeret, så dekningen av norske foretak er begrenset.
+    quick_start: |
+      curl -g "https://api.gleif.org/api/v1/lei-records?filter[entity.legalAddress.country]=NO&page[size]=1"

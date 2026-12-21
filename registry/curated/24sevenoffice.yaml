@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: 24SevenOffice
   sector: privat
@@ -27,3 +27,26 @@ apis:
       - Statusen gjelder utvalgte tjenester hos leverandøren, ikke nødvendigvis hver enkelt funksjon.
     quick_start: |
       curl "https://status.24sevenoffice.com/api/v2/status.json"
+  - id: 24sevenoffice-rest-api
+    title: 24SevenOffice REST API (Finago Office Public API)
+    title_en: 24SevenOffice REST API (Finago Office Public API)
+    description: >-
+      REST-API mot 24SevenOffice med blant annet kontoer, saldoer, transaksjoner, regnskapsperioder, valutaer,
+      avgiftskoder, produkter og kunder. OpenAPI 3-spesifikasjonen er åpen og dokumentasjonen har egen
+      versjonslogg. Tilgang krever at du søker om utviklertilgang med klient-ID og får aktivert utviklerpanelet.
+      Kall uten legitimasjon får 401.
+    category: bedrift-og-organisasjon
+    access: restricted
+    auth: api-key
+    formats: [JSON]
+    endpoints:
+      - https://rest.api.24sevenoffice.com/v1
+    docs_url: https://rest-api.developer.24sevenoffice.com/doc/v1/topic/topic-welcome
+    spec_url: https://rest-api.developer.24sevenoffice.com/doc/v1.json
+    keywords: [regnskap, erp, 24sevenoffice, finago, kontoer, transaksjoner, produkter, kunder]
+    tags: [registration, openapi]
+    caveats:
+      - Ikke alle moduler er åpnet i det offentlige API-et ennå.
+    quick_start: |
+      curl -i "https://rest.api.24sevenoffice.com/v1/currencies"
+      # 401 {"message":"Unauthorized"}

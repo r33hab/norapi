@@ -1,4 +1,4 @@
-updated: 2026-12-09
+updated: 2026-12-21
 provider:
   name: Direktoratet for forvaltning og økonomistyring (DFØ)
   orgnr: "986252932"
@@ -68,3 +68,48 @@ apis:
       - Statussiden viser eierens egen vurdering av driften, ikke en måling av ditt eget oppsett.
     quick_start: |
       curl -s "https://status.dfo.no/api/v2/status.json"
+  - id: dfo-statsregnskapet-nedlasting
+    title: Statsregnskapet, CSV-nedlasting
+    title_en: State accounts, CSV downloads
+    description: >-
+      Statsregnskapet som CSV i zip-filer på faste URL-er: siste måned, hittil i år, ett år av gangen tilbake
+      til 2014 og én fil med hele historikken. Egne filer finnes for virksomheter som fører regnskap etter SRS.
+      Kolonnene er forklart i en egen CSV. Ingen nøkkel eller innlogging.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://statsregnskapet.dfo.no/nedlasting/statsregnskapet_siste_maaned.zip
+      - https://statsregnskapet.dfo.no/nedlasting/statsregnskapet_hittil_i_aar.zip
+      - https://statsregnskapet.dfo.no/nedlasting/statsregnskapet_full_historikk.zip
+    docs_url: https://statsregnskapet.dfo.no/last-ned
+    probe_url: https://statsregnskapet.dfo.no/nedlasting/statsregnskapet_beskrivelse_av_kolonner.csv
+    keywords: [statsregnskapet, statsbudsjett, kapittel, post, departement, regnskap, utgifter, inntekter]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Filen med full historikk er over 50 MB som zip og over 1,5 GB utpakket.
+      - Tallene oppdateres månedlig, og desembertall bekreftes først ved utgangen av april.
+      - Kolonnebeskrivelsen er kodet som Latin-1, ikke UTF-8.
+    quick_start: |
+      curl -s "https://statsregnskapet.dfo.no/nedlasting/statsregnskapet_beskrivelse_av_kolonner.csv" | iconv -f latin1 -t utf8 | head
+  - id: dfo-bevilgninger-nedlasting
+    title: Bevilgningshistorikk fra statsbudsjettet, CSV-nedlasting
+    title_en: Appropriation history from the state budget, CSV download
+    description: >-
+      Stortingsvedtakene bak bevilgningene på kapittel og post i statsregnskapet, som CSV i en zip-fil med all
+      historikk. Filen oppdateres hver måned og har en egen kolonnebeskrivelse. Fritt tilgjengelig uten nøkkel.
+    category: offentlig-forvaltning
+    access: open
+    auth: none
+    formats: [CSV]
+    endpoints:
+      - https://statsregnskapet.dfo.no/nedlasting/bevilgninger_full_historikk.zip
+    docs_url: https://statsregnskapet.dfo.no/last-ned
+    probe_url: https://statsregnskapet.dfo.no/nedlasting/bevilgninger_beskrivelse_av_kolonner.csv
+    keywords: [bevilgninger, statsbudsjettet, stortingsvedtak, kapittel, post, proposisjon]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Kolonnebeskrivelsen er kodet som Latin-1, ikke UTF-8.
+    quick_start: |
+      curl -s "https://statsregnskapet.dfo.no/nedlasting/bevilgninger_beskrivelse_av_kolonner.csv" | iconv -f latin1 -t utf8 | head

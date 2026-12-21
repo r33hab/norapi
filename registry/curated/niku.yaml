@@ -1,0 +1,25 @@
+updated: 2026-12-21
+provider:
+  name: Norsk institutt for kulturminneforskning
+  sector: privat
+apis:
+  - id: niku-husmannsplasser-hamar-nedlasting
+    title: Husmannsplasser i Hamar, nedlasting
+    title_en: Crofter in Hamar, download
+    description: >-
+      Husmannsplasser i Hamar kommune, registrert av Vang historielag. De fleste er revet og finnes bare som
+      ruin eller tradisjon. Én ZIP-fil som inneholder en GeoJSON-fil, utgitt 2018 og oppgitt å bli oppdatert.
+    category: kultur-og-kunnskap
+    access: open
+    auth: none
+    formats: [ZIP, GeoJSON]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/Generell/6bead333-1a83-4f31-b2c9-0b80ce5df506.zip
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e64cbfc7-4ddf-4cad-a812-3e70e373f789
+    probe_url: https://nedlasting.geonorge.no/geonorge/Generell/6bead333-1a83-4f31-b2c9-0b80ce5df506.zip
+    keywords: [husmannsplasser, Hamar, Vang historielag, kulturminner, historie]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Liten fil (omtrent 22 kB uten komprimering), hentes som ZIP.
+    quick_start: |
+      curl -s -o husmannsplasser.zip "https://nedlasting.geonorge.no/geonorge/Generell/6bead333-1a83-4f31-b2c9-0b80ce5df506.zip" && unzip -l husmannsplasser.zip

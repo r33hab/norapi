@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Fiskeridirektoratet
   orgnr: "971203420"
@@ -238,3 +238,243 @@ apis:
       - Katalogen kan ha få poster for små institusjoner.
     quick_start: |
       curl -G "https://bibsys.alma.exlibrisgroup.com/view/sru/47BIBSYS_FISKDIR" --data-urlencode "version=1.2" --data-urlencode "operation=searchRetrieve" --data-urlencode "query=alma.title=norge" --data-urlencode "maximumRecords=1" --data-urlencode "recordSchema=marcxml"
+  - id: fiskeridirektoratet-apne-data-ers
+    title: Åpne data, elektronisk rapportering (ERS)
+    title_en: Open data, electronic reporting from fishing vessels (ERS)
+    description: >-
+      Årlige zip-filer (CSV, semikolon, UTF-8) fra 2011 til i år med havneavgang, fangst, havneanløp og
+      omlasting rapportert av norske fiske- og fangstfartøy på 15 meter og over. Fiskeridirektoratet oppgir at
+      dataene ikke inneholder personopplysninger. Landingsmeldinger fra fartøy under 15 meter er ikke med. Filen
+      for inneværende år oppdateres fortløpende.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV, ZIP]
+    endpoints:
+      - https://register.fiskeridir.no/vms-ers/ERS/elektronisk-rapportering-ers-2025.zip
+    docs_url: https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-elektronisk-rapportering-ers
+    probe_url: https://register.fiskeridir.no/vms-ers/ERS/elektronisk-rapportering-ers-2025.zip
+    license: NLOD
+    keywords: [ers, fangstdagbok, fiskeri, havneavgang, fangst, omlasting, fartøy, elektronisk rapportering]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Filen for 2025 er omtrent 23 MB. Filnavnet følger mønsteret elektronisk-rapportering-ers-ÅÅÅÅ.zip.
+      - Mappelister på register.fiskeridir.no er stengt (403); finn lenkene på dokumentasjonssiden.
+    quick_start: |
+      curl -s -o ers-2025.zip "https://register.fiskeridir.no/vms-ers/ERS/elektronisk-rapportering-ers-2025.zip"
+  - id: fiskeridirektoratet-apne-data-vms
+    title: Åpne data, posisjonsrapportering (VMS)
+    title_en: Open data, vessel position reporting (VMS)
+    description: >-
+      Årlige zip-filer (CSV) med posisjonsrapportering fra norske fiske- og fangstfartøy på 15 meter og over,
+      uavhengig av hvor de har vært. Fiskeridirektoratet oppgir at dataene ikke inneholder personopplysninger.
+      Filene er store (filen for 2025 er over 600 MB) og kommer som en fil per år.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV, ZIP]
+    endpoints:
+      - https://register.fiskeridir.no/vms-ers/2025-VMS.csv.zip
+    docs_url: https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-posisjonsrapportering-vms
+    probe_url: https://register.fiskeridir.no/vms-ers/2025-VMS.csv.zip
+    license: NLOD
+    keywords: [vms, posisjon, fiskefartøy, sporing, fiskeri, kurs, fart]
+    tags: [no-auth, bulk-file, dataset]
+    caveats:
+      - Svært store filer. Hent kun det du trenger, og bruk gjerne Range-forespørsler for å prøve.
+      - Utenlandske fartøy og fartøy under 15 meter er ikke med.
+      - Mappelister er stengt (403); filnavnene følger mønsteret ÅÅÅÅ-VMS.csv.zip.
+    quick_start: |
+      curl -s -r 0-3 -o /dev/null -w "%{http_code} %{content_type}\n" "https://register.fiskeridir.no/vms-ers/2025-VMS.csv.zip"
+  - id: fiskeridirektoratet-apne-data-fangstdata
+    title: Åpne data, fangstdata (seddel) koblet med fartøydata
+    title_en: Open data, catch notes linked with vessel data
+    description: >-
+      Årlige zip-filer (CSV, semikolon, UTF-8) fra 2000 med fangst fra landings- og sluttsedler koblet med
+      fartøydata fra merkeregisteret. Filene for inneværende og de to foregående årene oppdateres hver natt,
+      unntatt natt til lørdag. Verdi frigis 12 måneder etter landing, og pris per seddel som er unntatt som
+      forretningshemmelighet er utelatt.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [CSV, ZIP]
+    endpoints:
+      - https://register.fiskeridir.no/uttrekk/fangstdata_2025.csv.zip
+    docs_url: https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata
+    probe_url: https://register.fiskeridir.no/uttrekk/fangstdata_2025.csv.zip
+    license: NLOD
+    keywords: [fangstdata, landingsseddel, sluttseddel, fiskefartøy, kvantum, verdi, merkeregisteret]
+    tags: [no-auth, bulk-file, dataset, personal-data]
+    caveats:
+      - Fødselsnummer er holdt utenfor av eieren, men fartøydataene kan inneholde eiernavn for fartøy registrert på enkeltperson. Innholdet i filene er ikke kontrollert her.
+      - Filen for 2025 er omtrent 50 MB. Filnavnet følger mønsteret fangstdata_ÅÅÅÅ.csv.zip.
+    quick_start: |
+      curl -s -r 0-3 -o /dev/null -w "%{http_code} %{content_type}\n" "https://register.fiskeridir.no/uttrekk/fangstdata_2025.csv.zip"
+  - id: fiskeridir-akvakultur-lokaliteter-nedlasting
+    title: Akvakultur, lokaliteter (nedlasting)
+    title_en: Aquaculture sites (download)
+    description: >-
+      Omtrentlig midtpunkt for alle akvakulturlokaliteter i Norge, med tillatelsesstatus, fiskeart,
+      produksjonstype, kapasitet og formål, pluss flater for lokalitetenes områder. Nedlastingen er en Atom-feed
+      som lister GML 3.2.1-filer som zip, landsdekkende og per fylke, i koordinatsystemene EPSG:25832,
+      EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AkvakulturLokaliteter_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/4ca8af5e-ffc7-4636-847d-4eca92c4a3b0
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AkvakulturLokaliteter_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [akvakultur, lokaliteter, oppdrett, fiskeart, tillatelse]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AkvakulturLokaliteter_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-fiskeplasser-redskap-nedlasting
+    title: Fiskeplasser etter redskap (nedlasting)
+    title_en: Fishing grounds by gear (download)
+    description: >-
+      Arealavgrensede fiskeribruksområder der det fiskes med aktive redskap som snurrevad og reketrål eller
+      passive redskap som garn og line. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FiskeplasserRedskap_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/09a40026-00e2-4fd8-b390-afd8d6f88c63
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FiskeplasserRedskap_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [fiskeplasser, fiskeribruk, redskap, garn, line]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/FiskeplasserRedskap_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-fjordlinjer-kysttorskregulering-nedlasting
+    title: Fjordlinjer for kysttorskregulering (nedlasting)
+    title_en: Fjord lines for coastal cod regulation (download)
+    description: >-
+      Fjordlinjer fra Varangerfjorden til 62° nord, innenfor hvilke fartøy på 15 meter eller mer ikke får fiske
+      torsk med konvensjonelle redskap. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fjordlinjer_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/74365043-9f95-42c9-a87b-801c5c93b5e7
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fjordlinjer_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [fjordlinjer, kysttorsk, torskefiske, regulering, fiskeriforskrift]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Fjordlinjer_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-gyteomrader-nedlasting
+    title: Gyteområder (nedlasting)
+    title_en: Spawning areas (download)
+    description: >-
+      Områder der det fanges gytefisk, med art og gyteperiode. Opplysningene bygger på intervjuer med fiskere og
+      omfatter kommersielle arter. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Gyteomrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/c3d6bba0-e4b0-44e6-93a4-5b379946acb7
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Gyteomrader_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [gyteområder, gytefisk, fiskeri, gyteperiode, kommersielle arter]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Gyteomrader_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-korallrev-forbudsomrader-nedlasting
+    title: Korallrev, forbudsområder (nedlasting)
+    title_en: Coral reefs, no-fishing areas (download)
+    description: >-
+      Områder med fiskeforbud etter forskrift om beskyttelse av korallrev mot ødeleggelser som følge av
+      fiskeriaktivitet. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende, i
+      koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KorallrevForbudsomrader_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/3be8f59c-cf30-47b5-ab5d-61abab25942b
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KorallrevForbudsomrader_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [korallrev, forbudsområder, fiskeforbud, vern, lophelia]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/KorallrevForbudsomrader_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-lassettingsplasser-nedlasting
+    title: Låssettingsplasser (nedlasting)
+    title_en: Holding sites for seine-caught fish (download)
+    description: >-
+      Arealavgrensede områder nær strandlinjen der not eller notinnhengning kan oppbevare fisk til den er klar
+      for levering. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per fylke,
+      i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Lassettingsplasser_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fb59846b-edb3-4631-ba85-90dd0193e3be
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Lassettingsplasser_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [låssettingsplass, not, fiskeri, strandlinje, levering]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Lassettingsplasser_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-nasjonale-laksefjorder-nedlasting
+    title: Nasjonale laksefjorder (nedlasting)
+    title_en: National salmon fjords (download)
+    description: >-
+      Nasjonale laksefjorder opprettet etter vedtak i Stortinget i 2003 og 2007, som gir et utvalg av viktige
+      laksebestander ekstra vern mot inngrep. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende og per fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er
+      åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Laksefjorder_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/b12d041d-03d4-4562-b333-bc9d7c9bd123
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Laksefjorder_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [laksefjorder, laks, vern, villaks, fjorder]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Laksefjorder_AtomFeedGML.xml" | head -30
+  - id: fiskeridir-tare-hostefelt-nedlasting
+    title: Tare, høstefelt (nedlasting)
+    title_en: Kelp harvesting fields (download)
+    description: >-
+      Felt der det i bestemte tidsrom kan høstes tare med trål, med stengte områder og referanseområder der
+      høsting er forbudt. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip, landsdekkende og per
+      fylke, i koordinatsystemene EPSG:25832, EPSG:25833, EPSG:3035, EPSG:4258. Feeden er åpen og krever ingen
+      innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tarehostefelt_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/4d0bd656-640b-4592-be35-e7435aa313dc
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tarehostefelt_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [tare, høstefelt, taretråling, referanseområder, stengte områder]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Tarehostefelt_AtomFeedGML.xml" | head -30

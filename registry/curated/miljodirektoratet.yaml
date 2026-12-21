@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Miljødirektoratet
   orgnr: "999601391"
@@ -101,3 +101,602 @@ apis:
       - Andre Miljødirektoratet-arkiver på samme IPT (ANO, funksjonsområder for arter) har observatørfelt (recordedBy) og er ikke tatt med her.
     quick_start: |
       curl -L -o hb13.zip "https://ipt.gbif.no/archive.do?r=hb13" && unzip -l hb13.zip
+  - id: miljodir-ryddeaksjoner-marin-forsopling-nedlasting
+    title: Ryddeaksjoner mot marin forsøpling (nedlasting)
+    title_en: Marine litter clean-up actions (download)
+    description: >-
+      Gjennomførte ryddeaksjoner registrert i verktøyene Rydde og Rent hav, brukt til å kartlegge og samordne
+      opprydding av marin forsøpling. Nedlastingen er en Atom-feed som lister GML 3.2.1-filer som zip,
+      landsdekkende, i koordinatsystemene EPSG:4326. Feeden er åpen og krever ingen innlogging.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, GML, ZIP]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RyddeaksjonerMarinForsopling_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/be3307b1-6cab-4e88-ac39-fcd89228ee5a
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RyddeaksjonerMarinForsopling_AtomFeedGML.xml
+    keywords: [ryddeaksjoner, marin forsøpling, strandrydding, Rent hav, Rydde]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/RyddeaksjonerMarinForsopling_AtomFeedGML.xml" | head -30
+  - id: miljodirektoratet-nedlasting-anadrome-laksefisk
+    title: Anadrome laksefisk, nedlasting (Atom)
+    title_en: Anadromous salmonids, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for datasettene om anadrome laksefisk (laks, sjøørret og sjørøye):
+      strekninger med utbredelse, utløpspunkt, bestander og vandringshinder. Én feed dekker alle fire lagene, og
+      hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/anadrome_laksefisk.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/8e01b0fb-476b-4b7f-8c16-60fcfb2df508
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/anadrome_laksefisk.xml
+    license: NLOD 2.0
+    keywords: [laks, sjøørret, sjørøye, vassdrag, vandringshinder, bestander, utløpspunkt]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/anadrome_laksefisk.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-friluftsliv-kartlagt
+    title: Friluftslivsområder, kartlagte og verdsatte (nedlasting)
+    title_en: Outdoor recreation areas, mapped and valued (download)
+    description: >-
+      Atom-feed med nedlastingslenker for friluftslivsområder som er kartlagt og verdsatt etter
+      Miljødirektoratets veileder M98-2013. Datasettet gir oversikt over områder som er viktige for
+      allmennhetens friluftsliv, med kriteriene og vurderingene bak. Feeden lister ZIP-filer med FileGDB,
+      landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_kartlagt.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/91e31bb7-356f-4478-bcba-d5c2de6e91bc
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_kartlagt.xml
+    license: NLOD 2.0
+    keywords: [friluftsliv, friluftslivsområder, kartlegging, verdsetting, M98-2013]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_kartlagt.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-friluftsliv-sikra
+    title: Friluftslivsområder, statlig sikra (nedlasting)
+    title_en: Outdoor recreation areas, secured with state support (download)
+    description: >-
+      Atom-feed med nedlastingslenker for områder som er sikret for allment friluftsliv med statlig hjelp.
+      Staten har råderett over arealet gjennom kjøp, servituttavtale eller tinglyst erklæring om bruk til
+      friluftsformål. Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og kommune, i flere
+      koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_sikra.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e08ad2cb-3262-4a78-bc58-2f3b5c5ccfd2
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_sikra.xml
+    license: NLOD 2.0
+    keywords: [friluftsliv, statlig sikra, servitutt, allmenn tilgang]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_sikra.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-friluftsliv-vern
+    title: Friluftslivsområder, vernede (nedlasting)
+    title_en: Outdoor recreation areas, protected (download)
+    description: >-
+      Atom-feed med nedlastingslenker for friluftslivsområder som er vernet etter markaloven § 11, for å bevare
+      naturopplevelsesverdier. Områdene ligger i Oslo og Nordre Follo, og hvert område har egen forskrift.
+      Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_vern.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fbdfd588-c24e-4e4c-95ba-e3be9bf401a0
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_vern.xml
+    license: NLOD 2.0
+    keywords: [friluftsliv, markaloven, vernede områder, Oslo, Nordre Follo]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/friluftsliv_vern.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-hb13
+    title: Naturtyper på land og i ferskvann, DN-håndbok 13 (nedlasting)
+    title_en: Nature types on land and in fresh water, DN handbook 13 (download)
+    description: >-
+      Atom-feed med nedlastingslenker for naturtypelokaliteter på land og i ferskvann, kartlagt etter DN-håndbok
+      13. Hver lokalitet har naturtype, eventuell utforming og en naturfaglig verdi, og rødlistede naturtyper
+      fra 2011 er lagt inn med rødlistens betegnelser. Feeden lister ZIP-filer med FileGDB, landsdekkende eller
+      per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb13.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d776ff93-104d-4aa5-a8d9-276df01eb51c
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb13.xml
+    license: NLOD 2.0
+    keywords: [naturtyper, DN-håndbok 13, HB13, ferskvann, naturfaglig verdi, rødlistede naturtyper]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb13.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-hb19
+    title: Marine naturtyper, DN-håndbok 19 (nedlasting)
+    title_en: Marine nature types, DN handbook 19 (download)
+    description: >-
+      Atom-feed med nedlastingslenker for marine naturtypelokaliteter, kartlagt etter DN-håndbok 19 for marint
+      biologisk mangfold. Lokalitetene har naturtype, eventuell utforming og en verdi basert på størrelse,
+      tilstand og naturmangfold. Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og kommune,
+      i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb19.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e4f40b02-7a32-4163-87af-d4121de48e6d
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb19.xml
+    license: NLOD 2.0
+    keywords: [marine naturtyper, DN-håndbok 19, HB19, marint biologisk mangfold, kystsone]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_hb19.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-nin
+    title: Naturtyper på land, NiN (nedlasting)
+    title_en: Nature types on land, NiN (download)
+    description: >-
+      Atom-feed med nedlastingslenker for naturtypelokaliteter på land, kartlagt etter Miljødirektoratets
+      instruks med Natur i Norge (NiN) som beskrivelsessystem. Prioritert er rødlistede naturtyper og naturtyper
+      med sentral økosystemfunksjon, og hver lokalitet har en økologisk kvalitet. Feeden lister ZIP-filer med
+      FileGDB, landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_nin.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/eb48dd19-03da-41e1-afd9-7ebc3079265c
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_nin.xml
+    license: NLOD 2.0
+    keywords: [naturtyper, NiN, Natur i Norge, økologisk kvalitet, rødlistede naturtyper]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_nin.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-utvalgte
+    title: Naturtyper, utvalgte (nedlasting)
+    title_en: Nature types, selected (download)
+    description: >-
+      Atom-feed med nedlastingslenker for registrerte forekomster av de ni utvalgte naturtypene etter forskrift
+      om utvalgte naturtyper: blant annet kystlynghei, slåttemark, hule eiker og korallrev. Det meste er
+      sammenstilt fra HB13 og NiN, mens korallrev er hentet fra flere kilder. Feeden lister ZIP-filer med
+      FileGDB, landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_utvalgte.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/2c0072de-f702-401e-bfb3-5ad3d08d4c2d
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_utvalgte.xml
+    license: NLOD 2.0
+    keywords: [utvalgte naturtyper, kystlynghei, slåttemark, hule eiker, korallrev]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_utvalgte.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-verdsatte
+    title: Naturtyper, verdsatte (nedlasting)
+    title_en: Nature types, valued (download)
+    description: >-
+      Atom-feed med nedlastingslenker for naturtypelokaliteter fordelt på verdikategorier etter veileder M-1941
+      om konsekvensutredninger for klima og miljø. Datasettet er bygget på utvalgte naturtyper, NiN og HB13 og
+      viser ikke marine naturtyper. Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og
+      kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_verdsatte.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/64cbb884-a19d-4356-a114-380cfe4a7314
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_verdsatte.xml
+    license: NLOD 2.0
+    keywords: [naturtyper, verdsetting, konsekvensutredning, M-1941]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/naturtyper_verdsatte.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturtyper-elvedelta
+    title: Naturtyper, elvedelta (nedlasting)
+    title_en: Nature types, river deltas (download)
+    description: >-
+      Atom-feed med nedlastingslenker for de fleste elvedelta i Norge som er større enn 250 dekar, uten
+      Svalbard. Datasettet bygger på den gamle Elvedeltabasen og har deltaavgrensing og inndeling i deltatyper.
+      Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/elvedelta.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/86a6a0d7-62e3-4967-9db8-40d903d72afe
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/elvedelta.xml
+    license: NLOD 2.0
+    keywords: [elvedelta, delta, naturtyper, våtmark, vassdrag]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/elvedelta.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-kulturlandskap-utvalgte
+    title: Kulturlandskap, utvalgte (nedlasting)
+    title_en: Cultural landscapes, selected (download)
+    description: >-
+      Atom-feed med nedlastingslenker for områdene i satsingen Utvalgte kulturlandskap i jordbruket, et
+      samarbeid mellom landbruks-, natur- og kulturminneforvaltningen. Områdene er et utvalg av de mest
+      verdifulle kulturlandskapene, med store biologiske og kulturhistoriske verdier. Feeden lister ZIP-filer
+      med FileGDB, landsdekkende eller per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap_utvalgte.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/7ce68b6a-64a8-4cf3-9ca0-0f773483ba92
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap_utvalgte.xml
+    license: NLOD 2.0
+    keywords: [kulturlandskap, utvalgte kulturlandskap, jordbruk, kulturminner]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap_utvalgte.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-kulturlandskap-verdifulle
+    title: Kulturlandskap, verdifulle (nedlasting)
+    title_en: Cultural landscapes, valuable (download)
+    description: >-
+      Atom-feed med nedlastingslenker for verdifulle kulturlandskap med registrerte biologiske verdier eller
+      kulturminneverdier. Datasettet har historikk fra den nasjonale registreringen i 1992 til 1994 og er
+      oppdatert i varierende omfang av fylkesmennene. Feeden lister ZIP-filer med FileGDB, landsdekkende eller
+      per fylke og kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/a6368bed-4896-41d3-92aa-cc2b4261adc3
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap.xml
+    license: NLOD 2.0
+    keywords: [kulturlandskap, verdifulle kulturlandskap, biologiske verdier, kulturminner]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/kulturlandskap.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturvern
+    title: Naturvernområder (nedlasting)
+    title_en: Nature protection areas (download)
+    description: >-
+      Atom-feed med nedlastingslenker for verneområder og vernede enkeltobjekter i Norge, inkludert Svalbard og
+      Jan Mayen, vernet etter blant annet naturmangfoldloven og naturvernloven. Feeden lister ZIP-filer i flere
+      formater, blant annet FileGDB og GeoJSON, landsdekkende eller per fylke og kommune.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB, GeoJSON]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern.xml
+    license: NLOD 2.0
+    keywords: [naturvern, verneområder, nasjonalpark, naturmangfoldloven, naturreservat]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-naturvern-foreslatt
+    title: Naturvernområder, foreslåtte (nedlasting)
+    title_en: Nature protection areas, proposed (download)
+    description: >-
+      Atom-feed med nedlastingslenker for områder som er under planlegging og sendt på offentlig høring etter
+      naturmangfoldloven kapittel V. Når et verneforslag er vedtatt, slettes objektet her og opprettes i
+      datasettet Naturvernområder. Feeden lister ZIP-filer med FileGDB, landsdekkende eller per fylke og
+      kommune, i flere koordinatsystemer.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern_foreslatt.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/0e7eb17f-35ef-46d3-a465-3112d8bb2b5e
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern_foreslatt.xml
+    license: NLOD 2.0
+    keywords: [naturvern, foreslått vern, verneforslag, høring, naturmangfoldloven]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vern_foreslatt.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-ramsar
+    title: Ramsarområder (nedlasting)
+    title_en: Ramsar sites (download)
+    description: >-
+      Atom-feed med nedlastingslenker for norske naturvernområder med status som ramsarområder etter
+      våtmarkskonvensjonen. Datasettet avgrenser hvilke arealer konvensjonen gjelder for og har en
+      områdebeskrivelse på norsk. Feeden lister ZIP-filer i flere formater, blant annet FileGDB og GeoJSON.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP, FileGDB, GeoJSON]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/ramsar.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fc28749e-633d-4dcc-b4c3-c073720a0982
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/ramsar.xml
+    license: NLOD 1.0
+    keywords: [ramsar, våtmark, våtmarkskonvensjonen, verneområder]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/ramsar.xml" | head -c 1500
+  - id: miljodirektoratet-nedlasting-arter-nasjonal-forvaltningsinteresse
+    title: Arter av nasjonal forvaltningsinteresse, nedlasting (Atom)
+    title_en: Species of national management interest, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for artsdatasettet som Miljødirektoratet distribuerer for forvaltningen.
+      Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/art_nasjonal.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/a8456aed-441a-40c4-831f-46bcbe4e6ff1
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/art_nasjonal.xml
+    license: CC BY 4.0
+    keywords: [arter, artsforekomster, forvaltningsinteresse, rødlistearter, naturmangfold]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/art_nasjonal.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-forurenset-grunn
+    title: Forurenset grunn, nedlasting (Atom)
+    title_en: Contaminated land, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for eiendommer med forurenset grunn og for kommunale og private deponier
+      og industrideponier. Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/forurenset_grunn.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/e48e71ac-16fc-4e47-9e7f-c0a4a4bbfad0
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/forurenset_grunn.xml
+    license: NLOD 2.0
+    keywords: [forurenset grunn, grunnforurensning, deponi, miljøgifter, eiendommer]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/forurenset_grunn.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-vannforekomster
+    title: Vannforekomster, nedlasting (Atom)
+    title_en: Water bodies, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for vannforekomster i overflatevann og grunnvann, slik de brukes i
+      vannforskriften. Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vannforekomster.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/b203e422-5270-4efc-93a5-2073725c43ef
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vannforekomster.xml
+    license: NLOD 2.0
+    keywords: [vannforekomster, vannforskriften, overflatevann, grunnvann, vannmiljø]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/vannforekomster.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-villreinomrader
+    title: Villreinområder, nedlasting (Atom)
+    title_en: Wild reindeer areas, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for de nasjonale villreinområdene (24 på fastlandet, hvorav 10 er utpekt
+      som nasjonale). Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/villrein.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/fc59e9a4-59df-4eb3-978a-1c173b84bf4e
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/villrein.xml
+    license: NLOD 2.0
+    keywords: [villrein, villreinområder, hjortevilt, leveområder]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/villrein.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-snoscooterloyper
+    title: Snøscooterløyper, nedlasting (Atom)
+    title_en: Snowmobile trails, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for snøscooterløyper som kommunene har fastsatt etter forskrift om bruk av
+      motorkjøretøyer i utmark og på islagte vassdrag. Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/snoescooterloeyper.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/07e6b8af-84a7-43cb-9d91-887885a7342f
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/snoescooterloeyper.xml
+    license: NLOD 2.0
+    keywords: [snøscooter, snøscooterløyper, motorferdsel i utmark, kommunale løyper]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/snoescooterloeyper.xml" | head -c 2000
+  - id: miljodirektoratet-nedlasting-skogsmark-nin
+    title: Skogsmark, NiN-kartlegging, nedlasting (Atom)
+    title_en: Forest land, NiN mapping, download feed (Atom)
+    description: >-
+      Atom-feed med nedlastingslenker for naturområder i skogsmark, kartlagt etter en instruks fra
+      Miljødirektoratet basert på Natur i Norge (NiN). Hver entry er en ZIP i et gitt format og koordinatsystem.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [Atom, ZIP]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/skogsmark_nin.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/bc063468-9454-4ff6-b948-451b68eaade1
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/skogsmark_nin.xml
+    license: NLOD 2.0
+    keywords: [skogsmark, NiN, naturkartlegging, skog, naturtyper]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Feeden lister filene, den inneholder ikke selve dataene. ZIP-filene ligger på samme lagringsområde og kan være store.
+      - Kartvisning av samme data finnes som egne kart- og WMS-tjenester, ikke dekket her.
+    quick_start: |
+      curl -s "https://pgisnedlasting.blob.core.windows.net/data/atom/datasett/skogsmark_nin.xml" | head -c 2000
+  - id: miljodirektoratet-arter-funksjonsomrader-nedlasting
+    title: Arter, funksjonsområder (nedlasting)
+    title_en: Species and functional areas (download)
+    description: >-
+      Forekomst av arter og funksjonsområdene deres, som beiteområder, leveområder og hekkeområder. Datasettet
+      er ikke komplett, men dekker hovedsakelig prioriterte arter etter naturmangfoldloven, rødlistearter og
+      arter fra viltkartleggingen, blant annet hjortevilt. Tilbudet er hos Miljødirektoratets eget
+      nedlastings-API; capabilities-svaret oppgir at område og projeksjon kan velges, men ikke polygonutvalg.
+      Formatene som tilbys er GML, FILEGDB, GEOJSON og GPKG. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, FileGDB, GeoJSON, GeoPackage]
+    endpoints:
+      - https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/49c3c642-87d5-480a-bd67-53a8fe6732b8
+    docs_url: https://kartkatalog.geonorge.no/metadata/49c3c642-87d5-480a-bd67-53a8fe6732b8
+    probe_url: https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/49c3c642-87d5-480a-bd67-53a8fe6732b8
+    keywords: [arter, funksjonsområder, vilt, naturmangfold, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/49c3c642-87d5-480a-bd67-53a8fe6732b8"
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/codelists/format/49c3c642-87d5-480a-bd67-53a8fe6732b8"
+  - id: miljodirektoratet-friluftslivsomrader-kommunale-nedlasting
+    title: Kartlagte friluftslivsområder, kommunale (nedlasting)
+    title_en: Mapped outdoor recreation areas, municipal (download)
+    description: >-
+      Friluftslivsområder som kommunene har kartlagt og verdsatt, med områdetype, verdi og metodikk (veileder
+      M-3133 og eldre M-98). Datasettet erstatter «Friluftslivsområder, kartlagte og verdsatte». Et eget
+      dekningskart viser hvilke områder som er kartlagt. Tilbudet er hos Miljødirektoratets eget
+      nedlastings-API; capabilities-svaret oppgir at område og projeksjon kan velges, men ikke polygonutvalg.
+      Formatene som tilbys er GML, FILEGDB, GEOJSON og GPKG. Filene bestilles med et POST-kall til
+      bestillingstjenesten (api/order), som ikke er prøvd her. Områdene, formatene og projeksjonene som tilbys
+      står i tre kodelister som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, FileGDB, GeoJSON, GeoPackage]
+    endpoints:
+      - https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/d0781f09-efd7-43f4-9697-2950d3c83e6f
+    docs_url: https://kartkatalog.geonorge.no/metadata/d0781f09-efd7-43f4-9697-2950d3c83e6f
+    probe_url: https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/d0781f09-efd7-43f4-9697-2950d3c83e6f
+    keywords: [friluftsliv, kommunal kartlegging, verdsetting, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/d0781f09-efd7-43f4-9697-2950d3c83e6f"
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/codelists/format/d0781f09-efd7-43f4-9697-2950d3c83e6f"
+  - id: miljodirektoratet-restriksjonsomrader-naturvern-nedlasting
+    title: Restriksjonsområder i naturvernområder (nedlasting)
+    title_en: Restricted areas in protected areas (download)
+    description: >-
+      Steder og perioder med restriksjoner i naturvernområder. Foreløpig gjelder det bare ferdselsforbud og
+      luftfart (lavflyving og start eller landing med luftfartøy). Hører sammen med datasettet for
+      naturvernområder. Tilbudet er hos Miljødirektoratets eget nedlastings-API; capabilities-svaret oppgir at
+      område og projeksjon kan velges, men ikke polygonutvalg. Formatene som tilbys er GML, FILEGDB, GEOJSON og
+      GPKG. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er prøvd her.
+      Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret lenker til.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [JSON, GML, FileGDB, GeoJSON, GeoPackage]
+    endpoints:
+      - https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/a5110961-6246-4173-90ce-69ff3604d9f6
+    docs_url: https://kartkatalog.geonorge.no/metadata/a5110961-6246-4173-90ce-69ff3604d9f6
+    probe_url: https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/a5110961-6246-4173-90ce-69ff3604d9f6
+    keywords: [naturvern, restriksjoner, ferdselsforbud, verneområder, nedlasting]
+    tags: [no-auth, dataset]
+    quick_start: |
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/capabilities/a5110961-6246-4173-90ce-69ff3604d9f6"
+      curl -s "https://geoapi.p.aks.miljodirektoratet.no/geonorge/codelists/format/a5110961-6246-4173-90ce-69ff3604d9f6"
+  - id: miljodirektoratet-gronn-infrastruktur-cog-nedlasting
+    title: Grønn infrastruktur, rasterfil (COG)
+    title_en: Green infrastructure, raster file (COG)
+    description: >-
+      Modellert og heldekkende kart over grønn infrastruktur for elg og pollinatorer: arealer og
+      landskapselementer som er viktige for formering, oppvekst og forflytning. Én ZIP-fil på fast URL med en
+      Cloud Optimized GeoTIFF. Samme tema finnes som kartvisningstjenester i registeret; dette er ferdig fil til
+      lokal bruk.
+    category: natur-og-miljo
+    access: open
+    auth: none
+    formats: [ZIP, GeoTIFF]
+    endpoints:
+      - https://pgisnedlasting.blob.core.windows.net/data/gronn_infrastruktur/gr%C3%B8nn_infrastruktur_cog.tif.zip
+    docs_url: https://kartkatalog.geonorge.no/metadata/063d7c52-438d-4fad-a0b4-6c828b66fce7
+    probe_url: https://pgisnedlasting.blob.core.windows.net/data/gronn_infrastruktur/gr%C3%B8nn_infrastruktur_cog.tif.zip
+    keywords: [grønn infrastruktur, elg, pollinatorer, raster, COG]
+    tags: [no-auth, dataset, bulk-file]
+    caveats:
+      - Filen er stor; hent bare begynnelsen når du tester.
+    quick_start: |
+      curl -s -r 0-2000 -o /dev/null -w "%{http_code} %{content_type}\n" "https://pgisnedlasting.blob.core.windows.net/data/gronn_infrastruktur/gr%C3%B8nn_infrastruktur_cog.tif.zip"

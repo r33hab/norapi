@@ -1,4 +1,4 @@
-updated: 2026-12-15
+updated: 2026-12-21
 provider:
   name: Statens vegvesen
   orgnr: "971032081"
@@ -796,3 +796,129 @@ apis:
       - Ingen lisens oppgitt for innholdet; sjekk utgiverens vilkår før gjenbruk.
     quick_start: |
       curl "https://www.vegvesen.no/om-oss/presse/aktuelt/rss/"
+  - id: vegvesen-stoykartlegging-nedlasting
+    title: Støykartlegging veg etter T-1442, nedlasting
+    title_en: Road noise mapping (T-1442), download
+    description: >-
+      Støyvarselkart som viser beregnet rød (Lden over 65 dB) og gul (Lden over 55 dB) støysone langs riks- og
+      fylkesveg, utarbeidet etter retningslinje T-1442. Atom-feed som lister nedlastbare filer per område
+      (landsdekkende, fylke, kommune) og format, i flere koordinatsystemer.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoykartleggingVeg_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/d6db9f39-9725-4630-909e-5e62f09a0766
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoykartleggingVeg_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [støy, støysoner, T-1442, veg, arealplanlegging]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StoykartleggingVeg_AtomFeedGML.xml" | head -c 1500
+  - id: vegvesen-trafikkmengde-nedlasting
+    title: Trafikkmengde (NVDB), nedlasting
+    title_en: Traffic volume (NVDB), download
+    description: >-
+      Representativ trafikkmengde (ÅDT) per vegstrekning på europa-, riks- og fylkesveger, utgitt som
+      årsdatasett. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format,
+      i flere koordinatsystemer.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkmengde_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/af2c4a0a-1978-4e62-b08d-ed1f36bd5023
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkmengde_AtomFeedGML.xml
+    license: NLOD 1.0
+    keywords: [trafikkmengde, ÅDT, NVDB, veg, trafikk]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkmengde_AtomFeedGML.xml" | head -c 1500
+  - id: vegvesen-trafikkulykker-nedlasting
+    title: Trafikkulykker (NVDB), nedlasting
+    title_en: Traffic accidents (NVDB), download
+    description: >-
+      Trafikkulykker med personskade eller store materielle skader de siste fem kalenderårene, med posisjon på
+      vegnettet. Atom-feed som lister nedlastbare filer per område (landsdekkende, fylke, kommune) og format, i
+      flere koordinatsystemer.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [Atom, GML]
+    endpoints:
+      - https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkulykker_AtomFeedGML.xml
+    docs_url: https://kartkatalog.geonorge.no/Metadata/uuid/2c47f033-b877-4885-a0ea-50333afd8fab
+    probe_url: https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkulykker_AtomFeedGML.xml
+    license: NLOD 2.0
+    keywords: [trafikkulykker, NVDB, ulykker, veg, trafikksikkerhet]
+    tags: [no-auth, dataset, bulk-file]
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Trafikkulykker_AtomFeedGML.xml" | head -c 1500
+  - id: vegvesen-ruteplan-nettverksdatasett-nedlasting
+    title: NVDB ruteplan, nettverksdatasett (nedlasting)
+    title_en: NVDB route planner network dataset (download)
+    description: >-
+      Vegnettet fra NVDB tilrettelagt for bil, slik Statens vegvesen bruker det i sin egen ruteplantjeneste.
+      Oppdateres omtrent en gang i måneden. SpatiaLite er anbefalt format; filgeodatabase er en konvertering
+      etter beste evne. Filene bestilles med et POST-kall til bestillingstjenesten (api/order), som ikke er
+      prøvd her. Områdene, formatene og projeksjonene som tilbys står i tre kodelister som capabilities-svaret
+      lenker til.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON, SpatiaLite, FGDB]
+    endpoints:
+      - https://nedlasting.geonorge.no/api/capabilities/8d0f9066-34f9-4423-be12-8e8523089313
+    docs_url: https://kartkatalog.geonorge.no/metadata/8d0f9066-34f9-4423-be12-8e8523089313
+    probe_url: https://nedlasting.geonorge.no/api/capabilities/8d0f9066-34f9-4423-be12-8e8523089313
+    keywords: [NVDB, vegnett, ruteplan, nettverksdata, SpatiaLite]
+    tags: [no-auth, dataset]
+    caveats:
+      - Anbefalt format er SpatiaLite. Filgeodatabasen er «best effort».
+    quick_start: |
+      curl -s "https://nedlasting.geonorge.no/api/capabilities/8d0f9066-34f9-4423-be12-8e8523089313"
+      curl -s "https://nedlasting.geonorge.no/api/codelists/format/8d0f9066-34f9-4423-be12-8e8523089313"
+  - id: vegvesen-nvdb-uberiket
+    title: NVDB API Les, uberiket vegnett og vegobjekter
+    title_en: NVDB Read API, unenriched road network and road objects
+    description: >-
+      Del av NVDB API Les v4 for deg som ikke trenger data beriket med metrering og segmentering. Gir noder,
+      veglenkesekvenser og vegobjekter med gyldighetsperiode, egenskaper, barn og stedfestinger som rå
+      lagringsmodell. Åpent uten nøkkel, men alle kall må ha headeren X-Client med navnet på applikasjonen din.
+    category: transport-og-samferdsel
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nvdbapiles.atlas.vegvesen.no/uberiket/api/v1
+    docs_url: https://nvdb-docs.atlas.vegvesen.no/nvdbapil/Uberiket/
+    probe_url: https://nvdbapiles.atlas.vegvesen.no/uberiket/api/v1/vegobjekter/105?antall=1
+    keywords: [nvdb, vegnett, veglenkesekvens, vegobjekt, node, fartsgrense, uberiket]
+    tags: [no-auth]
+    caveats:
+      - Kall uten headeren X-Client avvises med 400.
+    quick_start: |
+      curl -H "X-Client: min-app" "https://nvdbapiles.atlas.vegvesen.no/uberiket/api/v1/vegobjekter/105?antall=1"
+  - id: vegvesen-nvdb-posisjon
+    title: NVDB API Les, posisjonsoppslag på vegnettet
+    title_en: NVDB Read API, position lookup on the road network
+    description: >-
+      Finner nærmeste punkt på vegnettet for en koordinat (lat/lon eller nord/øst) og returnerer
+      veglenkesekvens, relativ posisjon, vegsystemreferanse og geometri. Du kan sette maksimal avstand og
+      begrense til trafikantgruppe. Åpent uten nøkkel, men headeren X-Client må settes.
+    category: kart-og-geodata
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://nvdbapiles.atlas.vegvesen.no/vegnett/api/v4/posisjon
+    docs_url: https://nvdb-docs.atlas.vegvesen.no/nvdbapil/Posisjon/
+    probe_url: https://nvdbapiles.atlas.vegvesen.no/vegnett/api/v4/posisjon?lat=59.91&lon=10.75&maks_avstand=100
+    keywords: [nvdb, posisjon, stedfesting, kartmatching, koordinat, vegsystemreferanse]
+    tags: [no-auth]
+    caveats:
+      - Kall uten headeren X-Client avvises med 400.
+    quick_start: |
+      curl -H "X-Client: min-app" "https://nvdbapiles.atlas.vegvesen.no/vegnett/api/v4/posisjon?lat=59.91&lon=10.75&maks_avstand=100"

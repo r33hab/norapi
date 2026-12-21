@@ -1,4 +1,4 @@
-updated: 2026-11-16
+updated: 2026-12-21
 provider:
   name: Sandberg Software (Webapi.no)
   orgnr: "920612261"
@@ -29,3 +29,72 @@ apis:
     quick_start: |
       curl "https://webapi.no/api/v1/holidays/2026"
       curl "https://webapi.no/api/v1/flagdays/2026"
+  - id: webapi-no-kalender
+    title: Webapi.no, helligdager, flaggdager og navnedager
+    title_en: Webapi.no, holidays, flag days and name days
+    description: >-
+      Norsk kalender som JSON: helligdager, offisielle flaggdager fra 2005, navnedager og en hel årskalender med
+      uke- og dagnavn. Brukes uten nøkkel, med CORS åpent for alle. Hver IP får 300 kall i minuttet. Dette er
+      ett av flere produkter på Webapi.no, som har en felles OpenAPI-beskrivelse.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://webapi.no/api/v1/holidays/{year}
+      - https://webapi.no/api/v1/flagdays/{year}
+      - https://webapi.no/api/v1/namedays/{month}
+      - https://webapi.no/api/v1/calendar/{year}
+    docs_url: https://webapi.no/openapi.html
+    spec_url: https://webapi.no/openapi/v1.json
+    probe_url: https://webapi.no/api/v1/flagdays/2026
+    keywords: [helligdager, flaggdager, navnedager, kalender, ukenummer, påske]
+    tags: [no-auth, openapi, community, private-provider, rate-limited]
+    quick_start: |
+      curl "https://webapi.no/api/v1/flagdays/2026"
+  - id: webapi-no-kontonummer
+    title: Webapi.no, validering av kontonummer
+    title_en: Webapi.no, Norwegian bank account number validation
+    description: >-
+      Sjekker om et norsk kontonummer med elleve sifre har gyldig kontrollsiffer, og svarer true eller false i
+      JSON. Egner seg til validering i skjema uten å sende nummeret til en bank. Kontonummer er personlig
+      tilknyttet, så bruk kun nummer du har grunnlag for å behandle. Samme tjeneste har et endepunkt som lager
+      tilfeldige testnumre.
+    category: finans
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://webapi.no/api/v1/accountnumber/validate
+    docs_url: https://webapi.no/openapi.html
+    spec_url: https://webapi.no/openapi/v1.json
+    probe_url: https://webapi.no/api/v1/accountnumber/validate?accountNumber=12345678903
+    keywords: [kontonummer, validering, kontrollsiffer, mod11, bank]
+    tags: [no-auth, openapi, community, private-provider, rate-limited]
+    caveats:
+      - Ikke send ekte kontonummer til en tredjepart uten behandlingsgrunnlag.
+    quick_start: |
+      curl "https://webapi.no/api/v1/accountnumber/validate?accountNumber=12345678903"
+  - id: webapi-no-nettverkssjekk
+    title: Webapi.no, DNS-oppslag, SSL-sjekk og header-sjekk
+    title_en: Webapi.no, DNS lookup, TLS certificate and HTTP header checks
+    description: >-
+      Tre verktøy som JSON: DNS-oppslag for en rekke posttyper (A, MX, NS, TXT, CAA m.fl.), TLS-sertifikatinfo
+      for en vert på port 443 og svarheadere fra en offentlig URL. Brukes til enkle driftssjekker av norske
+      domener. Disse kallene har strengere grense, 30 i minuttet per IP.
+    category: annet
+    access: open
+    auth: none
+    formats: [JSON]
+    endpoints:
+      - https://webapi.no/api/v1/dns/lookup
+      - https://webapi.no/api/v1/ssl/check
+      - https://webapi.no/api/v1/http/headers
+    docs_url: https://webapi.no/openapi.html
+    spec_url: https://webapi.no/openapi/v1.json
+    probe_url: https://webapi.no/api/v1/dns/lookup?domain=norid.no&type=NS
+    keywords: [dns, ssl, tls, sertifikat, headere, domene, driftssjekk]
+    tags: [no-auth, openapi, community, private-provider, rate-limited]
+    quick_start: |
+      curl "https://webapi.no/api/v1/dns/lookup?domain=norid.no&type=NS"
+      curl "https://webapi.no/api/v1/ssl/check?host=norid.no"
