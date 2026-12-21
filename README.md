@@ -116,12 +116,12 @@ tools, see the server's quality score and try it in the browser with the
 <!-- stats:start -->
 | Source | Entries | Notes |
 |---|---|---|
-| Felles datakatalog (Digdir) | 1 099 | Everything agencies have registered as a data service, with endpoints, specs, licences and keywords pulled over SPARQL. 89 of them also have a curated entry, and 13 more are kept after leaving the catalogue |
+| Felles datakatalog (Digdir) | 1 104 | Everything agencies have registered as a data service, with endpoints, specs, licences and keywords pulled over SPARQL. 89 of them also have a curated entry, and 12 more are kept after leaving the catalogue |
 | Curated YAML in `registry/curated/` | 2 529 | Brønnøysundregistrene, SSB, Entur, MET, Kartverket, Nav, Skatteetaten, Digdir, Altinn, Vegvesen, Norges Bank, Stortinget, NVE, Udir, FHI, Helsedirektoratet, Lovdata, Elhub, Sikt, NDLA, Nasjonalmuseet, Norid, bank and payment APIs (SpareBank 1, Vipps MobilePay, BankID, open banking aggregators), Tolletaten, Fiskeridirektoratet, Finanstilsynet, Vinmonopolet, Luftfartstilsynet, county and municipal map servers and more, each with access, auth, formats, docs and a `quick_start` that was run before it was committed |
-| OpenAPI documents | 517 APIs, 11 408 operations | Resolved behind `spec_url`, Swagger UI pages, springdoc configs and the catalogue's other description links; the Petstore sample that unconfigured Swagger UIs ship is filtered out |
-| Auth from an anonymous call | 755 harvested entries | Felles datakatalog has no auth field; `norapi probe-auth` sets `none` where one anonymous call returns the service's own content (`registry/auth-review.yaml`). 293 harvested entries still say `unknown` |
+| OpenAPI documents | 528 APIs, 11 335 operations | Resolved behind `spec_url`, Swagger UI pages, springdoc configs and the catalogue's other description links; the Petstore sample that unconfigured Swagger UIs ship is filtered out |
+| Auth from an anonymous call | 755 harvested entries | Felles datakatalog has no auth field; `norapi probe-auth` sets `none` where one anonymous call returns the service's own content (`registry/auth-review.yaml`). 296 harvested entries still say `unknown` |
 
-3 552 APIs from 1 371 providers in all, 2 544 of them open with no key. Counted from the registry of 2026-12-15 by `norapi readme-stats`.
+3 556 APIs from 1 371 providers in all, 2 544 of them open with no key. Counted from the registry of 2026-12-21 by `norapi readme-stats`.
 <!-- stats:end -->
 
 Every curated entry is link-checked (`ok`, `answers`, `missing`) and the verdict is shown on its page.
