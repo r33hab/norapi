@@ -1,6 +1,6 @@
 {
-"generated_at": "2026-12-21T14:38:24+00:00",
-"count": 14427,
+"generated_at": "2026-12-28T13:09:20+00:00",
+"count": 14353,
 "operations": [
 {
 "api_id": "24sevenoffice-rest-api",
@@ -1183,97 +1183,409 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cooperative/conveyances/{conveyanceKey}",
-"summary": "Get conveyance",
-"description": "DEPRECATED: see Share Conveyances",
+"path": "/v1/search/shares/",
+"summary": "Get shares",
+"description": "Search for shares",
 "tags": [
-"Deprecated"
+"Shares Search"
 ],
-"operation_id": "deprecatedListShareConveyances",
-"deprecated": true
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cooperative/conveyances/",
-"summary": "Get conveyances",
-"description": "DEPRECATED: see Share Conveyances",
-"tags": [
-"Deprecated"
-],
-"operation_id": "deprecatedListShareConveyancesByParam",
-"deprecated": true
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/property/conveyances/{conveyanceKey}",
-"summary": "Get conveyance",
-"description": "DEPRECATED: see Cadastre Conveyances",
-"tags": [
-"Deprecated"
-],
-"operation_id": "deprecatedlistCadastreConveyances",
-"deprecated": true
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/property/conveyances/",
-"summary": "Get conveyances",
-"description": "DEPRECATED: see Cadastre Conveyances",
-"tags": [
-"Deprecated"
-],
-"operation_id": "deprecatedListCadastreConveyancesByParam",
-"deprecated": true
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/codefields/{codefieldKey}",
-"summary": "Get codefield",
-"description": "Returns codefield",
-"tags": [
-"Code Fields"
-],
-"operation_id": "getCodeField",
+"operation_id": "searchForShares",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/codefields/",
-"summary": "Get all codefields",
-"description": "Returns all codefields",
-"tags": [
-"Code Fields"
-],
-"operation_id": "listCodeFields",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/housingcooperatives/",
-"summary": "Get housing cooperatives",
-"description": "Search for housing cooperatives",
-"tags": [
-"Housing Cooperatives Search"
-],
-"operation_id": "searchForHousingCooperatives",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/soilcontaminations/",
-"summary": "Get soil contamination items for a cadastre",
+"path": "/v2/shares/{shareKey}/objectscore/",
+"summary": "Get object score for a share",
 "description": null,
 "tags": [
-"Soil Contaminations"
+"Share Scores"
 ],
-"operation_id": "listSoilContaminationsByCadastre",
+"operation_id": "getShareObjectScoreV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/search/streets/",
+"summary": "Get streets",
+"description": "Search for streets",
+"tags": [
+"Streets Search"
+],
+"operation_id": "searchForStreetsV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/creationofrights/{rightKey}",
+"summary": "Get creation of right",
+"description": null,
+"tags": [
+"Creation Of Rights"
+],
+"operation_id": "getRight",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/documents/{documentKey}/creationofrights/",
+"summary": "Get creation of rights by document key",
+"description": null,
+"tags": [
+"Creation Of Rights"
+],
+"operation_id": "listRightsByDocument",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/{buildingChangeKey}",
+"summary": "Get building change",
+"description": "Returns building change",
+"tags": [
+"Building Changes"
+],
+"operation_id": "getBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/",
+"summary": "Get building changes",
+"description": "Returns building changes",
+"tags": [
+"Building Changes"
+],
+"operation_id": "listBuildingChanges",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/buildingchanges/",
+"summary": "Get building changes for a cadastre",
+"description": null,
+"tags": [
+"Building Changes"
+],
+"operation_id": "listBuildingChangesByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/changes/",
+"summary": "Get building changes for building",
+"description": null,
+"tags": [
+"Building Changes"
+],
+"operation_id": "listBuildingChangesByBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/separatelyoccupiedunits/{unitKey}/buildingchange/",
+"summary": "Get the building change for a separately occupied unit",
+"description": null,
+"tags": [
+"Building Changes"
+],
+"operation_id": "getBuildingChangeByUnit",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/changes/{version}",
+"summary": "Get building change",
+"description": "Returns building change",
+"tags": [
+"Building Changes"
+],
+"operation_id": "deprecatedGetBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/ownerships/{ownershipKey}",
+"summary": "Get ownership",
+"description": "Returns ownership",
+"tags": [
+"Cadastre Ownerships"
+],
+"operation_id": "getCadastreOwnership",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/ownershipsowningthiscadastre/",
+"summary": "Get ownerships by cadastre",
+"description": null,
+"tags": [
+"Cadastre Ownerships"
+],
+"operation_id": "listOwnershipsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/ownershipsownedbythiscadastre/",
+"summary": "Get ownerships owned by this cadastre",
+"description": null,
+"tags": [
+"Cadastre Ownerships"
+],
+"operation_id": "listOwnershipsOwnedByThisCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}/cadastreownerships/",
+"summary": "Get ownerships by person",
+"description": null,
+"tags": [
+"Cadastre Ownerships"
+],
+"operation_id": "listOwnershipsByPerson",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}",
+"summary": "Get share",
+"description": "Returns share",
+"tags": [
+"Shares"
+],
+"operation_id": "getShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/",
+"summary": "Get shares",
+"description": "Returns shares",
+"tags": [
+"Shares"
+],
+"operation_id": "listShares",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/shares/",
+"summary": "Get shares for a cadastre",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pocs/{pocKey}/shares/",
+"summary": "Get shares for a pocId",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesByPoc",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressKey}/shares/",
+"summary": "Get shares for a address",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesByAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/conveyances/{conveyanceKey}/shares/",
+"summary": "Get shares for a conveyance",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesByConveyance",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}/ownedshares/",
+"summary": "Get shares owned by a person",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listShareByOwningPerson",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/separatelyoccupiedunits/{unitKey}/share/",
+"summary": "Get the share for a separately occupied unit",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "getShareByUnit",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/housingcooperatives/{cooperativeKey}/shares/",
+"summary": "Get shares for a cooperative",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesByCooperative",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/ownerships/{ownershipKey}/ownedshare/",
+"summary": "Get the owned share for an ownership",
+"description": null,
+"tags": [
+"Shares"
+],
+"operation_id": "getShareByOwnership",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/positions/{x},{y},{inputDatum}/nearbyshares/",
+"summary": "Get shares near position",
+"description": "The list is sorted by distance",
+"tags": [
+"Shares"
+],
+"operation_id": "listSharesNearbyPosition",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/customerscores/{personKey}",
+"summary": "Get customerscore",
+"description": "DEPRECATED: see Customer Scores",
+"tags": [
+"Deprecated"
+],
+"operation_id": "deprecatedGetCustomerScore",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/technicalcadastrepdf/",
+"summary": "Get Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getTechnicalPDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/technical/{cadastreKey}",
+"summary": "Get Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getTechnicalPDF",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/simpletechnicalcadastrepdf/",
+"summary": "Get Simple Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getSimpleTechnicalPDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/simpletechnical/{cadastreKey}",
+"summary": "Get Simple Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getSimpleTechnicalPDF",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/complaints/{complaintKey}",
+"summary": "Get complaint",
+"description": "Returns complaint",
+"tags": [
+"Complaints"
+],
+"operation_id": "getComplaint",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/complaints/",
+"summary": "Get complaints",
+"description": "Returns complaints",
+"tags": [
+"Complaints"
+],
+"operation_id": "listComplaints",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/complaints/",
+"summary": "Get complaints for a cadastre",
+"description": null,
+"tags": [
+"Complaints"
+],
+"operation_id": "listComplaintsByCadastre",
 "deprecated": false
 },
 {
@@ -1303,6 +1615,114 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/soilcontaminations/",
+"summary": "Get soil contamination items for a cadastre",
+"description": null,
+"tags": [
+"Soil Contaminations"
+],
+"operation_id": "listSoilContaminationsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/housingvalue/",
+"summary": "Get housing value for a share",
+"description": null,
+"tags": [
+"Share Housing Values"
+],
+"operation_id": "getShareHousingValue",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/unregisteredownerships/{unregisteredOwnershipKey}",
+"summary": "Get unregistered ownership",
+"description": "Returns unregistered ownership",
+"tags": [
+"Unregistered Ownerships"
+],
+"operation_id": "getUnregisteredOwnership",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/unregisteredownerships/",
+"summary": "Get unregistered ownerships",
+"description": "Returns unregistered ownerships",
+"tags": [
+"Unregistered Ownerships"
+],
+"operation_id": "listUnregisteredOwnerships",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/unregisteredownershipsowningthiscadastre/",
+"summary": "Get unregistered ownerships by cadastre",
+"description": null,
+"tags": [
+"Unregistered Ownerships"
+],
+"operation_id": "listUnregisteredOwnershipsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/unregisteredownershipsownedbythiscadastre/",
+"summary": "Get unregistered ownerships owned by this cadastre",
+"description": null,
+"tags": [
+"Unregistered Ownerships"
+],
+"operation_id": "listUnregisteredOwnershipsOwnedByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}/unregisteredcadastreownerships/",
+"summary": "Get unregistered ownerships by person",
+"description": null,
+"tags": [
+"Unregistered Ownerships"
+],
+"operation_id": "listUnregisteredOwnershipsByPerson",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}/customerscore/",
+"summary": "Get customerscore by person",
+"description": null,
+"tags": [
+"Customer Scores"
+],
+"operation_id": "getCustomerScore",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/scopes/",
+"summary": "Get scope list",
+"description": "Returns scope list",
+"tags": [
+"Scope"
+],
+"operation_id": "scope",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
 "path": "/v1/cadastres/{cadastreKey}/mapfeatures/",
 "summary": "Get cadastral map features for a cadastre",
 "description": "Returns plot polygons, border lines, border points and the cadastre representation point as a single GeoJSON FeatureCollection. Each feature carries a featureType property: plot, borderline, borderpoint or cadastrePoint. Geometry is in the ",
@@ -1327,6 +1747,114 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
+"path": "/v1/compound/accountantdata",
+"summary": "Get accountant data",
+"description": "Returns aggregated housing and cooperative data for accountants. Exactly one of ownerOfficialNumber, cadastreKey, shareKey, or ownerKey must be provided.",
+"tags": [
+"AccountantData"
+],
+"operation_id": "getAccountantData",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/codefields/{codefieldKey}",
+"summary": "Get codefield",
+"description": "Returns codefield",
+"tags": [
+"Code Fields"
+],
+"operation_id": "getCodeField",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/codefields/",
+"summary": "Get all codefields",
+"description": "Returns all codefields",
+"tags": [
+"Code Fields"
+],
+"operation_id": "listCodeFields",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/titlepdf/",
+"summary": "Get title for Share PDF by share",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getTitleSharePDFByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/mortgagepdf/",
+"summary": "Get mortgage for Share PDF by share",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getMortgageSharePDFByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/shareinfopdf/",
+"summary": "Get share info PDF by share",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getShareInfoPDFByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/creationofrights/{shareRightKey}/pdf/",
+"summary": "Get CreationOfRight for share PDF by rightKey",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getShareRightPDFByRight",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/creationofrights/{cadastreRightKey}/pdf/",
+"summary": "Get CreationOfRight for cadastre PDF by rightKey",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastreRightPDFByRight",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/landregistry/",
+"summary": "Generates a Land Registry report for the share",
+"description": null,
+"tags": [
+"Share Land Registry"
+],
+"operation_id": "getLandRegistryForShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
 "path": "/v1/compound/reports",
 "summary": "Get compound report",
 "description": "Returns a property report of the requested type. The reportName parameter selects which report is generated. cadastreKey is required for: adresseopplysninger, bygningsopplysninger, eiendomsopplysninger, matrikkelutskrift, enkelmatrikkelutsk",
@@ -1339,193 +1867,109 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/relatedcadastres/",
-"summary": "Get related cadastres",
-"description": "Returns the cadastre and the cadastres that belong with it: the main cadastre when the cadastre is a section, and the real and land co-ownerships (realsameier, jordsameier) it owns an active share in. These are the cadastres a matrikkelutsk",
-"tags": [
-"Cadastres"
-],
-"operation_id": "listRelatedCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/culturalheritages/",
-"summary": "Get cultural heritages related to a building",
+"path": "/v1/compound/shareextended/{shareKey}",
+"summary": "Get extended information about a share",
 "description": null,
 "tags": [
-"Cultural Heritages"
+"ShareExtended"
 ],
-"operation_id": "listCulturalHeritagesByBuilding",
+"operation_id": "getShareExtended",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/culturalheritages/{culturalHeritageKey}",
-"summary": "Get cultural heritage",
-"description": "Returns cultural heritage",
+"path": "/v1/compound/conglomerateownerships/{organizationKey}",
+"summary": "Get conglomerate ownerships",
+"description": "Returns aggregated ownership information across an organization and all related sub-organizations.",
 "tags": [
-"Cultural Heritages"
+"ConglomerateOwnerships"
 ],
-"operation_id": "getCulturalHeritage",
+"operation_id": "getConglomerateOwnerships",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/culturalheritages/",
-"summary": "Get cultural heritages",
-"description": "Returns cultural heritages",
+"path": "/v1/cooperative/conveyances/",
+"summary": "Get conveyances",
+"description": "DEPRECATED: see Share Conveyances",
 "tags": [
-"Cultural Heritages"
+"Deprecated"
 ],
-"operation_id": "listCulturalHeritages",
+"operation_id": "deprecatedListShareConveyancesByParam",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cooperative/conveyances/{conveyanceKey}",
+"summary": "Get conveyance",
+"description": "DEPRECATED: see Share Conveyances",
+"tags": [
+"Deprecated"
+],
+"operation_id": "deprecatedListShareConveyances",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/user",
+"summary": "Get logged in user",
+"description": "Returns logged in user",
+"tags": [
+"Users"
+],
+"operation_id": "getLoggedInUser",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/buildings/{buildingKey}/floors/",
-"summary": "Get floors related to a building",
+"path": "/v1/cadastres/{cadastreKey}/historicalcadastrepdf/",
+"summary": "Get Historical Cadastre PDF by cadastre",
 "description": null,
 "tags": [
-"Floors"
+"PDF Orders"
 ],
-"operation_id": "listFloorsByBuilding",
+"operation_id": "getHistoricalCadastrePDFByCadastre",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}/floors/",
-"summary": "Get floors related to a buildingchange",
+"path": "/v1/pdfs/historicalcadastre/{cadastreKey}",
+"summary": "Get Historical Cadastre PDF by cadastre",
 "description": null,
 "tags": [
-"Floors"
+"PDF Orders"
 ],
-"operation_id": "listFloorsByBuildingChange",
+"operation_id": "getHistoricalCadastrePDF",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/floors/{floorKey}",
-"summary": "Get floor",
-"description": "Returns floor",
-"tags": [
-"Floors"
-],
-"operation_id": "getFloor",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/floors/",
-"summary": "Get floors",
-"description": "Returns floors",
-"tags": [
-"Floors"
-],
-"operation_id": "listFloors",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/persons/",
-"summary": "Get persons",
-"description": "Search for persons. Requires at least one letter in query string to do search.",
-"tags": [
-"Persons Search"
-],
-"operation_id": "searchForPersonsV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/places/",
-"summary": "Get places",
-"description": "Search for places",
-"tags": [
-"Places Search"
-],
-"operation_id": "searchForPlacesV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/accountantdata/",
-"summary": "Get Accountant Housing Data by cadastre",
-"description": "Returns an Accountant Housing Data for specified cadastre. Returns 404 if the cadastre is owned by a housing cooperative or housing corporation (use the share or housing corporation share endpoint instead), or if it matches more than one ho",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/accountantdata/",
-"summary": "Get Accountant Housing Data by share",
-"description": "Returns an Accountant Housing Data for specified share",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/accountants/housingdata/{housingKey}",
-"summary": "Get Accountant Housing Data",
-"description": "Returns an Accountant Housing Data for specified key. A cadastre key returns 404 if the cadastre is owned by a housing cooperative or housing corporation. Any key returns 404 if it matches more than one housing.",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataOfficialKey",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/accountants/housingdata/",
-"summary": "Find Accountant Housing Data",
-"description": "Returns a list of Accountant Housing Data for specified parameters",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingData",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v2/shares/{shareKey}/objectscore/",
-"summary": "Get object score for a share",
+"path": "/v1/shares/{shareKey}/historicalsharepdf/",
+"summary": "Get Historical Share PDF by share",
 "description": null,
 "tags": [
-"Share Scores"
+"PDF Orders"
 ],
-"operation_id": "getShareObjectScoreV2",
+"operation_id": "getHistoricalSharePDFByShare",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/plots/",
-"summary": "Get plots for a cadastre",
+"path": "/v1/pdfs/historicalshare/{shareKey}",
+"summary": "Get Historical Share PDF by share",
 "description": null,
 "tags": [
-"Plots"
+"PDF Orders"
 ],
-"operation_id": "listPlotsByCadastre",
+"operation_id": "getHistoricalSharePDF",
 "deprecated": false
 },
 {
@@ -1555,6 +1999,1002 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/plots/",
+"summary": "Get plots for a cadastre",
+"description": null,
+"tags": [
+"Plots"
+],
+"operation_id": "listPlotsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/validation/",
+"summary": "Validate the cadastre",
+"description": null,
+"tags": [
+"Validate Cadastre Land Registry"
+],
+"operation_id": "validateCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/creationofrights/",
+"summary": "Get creation of rights related to a share",
+"description": null,
+"tags": [
+"Creation Of Rights"
+],
+"operation_id": "getRightsForShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/streets/{streetKey}",
+"summary": "Get street",
+"description": "Returns street",
+"tags": [
+"Streets"
+],
+"operation_id": "getStreet",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/streets/",
+"summary": "Get streets",
+"description": "Returns streets",
+"tags": [
+"Streets"
+],
+"operation_id": "listStreets",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressKey}/streets/",
+"summary": "Get streets for an address",
+"description": null,
+"tags": [
+"Streets"
+],
+"operation_id": "listStreetsByAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/districts/{districtKey}/streets/",
+"summary": "Get streets for a district",
+"description": null,
+"tags": [
+"Streets"
+],
+"operation_id": "listStreetsByDistrict",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressId}",
+"summary": "Get a unique address",
+"description": "Returns address",
+"tags": [
+"Addresses"
+],
+"operation_id": "getAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/",
+"summary": "Get addresses by other keys",
+"description": "Returns addresses",
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddresses",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/addresses/",
+"summary": "Get addresses related to a cadastre",
+"description": null,
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/addresses/",
+"summary": "Get addresses related to a building",
+"description": null,
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesByBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/{buildingChangeKey}/addresses/",
+"summary": "Get addresses related to a building change",
+"description": null,
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesByBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/streets/{streetKey}/addresses/",
+"summary": "Get addresses in a street",
+"description": null,
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesByStreet",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/districts/{districtKey}/addresses/",
+"summary": "Get addresses in a district",
+"description": null,
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesByDistrict",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/separatelyoccupiedunits/{unitKey}/address/",
+"summary": "Get the address for a separately occupied unit",
+"description": "The address for the unit is not always present",
+"tags": [
+"Addresses"
+],
+"operation_id": "getAddressByUnit",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/positions/{x},{y},{inputDatum}/nearbyaddresses/",
+"summary": "Get addresses near position",
+"description": "The list is sorted by distance",
+"tags": [
+"Addresses"
+],
+"operation_id": "listAddressesNearPosition",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/address/",
+"summary": "Get the address for a housing cooperative share",
+"description": "The address for the share is not always present",
+"tags": [
+"Addresses"
+],
+"operation_id": "getAddressByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/presentationaddress/",
+"summary": "Get the presentation address for a cadastre",
+"description": "The presentation address for the cadastre is not always present",
+"tags": [
+"Addresses"
+],
+"operation_id": "getPresentationAddressByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/housingcorporationshares/{housingCorporationShareKey}",
+"summary": "Get housing corporation share",
+"description": "Returns the specified housing corporation share (aksjeleilighet)",
+"tags": [
+"Housing Corporation Shares"
+],
+"operation_id": "getHousingCorporationShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/municipalities/{municipalityKey}",
+"summary": "Get municipality",
+"description": "Returns municipality",
+"tags": [
+"Municipalities"
+],
+"operation_id": "getMunicipality",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/municipalities/",
+"summary": "Get municipalities",
+"description": "Returns municipalities",
+"tags": [
+"Municipalities"
+],
+"operation_id": "listMunicipalities",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/cadastrepdf/",
+"summary": "Get Cadastre PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastrePDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/cadastre/{cadastreKey}",
+"summary": "Get Cadastre PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastrePDF",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/cadastrewithprivilegespdf/",
+"summary": "Get Cadastre PDF by cadastre with privileges",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastrePDFByCadastreWithPrivileges",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/cadastrewithprivileges/{cadastreKey}",
+"summary": "Get Cadastre PDF by cadastre with privileges",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastrePDFWithPrivileges",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/cadastrewithleaseholdowners/{cadastreKey}",
+"summary": "Get Cadastre PDF by cadastre with leasehold owners",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getCadastrePDFByCadastreWithLeaseholdOwners",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/sharepdf/",
+"summary": "Get Share PDF by share",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getSharePDFByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/share/{shareKey}",
+"summary": "Get Share PDF by share",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getSharePDF",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/documentcopyexistence/{cadastreDocumentKey}",
+"summary": "Get document copy existence",
+"description": "Returns document copy existence for property",
+"tags": [
+"Cadastre Document Copy Existence"
+],
+"operation_id": "getCadastreDocumentCopyExistence",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/search/housingcooperatives/",
+"summary": "Get housing cooperatives",
+"description": "Search for housing cooperatives",
+"tags": [
+"Housing Cooperatives Search"
+],
+"operation_id": "searchForHousingCooperatives",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/operatingunits/{cadastreKey}",
+"summary": "Get operating unit",
+"description": "Find operating unit",
+"tags": [
+"Operating Units"
+],
+"operation_id": "getOperatingUnit",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/operatingunit/",
+"summary": "Get operating unit by any unit",
+"description": "Find operating unit by any unit",
+"tags": [
+"Operating Units"
+],
+"operation_id": "getOperatingUnitByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/accountants/housingdata/{housingKey}",
+"summary": "Get Accountant Housing Data",
+"description": "Returns an Accountant Housing Data for specified key. A cadastre key returns 404 if the cadastre is owned by a housing cooperative or housing corporation. Any key returns 404 if it matches more than one housing.",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataOfficialKey",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/accountants/housingdata/",
+"summary": "Find Accountant Housing Data",
+"description": "Returns a list of Accountant Housing Data for specified parameters",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingData",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/accountantdata/",
+"summary": "Get Accountant Housing Data by cadastre",
+"description": "Returns an Accountant Housing Data for specified cadastre. Returns 404 if the cadastre is owned by a housing cooperative or housing corporation (use the share or housing corporation share endpoint instead), or if it matches more than one ho",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/accountantdata/",
+"summary": "Get Accountant Housing Data by share",
+"description": "Returns an Accountant Housing Data for specified share",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataByShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/compound/personscore/{socialSecurityNumber}",
+"summary": "Get person score",
+"description": "Returns a person score including customer score and home equity for the supplied social security number.",
+"tags": [
+"PersonScore"
+],
+"operation_id": "getPersonScore",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/culturalheritages/{culturalHeritageKey}",
+"summary": "Get cultural heritage",
+"description": "Returns cultural heritage",
+"tags": [
+"Cultural Heritages"
+],
+"operation_id": "getCulturalHeritage",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/culturalheritages/",
+"summary": "Get cultural heritages",
+"description": "Returns cultural heritages",
+"tags": [
+"Cultural Heritages"
+],
+"operation_id": "listCulturalHeritages",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/culturalheritages/",
+"summary": "Get cultural heritages related to a building",
+"description": null,
+"tags": [
+"Cultural Heritages"
+],
+"operation_id": "listCulturalHeritagesByBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/dictionary/",
+"summary": "Get dictionary",
+"description": "Returns dictionary",
+"tags": [
+"Dictionary"
+],
+"operation_id": "dictionary",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/compound/customerscorecoowner/{personKey}",
+"summary": "Get customerscore coowner",
+"description": "Returns customerscore coowner",
+"tags": [
+"CustomerScoreCoOwner"
+],
+"operation_id": "getCustomerScoreCoOwner",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/floors/{floorKey}",
+"summary": "Get floor",
+"description": "Returns floor",
+"tags": [
+"Floors"
+],
+"operation_id": "getFloor",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/floors/",
+"summary": "Get floors",
+"description": "Returns floors",
+"tags": [
+"Floors"
+],
+"operation_id": "listFloors",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/floors/",
+"summary": "Get floors related to a building",
+"description": null,
+"tags": [
+"Floors"
+],
+"operation_id": "listFloorsByBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/{buildingChangeKey}/floors/",
+"summary": "Get floors related to a buildingchange",
+"description": null,
+"tags": [
+"Floors"
+],
+"operation_id": "listFloorsByBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/systemping/",
+"summary": "System ping",
+"description": "Returns comprehensive status data about the Realty application including version information, system health, database status, and performance metrics. This endpoint is used for health checks and monitoring.",
+"tags": [
+"Systemping"
+],
+"operation_id": "getSystemPing",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}",
+"summary": "Get person",
+"description": "Get person",
+"tags": [
+"Persons"
+],
+"operation_id": "getPerson",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/",
+"summary": "Get persons",
+"description": "Returns persons",
+"tags": [
+"Persons"
+],
+"operation_id": "listPersons",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/creationofrights/{rightKey}/currentmortgagees/",
+"summary": "Get current mortgagees of a right",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "getCurrentMortgagees",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressKey}/residents/",
+"summary": "Get the residents of an address",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listResidentsOfAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/owners/",
+"summary": "Get the owners of a cadastre",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listOwnersOfCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/owners/",
+"summary": "Get the owners of a share",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listOwnersOfShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/conveyances/{conveyanceKey}/buyers/",
+"summary": "Get the buyers participating in a conveyance  of cadastres",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listBuyersOfConveyanceOfCadastres",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/conveyances/{conveyanceKey}/sellers/",
+"summary": "Get the sellers participating in a conveyance of cadastres",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listSellersOfConveyanceOfCadastres",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/conveyances/{conveyanceKey}/buyers/",
+"summary": "Get the buyers participating in a conveyance of shares",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listBuyersOfConveyanceOfShares",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/conveyances/{conveyanceKey}/sellers/",
+"summary": "Get the sellers participating in a conveyance of shares",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listSellersOfConveyanceOfShares",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/developers/",
+"summary": "Get persons with a role as developer of a building",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listDevelopersOfBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildings/{buildingKey}/contacts/",
+"summary": "Get persons with the role as contact person of a building",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listContactsOfBuilding",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/{buildingChangeKey}/developers/",
+"summary": "Get persons with a role as developer of a building change",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listDevelopersOfBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/buildingchanges/{buildingChangeKey}/contacts/",
+"summary": "Get persons with the role as contact person of a building change",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "listContactsOfBuildingChange",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/ownerships/{ownershipKey}/owningperson/",
+"summary": "Get the owning person for a cadastre ownership",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "getOwnerOfOwnershipOnCadastres",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/share/ownerships/{ownershipKey}/owningperson/",
+"summary": "Get the owning person for a share ownership",
+"description": null,
+"tags": [
+"Persons"
+],
+"operation_id": "getOwnerOfOwnershipOnShares",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/districts/{districtKey}",
+"summary": "Get district",
+"description": "Returns district",
+"tags": [
+"Districts"
+],
+"operation_id": "getDistrict",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/districts/",
+"summary": "Get districts",
+"description": "Returns districts",
+"tags": [
+"Districts"
+],
+"operation_id": "listDistricts",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressKey}/districts/",
+"summary": "Get districts related to a address",
+"description": null,
+"tags": [
+"Districts"
+],
+"operation_id": "listDistrictsByAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/streets/{streetKey}/districts/",
+"summary": "Get districts related to a street",
+"description": null,
+"tags": [
+"Districts"
+],
+"operation_id": "listDistrictsByStreet",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/search/persons/",
+"summary": "Get persons",
+"description": "Search for persons. Requires at least one letter in query string to do search.",
+"tags": [
+"Persons Search"
+],
+"operation_id": "searchForPersonsV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pocs/{pocId}",
+"summary": "Get POC",
+"description": "Returns POC",
+"tags": [
+"Points of Conveyances"
+],
+"operation_id": "getPoc",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pocs/",
+"summary": "Get POCs",
+"description": "Returns POCs",
+"tags": [
+"Points of Conveyances"
+],
+"operation_id": "listPocs",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/property/ownerships/",
+"summary": "Get ownerships",
+"description": "DEPRECATED: see Cadastre Ownerships",
+"tags": [
+"Deprecated"
+],
+"operation_id": "deprecatedListCadastreOwnerships",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/property/ownerships/{ownershipKey}",
+"summary": "Get ownership",
+"description": "DEPRECATED",
+"tags": [
+"Deprecated"
+],
+"operation_id": "deprecatedGetCadastreOwnership",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/offices/{cadastreDocumentKey}",
+"summary": "Get document ident based on key",
+"description": "Returns document ident based on key",
+"tags": [
+"Offices"
+],
+"operation_id": "getCadastreOffice",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/oldcadastrepdf/",
+"summary": "Get Old Cadastre PDF ByCadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getOldCadastrePDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pdfs/oldcadastre/{cadastreKey}",
+"summary": "Get Old Cadastre PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getOldCadastrePDF",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/positions/{x},{y},{datum}/plot/polygon/",
+"summary": "Get plot-polygons by position",
+"description": "Returns polygons as geojson",
+"tags": [
+"Geometries"
+],
+"operation_id": "getPlotPolygonsByPosition",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/polygon/",
+"summary": "Get polygons for cadastre",
+"description": "Returns polygons as geojson",
+"tags": [
+"Geometries"
+],
+"operation_id": "getPolygonsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/position/",
+"summary": "Get position for cadastre",
+"description": "Returns position as geojson point",
+"tags": [
+"Geometries"
+],
+"operation_id": "getPositionByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/streets/{streetKey}/linestring/",
+"summary": "Get linestring for a street",
+"description": "Returns linestring as geojson",
+"tags": [
+"Geometries"
+],
+"operation_id": "getLineStringByStreet",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/plots/{plotKey}/polygon/",
+"summary": "Get polygon for plot",
+"description": "Returns polygon as geojson",
+"tags": [
+"Geometries"
+],
+"operation_id": "getPolygonByPlot",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastre/conveyances/{conveyanceKey}",
+"summary": "Get conveyance",
+"description": "Returns conveyance",
+"tags": [
+"Cadastre Conveyances"
+],
+"operation_id": "getCadastreConveyance",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/conveyances/",
+"summary": "Get conveyances for a cadastre",
+"description": null,
+"tags": [
+"Cadastre Conveyances"
+],
+"operation_id": "listCadastreConveyancesByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/pocs/{pocKey}/cadastreconveyances/",
+"summary": "Get conveyances for a poc",
+"description": null,
+"tags": [
+"Cadastre Conveyances"
+],
+"operation_id": "listCadastreConveyancesByPoc",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
 "path": "/v1/cadastres/{cadastreKey}/lienscalculation/",
 "summary": "Get liens calculation for cadastre",
 "description": null,
@@ -1567,14 +3007,182 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/customerscores/{personKey}",
-"summary": "Get customerscore",
-"description": "DEPRECATED: see Customer Scores",
+"path": "/v1/organizations/{organizationKey}",
+"summary": "Get organization",
+"description": "Returns organization",
 "tags": [
-"Deprecated"
+"Organization"
 ],
-"operation_id": "deprecatedGetCustomerScore",
-"deprecated": true
+"operation_id": "getOrganization",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/organizations/",
+"summary": "Get organizations",
+"description": "Returns organizations by industry code or parent",
+"tags": [
+"Organization"
+],
+"operation_id": "listOrganizations",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/organizations/{organizationKey}/root/",
+"summary": "Get root level organization",
+"description": "Returns root in conglomerate",
+"tags": [
+"Organization"
+],
+"operation_id": "getRootOrganization",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/organizations/{organizationKey}/accountant/",
+"summary": "Get accountant organization for a Housing Cooperative/ Corporation",
+"description": null,
+"tags": [
+"Organization"
+],
+"operation_id": "getAccountantOrganizationForCooperative",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/accountant/",
+"summary": "Get accountant organization for a cadastre",
+"description": null,
+"tags": [
+"Organization"
+],
+"operation_id": "getAccountantOrganizationForCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/shares/{shareKey}/accountant/",
+"summary": "Get accountant organization for a cooperative share",
+"description": null,
+"tags": [
+"Organization"
+],
+"operation_id": "getAccountantOrganizationForShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/simpleorganizations/",
+"summary": "Get organizations as simple list",
+"description": "Returns organizations by industry code as simple list",
+"tags": [
+"Organization"
+],
+"operation_id": "simplelistOrganizations",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/creationofrights/",
+"summary": "Get creation of rights related to a cadastre",
+"description": null,
+"tags": [
+"Creation Of Rights"
+],
+"operation_id": "getCadastreRight",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/housingvalue/",
+"summary": "Get housing value for a cadastre",
+"description": null,
+"tags": [
+"Cadastre Housing Values"
+],
+"operation_id": "getCadastreHousingValue",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/surroundinghousingvalues/",
+"summary": "Get surrounding housing values for a cadastre",
+"description": "Returns housing values",
+"tags": [
+"Cadastre Housing Values"
+],
+"operation_id": "listSurroundingCadastreHousingValues",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/simplemappdf/",
+"summary": "Get Simple Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getSimpleMapPDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/mappdf/",
+"summary": "Get Technical PDF by cadastre",
+"description": null,
+"tags": [
+"PDF Orders"
+],
+"operation_id": "getMapPDFByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/search/addresses/",
+"summary": "Get addresses",
+"description": "Search for addresses",
+"tags": [
+"Addresses Search"
+],
+"operation_id": "searchForAddressesV",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}",
+"summary": "Get cadastre",
+"description": "Returns cadastre",
+"tags": [
+"Cadastres"
+],
+"operation_id": "getCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/",
+"summary": "Get cadastres",
+"description": "Returns cadastres",
+"tags": [
+"Cadastres"
+],
+"operation_id": "listCadastres",
+"deprecated": false
 },
 {
 "api_id": "ambita-realty",
@@ -1831,457 +3439,61 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}",
-"summary": "Get cadastre",
-"description": "Returns cadastre",
-"tags": [
-"Cadastres"
-],
-"operation_id": "getCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/",
-"summary": "Get cadastres",
-"description": "Returns cadastres",
-"tags": [
-"Cadastres"
-],
-"operation_id": "listCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/validation/",
-"summary": "Validate the cadastre",
+"path": "/v1/shares/{shareKey}/lienscalculation/",
+"summary": "Get liens calculation for a share",
 "description": null,
 "tags": [
-"Validate Cadastre Land Registry"
+"Share Liens Calculations"
 ],
-"operation_id": "validateCadastre",
+"operation_id": "getShareLiensCalculation",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/compound/cadastreextended/{cadastreKey}",
-"summary": "Get extended information about a cadastre",
+"path": "/v1/shares/{shareKey}/objectscore/",
+"summary": "Get object score for a share",
 "description": null,
 "tags": [
-"CadastreExtended"
+"Share Scores"
 ],
-"operation_id": "getCadastreExtended",
+"operation_id": "getShareObjectScore",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/unregisteredownershipsowningthiscadastre/",
-"summary": "Get unregistered ownerships by cadastre",
-"description": null,
-"tags": [
-"Unregistered Ownerships"
-],
-"operation_id": "listUnregisteredOwnershipsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/unregisteredownershipsownedbythiscadastre/",
-"summary": "Get unregistered ownerships owned by this cadastre",
-"description": null,
-"tags": [
-"Unregistered Ownerships"
-],
-"operation_id": "listUnregisteredOwnershipsOwnedByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/unregisteredcadastreownerships/",
-"summary": "Get unregistered ownerships by person",
-"description": null,
-"tags": [
-"Unregistered Ownerships"
-],
-"operation_id": "listUnregisteredOwnershipsByPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/unregisteredownerships/{unregisteredOwnershipKey}",
-"summary": "Get unregistered ownership",
-"description": "Returns unregistered ownership",
-"tags": [
-"Unregistered Ownerships"
-],
-"operation_id": "getUnregisteredOwnership",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/unregisteredownerships/",
-"summary": "Get unregistered ownerships",
-"description": "Returns unregistered ownerships",
-"tags": [
-"Unregistered Ownerships"
-],
-"operation_id": "listUnregisteredOwnerships",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/simplemappdf/",
-"summary": "Get Simple Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getSimpleMapPDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/mappdf/",
-"summary": "Get Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getMapPDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/creationofrights/",
-"summary": "Get creation of rights related to a cadastre",
-"description": null,
-"tags": [
-"Creation Of Rights"
-],
-"operation_id": "getCadastreRight",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/personsownings/{personKeys}",
-"summary": "Get persons ownings",
-"description": "Returns persons ownings for supplied person keys. personKeys is a list delimited by underscore, for instance F31929900068_S123456785. Each key is either F followed by a 10 or 11 digit national identity number, S followed by a 9 digit organi",
-"tags": [
-"PersonsOwnings"
-],
-"operation_id": "getPersonsOwnings",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/personscore/{socialSecurityNumber}",
-"summary": "Get person score",
-"description": "Returns a person score including customer score and home equity for the supplied social security number.",
-"tags": [
-"PersonScore"
-],
-"operation_id": "getPersonScore",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/customerscorecoowner/{personKey}",
-"summary": "Get customerscore coowner",
-"description": "Returns customerscore coowner",
-"tags": [
-"CustomerScoreCoOwner"
-],
-"operation_id": "getCustomerScoreCoOwner",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/property/ownerships/{ownershipKey}",
-"summary": "Get ownership",
-"description": "DEPRECATED",
+"path": "/v1/homeequities/{personKey}",
+"summary": "Get home equity",
+"description": "DEPRECATED: see Home Equities",
 "tags": [
 "Deprecated"
 ],
-"operation_id": "deprecatedGetCadastreOwnership",
+"operation_id": "deprecatedGetHomeEquity",
 "deprecated": true
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/property/ownerships/",
-"summary": "Get ownerships",
-"description": "DEPRECATED: see Cadastre Ownerships",
+"path": "/v1/share/documentcopyexistence/{shareDocumentKey}",
+"summary": "Get document copy existences",
+"description": "Returns document copy existences",
 "tags": [
-"Deprecated"
+"Share Document Copy Existence"
 ],
-"operation_id": "deprecatedListCadastreOwnerships",
-"deprecated": true
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/municipalities/{municipalityKey}",
-"summary": "Get municipality",
-"description": "Returns municipality",
-"tags": [
-"Municipalities"
-],
-"operation_id": "getMunicipality",
+"operation_id": "getShareDocumentCopyExistence",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/municipalities/",
-"summary": "Get municipalities",
-"description": "Returns municipalities",
-"tags": [
-"Municipalities"
-],
-"operation_id": "listMunicipalities",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/creationofrights/",
-"summary": "Get creation of rights related to a share",
+"path": "/v1/cadastres/{cadastreKey}/objectscore/",
+"summary": "Get object score for a cadastre",
 "description": null,
 "tags": [
-"Creation Of Rights"
+"Cadastre Scores"
 ],
-"operation_id": "getRightsForShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/addresses/",
-"summary": "Get addresses related to a cadastre",
-"description": null,
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/addresses/",
-"summary": "Get addresses related to a building",
-"description": null,
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesByBuilding",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}/addresses/",
-"summary": "Get addresses related to a building change",
-"description": null,
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesByBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/streets/{streetKey}/addresses/",
-"summary": "Get addresses in a street",
-"description": null,
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesByStreet",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/districts/{districtKey}/addresses/",
-"summary": "Get addresses in a district",
-"description": null,
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesByDistrict",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/separatelyoccupiedunits/{unitKey}/address/",
-"summary": "Get the address for a separately occupied unit",
-"description": "The address for the unit is not always present",
-"tags": [
-"Addresses"
-],
-"operation_id": "getAddressByUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/positions/{x},{y},{inputDatum}/nearbyaddresses/",
-"summary": "Get addresses near position",
-"description": "The list is sorted by distance",
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddressesNearPosition",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/address/",
-"summary": "Get the address for a housing cooperative share",
-"description": "The address for the share is not always present",
-"tags": [
-"Addresses"
-],
-"operation_id": "getAddressByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/presentationaddress/",
-"summary": "Get the presentation address for a cadastre",
-"description": "The presentation address for the cadastre is not always present",
-"tags": [
-"Addresses"
-],
-"operation_id": "getPresentationAddressByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressId}",
-"summary": "Get a unique address",
-"description": "Returns address",
-"tags": [
-"Addresses"
-],
-"operation_id": "getAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/",
-"summary": "Get addresses by other keys",
-"description": "Returns addresses",
-"tags": [
-"Addresses"
-],
-"operation_id": "listAddresses",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/offices/{cadastreDocumentKey}",
-"summary": "Get document ident based on key",
-"description": "Returns document ident based on key",
-"tags": [
-"Offices"
-],
-"operation_id": "getCadastreOffice",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/ownershipsowningthisshare/",
-"summary": "Get ownerships by share",
-"description": null,
-"tags": [
-"Share Ownerships"
-],
-"operation_id": "listShareOwnershipsByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/shareownerships/",
-"summary": "Get ownerships by person",
-"description": null,
-"tags": [
-"Share Ownerships"
-],
-"operation_id": "listShareOwnershipsByPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/ownerships/{ownershipKey}",
-"summary": "Get ownership",
-"description": "Returns ownership",
-"tags": [
-"Share Ownerships"
-],
-"operation_id": "getShareOwnership",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/scopes/",
-"summary": "Get scope list",
-"description": "Returns scope list",
-"tags": [
-"Scope"
-],
-"operation_id": "scope",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/singleheritages/",
-"summary": "Get single heritages related to a cadastre",
-"description": null,
-"tags": [
-"Single Heritages"
-],
-"operation_id": "listSingleHeritagesByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/singleheritages/",
-"summary": "Get single heritages related to a building",
-"description": null,
-"tags": [
-"Single Heritages"
-],
-"operation_id": "listSingleHeritagesByBuilding",
+"operation_id": "getCadastreObjectScore",
 "deprecated": false
 },
 {
@@ -2311,853 +3523,49 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/housingcooperatives/{housingCooperativeKey}",
-"summary": "Get housing cooperative",
-"description": "Search for housing cooperative",
-"tags": [
-"Housing Cooperatives"
-],
-"operation_id": "getHousingCooperative",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/cadastres/",
-"summary": "Get cadastres",
-"description": "Search for cadastres",
-"tags": [
-"Cadastres Search"
-],
-"operation_id": "searchForCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/accountantdata",
-"summary": "Get accountant data",
-"description": "Returns aggregated housing and cooperative data for accountants. Exactly one of ownerOfficialNumber, cadastreKey, shareKey, or ownerKey must be provided.",
-"tags": [
-"AccountantData"
-],
-"operation_id": "getAccountantData",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/poc/{pocKey}/shareconveyances/",
-"summary": "Get conveyances for a poc",
+"path": "/v1/cadastres/{cadastreKey}/singleheritages/",
+"summary": "Get single heritages related to a cadastre",
 "description": null,
 "tags": [
-"Share Conveyances"
+"Single Heritages"
 ],
-"operation_id": "listShareConveyancesByPoc",
+"operation_id": "listSingleHeritagesByCadastre",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/shares/{shareKey}/conveyances/",
-"summary": "Get conveyances for a share",
+"path": "/v1/buildings/{buildingKey}/singleheritages/",
+"summary": "Get single heritages related to a building",
 "description": null,
 "tags": [
-"Share Conveyances"
+"Single Heritages"
 ],
-"operation_id": "listShareConveyancesByShare",
+"operation_id": "listSingleHeritagesByBuilding",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/share/conveyances/{conveyanceKey}",
-"summary": "Get conveyance",
-"description": "Returns conveyance",
+"path": "/v1/buildings/{buildingKey}",
+"summary": "Get building",
+"description": "Returns building",
 "tags": [
-"Share Conveyances"
+"Buildings"
 ],
-"operation_id": "getShareConveyance",
+"operation_id": "getBuilding",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/operatingunit/",
-"summary": "Get operating unit by any unit",
-"description": "Find operating unit by any unit",
+"path": "/v1/buildings/",
+"summary": "Get buildings",
+"description": "Returns buildings",
 "tags": [
-"Operating Units"
+"Buildings"
 ],
-"operation_id": "getOperatingUnitByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/operatingunits/{cadastreKey}",
-"summary": "Get operating unit",
-"description": "Find operating unit",
-"tags": [
-"Operating Units"
-],
-"operation_id": "getOperatingUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/landregistry/",
-"summary": "Generates a Land Registry report for the share",
-"description": null,
-"tags": [
-"Share Land Registry"
-],
-"operation_id": "getLandRegistryForShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/creationofrights/",
-"summary": "Get creation of rights for a person",
-"description": null,
-"tags": [
-"Creation Of Rights"
-],
-"operation_id": "listRightsForPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v2/cadastres/{cadastreKey}/accountantdata/",
-"summary": "Get Accountant Housing Data by cadastre",
-"description": "Returns Accountant Housing Data for the housing on the specified cadastre (selveier or section). Returns 404 if the cadastre is owned by a housing cooperative or housing corporation (use the share or housing corporation share endpoint inste",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataByCadastreV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v2/shares/{shareKey}/accountantdata/",
-"summary": "Get Accountant Housing Data by share",
-"description": "Returns Accountant Housing Data for specified share",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataByShareV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/housingcorporationshares/{housingCorporationShareKey}/accountantdata/",
-"summary": "Get Accountant Housing Data by housing corporation share",
-"description": "Returns Accountant Housing Data for specified housing corporation share (aksjeleilighet)",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataByHousingCorporationShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v2/accountants/housingdata/{housingKey}",
-"summary": "Get Accountant Housing Data",
-"description": "Returns Accountant Housing Data for specified key. A cadastre key returns 404 if the cadastre is owned by a housing cooperative or housing corporation. Any key returns 404 if it matches more than one housing.",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "getAccountantHousingDataOfficialKeyV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v2/accountants/housingdata/",
-"summary": "Find Accountant Housing Data",
-"description": "Returns a list of Accountant Housing Data for specified parameters",
-"tags": [
-"Accountant Housing Data"
-],
-"operation_id": "searchAccountantHousingDataV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/shares/",
-"summary": "Get shares",
-"description": "Search for shares",
-"tags": [
-"Shares Search"
-],
-"operation_id": "searchForShares",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/coopinternals/",
-"summary": "Get coop internals for a cadastre",
-"description": null,
-"tags": [
-"Coop Internals"
-],
-"operation_id": "listCoopInternalsForCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/coopinternals/",
-"summary": "Get coop internals for a share",
-"description": null,
-"tags": [
-"Coop Internals"
-],
-"operation_id": "listCoopInternalsForShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/coopinternals/{coopInternalKey}",
-"summary": "Get coop internal",
-"description": "Returns coop internal - Internal index-data for housing cooperative holders",
-"tags": [
-"Coop Internals"
-],
-"operation_id": "getCoopInternal",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/coopinternals/",
-"summary": "Get coop internals",
-"description": "Returns coop internals - Internal index-data for housing cooperative holders",
-"tags": [
-"Coop Internals"
-],
-"operation_id": "listCoopInternals",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/documentcopyexistence/{shareDocumentKey}",
-"summary": "Get document copy existences",
-"description": "Returns document copy existences",
-"tags": [
-"Share Document Copy Existence"
-],
-"operation_id": "getShareDocumentCopyExistence",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/coordinates/",
-"summary": "Get coordinates for cadastre",
-"description": "Returns coordinates for a given cadastre",
-"tags": [
-"Coordinates"
-],
-"operation_id": "listCadastreCoordinates",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/homeequity/",
-"summary": "Get home equity by person",
-"description": null,
-"tags": [
-"Home Equities"
-],
-"operation_id": "getHomeEquityByPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressKey}/streets/",
-"summary": "Get streets for an address",
-"description": null,
-"tags": [
-"Streets"
-],
-"operation_id": "listStreetsByAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/districts/{districtKey}/streets/",
-"summary": "Get streets for a district",
-"description": null,
-"tags": [
-"Streets"
-],
-"operation_id": "listStreetsByDistrict",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/streets/{streetKey}",
-"summary": "Get street",
-"description": "Returns street",
-"tags": [
-"Streets"
-],
-"operation_id": "getStreet",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/streets/",
-"summary": "Get streets",
-"description": "Returns streets",
-"tags": [
-"Streets"
-],
-"operation_id": "listStreets",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/technicalcadastrepdf/",
-"summary": "Get Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getTechnicalPDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pdfs/technical/{cadastreKey}",
-"summary": "Get Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getTechnicalPDF",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/simpletechnicalcadastrepdf/",
-"summary": "Get Simple Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getSimpleTechnicalPDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pdfs/simpletechnical/{cadastreKey}",
-"summary": "Get Simple Technical PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getSimpleTechnicalPDF",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/shareextended/{shareKey}",
-"summary": "Get extended information about a share",
-"description": null,
-"tags": [
-"ShareExtended"
-],
-"operation_id": "getShareExtended",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/addresses/",
-"summary": "Get addresses",
-"description": "Search for addresses",
-"tags": [
-"Addresses Search"
-],
-"operation_id": "searchForAddressesV",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/compound/conglomerateownerships/{organizationKey}",
-"summary": "Get conglomerate ownerships",
-"description": "Returns aggregated ownership information across an organization and all related sub-organizations.",
-"tags": [
-"ConglomerateOwnerships"
-],
-"operation_id": "getConglomerateOwnerships",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/systemping/",
-"summary": "System ping",
-"description": "Returns comprehensive status data about the Realty application including version information, system health, database status, and performance metrics. This endpoint is used for health checks and monitoring.",
-"tags": [
-"Systemping"
-],
-"operation_id": "getSystemPing",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/documentcopyexistence/{cadastreDocumentKey}",
-"summary": "Get document copy existence",
-"description": "Returns document copy existence for property",
-"tags": [
-"Cadastre Document Copy Existence"
-],
-"operation_id": "getCadastreDocumentCopyExistence",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/organizations/{organizationKey}/accountant/",
-"summary": "Get accountant organization for a Housing Cooperative/ Corporation",
-"description": null,
-"tags": [
-"Organization"
-],
-"operation_id": "getAccountantOrganizationForCooperative",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/accountant/",
-"summary": "Get accountant organization for a cadastre",
-"description": null,
-"tags": [
-"Organization"
-],
-"operation_id": "getAccountantOrganizationForCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/accountant/",
-"summary": "Get accountant organization for a cooperative share",
-"description": null,
-"tags": [
-"Organization"
-],
-"operation_id": "getAccountantOrganizationForShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/simpleorganizations/",
-"summary": "Get organizations as simple list",
-"description": "Returns organizations by industry code as simple list",
-"tags": [
-"Organization"
-],
-"operation_id": "simplelistOrganizations",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/organizations/{organizationKey}",
-"summary": "Get organization",
-"description": "Returns organization",
-"tags": [
-"Organization"
-],
-"operation_id": "getOrganization",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/organizations/",
-"summary": "Get organizations",
-"description": "Returns organizations by industry code or parent",
-"tags": [
-"Organization"
-],
-"operation_id": "listOrganizations",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/organizations/{organizationKey}/root/",
-"summary": "Get root level organization",
-"description": "Returns root in conglomerate",
-"tags": [
-"Organization"
-],
-"operation_id": "getRootOrganization",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/objectscore/",
-"summary": "Get object score for a share",
-"description": null,
-"tags": [
-"Share Scores"
-],
-"operation_id": "getShareObjectScore",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/objectscore/",
-"summary": "Get object score for a cadastre",
-"description": null,
-"tags": [
-"Cadastre Scores"
-],
-"operation_id": "getCadastreObjectScore",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/customerscore/",
-"summary": "Get customerscore by person",
-"description": null,
-"tags": [
-"Customer Scores"
-],
-"operation_id": "getCustomerScore",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/affairs/",
-"summary": "Get affairs for a cadastre",
-"description": null,
-"tags": [
-"Affairs"
-],
-"operation_id": "listAffairsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/affairs/{affairKey}",
-"summary": "Get affair",
-"description": "Returns affair",
-"tags": [
-"Affairs"
-],
-"operation_id": "getAffair",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/affairs/",
-"summary": "Get affairs",
-"description": "Returns affairs",
-"tags": [
-"Affairs"
-],
-"operation_id": "listAffairs",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/housingvalue/",
-"summary": "Get housing value for a share",
-"description": null,
-"tags": [
-"Share Housing Values"
-],
-"operation_id": "getShareHousingValue",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/historicalcadastrepdf/",
-"summary": "Get Historical Cadastre PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getHistoricalCadastrePDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pdfs/historicalcadastre/{cadastreKey}",
-"summary": "Get Historical Cadastre PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getHistoricalCadastrePDF",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/historicalsharepdf/",
-"summary": "Get Historical Share PDF by share",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getHistoricalSharePDFByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pdfs/historicalshare/{shareKey}",
-"summary": "Get Historical Share PDF by share",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getHistoricalSharePDF",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/separatelyoccupiedunits/",
-"summary": "Get separately occupied units for a cadastre",
-"description": null,
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "listUnitsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/separatelyoccupiedunits/",
-"summary": "Get separately occupied units for a building",
-"description": null,
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "listUnitsByBuilding",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}/separatelyoccupiedunits/",
-"summary": "Get the building for a building change",
-"description": null,
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "listUnitsByBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressKey}/separatelyoccupiedunits/",
-"summary": "Get separately occupied units for an address",
-"description": null,
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "listUnitsByAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/separatelyoccupiedunit/",
-"summary": "Get separately occupied unit for a share",
-"description": null,
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "getUnitByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/separatelyoccupiedunits/{separatelyOccupiedUnitKey}",
-"summary": "Get separately occupied unit",
-"description": "Returns separately occupied unit",
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "getUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/separatelyoccupiedunits/",
-"summary": "Get separately occupied units",
-"description": "Returns separately occupied units",
-"tags": [
-"Separately Occupied Units"
-],
-"operation_id": "listUnits",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/surroundinghousingvalues/",
-"summary": "Get surrounding housing values for a cadastre",
-"description": "Returns housing values",
-"tags": [
-"Cadastre Housing Values"
-],
-"operation_id": "listSurroundingCadastreHousingValues",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/housingvalue/",
-"summary": "Get housing value for a cadastre",
-"description": null,
-"tags": [
-"Cadastre Housing Values"
-],
-"operation_id": "getCadastreHousingValue",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/conveyances/",
-"summary": "Get conveyances for a cadastre",
-"description": null,
-"tags": [
-"Cadastre Conveyances"
-],
-"operation_id": "listCadastreConveyancesByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pocs/{pocKey}/cadastreconveyances/",
-"summary": "Get conveyances for a poc",
-"description": null,
-"tags": [
-"Cadastre Conveyances"
-],
-"operation_id": "listCadastreConveyancesByPoc",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/conveyances/{conveyanceKey}",
-"summary": "Get conveyance",
-"description": "Returns conveyance",
-"tags": [
-"Cadastre Conveyances"
-],
-"operation_id": "getCadastreConveyance",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/landregistry/",
-"summary": "Generates a Land Registry report for the cadastre",
-"description": null,
-"tags": [
-"Cadastre Land Registry"
-],
-"operation_id": "getCadastreLandRegistry",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/sectionings/",
-"summary": "Get sectionings for a cadastre",
-"description": null,
-"tags": [
-"Sectionings"
-],
-"operation_id": "listSectioningsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/sectionings/{sectioningKey}",
-"summary": "Get sectioning",
-"description": "Returns sectioning",
-"tags": [
-"Sectionings"
-],
-"operation_id": "getSectioning",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/sectionings/",
-"summary": "Get sectionings",
-"description": "Returns sectionings",
-"tags": [
-"Sectionings"
-],
-"operation_id": "listSectionings",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/housingcorporationshares/{housingCorporationShareKey}",
-"summary": "Get housing corporation share",
-"description": "Returns the specified housing corporation share (aksjeleilighet)",
-"tags": [
-"Housing Corporation Shares"
-],
-"operation_id": "getHousingCorporationShare",
+"operation_id": "listBuildings",
 "deprecated": false
 },
 {
@@ -3247,937 +3655,313 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/buildings/{buildingKey}",
-"summary": "Get building",
-"description": "Returns building",
-"tags": [
-"Buildings"
-],
-"operation_id": "getBuilding",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/",
-"summary": "Get buildings",
-"description": "Returns buildings",
-"tags": [
-"Buildings"
-],
-"operation_id": "listBuildings",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/positions/{x},{y},{datum}/plot/polygon/",
-"summary": "Get plot-polygons by position",
-"description": "Returns polygons as geojson",
-"tags": [
-"Geometries"
-],
-"operation_id": "getPlotPolygonsByPosition",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/polygon/",
-"summary": "Get polygons for cadastre",
-"description": "Returns polygons as geojson",
-"tags": [
-"Geometries"
-],
-"operation_id": "getPolygonsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/position/",
-"summary": "Get position for cadastre",
-"description": "Returns position as geojson point",
-"tags": [
-"Geometries"
-],
-"operation_id": "getPositionByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/streets/{streetKey}/linestring/",
-"summary": "Get linestring for a street",
-"description": "Returns linestring as geojson",
-"tags": [
-"Geometries"
-],
-"operation_id": "getLineStringByStreet",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/plots/{plotKey}/polygon/",
-"summary": "Get polygon for plot",
-"description": "Returns polygon as geojson",
-"tags": [
-"Geometries"
-],
-"operation_id": "getPolygonByPlot",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/oldcadastrepdf/",
-"summary": "Get Old Cadastre PDF ByCadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getOldCadastrePDFByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pdfs/oldcadastre/{cadastreKey}",
-"summary": "Get Old Cadastre PDF by cadastre",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getOldCadastrePDF",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pocs/{pocId}",
-"summary": "Get POC",
-"description": "Returns POC",
-"tags": [
-"Points of Conveyances"
-],
-"operation_id": "getPoc",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pocs/",
-"summary": "Get POCs",
-"description": "Returns POCs",
-"tags": [
-"Points of Conveyances"
-],
-"operation_id": "listPocs",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/titlepdf/",
-"summary": "Get title for Share PDF by share",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getTitleSharePDFByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/mortgagepdf/",
-"summary": "Get mortgage for Share PDF by share",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getMortgageSharePDFByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/shareinfopdf/",
-"summary": "Get share info PDF by share",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getShareInfoPDFByShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/creationofrights/{shareRightKey}/pdf/",
-"summary": "Get CreationOfRight for share PDF by rightKey",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getShareRightPDFByRight",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/creationofrights/{cadastreRightKey}/pdf/",
-"summary": "Get CreationOfRight for cadastre PDF by rightKey",
-"description": null,
-"tags": [
-"PDF Orders"
-],
-"operation_id": "getCadastreRightPDFByRight",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/ownershipsowningthiscadastre/",
-"summary": "Get ownerships by cadastre",
-"description": null,
-"tags": [
-"Cadastre Ownerships"
-],
-"operation_id": "listOwnershipsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/ownershipsownedbythiscadastre/",
-"summary": "Get ownerships owned by this cadastre",
-"description": null,
-"tags": [
-"Cadastre Ownerships"
-],
-"operation_id": "listOwnershipsOwnedByThisCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/cadastreownerships/",
-"summary": "Get ownerships by person",
-"description": null,
-"tags": [
-"Cadastre Ownerships"
-],
-"operation_id": "listOwnershipsByPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/ownerships/{ownershipKey}",
+"path": "/v1/share/ownerships/{ownershipKey}",
 "summary": "Get ownership",
 "description": "Returns ownership",
 "tags": [
-"Cadastre Ownerships"
+"Share Ownerships"
 ],
-"operation_id": "getCadastreOwnership",
+"operation_id": "getShareOwnership",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/buildingchanges/",
-"summary": "Get building changes for a cadastre",
+"path": "/v1/shares/{shareKey}/ownershipsowningthisshare/",
+"summary": "Get ownerships by share",
 "description": null,
 "tags": [
-"Building Changes"
+"Share Ownerships"
 ],
-"operation_id": "listBuildingChangesByCadastre",
+"operation_id": "listShareOwnershipsByShare",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/buildings/{buildingKey}/changes/",
-"summary": "Get building changes for building",
+"path": "/v1/persons/{personKey}/shareownerships/",
+"summary": "Get ownerships by person",
 "description": null,
 "tags": [
-"Building Changes"
+"Share Ownerships"
 ],
-"operation_id": "listBuildingChangesByBuilding",
+"operation_id": "listShareOwnershipsByPerson",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/separatelyoccupiedunits/{unitKey}/buildingchange/",
-"summary": "Get the building change for a separately occupied unit",
-"description": null,
-"tags": [
-"Building Changes"
-],
-"operation_id": "getBuildingChangeByUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/changes/{version}",
-"summary": "Get building change",
-"description": "Returns building change",
-"tags": [
-"Building Changes"
-],
-"operation_id": "deprecatedGetBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}",
-"summary": "Get building change",
-"description": "Returns building change",
-"tags": [
-"Building Changes"
-],
-"operation_id": "getBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/",
-"summary": "Get building changes",
-"description": "Returns building changes",
-"tags": [
-"Building Changes"
-],
-"operation_id": "listBuildingChanges",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/lienscalculation/",
-"summary": "Get liens calculation for a share",
-"description": null,
-"tags": [
-"Share Liens Calculations"
-],
-"operation_id": "getShareLiensCalculation",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/search/streets/",
-"summary": "Get streets",
-"description": "Search for streets",
-"tags": [
-"Streets Search"
-],
-"operation_id": "searchForStreetsV2",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/user",
-"summary": "Get logged in user",
-"description": "Returns logged in user",
-"tags": [
-"Users"
-],
-"operation_id": "getLoggedInUser",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/homeequities/{personKey}",
-"summary": "Get home equity",
-"description": "DEPRECATED: see Home Equities",
+"path": "/v1/property/conveyances/",
+"summary": "Get conveyances",
+"description": "DEPRECATED: see Cadastre Conveyances",
 "tags": [
 "Deprecated"
 ],
-"operation_id": "deprecatedGetHomeEquity",
+"operation_id": "deprecatedListCadastreConveyancesByParam",
 "deprecated": true
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/cadastrepdf/",
-"summary": "Get Cadastre PDF by cadastre",
+"path": "/v1/property/conveyances/{conveyanceKey}",
+"summary": "Get conveyance",
+"description": "DEPRECATED: see Cadastre Conveyances",
+"tags": [
+"Deprecated"
+],
+"operation_id": "deprecatedlistCadastreConveyances",
+"deprecated": true
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/compound/cadastreextended/{cadastreKey}",
+"summary": "Get extended information about a cadastre",
 "description": null,
 "tags": [
-"PDF Orders"
+"CadastreExtended"
 ],
-"operation_id": "getCadastrePDFByCadastre",
+"operation_id": "getCadastreExtended",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/pdfs/cadastre/{cadastreKey}",
-"summary": "Get Cadastre PDF by cadastre",
+"path": "/v1/separatelyoccupiedunits/{separatelyOccupiedUnitKey}",
+"summary": "Get separately occupied unit",
+"description": "Returns separately occupied unit",
+"tags": [
+"Separately Occupied Units"
+],
+"operation_id": "getUnit",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/separatelyoccupiedunits/",
+"summary": "Get separately occupied units",
+"description": "Returns separately occupied units",
+"tags": [
+"Separately Occupied Units"
+],
+"operation_id": "listUnits",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/separatelyoccupiedunits/",
+"summary": "Get separately occupied units for a cadastre",
 "description": null,
 "tags": [
-"PDF Orders"
+"Separately Occupied Units"
 ],
-"operation_id": "getCadastrePDF",
+"operation_id": "listUnitsByCadastre",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/cadastrewithprivilegespdf/",
-"summary": "Get Cadastre PDF by cadastre with privileges",
+"path": "/v1/buildings/{buildingKey}/separatelyoccupiedunits/",
+"summary": "Get separately occupied units for a building",
 "description": null,
 "tags": [
-"PDF Orders"
+"Separately Occupied Units"
 ],
-"operation_id": "getCadastrePDFByCadastreWithPrivileges",
+"operation_id": "listUnitsByBuilding",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/pdfs/cadastrewithprivileges/{cadastreKey}",
-"summary": "Get Cadastre PDF by cadastre with privileges",
+"path": "/v1/buildingchanges/{buildingChangeKey}/separatelyoccupiedunits/",
+"summary": "Get the building for a building change",
 "description": null,
 "tags": [
-"PDF Orders"
+"Separately Occupied Units"
 ],
-"operation_id": "getCadastrePDFWithPrivileges",
+"operation_id": "listUnitsByBuildingChange",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/pdfs/cadastrewithleaseholdowners/{cadastreKey}",
-"summary": "Get Cadastre PDF by cadastre with leasehold owners",
+"path": "/v1/addresses/{addressKey}/separatelyoccupiedunits/",
+"summary": "Get separately occupied units for an address",
 "description": null,
 "tags": [
-"PDF Orders"
+"Separately Occupied Units"
 ],
-"operation_id": "getCadastrePDFByCadastreWithLeaseholdOwners",
+"operation_id": "listUnitsByAddress",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/shares/{shareKey}/sharepdf/",
-"summary": "Get Share PDF by share",
+"path": "/v1/shares/{shareKey}/separatelyoccupiedunit/",
+"summary": "Get separately occupied unit for a share",
 "description": null,
 "tags": [
-"PDF Orders"
+"Separately Occupied Units"
 ],
-"operation_id": "getSharePDFByShare",
+"operation_id": "getUnitByShare",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/pdfs/share/{shareKey}",
-"summary": "Get Share PDF by share",
+"path": "/v1/share/conveyances/{conveyanceKey}",
+"summary": "Get conveyance",
+"description": "Returns conveyance",
+"tags": [
+"Share Conveyances"
+],
+"operation_id": "getShareConveyance",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/poc/{pocKey}/shareconveyances/",
+"summary": "Get conveyances for a poc",
 "description": null,
 "tags": [
-"PDF Orders"
+"Share Conveyances"
 ],
-"operation_id": "getSharePDF",
+"operation_id": "listShareConveyancesByPoc",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/complaints/",
-"summary": "Get complaints for a cadastre",
+"path": "/v1/shares/{shareKey}/conveyances/",
+"summary": "Get conveyances for a share",
 "description": null,
 "tags": [
-"Complaints"
+"Share Conveyances"
 ],
-"operation_id": "listComplaintsByCadastre",
+"operation_id": "listShareConveyancesByShare",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/complaints/{complaintKey}",
-"summary": "Get complaint",
-"description": "Returns complaint",
+"path": "/v1/geojson/pocs/{pocId}",
+"summary": "Get POC GeoJSON",
+"description": "Returns POC GeoJSON",
 "tags": [
-"Complaints"
+"Points of Conveyances"
 ],
-"operation_id": "getComplaint",
+"operation_id": "getPocGeoJSON",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/complaints/",
-"summary": "Get complaints",
-"description": "Returns complaints",
+"path": "/v1/geojson/pocs/",
+"summary": "Get POCs GeoJSON",
+"description": "Returns POCs GeoJSON",
 "tags": [
-"Complaints"
+"Points of Conveyances"
 ],
-"operation_id": "listComplaints",
+"operation_id": "listPocsGeoJSON",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/dictionary/",
-"summary": "Get dictionary",
-"description": "Returns dictionary",
+"path": "/v1/housingcooperatives/{housingCooperativeKey}",
+"summary": "Get housing cooperative",
+"description": "Search for housing cooperative",
 "tags": [
-"Dictionary"
+"Housing Cooperatives"
 ],
-"operation_id": "dictionary",
+"operation_id": "getHousingCooperative",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/addresses/{addressKey}/districts/",
-"summary": "Get districts related to a address",
+"path": "/v1/persons/{personKey}/homeequity/",
+"summary": "Get home equity by person",
 "description": null,
 "tags": [
-"Districts"
+"Home Equities"
 ],
-"operation_id": "listDistrictsByAddress",
+"operation_id": "getHomeEquityByPerson",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/streets/{streetKey}/districts/",
-"summary": "Get districts related to a street",
+"path": "/v1/search/places/",
+"summary": "Get places",
+"description": "Search for places",
+"tags": [
+"Places Search"
+],
+"operation_id": "searchForPlacesV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/coordinates/",
+"summary": "Get coordinates for cadastre",
+"description": "Returns coordinates for a given cadastre",
+"tags": [
+"Coordinates"
+],
+"operation_id": "listCadastreCoordinates",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/coopinternals/{coopInternalKey}",
+"summary": "Get coop internal",
+"description": "Returns coop internal - Internal index-data for housing cooperative holders",
+"tags": [
+"Coop Internals"
+],
+"operation_id": "getCoopInternal",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/coopinternals/",
+"summary": "Get coop internals",
+"description": "Returns coop internals - Internal index-data for housing cooperative holders",
+"tags": [
+"Coop Internals"
+],
+"operation_id": "listCoopInternals",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/coopinternals/",
+"summary": "Get coop internals for a cadastre",
 "description": null,
 "tags": [
-"Districts"
+"Coop Internals"
 ],
-"operation_id": "listDistrictsByStreet",
+"operation_id": "listCoopInternalsForCadastre",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/districts/{districtKey}",
-"summary": "Get district",
-"description": "Returns district",
-"tags": [
-"Districts"
-],
-"operation_id": "getDistrict",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/districts/",
-"summary": "Get districts",
-"description": "Returns districts",
-"tags": [
-"Districts"
-],
-"operation_id": "listDistricts",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/realtyestateunits/",
-"summary": "Get realty estate units for a cadastre",
+"path": "/v1/shares/{shareKey}/coopinternals/",
+"summary": "Get coop internals for a share",
 "description": null,
 "tags": [
-"Realty Estate Units"
+"Coop Internals"
 ],
-"operation_id": "listRealtyEstateUnitsByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/realtyestateunits/{realtyEstateUnitKey}",
-"summary": "Get realty estate unit",
-"description": "Returns realty estate unit",
-"tags": [
-"Realty Estate Units"
-],
-"operation_id": "getRealtyEstateUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/realtyestateunits/",
-"summary": "Get realty estate unit",
-"description": "Returns realty estate unit",
-"tags": [
-"Realty Estate Units"
-],
-"operation_id": "getRealtyEstateUnitByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/creationofrights/{rightKey}",
-"summary": "Get creation of right",
-"description": null,
-"tags": [
-"Creation Of Rights"
-],
-"operation_id": "getRight",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/documents/{documentKey}/creationofrights/",
-"summary": "Get creation of rights by document key",
-"description": null,
-"tags": [
-"Creation Of Rights"
-],
-"operation_id": "listRightsByDocument",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/shares/",
-"summary": "Get shares for a cadastre",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesByCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/pocs/{pocKey}/shares/",
-"summary": "Get shares for a pocId",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesByPoc",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressKey}/shares/",
-"summary": "Get shares for a address",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesByAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/conveyances/{conveyanceKey}/shares/",
-"summary": "Get shares for a conveyance",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesByConveyance",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}/ownedshares/",
-"summary": "Get shares owned by a person",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listShareByOwningPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/separatelyoccupiedunits/{unitKey}/share/",
-"summary": "Get the share for a separately occupied unit",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "getShareByUnit",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/housingcooperatives/{cooperativeKey}/shares/",
-"summary": "Get shares for a cooperative",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesByCooperative",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/ownerships/{ownershipKey}/ownedshare/",
-"summary": "Get the owned share for an ownership",
-"description": null,
-"tags": [
-"Shares"
-],
-"operation_id": "getShareByOwnership",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/positions/{x},{y},{inputDatum}/nearbyshares/",
-"summary": "Get shares near position",
-"description": "The list is sorted by distance",
-"tags": [
-"Shares"
-],
-"operation_id": "listSharesNearbyPosition",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}",
-"summary": "Get share",
-"description": "Returns share",
-"tags": [
-"Shares"
-],
-"operation_id": "getShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/",
-"summary": "Get shares",
-"description": "Returns shares",
-"tags": [
-"Shares"
-],
-"operation_id": "listShares",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressKey}/accesspoints/",
-"summary": "Get access points for an address",
-"description": "Returns the active access points registered in Matrikkelen for the address. An access point shows how to get to the address when the address point alone does not, for example in winter or for emergency services. Returns an empty list when t",
-"tags": [
-"Addresses"
-],
-"operation_id": "listAccessPointsByAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/creationofrights/{rightKey}/currentmortgagees/",
-"summary": "Get current mortgagees of a right",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "getCurrentMortgagees",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/addresses/{addressKey}/residents/",
-"summary": "Get the residents of an address",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listResidentsOfAddress",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastres/{cadastreKey}/owners/",
-"summary": "Get the owners of a cadastre",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listOwnersOfCadastre",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/shares/{shareKey}/owners/",
-"summary": "Get the owners of a share",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listOwnersOfShare",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/conveyances/{conveyanceKey}/buyers/",
-"summary": "Get the buyers participating in a conveyance  of cadastres",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listBuyersOfConveyanceOfCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/conveyances/{conveyanceKey}/sellers/",
-"summary": "Get the sellers participating in a conveyance of cadastres",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listSellersOfConveyanceOfCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/conveyances/{conveyanceKey}/buyers/",
-"summary": "Get the buyers participating in a conveyance of shares",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listBuyersOfConveyanceOfShares",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/conveyances/{conveyanceKey}/sellers/",
-"summary": "Get the sellers participating in a conveyance of shares",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listSellersOfConveyanceOfShares",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/developers/",
-"summary": "Get persons with a role as developer of a building",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listDevelopersOfBuilding",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildings/{buildingKey}/contacts/",
-"summary": "Get persons with the role as contact person of a building",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listContactsOfBuilding",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}/developers/",
-"summary": "Get persons with a role as developer of a building change",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listDevelopersOfBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/buildingchanges/{buildingChangeKey}/contacts/",
-"summary": "Get persons with the role as contact person of a building change",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "listContactsOfBuildingChange",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/cadastre/ownerships/{ownershipKey}/owningperson/",
-"summary": "Get the owning person for a cadastre ownership",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "getOwnerOfOwnershipOnCadastres",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/share/ownerships/{ownershipKey}/owningperson/",
-"summary": "Get the owning person for a share ownership",
-"description": null,
-"tags": [
-"Persons"
-],
-"operation_id": "getOwnerOfOwnershipOnShares",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/{personKey}",
-"summary": "Get person",
-"description": "Get person",
-"tags": [
-"Persons"
-],
-"operation_id": "getPerson",
-"deprecated": false
-},
-{
-"api_id": "ambita-realty",
-"method": "GET",
-"path": "/v1/persons/",
-"summary": "Get persons",
-"description": "Returns persons",
-"tags": [
-"Persons"
-],
-"operation_id": "listPersons",
+"operation_id": "listCoopInternalsForShare",
 "deprecated": false
 },
 {
@@ -4219,25 +4003,241 @@
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/geojson/pocs/{pocId}",
-"summary": "Get POC GeoJSON",
-"description": "Returns POC GeoJSON",
+"path": "/v1/realtyestateunits/{realtyEstateUnitKey}",
+"summary": "Get realty estate unit",
+"description": "Returns realty estate unit",
 "tags": [
-"Points of Conveyances"
+"Realty Estate Units"
 ],
-"operation_id": "getPocGeoJSON",
+"operation_id": "getRealtyEstateUnit",
 "deprecated": false
 },
 {
 "api_id": "ambita-realty",
 "method": "GET",
-"path": "/v1/geojson/pocs/",
-"summary": "Get POCs GeoJSON",
-"description": "Returns POCs GeoJSON",
+"path": "/v1/realtyestateunits/",
+"summary": "Get realty estate unit",
+"description": "Returns realty estate unit",
 "tags": [
-"Points of Conveyances"
+"Realty Estate Units"
 ],
-"operation_id": "listPocsGeoJSON",
+"operation_id": "getRealtyEstateUnitByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/realtyestateunits/",
+"summary": "Get realty estate units for a cadastre",
+"description": null,
+"tags": [
+"Realty Estate Units"
+],
+"operation_id": "listRealtyEstateUnitsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/search/cadastres/",
+"summary": "Get cadastres",
+"description": "Search for cadastres",
+"tags": [
+"Cadastres Search"
+],
+"operation_id": "searchForCadastres",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v2/accountants/housingdata/{housingKey}",
+"summary": "Get Accountant Housing Data",
+"description": "Returns Accountant Housing Data for specified key. A cadastre key returns 404 if the cadastre is owned by a housing cooperative or housing corporation. Any key returns 404 if it matches more than one housing.",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataOfficialKeyV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v2/accountants/housingdata/",
+"summary": "Find Accountant Housing Data",
+"description": "Returns a list of Accountant Housing Data for specified parameters",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "searchAccountantHousingDataV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v2/cadastres/{cadastreKey}/accountantdata/",
+"summary": "Get Accountant Housing Data by cadastre",
+"description": "Returns Accountant Housing Data for the housing on the specified cadastre (selveier or section). Returns 404 if the cadastre is owned by a housing cooperative or housing corporation (use the share or housing corporation share endpoint inste",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataByCadastreV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v2/shares/{shareKey}/accountantdata/",
+"summary": "Get Accountant Housing Data by share",
+"description": "Returns Accountant Housing Data for specified share",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataByShareV2",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/housingcorporationshares/{housingCorporationShareKey}/accountantdata/",
+"summary": "Get Accountant Housing Data by housing corporation share",
+"description": "Returns Accountant Housing Data for specified housing corporation share (aksjeleilighet)",
+"tags": [
+"Accountant Housing Data"
+],
+"operation_id": "getAccountantHousingDataByHousingCorporationShare",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/compound/personsownings/{personKeys}",
+"summary": "Get persons ownings",
+"description": "Returns persons ownings for supplied person keys. personKeys is a list delimited by underscore, for instance F31929900068_S123456785. Each key is either F followed by a 10 or 11 digit national identity number, S followed by a 9 digit organi",
+"tags": [
+"PersonsOwnings"
+],
+"operation_id": "getPersonsOwnings",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/sectionings/{sectioningKey}",
+"summary": "Get sectioning",
+"description": "Returns sectioning",
+"tags": [
+"Sectionings"
+],
+"operation_id": "getSectioning",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/sectionings/",
+"summary": "Get sectionings",
+"description": "Returns sectionings",
+"tags": [
+"Sectionings"
+],
+"operation_id": "listSectionings",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/sectionings/",
+"summary": "Get sectionings for a cadastre",
+"description": null,
+"tags": [
+"Sectionings"
+],
+"operation_id": "listSectioningsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/affairs/{affairKey}",
+"summary": "Get affair",
+"description": "Returns affair",
+"tags": [
+"Affairs"
+],
+"operation_id": "getAffair",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/affairs/",
+"summary": "Get affairs",
+"description": "Returns affairs",
+"tags": [
+"Affairs"
+],
+"operation_id": "listAffairs",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/affairs/",
+"summary": "Get affairs for a cadastre",
+"description": null,
+"tags": [
+"Affairs"
+],
+"operation_id": "listAffairsByCadastre",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/relatedcadastres/",
+"summary": "Get related cadastres",
+"description": "Returns the cadastre and the cadastres that belong with it: the main cadastre when the cadastre is a section, and the real and land co-ownerships (realsameier, jordsameier) it owns an active share in. These are the cadastres a matrikkelutsk",
+"tags": [
+"Cadastres"
+],
+"operation_id": "listRelatedCadastres",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/addresses/{addressKey}/accesspoints/",
+"summary": "Get access points for an address",
+"description": "Returns the active access points registered in Matrikkelen for the address. An access point shows how to get to the address when the address point alone does not, for example in winter or for emergency services. Returns an empty list when t",
+"tags": [
+"Addresses"
+],
+"operation_id": "listAccessPointsByAddress",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/persons/{personKey}/creationofrights/",
+"summary": "Get creation of rights for a person",
+"description": null,
+"tags": [
+"Creation Of Rights"
+],
+"operation_id": "listRightsForPerson",
+"deprecated": false
+},
+{
+"api_id": "ambita-realty",
+"method": "GET",
+"path": "/v1/cadastres/{cadastreKey}/landregistry/",
+"summary": "Generates a Land Registry report for the cadastre",
+"description": null,
+"tags": [
+"Cadastre Land Registry"
+],
+"operation_id": "getCadastreLandRegistry",
 "deprecated": false
 },
 {
@@ -4334,6 +4334,18 @@
 "Sandbox"
 ],
 "operation_id": "sandboxCompanyAuthorityOptions",
+"deprecated": false
+},
+{
+"api_id": "apier-no-company-authority-api",
+"method": "GET",
+"path": "/api/v1/sandbox/company/{org}/authority/evaluate",
+"summary": "Sandbox mirror of /api/v1/company/{org}/authority/evaluate (API key or sandbox bearer)",
+"description": "Authenticated sandbox mirror of `GET /api/v1/company/{org}/authority/evaluate`. The same comparison production runs, over the synthetic register answers of the sandbox scenario companies: never a government upstream, never debited, `_meta.i",
+"tags": [
+"Sandbox"
+],
+"operation_id": "sandboxCompanyAuthorityEvaluate",
 "deprecated": false
 },
 {
@@ -4953,7 +4965,7 @@
 "method": "GET",
 "path": "/api/v1/company/{org}/verify",
 "summary": "Company verification status (pass / fail / unknown)",
-"description": "Returns a deterministic pass / warn / fail / unknown verification status for a Norwegian organisation, reduced from the SAME Tier 1 Brønnøysund data the /context endpoint already loads — no new upstream fetch on the read path (the open Regn",
+"description": "Returns a deterministic pass / warn / fail / unknown verification status for a Norwegian organisation, reduced from the SAME Tier 1 Brønnøysund data the /context endpoint already loads — the year of the last annual accounts filed is read fr",
 "tags": [
 "Company"
 ],
@@ -4970,6 +4982,18 @@
 "Company"
 ],
 "operation_id": "getCompanyAuthority",
+"deprecated": false
+},
+{
+"api_id": "apier-no-company-authority-api",
+"method": "GET",
+"path": "/api/v1/company/{org}/authority/evaluate",
+"summary": "Check whether a set of role codes matches a signing combination registered for a company",
+"description": "Compares a set of Brønnøysund role codes with the signing combinations Brønnøysund registered for one company. Send role codes only, one per person; a repeated code is two people. Any value outside the closed list, and any other query param",
+"tags": [
+"Company"
+],
+"operation_id": "getCompanyAuthorityEvaluate",
 "deprecated": false
 },
 {
@@ -5000,7 +5024,7 @@
 "api_id": "apier-no-company-authority-api",
 "method": "GET",
 "path": "/api/v1/company/search",
-"summary": "Search companies by name",
+"summary": "Search companies by name, or list them by filters",
 "description": "Resolve a Norwegian company NAME to its 9-digit organisasjonsnummer via Brønnøysund's public `navn=` free-text filter on Enhetsregisteret. The one company endpoint that does NOT require an org number up front — use it when you hold a name b",
 "tags": [
 "Company"
@@ -5168,13 +5192,13 @@
 "api_id": "apier-no-company-authority-api",
 "method": "POST",
 "path": "/api/v1/auth/approval-token",
-"summary": "Mint a single-use approval token for a medium- or high-risk action",
-"description": "Call this endpoint AFTER a human operator in the consumer's UI explicitly confirms the action. The returned `approval_token` must be presented in the `X-Approval-Token` header on the subsequent write call and is immediately consumed there —",
+"summary": "Withdrawn (2026-10-21): mint a single-use approval token for a medium- or high-risk action",
+"description": "WITHDRAWN (2026-10-21): since 2026-12-24 every call answers HTTP 410 with `error_code` `CAPABILITY_WITHDRAWN` before authentication, scope checks or body parsing, and no token is minted. Both routes that accepted a token, `POST /api/v1/acti",
 "tags": [
 "Auth Gateway"
 ],
 "operation_id": "mintApprovalToken",
-"deprecated": false
+"deprecated": true
 },
 {
 "api_id": "apier-no-company-authority-api",
@@ -5469,7 +5493,7 @@
 "method": "POST",
 "path": "/api/v1/subscriptions",
 "summary": "Create a webhook subscription",
-"description": "Creates a Pro-tier change-detection webhook subscription. The plaintext webhook secret is returned ONCE in the 201 response and never again — store it client-side. Apier signs every delivery with HMAC-SHA256 over `<timestamp>.<body>` (Strip",
+"description": "Creates a change-detection webhook subscription. It needs a key with the `subscribe:webhooks` scope, which a key you create yourself does not carry; ask for it at support@apier.no. The plaintext webhook secret is returned ONCE in the 201 re",
 "tags": [
 "Subscriptions"
 ],
@@ -6069,7 +6093,7 @@
 "method": "GET",
 "path": "/api/v1/public/receipt-log",
 "summary": "Public append-only log of receipt hashes",
-"description": "Zero-auth, cacheable Category A endpoint publishing the receipt log: the hash of every production notary record, and of every production evidence pack and verification certificate whose append succeeds, never its content, appended to a hash",
+"description": "Zero-auth, cacheable Category A endpoint publishing the receipt log: the hash of every production notary record, and of every billed production evidence pack and verification certificate whose append succeeds (the first one per key family, ",
 "tags": [
 "Public"
 ],
@@ -10403,9 +10427,21 @@
 },
 {
 "api_id": "conta-api",
+"method": "POST",
+"path": "/salg/organizations/{opContextOrgId}/sales",
+"summary": "Creates an estimate or an order of the organization for the external (v1) API, with the same fields and rules as the sale create\nin the app: as a draft when the status is DRAFT, else finished and sent the way the delivery method says.",
+"description": null,
+"tags": [
+"ext"
+],
+"operation_id": "ext_saleExt_create",
+"deprecated": false
+},
+{
+"api_id": "conta-api",
 "method": "GET",
 "path": "/salg/organizations/{opContextOrgId}/sales/{id}",
-"summary": "Reads a single estimate or order of the organization for the external (v1) API, under the same rules as the\nsearch: a sale the search would not return is not found.",
+"summary": "Reads a single estimate or order of the organization for the external (v1) API, with its active document and the lines of that\ndocument, in the same structure as the sale create.",
 "description": null,
 "tags": [
 "ext"
@@ -67499,6 +67535,18 @@
 {
 "api_id": "geonorge-register",
 "method": "GET",
+"path": "/api/{parentregister}/{register}.{ext}",
+"summary": "Gets subregister by name",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_GetSubregisterByName",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
 "path": "/api/{registerName}",
 "summary": "Gets register by name",
 "description": null,
@@ -67518,6 +67566,30 @@
 "ApiRoot"
 ],
 "operation_id": "ApiRoot_GetRegisterItemByName",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/{registerName}/report/{id}",
+"summary": "Gets selected status report",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_StatusReport",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/{registerName}/report/{id}.{ext}",
+"summary": "Gets selected status report",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_StatusReport",
 "deprecated": false
 },
 {
@@ -67558,6 +67630,18 @@
 },
 {
 "api_id": "geonorge-register",
+"method": "PUT",
+"path": "/api/AlertApi/{id}",
+"summary": "Update alert",
+"description": null,
+"tags": [
+"AlertApi"
+],
+"operation_id": "AlertApi_Put_ServiceAlert",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
 "method": "GET",
 "path": "/api/alerts",
 "summary": "Get all alerts",
@@ -67578,6 +67662,18 @@
 "AlertApi"
 ],
 "operation_id": "AlertApi_GetUuid",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/ApiRoot",
+"summary": "Gets subregister by id",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_GetRegisterById",
 "deprecated": false
 },
 {
@@ -67643,18 +67739,6 @@
 {
 "api_id": "geonorge-register",
 "method": "GET",
-"path": "/api/OrganizationsApi",
-"summary": "Get  municipality by kommunenummer",
-"description": null,
-"tags": [
-"OrganizationsApi"
-],
-"operation_id": "OrganizationsApi_GetOrganizationsByCodeV2",
-"deprecated": false
-},
-{
-"api_id": "geonorge-register",
-"method": "GET",
 "path": "/api/register",
 "summary": "List top level registers. Use id in response to navigate.",
 "description": null,
@@ -67674,6 +67758,30 @@
 "ApiRoot"
 ],
 "operation_id": "ApiRoot_GetRegisterItemsByOrganization",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/register/{registerName}/report/{id}",
+"summary": "Gets selected status report",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_StatusReport",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/register/{registerName}/report/{id}.{ext}",
+"summary": "Gets selected status report",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_StatusReport",
 "deprecated": false
 },
 {
@@ -67722,6 +67830,30 @@
 "ApiRoot"
 ],
 "operation_id": "ApiRoot_SiteMap",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/subregister/{parentregister}/{parentregisterOwner}/{register}",
+"summary": "Gets subregister by name",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_GetSubregisterByName",
+"deprecated": false
+},
+{
+"api_id": "geonorge-register",
+"method": "GET",
+"path": "/api/subregister/{parentregister}/{parentregisterOwner}/{register}.{ext}",
+"summary": "Gets subregister by name",
+"description": null,
+"tags": [
+"ApiRoot"
+],
+"operation_id": "ApiRoot_GetSubregisterByName",
 "deprecated": false
 },
 {
@@ -81397,9 +81529,19 @@
 "method": "POST",
 "path": "/yrkesskade",
 "summary": null,
-"description": "Henter gjeldende vedtak for gammel yrkesskade for en gitt person. Returnerer en liste med vedtak inkludert beregningsdetaljer for yrkesskade. Scope mot Maskinporten settes til `nav:pensjon/vedtaksinformasjon.read`.",
+"description": "Henter gjeldende vedtak for gammel yrkesskade for en gitt person. Svaret inneholder beregningsdetaljer og kan også inneholde opphørsvedtak. Bruk `/yrkesskade/v2` for gjeldende beregningsperioder uten opphørsvedtak. Scope mot Maskinporten se",
 "tags": [],
 "operation_id": "hentYrkesskadeInformasjon",
+"deprecated": false
+},
+{
+"api_id": "nav-pensjon-yrkesskade",
+"method": "POST",
+"path": "/yrkesskade/v2",
+"summary": null,
+"description": "Henter gjeldende vedtak for gammel yrkesskade for en gitt person, uten opphørsvedtak. `virkningFom` og `virkningTom` oppgis på beregningene, ikke på vedtaket. Bare beregninger som overlapper perioden vedtaket gjelder for, returneres. Beregn",
+"tags": [],
+"operation_id": "hentYrkesskadeInformasjonV2",
 "deprecated": false
 },
 {
@@ -81427,9 +81569,19 @@
 "method": "POST",
 "path": "/krigspensjon",
 "summary": null,
-"description": "Henter gjeldende vedtak for krigspensjon for en gitt person. Returnerer en liste med vedtak inkludert beregningsdetaljer for krigspensjon. Scope mot Maskinporten settes til `nav:pensjon/vedtaksinformasjon.read`.",
+"description": "Henter gjeldende vedtak for krigspensjon for en gitt person. Svaret inneholder beregningsdetaljer og kan også inneholde opphørsvedtak. Bruk `/krigspensjon/v2` for gjeldende beregningsperioder uten opphørsvedtak. Scope mot Maskinporten sette",
 "tags": [],
 "operation_id": "hentKrigspensjonInformasjon",
+"deprecated": false
+},
+{
+"api_id": "nav-pensjon-krigspensjon",
+"method": "POST",
+"path": "/krigspensjon/v2",
+"summary": null,
+"description": "Henter gjeldende vedtak for krigspensjon for en gitt person, uten opphørsvedtak. Fra- og til-og-med-datoer oppgis på beregningene, ikke på vedtaket. Bare beregninger som overlapper perioden vedtaket gjelder for, returneres. Beregningens slu",
+"tags": [],
+"operation_id": "hentKrigspensjonInformasjonV2",
 "deprecated": false
 },
 {
@@ -98003,342 +98155,6 @@
 "deprecated": false
 },
 {
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Account/GetObserver",
-"summary": null,
-"description": null,
-"tags": [
-"Account"
-],
-"operation_id": "Account_GetObserver",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Account/Groups",
-"summary": null,
-"description": null,
-"tags": [
-"Account"
-],
-"operation_id": "Account_GetObserverGroups",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Account/Mypage",
-"summary": null,
-"description": null,
-"tags": [
-"Account"
-],
-"operation_id": "Account_GetMyPageData",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "PUT",
-"path": "/Account/UpdateObserver",
-"summary": "Set nickname for an observer",
-"description": null,
-"tags": [
-"Account"
-],
-"operation_id": "Account_UpdateObserver",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Attachment/Upload",
-"summary": "Upload an image to a registration",
-"description": null,
-"tags": [
-"Attachment"
-],
-"operation_id": "Attachment_Post",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Attachment/{format}/{id}",
-"summary": "Get Attachment file by id",
-"description": null,
-"tags": [
-"Attachment"
-],
-"operation_id": "Attachment_Get",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/HelpText",
-"summary": "Get a list of helptext objects.",
-"description": "Used by the app and regobs.no web for displaying help texts.",
-"tags": [
-"Helptext"
-],
-"operation_id": "Helptext_Get",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/KdvElements",
-"summary": "Returns id, name, and description for data types. This is most often used in input fields, dropdowns etc. KDVElements that belong to a geo hazard are prefixed with the corresponding hazard (Snow_, Ice_, Water_, Landslide_).\r\nIf a type is missing in given language, we will fill the holes with equivalent types in English (if they exists)",
-"description": null,
-"tags": [
-"KdvElements"
-],
-"operation_id": "KdvElements_GetKdvs",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Location/WithinRadius",
-"summary": "Returns a list of locations within the given radius from the given coordinates.\r\nFor an unauthenticated client, it only returns public ice locations.\r\nFor an authenticated client, it returns public locations as well as the\r\nauthenticated user's private locations.\r\nEmpty list if no registrations found.",
-"description": null,
-"tags": [
-"Location"
-],
-"operation_id": "Location_WithinRadius",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Location/{locationId}",
-"summary": null,
-"description": null,
-"tags": [
-"Location"
-],
-"operation_id": "Location_Get",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Registration/{regId}/{langKey}",
-"summary": "Get registration by regId.",
-"description": null,
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_Get",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Registration/Caaml/{regId}",
-"summary": "Get a registration in CAAML format",
-"description": "CAAML (Canadian Avalanche Association Markup Language) is a standard for the electronic representation of information pertinent to avalanche safety operations. See http://caaml.org/.",
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_GetCaaml",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Registration/PlotPreviewPng",
-"summary": "Generate a preview figure for a snow profile registration.",
-"description": null,
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_PlotPreviewPng",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "PUT",
-"path": "/Registration/{id}",
-"summary": "Update registration. Updating existing obsLocation with new values will be possible only \r\nif there is no other registrations connected to that location from before. Otherwise new values are ignored. User don't get any error message.",
-"description": null,
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_InsertOrUpdate",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "DELETE",
-"path": "/Registration/{id}",
-"summary": "Delete registration",
-"description": null,
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_Delete",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Registration",
-"summary": "Create a new registration. The purpose is to send in one or more forms.",
-"description": "Example critera for creating a new registration with one form. { \"GeoHazardTID\": 20, \"DtObsTime\": \"2021-06-25T13:18:00.000Z\", \"ObsLocation\": { \"Latitude\": 60.919917123811992, \"Longitude\": 7.210167614875667, }, \"LandSlideObs\": { \"LandSlideTI",
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_Insert",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Registration/Validate/{id}",
-"summary": "Validate registration data.",
-"description": null,
-"tags": [
-"Registration"
-],
-"operation_id": "Registration_Validate",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search",
-"summary": "Returns a list of complete registrations that matches your filter. Empty list if no registrations found.\r\nUse POST /Search/AtAGlance for faster search.",
-"description": "Example critera for returning the 10 newest registrations: <code> { \"NumberOfRecords\": 10 } </code>",
-"tags": [
-"Search"
-],
-"operation_id": "Search_Search",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/MyRegistrations",
-"summary": "Returns a list of complete registrations that were registered by the logged in user.\r\nEmpty list if no registrations found.",
-"description": "Example critera for returning the 10 newest registrations: <code> { \"NumberOfRecords\": 10 } </code>",
-"tags": [
-"Search"
-],
-"operation_id": "Search_PostSearchMyRegistrations",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/MyRegistrationsCount",
-"summary": "Returns number of registrations that were registered by the logged in user",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_CountMyRegistrations",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/Count",
-"summary": "Returns search result count",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_Count",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/DeletedRegistrations",
-"summary": "Returns list of regIds from deleted registrations that can be filtered with criteria model.\r\nUsed with offline syncing on mobile devices.",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_GetRegIdsFromDeletedRegistrations",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Search/SearchCriteria/{geoHazards}/{langKey}",
-"summary": "Returns relevant search criteria for the specified geo hazard types and language.\r\nThis can help you to find the right criteria to use in the other search methods.",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_GetSearchCriteria",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/AtAGlance",
-"summary": "Simplified search for registrations. Returns less data per registration, so faster than /Search\r\nReturns empty list if no registrations found.\r\nReturns only first attachment and count on how many other attachments user can expect when opening\r\na detailed info",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_AtAGlance",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Search/Attachments",
-"summary": "Search for images only",
-"description": null,
-"tags": [
-"Search"
-],
-"operation_id": "Search_SearchImages",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "GET",
-"path": "/Trip/ObserverTrips",
-"summary": "Fetches GeoJSON representations of the pre-approved observation trips.\r\nOnly available for users in Obskorps administrative group.",
-"description": null,
-"tags": [
-"Trip"
-],
-"operation_id": "Trip_Get",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "POST",
-"path": "/Trip",
-"summary": null,
-"description": null,
-"tags": [
-"Trip"
-],
-"operation_id": "Trip_Post",
-"deprecated": false
-},
-{
-"api_id": "nve-regobs",
-"method": "PUT",
-"path": "/Trip",
-"summary": null,
-"description": null,
-"tags": [
-"Trip"
-],
-"operation_id": "Trip_Put",
-"deprecated": false
-},
-{
 "api_id": "norsk-byggtjeneste-byggdok-api",
 "method": "GET",
 "path": "/api/v1/jobs/{jobId}/status",
@@ -99299,618 +99115,6 @@
 "deprecated": false
 },
 {
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Agreements/HerIds/{herIdA}/{herIdB}",
-"summary": "Gets the CollaborationProtocolAgreement between two CommunicationParties with the given HerIds, if it exists and is valid.\nThe order of the provided HerIds is not significant.\nIf no valid agreement exists between the CommunicationParties, one will be created if the parties have compatible CollaborationProtocolProfiles.",
-"description": "Sample request: GET /Agreements/HerIds/1/2",
-"tags": [
-"Agreements"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Agreements/{cpaId}",
-"summary": "Retrieves an existing CollaborationProtocolAgreement.",
-"description": "Sample request: GET /Agreements/f2691108-da11-48a5-aaee-a959d3c874fa",
-"tags": [
-"Agreements"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "DELETE",
-"path": "/Agreements/{cpaId}",
-"summary": "Sets the Terminated field of an existing CollaborationProtocolAgreement to the current time.",
-"description": "Sample request: DELETE /Agreements/f2691108-da11-48a5-aaee-a959d3c874fa",
-"tags": [
-"Agreements"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/AgreementSummaries/{herId}",
-"summary": "Gets a summary of all agreements for a given communication party.",
-"description": "Sample request: GET /AgreementSummaries/59?includeExpired=true",
-"tags": [
-"AgreementSummaries"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Processes",
-"summary": "Get a list of all available processes",
-"description": "Sample request: GET /Processes",
-"tags": [
-"Processes"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Profiles/{herId}/Processes",
-"summary": "Gets only the Processes of the Profile for the given HerId as JSON.\nThese process objects contain only uuid, version and role. This is the same that is required for\nthe PUT, POST and DELETE methods.",
-"description": "Sample request: GET /Profiles/{herId}/Processes",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "POST",
-"path": "/Profiles/{herId}/Processes",
-"summary": "Append a new Process to the list of supported Processes in the CollaborationProtocolProfile with the given HerId.\nIf no CollaborationProtocolProfile exists, it will be created.\nIf the given Process is already added, no action will be performed.",
-"description": "Sample request: POST /Profiles/[herId]/Processes { \"Uuid\": \"8219068F-AC9D-46FF-88E0-115ADD617025\", \"Version\": \"1.1\", \"Role\": \"Innbygger\" }",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "PUT",
-"path": "/Profiles/{herId}/Processes",
-"summary": "Set the list of supported Processes for the CollaborationProtocolProfile with the given HerId.\nAny previously added Processes will be replaced.\nIf no CollaborationProtocolProfile exists, it will be created.\nIf the given list of Processes is empty, any existing CollaborationProtocolProfile will be removed.",
-"description": "Sample request: PUT /Profiles/{herId}/Processes [ { \"Version\": \"1.1\", \"Uuid\": \"8219068F-AC9D-46FF-88E0-115ADD617025\", \"Role\": \"Innbygger\" }, { \"Version\": \"1.2\", \"Uuid\": \"7B68B3C8-ADCF-495D-98E1-F2BB1151516E\", \"Role\": \"Helsepersonell\" } ]",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "PATCH",
-"path": "/Profiles/{herId}/Processes/{uuid}/{version}/{role}",
-"summary": "Updates the process identified by the path to the version specified in the body.\nIn other words, it removes the process from the profile identified in the path,\nand then it adds a new process identical to the removed one with version number bumped to the one specified in the body.\nIf the given profile does not exist, a NotFound will be returned.\nIf the given process does not exist, an BadRequest will be returned.\nIf the target process does not exist, i.e. the process that is the result of the upgrade, a BadRequest will be returned.",
-"description": "Sample request: PATCH /Profiles/{herId}/Processes/{uuid}/{version}/{role} { \"Version\": \"1.1\", }",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "DELETE",
-"path": "/Profiles/{herId}/Processes/{uuid}/{version}/{role}",
-"summary": "Deletes the given process from the profile.",
-"description": "Sample request: DELETE /Profiles/{herId}/Processes/{uuid}/{version}/{role}",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Profiles/{herId}",
-"summary": "Gets the CollaborationProtocolProfile for the given HerId.\nIf the Accept header in the request is 'application/xml', the actual CollaborationProtocolProfile XML document will be returned.\nIf the Accept header in the request is 'application/json' the CollaborationProtocolProfile will be returned as a JSON object.",
-"description": "Sample request: GET /Profiles/{herId}",
-"tags": [
-"Profiles"
-],
-"operation_id": "GetProfile",
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Profiles/{herId}/History",
-"summary": "View the change history for a profile. If the page and size parameters are omitted, the default of 1 and 50 will be applied for page number and page size, respectively.",
-"description": "Sample request: GET /Profiles/{herId}/History",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-cppa-api-samhandlingsprofiler",
-"method": "GET",
-"path": "/Profiles",
-"summary": "Get a list of all active profiles",
-"description": "Sample request: GET /Profiles",
-"tags": [
-"Profiles"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/certificate/{herId}",
-"summary": "Get the signing and encryption certificates for a communication party",
-"description": "if includeHistoric is set to true, the response will include historic signing and encryption certificates",
-"tags": [
-"Certificate"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/certificate/{herId}/signing",
-"summary": "Get the current signing certificate for a communication party",
-"description": null,
-"tags": [
-"Certificate"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/certificate/{herId}/encryption",
-"summary": "Get the current encryption certificate for a communication party",
-"description": null,
-"tags": [
-"Certificate"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/certificate/{herId}/future",
-"summary": "Get the future certificate for a communication party",
-"description": null,
-"tags": [
-"Certificate"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/certificate/{herId}/future",
-"summary": "Add a future certificate for a communication party",
-"description": null,
-"tags": [
-"Certificate"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/communicationparty/{herId}",
-"summary": "Get a communication party by herId",
-"description": null,
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/communicationparty",
-"summary": "Get communication parties for a list of herIds, max 100 items",
-"description": null,
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/communicationparty/{herId}/legacy",
-"summary": "Get a communication party by herId, returned with the legacy datamodel",
-"description": null,
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": true
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/communicationparty/search",
-"summary": "Search for communication parties",
-"description": "Search across all types or for specific organizations, persons, or services.<br /> General search criteria can be combined with type‑specific search criteria (organizationSearchParameters, personSearchParameters or serviceSearchParameters),",
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/communicationparty/export",
-"summary": "Export herIds for all communication parties",
-"description": "Returns a list of all herIds, a total count and the last known sequence number at the time of the export<br /> The sequence number can be used when checking for updates using the /event endpoint",
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/communicationparty/amqp/{herId}",
-"summary": "Toggle amqp queues for a communication party",
-"description": "Persons and Services inherit queues from its parent organization by default.",
-"tags": [
-"CommunicationParty"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/event",
-"summary": "Get all events from (and including) a given sequence number",
-"description": null,
-"tags": [
-"Event"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/event/latest",
-"summary": "Get the latest event",
-"description": null,
-"tags": [
-"Event"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "GET",
-"path": "/api/v1/organization/{organizationNumber}",
-"summary": "Get a communication party by Organization number",
-"description": null,
-"tags": [
-"Organization"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/organization/update/{herId}",
-"summary": "Update an organization",
-"description": null,
-"tags": [
-"Organization"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/person/update/{herId}",
-"summary": null,
-"description": null,
-"tags": [
-"Person"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/person/create",
-"summary": null,
-"description": null,
-"tags": [
-"Person"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/service/update/{herId}",
-"summary": null,
-"description": null,
-"tags": [
-"Service"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-communicationparty-api-adresseregisteret-rest",
-"method": "POST",
-"path": "/api/v1/service/create",
-"summary": null,
-"description": null,
-"tags": [
-"Service"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker",
-"summary": "Registrerer ny dødsårsak.\nMetoden validerer meldingen for feil. Se oid: 99010 for feilkoder som kan returneres.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/dodsarsaker/{dodsarsaksid}",
-"summary": "Henter innholdet i en dødsårsak.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker/nyeste",
-"summary": "Henter nyeste dødsårsaksid registrert av innlogget lege for innsendt personidentifikator.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/dodsarsaker/{dodsarsaksid}/pdf",
-"summary": "Leverer meldingen slik den er fyllt ut av lege basert på dødsårsakens dodsarsaksid.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker/validere",
-"summary": "Validerer en dødsårsaksmelding. Returnerer eventuelle feil og advarsler relatert til dødsårsaksmeldingen.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker/uten-nin",
-"summary": "Registrerer en dødsårsak for en person uten norsk identitetsnummer (NIN).",
-"description": null,
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker/uten-nin/validere",
-"summary": "Validerer en dødsårsak for en person uten norsk identitetsnummer (NIN).",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsarsaker/uten-nin/annullering",
-"summary": "Oppretter en annullering av en dødsårsak på person uten norsk identitetsnummer (NIN) som blir sendt videre til FHI.",
-"description": "Ettersom personer uten NIN ikke er registrert hos Skatt, trenger man kun å oppdatere i databasen og sende melding om annullering til FHI.",
-"tags": [
-"Dodsarsaker"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsfall",
-"summary": "Oppretter en melding om dødsfall på angitt person som blir sendt videre til Skatteetaten.\nBrukes også ved endring/korrigering av dødsdato. Man oppretter da en ny melding om dødfall med en annen dødsdato.",
-"description": null,
-"tags": [
-"Dodsfall"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/dodsfall/annullering",
-"summary": "Oppretter en annullering av et dødsfall på angitt person som blir sendt videre til Skatteetaten.",
-"description": "Personen annulleringen gjelder må være registrert som død i Persontjenesten eller i Elektronisk dødsmelding. Det kan være en liten forsinkelse på status i Persontjenesten siden sending av dødsfall til Skatteetaten skjer ved intervaller.",
-"tags": [
-"Dodsfall"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/koder/kodeverk",
-"summary": "Henter alle kodeverk",
-"description": "Autorisasjon: Alle",
-"tags": [
-"Koder"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/koder/{oId}",
-"summary": "Henter et komplett kodeverk basert på kodeverksidentifikator: oId.",
-"description": "Autorisasjon: Alle",
-"tags": [
-"Koder"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/koder",
-"summary": "Søker i kodeverk basert på kodeverksidentifikator og søkestreng.\nReturnerer Koder og tilhørende Synonymer basert på Dodsmelding.Kodebok.Dto.KodeSok.Query",
-"description": "Autorisasjon: Alle",
-"tags": [
-"Koder"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/ping",
-"summary": "Sender en ping-melding",
-"description": null,
-"tags": [
-"Ping"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/tilleggsmeldinger",
-"summary": "Henter en liste av registreringer som har tilleggsmeldinger",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Tilleggsmeldinger"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/tilleggsmeldinger",
-"summary": "Sender svar på en etterspurt tilleggsmelding fra Folkehelseinstituttet.",
-"description": null,
-"tags": [
-"Tilleggsmeldinger"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "POST",
-"path": "/v2/tilleggsmeldinger/generer",
-"summary": "Genererer en tilleggsmelding på en gitt dødsårsak. \nDette endepunktet virker kun i Test.\nI vanlig flyt vil en tilleggsmelding bli opprettet av en saksbehandler hos FHI og sendt til lege.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Tilleggsmeldinger"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/tilleggsmeldinger/{etterspurtTilleggsmeldingsid}",
-"summary": "Henter en etterspurt tilleggsmelding.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Tilleggsmeldinger"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "nhn-dodsmelding-api",
-"method": "GET",
-"path": "/v2/tilleggsmeldinger/svar/{svarId}/pdf",
-"summary": "Returnerer en pdf med spørsmål og svar på en tilleggsmelding.",
-"description": "Autorisasjon: Lege",
-"tags": [
-"Tilleggsmeldinger"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
 "api_id": "opplevagent-opplevelser-api",
 "method": "GET",
 "path": "/api/opplevelser/discover",
@@ -100729,7 +99933,7 @@
 "method": "POST",
 "path": "/voec/direct",
 "summary": "Submit VOEC customs information for an air shipment to Norway",
-"description": "Stores the customs information and sends the customs EDI for the consignment. The customer must be set up for VOEC direct insert. Otherwise the request is rejected with `MISSING-CUSTOMER-FEATURE`.",
+"description": "The customer must be set up for VOEC direct insert.",
 "tags": [],
 "operation_id": null,
 "deprecated": false
@@ -100739,7 +99943,7 @@
 "method": "POST",
 "path": "/voec",
 "summary": "Submit VOEC customs information for a shipment to Norway",
-"description": "Same as `/voec/direct`, without `borderPassingDetails`. Stores the customs information and sends the customs EDI for the consignment. The customer must be set up for VOEC to Norway. Otherwise the request is rejected with `AuthorizationFaile",
+"description": "For sending regular VOEC info. The customer must be set up for VOEC to Norway. Errors are returned as RFC 9457 problem details (`application/problem+json`).",
 "tags": [],
 "operation_id": null,
 "deprecated": false
@@ -100749,7 +99953,7 @@
 "method": "PUT",
 "path": "/voec",
 "summary": "Update VOEC customs information for a shipment to Norway",
-"description": "Replaces the customs information for a consignment and sends the customs EDI again. Takes the same body as `POST /voec`. Unlike POST, it does not reject a consignment that has already been sent, so it never returns 409. The customer must be",
+"description": "The customer must be set up for VOEC to Norway. Errors are returned as RFC 9457 problem details (`application/problem+json`).",
 "tags": [],
 "operation_id": null,
 "deprecated": false
@@ -106983,7 +106187,7 @@
 "method": "POST",
 "path": "/archive/direct",
 "summary": "Creates Archive resource with direct file upload",
-"description": "Creates a Archive Direct resource.",
+"description": "Creates Archive resource with direct file upload",
 "tags": [
 "Archive Direct"
 ],
@@ -110451,7 +109655,7 @@
 "method": "DELETE",
 "path": "/info/monitor/{monitorId}",
 "summary": "Delete monitor",
-"description": "This endpoint requests the deletion of a monitor. The monitor moves to status soft-delete and stops being processed; it stays readable until it is de-registered from its sources and permanently deleted. While soft-deleted, adding or deletin",
+"description": "This endpoint requests the deletion of a monitor. The monitor moves to status soft-delete and stops being processed; it stays readable until it is de-registered from its sources and permanently deleted. Deleting a monitor that is already so",
 "tags": [
 "Monitor Endpoints"
 ],
@@ -130145,7 +129349,7 @@
 "method": "PATCH",
 "path": "/playQueues/{id}/relationships/future",
 "summary": "Update future relationship (\"to-many\").",
-"description": "Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore. Preserves memberships and unselected entries' metadata and relative order. Empty data is rejected. Ret",
+"description": "Incrementally moves existing future occurrences selected by data[].meta.itemId, in their current queue order, before meta.positionBefore, or to the back when meta is omitted. Preserves memberships and unselected entries' metadata and relati",
 "tags": [
 "playQueues"
 ],
@@ -133025,7 +132229,7 @@
 "method": "PATCH",
 "path": "/userPlaybackStates/{id}",
 "summary": "Update single userPlaybackState.",
-"description": "Updates existing userPlaybackState.",
+"description": "Atomically applies active-player selection, then playback status.",
 "tags": [
 "userPlaybackStates"
 ],
@@ -148645,66 +147849,6 @@
 "deprecated": false
 },
 {
-"api_id": "veterinaerinstituttet-laksetap-api",
-"method": "GET",
-"path": "/monthly_mortality",
-"summary": "Get Monthly Mortality Data",
-"description": null,
-"tags": [
-"mortality"
-],
-"operation_id": "get_dataset_monthly_mortality_get",
-"deprecated": false
-},
-{
-"api_id": "veterinaerinstituttet-laksetap-api",
-"method": "GET",
-"path": "/cumulative_yearly_mortality",
-"summary": "Get Cumulative Yearly Mortality Data",
-"description": null,
-"tags": [
-"mortality"
-],
-"operation_id": "get_dataset_cumulative_yearly_mortality_get",
-"deprecated": false
-},
-{
-"api_id": "veterinaerinstituttet-laksetap-api",
-"method": "GET",
-"path": "/cohort_mortality",
-"summary": "Get Cohort Mortality Data",
-"description": null,
-"tags": [
-"mortality"
-],
-"operation_id": "get_dataset_cohort_mortality_get",
-"deprecated": false
-},
-{
-"api_id": "veterinaerinstituttet-laksetap-api",
-"method": "GET",
-"path": "/monthly_losses",
-"summary": "Get Monthly Losses Data",
-"description": null,
-"tags": [
-"losses"
-],
-"operation_id": "get_dataset_monthly_losses_get",
-"deprecated": false
-},
-{
-"api_id": "veterinaerinstituttet-laksetap-api",
-"method": "GET",
-"path": "/yearly_losses",
-"summary": "Get Yearly Losses Data",
-"description": null,
-"tags": [
-"losses"
-],
-"operation_id": "get_dataset_yearly_losses_get",
-"deprecated": false
-},
-{
 "api_id": "vipps-mobilepay-donations",
 "method": "GET",
 "path": "/donations/v1/agreements/{agreementId}",
@@ -154298,6 +153442,30 @@
 },
 {
 "api_id": "visma-severa-rest-api",
+"method": "PATCH",
+"path": "/v1/workhourprices/{guid}",
+"summary": "Update (Patch) a work hour price of a price list version or a part of it.\nThe prices of the price list are recalculated after the update.",
+"description": null,
+"tags": [
+"SettingsWrite"
+],
+"operation_id": "WorkHourPrices_PatchWorkHourPrice",
+"deprecated": false
+},
+{
+"api_id": "visma-severa-rest-api",
+"method": "DELETE",
+"path": "/v1/workhourprices/{guid}",
+"summary": "Deletes a work hour price of a price list version.\nThe prices of the price list are recalculated after the delete.",
+"description": "Returns: No Content (204) if succeeded.",
+"tags": [
+"SettingsDelete"
+],
+"operation_id": "WorkHourPrices_DeleteWorkHourPrice",
+"deprecated": false
+},
+{
+"api_id": "visma-severa-rest-api",
 "method": "GET",
 "path": "/v1/pricelistversions/{pricelistVersionGuid}/workhourprices",
 "summary": "Get all the workHourPrices for a price list version.",
@@ -154306,6 +153474,18 @@
 "SettingsRead"
 ],
 "operation_id": "WorkHourPrices_GetWorkHourPrices",
+"deprecated": false
+},
+{
+"api_id": "visma-severa-rest-api",
+"method": "POST",
+"path": "/v1/workhourprices",
+"summary": "Insert a work hour price to a price list version.\nThe prices of the price list are recalculated after the insert.",
+"description": null,
+"tags": [
+"SettingsWrite"
+],
+"operation_id": "WorkHourPrices_PostWorkHourPrice",
 "deprecated": false
 },
 {
@@ -158513,7 +157693,7 @@
 "method": "GET",
 "path": "/tenders/active",
 "summary": "Aktive anbud akkurat nå",
-"description": "Returner aktive anbud (status=ACTIVE, deadline ikke passert). Sortert som default på nærmeste frist først. Filter `q` matcher overskrift og beskrivelse (ILIKE).",
+"description": "Returner aktive anbud (status=ACTIVE, frist ikke passert). Sortert som default på nærmeste frist først. Filter `q` søker i overskrift, beskrivelse, oppdragsgiver og CPV.",
 "tags": [
 "Anbud"
 ],
@@ -158555,6 +157735,18 @@
 "Stillinger"
 ],
 "operation_id": "stillinger_search_stillinger_get",
+"deprecated": false
+},
+{
+"api_id": "sokfirma-api",
+"method": "GET",
+"path": "/search/unified",
+"summary": "Samlet søk på tvers av selskaper, anbud, stillinger, støtte og IP",
+"description": "Samlet søk på tvers av norske selskaper, avdelinger, personer, selskapsinvestorer, offentlige anbud, aktive stillinger, offentlig støtte, varemerker/patenter og adresser.",
+"tags": [
+"Søk"
+],
+"operation_id": "unified_search_v1_search_unified_get",
 "deprecated": false
 },
 {
@@ -161790,6 +160982,18 @@
 {
 "api_id": "meteorologisk-institutt-frost",
 "method": "GET",
+"path": "/observations/metadataupdatecount/v0",
+"summary": null,
+"description": null,
+"tags": [
+"observations"
+],
+"operation_id": "metadataUpdateCount",
+"deprecated": false
+},
+{
+"api_id": "meteorologisk-institutt-frost",
+"method": "GET",
 "path": "/observations/quality/v0.{format}",
 "summary": "Get detailed information about the quality of an observation.",
 "description": "This provides detailed information about an observation's parameter's quality.",
@@ -161821,18 +161025,6 @@
 "observations"
 ],
 "operation_id": "lastUpdate",
-"deprecated": false
-},
-{
-"api_id": "meteorologisk-institutt-frost",
-"method": "GET",
-"path": "/observations/metadataupdatecount/v0",
-"summary": null,
-"description": null,
-"tags": [
-"observations"
-],
-"operation_id": "metadataUpdateCount",
 "deprecated": false
 },
 {
@@ -167605,90 +166797,6 @@
 "Stations"
 ],
 "operation_id": "GetStations",
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerSistOppdatertDato",
-"summary": "Returnerer datoen for da API'et sist ble oppdatert med nye data fra inntektsrammeberegningen. \r\nBruk gjerne dette endepunktet for å sjekke om datasettet er oppdatert før du gjør en ny nedlastning av datasettene.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerType",
-"summary": "Returnerer beskrivelse og type-id for de ulike typene av inntektsrammeberegninger.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerVariabler",
-"summary": "Returnerer alle inntektsramme-variabler med navn, nettnivå, kategori og en forklaringstekst.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerSelskap",
-"summary": "Returnerer alle selskap som var gjeldende for et gitt år.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerForutsetninger",
-"summary": "Returnerer alle forutsetninger som var gjeldende for et gitt år.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerGrunnlagsdata",
-"summary": "Returnerer alle grunnlagsdata som er gjeldende for et gitt år og selskap.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
-"deprecated": false
-},
-{
-"api_id": "norges-vassdrags-og-energidire-inntektsrammer-for-nettselskaper",
-"method": "GET",
-"path": "/api/InntektsrammerResultater",
-"summary": "Returnerer alle resultater fra inntektsrammeberegningene som er gjeldende for et gitt år og selskap.",
-"description": null,
-"tags": [
-"Inntektsrammer"
-],
-"operation_id": null,
 "deprecated": false
 },
 {
